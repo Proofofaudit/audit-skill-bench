@@ -1,0 +1,90 @@
+[
+  {
+    "title": "StakingAccountant::_getExchangeRatio() adds 8-decimal rewards/slashing to 18-decimal staked amounts",
+    "severity": "High",
+    "file": "src/StakingAccountant.sol",
+    "lines": "_getExchangeRatio",
+    "function": "_getExchangeRatio",
+    "description": "totalStaked and totalClaimed are recorded from msg.value and withdrawal amounts (18 decimals), while ValidatorManager documents totalRewards and totalSlashing as 8 decimals. _getExchangeRatio computes totalStaked + rewards - claimed - slashing without scaling, so rewards and slashing are under-weighted by 1e10. kHYPE holders get almost none of the reported rewards, and slashing barely moves the rate, so the loss stays hidden until the last withdrawers find the protocol short. The same unscaled sum is used for the stakingLimit check in StakingManager::stake."
+  },
+  {
+    "title": "Queued withdrawals lock a fixed hypeAmount, so withdrawers escape slashing that lands before confirmation",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "queueWithdrawal / _processConfirmation",
+    "function": "queueWithdrawal",
+    "description": "queueWithdrawal fixes hypeAmount at the current rate and moves the kHYPE to the contract without burning it. If a slashing event is reported during the 7-day delay, confirmWithdrawal still pays the full pre-slash hypeAmount. Meanwhile the locked kHYPE still counts in total supply, so the slash is spread over all supply, and the remaining holders absorb the queued withdrawers' share."
+  },
+  {
+    "title": "StakingAccountant::_getExchangeRatio() underflows once slashing plus claims exceed staked plus rewards, freezing stake and withdraw",
+    "severity": "Medium",
+    "file": "src/StakingAccountant.sol",
+    "lines": "_getExchangeRatio",
+    "function": "_getExchangeRatio",
+    "description": "totalStaked + rewardsAmount - totalClaimed - slashingAmount is checked arithmetic. A large reported slash, or claims paid at a rate above the true backing, makes it revert. Every HYPEToKHYPE and kHYPEToHYPE call then reverts, which blocks stake() and queueWithdrawal() until the accounting is corrected."
+  },
+  {
+    "title": "redelegateWithdrawnHYPE() checks the EVM balance but SpotDeposit only moves L1 spot balance",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "cancelWithdrawal / redelegateWithdrawnHYPE / _distributeStake",
+    "function": "redelegateWithdrawnHYPE",
+    "description": "cancelWithdrawal adds hypeAmount to _cancelledWithdrawalAmount. If the request had been served from hypeBuffer, the buffer is not restored and the HYPE sits on the EVM side. redelegateWithdrawnHYPE requires address(this).balance and then uses SpotDeposit, which only calls sendCDeposit from the L1 spot balance and never sends the EVM HYPE to L1. The cancelled HYPE can end up stuck on the EVM side or double-counted, and hypeBuffer is permanently understated."
+  },
+  {
+    "title": "processValidatorRedelegation() requires an EVM balance for funds that remain in the L1 staking balance",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "processValidatorRedelegation",
+    "function": "processValidatorRedelegation",
+    "description": "rebalanceWithdrawal only undelegates. The funds stay in the L1 staking balance, and the RebalanceDeposit branch just re-delegates them. processValidatorRedelegation still requires address(this).balance >= amount, so closeRebalanceRequests reverts unless unrelated EVM HYPE (user buffer or pending claims) happens to cover it. Validators stay stuck with a pending rebalance, which also blocks generatePerformance and reactivateValidator for them."
+  },
+  {
+    "title": "Slashing and rewards cannot be reported for a deactivated validator",
+    "severity": "Medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": "reportSlashingEvent / reportRewardEvent / updateValidatorPerformance",
+    "function": "reportSlashingEvent",
+    "description": "reportSlashingEvent and updateValidatorPerformance carry validatorActive. A validator is usually deactivated because it misbehaves, and after that its slash can never be recorded. totalSlashing then understates the loss, kHYPE stays overpriced, and early withdrawers exit at the inflated rate while the last holders carry the shortfall."
+  },
+  {
+    "title": "OracleManager::generatePerformance() re-reports rewards when the averaged cumulative value dips and recovers",
+    "severity": "Medium",
+    "file": "src/OracleManager.sol",
+    "lines": "generatePerformance",
+    "function": "generatePerformance",
+    "description": "Cumulative reward and slash amounts are averaged over whichever oracles are valid in that call. Stale or inactive oracles change the set. When the average drops below the stored validatorRewards, nothing is reported, but validatorRewards in ValidatorManager only goes up through reportRewardEvent. A drop followed by a recovery is not double counted, but an average temporarily above the true value, for example from one oracle reporting high while the others are stale, is booked permanently with no downward correction. That inflates totalRewards and the kHYPE rate. The same applies to slashing in the other direction."
+  },
+  {
+    "title": "Deactivating the delegated validator blocks all staking and withdrawal queueing",
+    "severity": "Low",
+    "file": "src/ValidatorManager.sol",
+    "lines": "getDelegation",
+    "function": "getDelegation",
+    "description": "getDelegation reverts when the delegated validator is inactive. stake() through _distributeStake and queueWithdrawal both call it, so deactivateValidator, with no simultaneous setDelegation, blocks deposits and withdrawal requests, even ones the buffer could serve."
+  },
+  {
+    "title": "executeEmergencyWithdrawal() undelegates without updating any accounting",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "executeEmergencyWithdrawal",
+    "function": "executeEmergencyWithdrawal",
+    "description": "The sentinel path calls sendTokenDelegate(undelegate) directly. It records no rebalance request, writes no queue entry, and has no redelegation path, so the undelegated HYPE becomes idle on L1 and is tracked nowhere."
+  },
+  {
+    "title": "Withdrawal confirmation depends on an operator manually calling withdrawFromSpot",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "confirmWithdrawal / withdrawFromSpot",
+    "function": "confirmWithdrawal",
+    "description": "confirmWithdrawal requires address(this).balance >= amount, but L1 withdrawals land in the spot balance and only reach the EVM side through the OPERATOR-only withdrawFromSpot. Matured withdrawals cannot be claimed until the operator acts, and claims from different users race for whatever EVM HYPE exists, including the buffer."
+  },
+  {
+    "title": "Remainder-to-buffer branch in _distributeStake is unreachable",
+    "severity": "Info",
+    "file": "src/StakingManager.sol",
+    "lines": "_distributeStake",
+    "function": "_distributeStake",
+    "description": "UserDeposit requires amount % 1e10 == 0 at the top, so the later remainder handling never runs. Also, targetBuffer is not checked for 1e10 divisibility, so the post-buffer amount can be non-divisible but is still truncated by _convertTo8Decimals."
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Rewards and slashing (8 decimals) are added to 18-decimal stake totals, so the kHYPE ratio ignores both",
+    "severity": "high",
+    "file": "src/StakingAccountant.sol",
+    "lines": [
+      185,
+      222
+    ],
+    "description": "ValidatorManager.totalRewards/totalSlashing are documented 'In 8 decimals' (HyperCore units, the oracle reports L1 amounts) while StakingManager.totalStaked/totalClaimed are msg.value sums in 18 decimals. StakingAccountant._getExchangeRatio computes totalStaked + rewards - totalClaimed - slashing without scaling (the code comment even says '(in 8 decimals)').\n\nImpact: Rewards never raise the kHYPE price and slashing never lowers it (both move it by 1e-10 of their size). After 18% slashing on L1 the protocol still prices all kHYPE about 16.5 HYPE above the real backing per 100 HYPE staked, so early exiters are paid in full and the last holders take the whole loss; stakers also earn no yield. The staking limit check mixes the same units."
+  },
+  {
+    "title": "A deactivated validator can no longer have rewards or slashing reported",
+    "severity": "medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": [
+      304,
+      444
+    ],
+    "description": "ValidatorManager.reportRewardEvent, reportSlashingEvent and updateValidatorPerformance carry the validatorActive modifier. Once the manager deactivates a validator (the normal step after rotating the delegation), OracleManager.generatePerformance for it reverts at updateValidatorPerformance, so no reward or slash that happened on L1 is booked until the validator is reactivated.\n\nImpact: A slash on the old validator stays unreported while its stake is still counted in full: the exchange ratio keeps pricing kHYPE at the pre-slash value, holders who exit first are paid in full and later holders absorb the loss. Rewards earned there are lost to the ratio the same way. Reactivating the validator restores reporting, but deactivation exists to retire a validator."
+  },
+  {
+    "title": "Withdrawal requests fix the HYPE amount at request time, so a holder who sees a slash on L1 exits at the pre-slash ratio",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      219,
+      300
+    ],
+    "description": "queueWithdrawal prices the kHYPE at the current ratio and stores a fixed hypeAmount. Slashes happen on L1 first and reach the ratio only after the oracle's 24h report, and a queued request is never reduced by a later slash.\n\nImpact: A holder who watches validator slashing on HyperCore queues a full withdrawal before the report and is owed the full pre-slash value. The loss goes to the remaining holders, and the L1 funds backing the request are short by the slash."
+  },
+  {
+    "title": "After a normal validator rotation, withdrawals undelegate from the new delegation, which holds no stake, and cannot be paid",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      256,
+      312
+    ],
+    "description": "queueWithdrawal always undelegates from validatorManager.getDelegation(address(this)), the current target, not from the validator that holds the stake. After setDelegation to another validator (and deactivation of the old one) the old stake stays on the old validator, so the undelegation from the new one is rejected by HyperCore and no HYPE returns to pay the request.\n\nImpact: Every withdrawal not covered by the buffer stays unpayable (confirmWithdrawal reverts 'Insufficient contract balance') until the manager moves the stake or points the delegation back. This is a temporary freeze of user exits after a routine operation."
+  },
+  {
+    "title": "Cancelling a withdrawal served from the buffer does not restore hypeBuffer, and redelegateWithdrawnHYPE sends nothing to L1",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      919,
+      957
+    ],
+    "description": "cancelWithdrawal returns the kHYPE and books _cancelledWithdrawalAmount but never gives back the buffer that queueWithdrawal had consumed, and never removes a queued L1 undelegation. redelegateWithdrawnHYPE then calls _distributeStake(SpotDeposit), which only issues sendCDeposit from the L1 spot balance; HYPE held on the EVM is never sent there.\n\nImpact: The cancelled amount stays idle in the contract, counted neither in hypeBuffer nor delegated, so it earns nothing, and HyperCore rejects the spot deposit. For the L1 part, the queued undelegation still runs and the returned HYPE is idle as well."
+  },
+  {
+    "title": "closeRebalanceRequests needs the rebalanced amount as EVM balance, though rebalance withdrawals only undelegate on L1",
+    "severity": "medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": [
+      250,
+      284
+    ],
+    "description": "rebalanceWithdrawal queues RebalanceWithdrawal operations, which the operator runs as an undelegate only (no sendCWithdrawal), so the HYPE stays in the L1 staking balance. closeRebalanceRequests then calls processValidatorRedelegation, which requires address(this).balance >= amount on the EVM.\n\nImpact: The request cannot be closed unless the EVM holds the full amount (normally only the buffer). While it is open, generatePerformance(validator) reverts ('Validator has pending rebalance') and reactivation is blocked, so that validator's rewards and slashing cannot be reported and a rebalance cannot finish."
+  },
+  {
+    "title": "receive() calls stake(), so HYPE credited from HyperCore is staked again and mints kHYPE to the system address",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      208,
+      254
+    ],
+    "description": "receive() forwards every incoming transfer to stake(). HYPE the operator brings back from L1 with withdrawFromSpot arrives from the HYPE system address (0x2222...2222) as a native credit; when that credit executes receive(), it is treated as a user deposit.\n\nImpact: The returned HYPE is added to totalStaked, kHYPE is minted to the system address (unclaimable) and the HYPE is sent to L1 again through the deposit path, instead of staying on the EVM to pay queued withdrawals. Withdrawals then fail with 'Insufficient contract balance'."
+  },
+  {
+    "title": "Deauthorizing a staking manager whose kHYPE still has holders drops its supply from the ratio while its HYPE stays in the totals, repricing every other kHYPE token",
+    "severity": "medium",
+    "file": "src/StakingAccountant.sol",
+    "lines": [
+      99,
+      124
+    ],
+    "description": "deauthorizeStakingManager removes the manager and, when no other manager uses its token, removes the token from _uniqueTokens without checking its totalSupply. StakingAccountant.totalStaked and totalClaimed are global sums that keep that manager's HYPE, so _getExchangeRatio divides all of it by the supply of the remaining tokens only.\n\nImpact: In the documented multi-token configuration ('Multiple kHYPE tokens can exist for different staking managers'), retiring or quarantining a manager that still has holders (the README lists recovery from a compromised contract) raises the price of every other kHYPE token by the removed token's net stake: with two equal managers the price doubles. Holders of the other tokens queue withdrawals at that price (queueWithdrawal fixes the HYPE amount), taking the removed token's backing, and new stakers there get half the kHYPE. The removed manager's holders cannot be paid (recordClaim reverts 'Not authorized') until it is re-authorized, and re-authorizing does not undo requests queued in between. With a single token the ratio falls back to 1:1 and that manager's stake and claims revert."
+  },
+  {
+    "title": "The whitelist, described as 'for staking', also blocks withdrawal requests",
+    "severity": "low",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      256,
+      296
+    ],
+    "description": "queueWithdrawal checks isWhitelisted(msg.sender) when whitelistEnabled is on, although the setter and docs describe the whitelist as a staking gate.\n\nImpact: kHYPE holders who are not whitelisted (received by transfer, or removed later) cannot queue a withdrawal while the whitelist is on; the manager can add them or turn it off."
+  },
+  {
+    "title": "resetL1OperationsQueue is documented as admin-only but MANAGER_ROLE can call it",
+    "severity": "low",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      959,
+      973
+    ],
+    "description": "The NatSpec of resetL1OperationsQueue says it is callable by the admin role only, but the modifier is onlyRole(MANAGER_ROLE), a lower role than DEFAULT_ADMIN_ROLE.\n\nImpact: The role granted day-to-day parameter control can also drop every pending L1 deposit and withdrawal operation, which the code documents as an admin emergency action. The manager can drop queued user withdrawals; they can be requeued by the operator or cancelled, so no funds are lost."
+  }
+]

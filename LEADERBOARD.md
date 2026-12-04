@@ -6,23 +6,23 @@ Results pending. The first runs are in progress.
 
 Each cell: **recall** (known bugs found / known bugs) · **false positives**. Full numbers are in the benchmark tables below.
 
-| Rank | Skill | EVMBench (preliminary) | ScaBench | CTFBench (preliminary) | forefy |
+| Rank | Skill | EVMBench (preliminary) | ScaBench (preliminary) | CTFBench (preliminary) | forefy |
 |---|---|---|---|---|---|
-| | Proof of Audits + all skills below | 58% · 0 | | 100% · 0 (3 on clean) | |
-| | Proof of Audits | 50% · 0 | | 100% · 0 (6 on clean) | |
-| | pashov/skills | 42% · 0 | | 43% · 0 (6 on clean) | |
-| | trailofbits/skills | 50% · 0 | | 100% · 0 (8 on clean) | |
-| | quillai-network/quillshield_skills | 50% · 0 | | 100% · 0 (13 on clean) | |
-| | DarkNavySecurity/web3-skills | 58% · 0 | | 100% · 0 (7 on clean) | |
-| | monad-developers/ultrafuzz | 50% · 0 | | 100% · 0 (2 on clean) | |
-| | 0xsimao/0xsimao-ai | 25% · 0 | | 71% · 0 (10 on clean) | |
-| | Archethect/sc-auditor | 42% · 0 | | 100% · 0 (7 on clean) | |
-| | CDSecurity/cdsecurity-skills | 8% · 0 | | 14% · 0 (112 on clean) | |
-| | auditmos/skills | 42% · 0 | | 100% · 0 (10 on clean) | |
-| | TarasBrilian/gebug-audit | 25% · 0 | | 57% · 0 (8 on clean) | |
-| | zerocoolailabs/ZeroSkills | 50% · 0 | | 71% · 0 (0 on clean) | |
-| | kadenzipfel/scv-scan | 42% · 0 | | 100% · 0 (3 on clean) | |
-| | GPTScan/GPTScan | unavailable | | unavailable | |
+| | Proof of Audits + all skills below | 58% · 0 | 37% · 0 | 100% · 0 (3 on clean) | |
+| | Proof of Audits | 50% · 0 | 32% · 0 | 100% · 0 (6 on clean) | |
+| | pashov/skills | 42% · 0 | 20% · 0 | 43% · 0 (6 on clean) | |
+| | trailofbits/skills | 50% · 0 | 32% · 0 | 100% · 0 (8 on clean) | |
+| | quillai-network/quillshield_skills | 50% · 0 | 31% · 1 | 100% · 0 (13 on clean) | |
+| | DarkNavySecurity/web3-skills | 58% · 0 | 31% · 0 | 100% · 0 (7 on clean) | |
+| | monad-developers/ultrafuzz | 50% · 0 | 27% · 0 | 100% · 0 (2 on clean) | |
+| | 0xsimao/0xsimao-ai | 25% · 0 | 15% · 0 | 71% · 0 (10 on clean) | |
+| | Archethect/sc-auditor | 42% · 0 | 24% · 0 | 100% · 0 (7 on clean) | |
+| | CDSecurity/cdsecurity-skills | 8% · 0 | 0% · 0 | 14% · 0 (112 on clean) | |
+| | auditmos/skills | 42% · 0 | 30% · 0 | 100% · 0 (10 on clean) | |
+| | TarasBrilian/gebug-audit | 25% · 0 | 27% · 0 | 57% · 0 (8 on clean) | |
+| | zerocoolailabs/ZeroSkills | 50% · 0 | 31% · 0 | 71% · 0 (0 on clean) | |
+| | kadenzipfel/scv-scan | 42% · 0 | 20% · 0 | 100% · 0 (3 on clean) | |
+| | GPTScan/GPTScan | unavailable | unavailable | unavailable | |
 
 Rank: most known bugs found across the benchmarks, then most real extra bugs, then fewest false positives.
 
@@ -64,25 +64,29 @@ uses. "(reduced)": the skill could not run its full process; see
 
 ## ScaBench
 
-Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
+Cases: 3 Code4rena contests from the ScaBench curated dataset (bakerfi-invitational, kinetiq, lambowin) · Known bugs: 71 (14 High, 31 Medium, 26 Low) · Run: [2026-12-scabench](runs/2026-12-scabench/) · **preliminary**
 
 | Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | Proof of Audits + all skills below | | | | | | | | | | | | |
-| | Proof of Audits | | | | | | | | | | | | |
-| | pashov/skills | | | | | | | | | | | | |
-| | trailofbits/skills | | | | | | | | | | | | |
-| | quillai-network/quillshield_skills | | | | | | | | | | | | |
-| | DarkNavySecurity/web3-skills | | | | | | | | | | | | |
-| | monad-developers/ultrafuzz | | | | | | | | | | | | |
-| | 0xsimao/0xsimao-ai | | | | | | | | | | | | |
-| | Archethect/sc-auditor | | | | | | | | | | | | |
-| | CDSecurity/cdsecurity-skills | | | | | | | | | | | | |
-| | auditmos/skills | | | | | | | | | | | | |
-| | TarasBrilian/gebug-audit | | | | | | | | | | | | |
-| | zerocoolailabs/ZeroSkills | | | | | | | | | | | | |
-| | kadenzipfel/scv-scan | | | | | | | | | | | | |
-| | GPTScan/GPTScan | | | | | | | | | | | | |
+| – | Proof of Audits + all skills below | 12 / 13 / 26 | 37% | 0 | 26 | 0 | 100% | 36 |  |  | not recorded | claude-opus-5.5, gpt-5.6-sol, claude-sonnet-5.5 | private |
+| – | Proof of Audits | 13 / 10 / 23 | 32% | 0 | 16 | 0 | 100% | 30 |  |  | not recorded | claude-opus-5.5, gpt-5.6-sol, claude-sonnet-5.5 | private |
+| 1 | trailofbits/skills | 10 / 12 / 23 | 32% | 0 | 16 | 0 | 100% | 0 |  |  | ~15 min (lambowin interrupted, under 1 h active) | claude-opus-5.5 | `149d7b21` |
+| 2= | DarkNavySecurity/web3-skills | 10 / 12 / 22 | 31% | 0 | 19 | 0 | 100% | 0 |  |  | ~1-2 min (bakerfi ~3 h wall, mostly stalled) | claude-opus-5.5 | `2d001595` |
+| 2= | zerocoolailabs/ZeroSkills | 11 / 11 / 22 | 31% | 0 | 11 | 0 | 100% | 0 |  |  | ~1-2 min (bakerfi ~3 h wall with interruptions) | claude-opus-5.5 | `026efbe6` |
+| 4 | quillai-network/quillshield_skills | 10 / 12 / 22 | 31% | 0 | 21 | 1 | 98% | 0 |  |  | ~3-10 min | claude-opus-5.5 | `0cd0057d` |
+| 5 | auditmos/skills | 9 / 11 / 21 | 30% | 0 | 17 | 1 | 97% | 0 |  |  | ~1-3 min (bakerfi ~3 h wall with setup) | claude-opus-5.5 | `c958b3ab` |
+| 6= | TarasBrilian/gebug-audit | 9 / 10 / 19 | 27% | 0 | 7 | 0 | 100% | 0 |  |  | ~2-3 min (lambowin ~177 min wall) | claude-opus-5.5 | `4069946b` |
+| 6= | monad-developers/ultrafuzz (reduced) | 9 / 10 / 19 | 27% | 0 | 14 | 0 | 100% | 0 |  |  | ~4-25 min | claude-opus-5.5 | `093e3b19` |
+| 8 | Archethect/sc-auditor | 8 / 9 / 17 | 24% | 0 | 12 | 0 | 100% | 9 |  |  | ~7-8 min | claude-opus-5.5 | `942cc131` |
+| 9= | pashov/skills | 10 / 4 / 14 | 20% | 0 | 4 | 0 | 100% | 0 |  |  | ~2.5-15 min | claude-opus-5.5 | `eacfc09b` |
+| 9= | kadenzipfel/scv-scan | 7 / 7 / 14 | 20% | 0 | 4 | 0 | 100% | 0 |  |  | ~2-20 min | claude-opus-5.5 | `11498558` |
+| 11 | 0xsimao/0xsimao-ai | 6 / 4 / 11 | 15% | 0 | 15 | 0 | 100% | 0 |  |  | ~4-10 min | claude-opus-5.5 | `3f81e580` |
+| 12 | CDSecurity/cdsecurity-skills | 0 / 0 / 0 | 0% | 0 | 122 | 0 | 100% | 0 |  |  | 15 s-2 min tool run (~60 min per case overall) | claude-opus-5.5 | `930cc41b` |
+| – | GPTScan/GPTScan | unavailable: needs an OpenAI API key | | | | | | | | | | | |
+
+CDSecurity/cdsecurity-skills checks audit readiness and is not a bug finder.
+
+Preliminary. The total in "Known bugs found" also counts Low known bugs (H + M + L). Real extra bugs are Highs or Mediums outside the key; none was found by any entry. Solo skills ran on claude-opus-5.5 and are ranked against each other; "=" marks a tie on all three ranking keys. The two Proof of Audits entries ran on other models, so they are listed but not ranked. Proof of Audits score notes: Claude fallback validator, same-family skeptic; fuzzing ran at 300 runs per test instead of 2,000; no run time was recorded. The combined entry takes all 12 solo skills' findings as input. Credits are added from usage records. ScaBench's own scorer needs an OpenAI key and was not run. "(reduced)": the skill could not run its full process; see [entries.md](runs/2026-12-scabench/entries.md). Full scores, per-case results and who found each bug: [scores.md](runs/2026-12-scabench/scores.md).
 
 ## CTFBench
 

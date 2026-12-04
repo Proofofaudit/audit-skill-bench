@@ -1,0 +1,50 @@
+[
+  {
+    "title": "VirtualToken.cashIn mints msg.value instead of amount, so ERC20-backed vTokens mint zero",
+    "severity": "Medium",
+    "file": "src/VirtualToken.sol",
+    "lines": "72-80",
+    "function": "cashIn",
+    "description": "cashIn pulls `amount` of the underlying via _transferAssetFromUser when underlyingToken is an ERC20, but then calls _mint(msg.sender, msg.value) (L78). For an ERC20 underlying msg.value is 0, so the whitelisted depositor receives 0 vTokens while their ERC20 stays locked in the contract. For native underlying the path is correct only because L74 forces msg.value == amount. The README lists USDC/USDT as protocol tokens, so any VirtualToken deployed over an ERC20 loses every deposit. Fix: mint `amount`."
+  },
+  {
+    "title": "Predictable clone address lets anyone pre-create the Uniswap V2 pair and block createLaunchPad",
+    "severity": "Medium",
+    "file": "src/LamboFactory.sol",
+    "lines": "55-83",
+    "function": "createLaunchPad",
+    "description": "_deployLamboToken uses Clones.clone (CREATE, L57), so the next LamboToken address is fully determined by the factory nonce. createLaunchPad then calls UniswapV2Factory.createPair(virtualLiquidityToken, quoteToken) (L72), which reverts with PAIR_EXISTS if the pair already exists. An attacker can compute the next clone address and call createPair(vETH, predictedToken) directly on the Uniswap V2 factory. The launch reverts, the nonce does not advance, so every later launch targets the same address and keeps reverting: a cheap permanent DoS of token launches through the factory and LamboVEthRouter.createLaunchPadAndInitialBuy. Fix: use cloneDeterministic with an unpredictable salt (e.g. msg.sender + nonce) or skip createPair when getPair already returns a pair."
+  },
+  {
+    "title": "Permissionless rebalance swaps with zero slippage protection and ignores caller amountOut",
+    "severity": "Medium",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "62-114",
+    "function": "rebalance / _executeBuy / _executeSell",
+    "description": "rebalance() has no access control (L62) and passes minReturn = 0 to OKX uniswapV3SwapTo in both directions (L94-99, L113). The amountOut argument is decoded (L73) but never enforced; the only guard is profit > 0 measured in WETH (L67-68). An MEV searcher can move the vETH/WETH V3 pool, call rebalance with an amountIn chosen so the contract nets 1 wei, and back-run, capturing nearly all of the rebalance value that should accrue to the protocol. directionMask is also caller-controlled and OR'ed into the pool word (L76), so any value other than _BUY_MASK routes to the sell path and arbitrary high bits are passed to the OKX router. Fix: restrict rebalance to a keeper or enforce amountOut as the router minReturn and validate directionMask."
+  },
+  {
+    "title": "Anyone can exhaust the 300 ETH per-block virtual loan cap and grief launches",
+    "severity": "Low",
+    "file": "src/VirtualToken.sol",
+    "lines": "88-100",
+    "function": "takeLoan",
+    "description": "LamboFactory.createLaunchPad is public (LamboFactory.sol L65-70) and accepts any virtualLiquidityAmount, and VirtualToken.takeLoan enforces a global MAX_LOAN_PER_BLOCK of 300 ether (L18, L93). An attacker can call createLaunchPad directly with virtualLiquidityAmount = 300 ether at the start of each block, so other users' launches in the same block revert. Cost is gas only. Fix: cap virtualLiquidityAmount per launch or per caller."
+  },
+  {
+    "title": "previewRebalance sizes trades from raw pool token balances, not V3 price",
+    "severity": "Low",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "128-148",
+    "function": "_getTokenInOut",
+    "description": "_getTokenInOut targets (wethBalance + vethBalance) / 2 from balanceOf(uniswapPool) (L129-135). In a Uniswap V3 pool with concentrated Peg/Repeg ranges the token balances do not reflect the current price, and anyone can donate tokens to the pool to shift the computed amountIn. Keepers relying on previewRebalance get wrong trade sizes; combined with the zero-slippage swaps above this makes rebalances easier to manipulate."
+  },
+  {
+    "title": "buyQuote refund withholds 1 wei and leaves dust in the router",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "180-183",
+    "function": "_buyQuote",
+    "description": "The refund is sent only if msg.value > amountXIn + fee + 1 and refunds msg.value - amountXIn - fee - 1, so every overpaying buyer loses 1 wei and an exact +1 overpayment is never refunded. Dust accumulates in the router with no withdrawal function."
+  }
+]

@@ -1,0 +1,626 @@
+[
+ {
+  "title": "[audit-prep phase 1] below_threshold",
+  "severity": "info",
+  "file": "n/a",
+  "lines": "",
+  "function": "",
+  "description": "Branch coverage 57.01% (all files) \u2014 audit requires minimum 90% Fix: Add tests to reach 90%+ branch coverage before scheduling audit (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/flashloan/BalancerFlashLender.sol",
+  "lines": "",
+  "function": "",
+  "description": "BalancerFlashLender.sol \u2014 86.21% line, 50% branch Fix: Add tests for the uncovered branches of BalancerFlashLender.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/GovernableOwnable.sol",
+  "lines": "",
+  "function": "",
+  "description": "GovernableOwnable.sol \u2014 100% line, 87.5% branch Fix: Add tests for the uncovered branches of GovernableOwnable.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/swappers/UseAeroSwapper.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseAeroSwapper.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of UseAeroSwapper.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/swappers/UseCurveSwapper.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseCurveSwapper.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of UseCurveSwapper.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/swappers/UseUnifiedSwapper.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseUnifiedSwapper.sol \u2014 84.62% line, 54.17% branch Fix: Add tests for the uncovered branches of UseUnifiedSwapper.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/swappers/UseUniV2Swapper.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseUniV2Swapper.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of UseUniV2Swapper.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/swappers/UseUniV3Swapper.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseUniV3Swapper.sol \u2014 83.33% line, 50% branch Fix: Add tests for the uncovered branches of UseUniV3Swapper.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseAAVEv3.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseAAVEv3.sol \u2014 100% line, 50% branch Fix: Add tests for the uncovered branches of UseAAVEv3.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseFlashLender.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseFlashLender.sol \u2014 100% line, 50% branch Fix: Add tests for the uncovered branches of UseFlashLender.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseIERC20.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseIERC20.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of UseIERC20.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseIERC4626.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseIERC4626.sol \u2014 70.37% line, 42.31% branch Fix: Add tests for the uncovered branches of UseIERC4626.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseOracle.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseOracle.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of UseOracle.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseStETH.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseStETH.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of UseStETH.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseStrategy.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseStrategy.sol \u2014 75% line, 50% branch Fix: Add tests for the uncovered branches of UseStrategy.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseTokenActions.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseTokenActions.sol \u2014 100% line, 50% branch Fix: Add tests for the uncovered branches of UseTokenActions.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseUniQuoter.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseUniQuoter.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of UseUniQuoter.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseWETH.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseWETH.sol \u2014 100% line, 50% branch Fix: Add tests for the uncovered branches of UseWETH.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseWstETH.sol",
+  "lines": "",
+  "function": "",
+  "description": "UseWstETH.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of UseWstETH.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/MultiCommand.sol",
+  "lines": "",
+  "function": "",
+  "description": "MultiCommand.sol \u2014 90% line, 50% branch Fix: Add tests for the uncovered branches of MultiCommand.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/MultiStrategy.sol",
+  "lines": "",
+  "function": "",
+  "description": "MultiStrategy.sol \u2014 89.29% line, 68% branch Fix: Add tests for the uncovered branches of MultiStrategy.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/MultiStrategyVault.sol",
+  "lines": "",
+  "function": "",
+  "description": "MultiStrategyVault.sol \u2014 100% line, 68.75% branch Fix: Add tests for the uncovered branches of MultiStrategyVault.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/router/Commands.sol",
+  "lines": "",
+  "function": "",
+  "description": "Commands.sol \u2014 84.62% line, 83.33% branch Fix: Add tests for the uncovered branches of Commands.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategyCurveSwapAnd.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategyCurveSwapAnd.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of StrategyCurveSwapAnd.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategyLeverageAAVEv3.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategyLeverageAAVEv3.sol \u2014 100% line, 50% branch Fix: Add tests for the uncovered branches of StrategyLeverageAAVEv3.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategyLeverageMorphoBlue.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategyLeverageMorphoBlue.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of StrategyLeverageMorphoBlue.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategyLeverageSettings.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategyLeverageSettings.sol \u2014 100% line, 73.08% branch Fix: Add tests for the uncovered branches of StrategyLeverageSettings.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategyLeverage.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategyLeverage.sol \u2014 85.44% line, 68.09% branch Fix: Add tests for the uncovered branches of StrategyLeverage.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategyPark.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategyPark.sol \u2014 96.15% line, 81.82% branch Fix: Add tests for the uncovered branches of StrategyPark.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategySettings.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategySettings.sol \u2014 100% line, 87.5% branch Fix: Add tests for the uncovered branches of StrategySettings.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategySupplyAAVEv3.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategySupplyAAVEv3.sol \u2014 92.31% line, 50% branch Fix: Add tests for the uncovered branches of StrategySupplyAAVEv3.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategySupplyBase.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategySupplyBase.sol \u2014 96.67% line, 62.5% branch Fix: Add tests for the uncovered branches of StrategySupplyBase.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategySupplyERC4626.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategySupplyERC4626.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of StrategySupplyERC4626.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategySupplyMorpho.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategySupplyMorpho.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of StrategySupplyMorpho.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategySwapAnd.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategySwapAnd.sol \u2014 94.34% line, 43.75% branch Fix: Add tests for the uncovered branches of StrategySwapAnd.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategyUniV3SwapAnd.sol",
+  "lines": "",
+  "function": "",
+  "description": "StrategyUniV3SwapAnd.sol \u2014 100% line, 50% branch Fix: Add tests for the uncovered branches of StrategyUniV3SwapAnd.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/VaultBase.sol",
+  "lines": "",
+  "function": "",
+  "description": "VaultBase.sol \u2014 94.29% line, 73.08% branch Fix: Add tests for the uncovered branches of VaultBase.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/VaultRegistry.sol",
+  "lines": "",
+  "function": "",
+  "description": "VaultRegistry.sol \u2014 90.91% line, 80% branch Fix: Add tests for the uncovered branches of VaultRegistry.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/VaultRouter.sol",
+  "lines": "",
+  "function": "",
+  "description": "VaultRouter.sol \u2014 81.34% line, 72.22% branch Fix: Add tests for the uncovered branches of VaultRouter.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/VaultSettings.sol",
+  "lines": "",
+  "function": "",
+  "description": "VaultSettings.sol \u2014 96.3% line, 70% branch Fix: Add tests for the uncovered branches of VaultSettings.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/core/Vault.sol",
+  "lines": "",
+  "function": "",
+  "description": "Vault.sol \u2014 100% line, 50% branch Fix: Add tests for the uncovered branches of Vault.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/libraries/AerodromeLibrary.sol",
+  "lines": "",
+  "function": "",
+  "description": "AerodromeLibrary.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of AerodromeLibrary.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/libraries/CurveFiLibrary.sol",
+  "lines": "",
+  "function": "",
+  "description": "CurveFiLibrary.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of CurveFiLibrary.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/libraries/MathLibrary.sol",
+  "lines": "",
+  "function": "",
+  "description": "MathLibrary.sol \u2014 100% line, 87.5% branch Fix: Add tests for the uncovered branches of MathLibrary.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/libraries/RebaseLibrary.sol",
+  "lines": "",
+  "function": "",
+  "description": "RebaseLibrary.sol \u2014 80% line, 70% branch Fix: Add tests for the uncovered branches of RebaseLibrary.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/libraries/UniV2Library.sol",
+  "lines": "",
+  "function": "",
+  "description": "UniV2Library.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of UniV2Library.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/libraries/UniV3Library.sol",
+  "lines": "",
+  "function": "",
+  "description": "UniV3Library.sol \u2014 90.91% line, 58.33% branch Fix: Add tests for the uncovered branches of UniV3Library.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/oracles/ChainLinkExRateOracle.sol",
+  "lines": "",
+  "function": "",
+  "description": "ChainLinkExRateOracle.sol \u2014 100% line, 33.33% branch Fix: Add tests for the uncovered branches of ChainLinkExRateOracle.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/oracles/ChainLinkOracle.sol",
+  "lines": "",
+  "function": "",
+  "description": "ChainLinkOracle.sol \u2014 93.33% line, 66.67% branch Fix: Add tests for the uncovered branches of ChainLinkOracle.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/oracles/CustomExRateOracle.sol",
+  "lines": "",
+  "function": "",
+  "description": "CustomExRateOracle.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of CustomExRateOracle.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/oracles/PythOracle.sol",
+  "lines": "",
+  "function": "",
+  "description": "PythOracle.sol \u2014 100% line, 72.22% branch Fix: Add tests for the uncovered branches of PythOracle.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/oracles/RatioOracle.sol",
+  "lines": "",
+  "function": "",
+  "description": "RatioOracle.sol \u2014 0% line, 0% branch Fix: Add tests for the uncovered branches of RatioOracle.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] contract_coverage",
+  "severity": "info",
+  "file": "contracts/proxy/BakerFiProxyAdmin.sol",
+  "lines": "",
+  "function": "",
+  "description": "BakerFiProxyAdmin.sol \u2014 100% line, 50% branch Fix: Add tests for the uncovered branches of BakerFiProxyAdmin.sol (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] no_coverage",
+  "severity": "info",
+  "file": "contracts/core/Constants.sol; contracts/core/EmptySlot.sol; contracts/core/flashloan/BalancerFlashLender.sol ...",
+  "lines": "",
+  "function": "",
+  "description": "No test file references 38 in-scope contracts by name: Constants.sol, EmptySlot.sol, BalancerFlashLender.sol, GovernableOwnable.sol, BakerFiGovernor.sol, Timelock.sol, UseUniV3Swapper.sol, UseAAVEv3.sol, UseFlashLender.sol, UseIERC20.sol, UseLeverage.sol, UseOracle.sol, ... (-15 each, cap -45) Fix: Create a test file per contract that imports or deploys it (audit-prep FAIL row, deduction -45; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] compiler_warning",
+  "severity": "info",
+  "file": "contracts/mocks/ChainLinkAggregatorMock.sol",
+  "lines": "38,42,46",
+  "function": "",
+  "description": "3 compiler warnings: unused params in ChainLinkAggregatorMock:42 and :46, mutability can be pure at :38 (-10 each, cap -30) Fix: Remove the unused parameter names and mark latestRound() pure (audit-prep FAIL row, deduction -30; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 2] assertion_density",
+  "severity": "info",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "1.86 assertions/test (643/346) \u2014 below 2.0 threshold Fix: Add more expect/assert calls to tests with fewer than 2 assertions (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 2] no_integration",
+  "severity": "info",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No Integration/E2E/Fork test files with 66 source contracts Fix: Add integration tests that exercise vault + strategy + router end to end (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 3] missing_natspec",
+  "severity": "info",
+  "file": "contracts/core/governance/BakerFiGovernor.sol",
+  "lines": "31-60",
+  "function": "",
+  "description": "30 public/external functions lack NatSpec, e.g. BakerFiGovernor.votingDelay():31, votingPeriod():35, proposalThreshold():39, state():45, propose():51, cancel():60, UseAeroSwapper.aeroRouter():38, UseUniV3Swapper.uniRouter():37, UseIERC4626.approveTokenForVault():29, isTokenApprovedForVault():34 (-3 each, cap -60) Fix: Add /// @notice and /// @param above each function (audit-prep FAIL row, deduction -60; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 3] missing_natspec_contract",
+  "severity": "info",
+  "file": "contracts/core/",
+  "lines": "",
+  "function": "",
+  "description": "31 contracts lack contract-level NatSpec, e.g. EmptySlot, BakerFiGovernor, Timelock, UseAeroSwapper, UseCurveSwapper, UseUnifiedSwapper, UseAAVEv3, UseFlashLender, UseIERC20, UseLeverage (-5 each, cap -20) Fix: Add /// @title and /// @notice above each contract (audit-prep FAIL row, deduction -20; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 3] missing_return",
+  "severity": "info",
+  "file": "contracts/core/hooks/",
+  "lines": "",
+  "function": "",
+  "description": "Functions with named returns lack @return, e.g. UseAeroSwapper:94, UseUniV2Swapper:103, UseIERC4626:112, UseOracle:22, UseTokenActions:101, MultiStrategy:160 (-3 each, cap -15) Fix: Add /// @return <name> for each named return value (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 4] floating_pragma",
+  "severity": "info",
+  "file": "contracts/",
+  "lines": "2",
+  "function": "",
+  "description": "All 66 files use floating pragma ^0.8.24 Fix: Change to pragma solidity 0.8.24 in all source files (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 5] critical_cve",
+  "severity": "info",
+  "file": "package-lock.json",
+  "lines": "",
+  "function": "",
+  "description": "npm audit (production): 12 critical, 36 high, 32 moderate, 6 low advisories Fix: Run npm audit fix and upgrade the affected packages (audit-prep FAIL row, deduction -20; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 5] high_moderate_cve",
+  "severity": "info",
+  "file": "package-lock.json",
+  "lines": "",
+  "function": "",
+  "description": "High/moderate production advisories present (36 high, 32 moderate) Fix: Upgrade affected packages or document why they are unreachable (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 5] major_outdated",
+  "severity": "info",
+  "file": "package.json",
+  "lines": "",
+  "function": "",
+  "description": "15 packages a major version behind, incl. @openzeppelin/contracts, @openzeppelin/contracts-upgradeable, @nomicfoundation/hardhat-toolbox Fix: Plan upgrades of the outdated majors, starting with OpenZeppelin (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 5] minor_outdated",
+  "severity": "info",
+  "file": "package.json",
+  "lines": "",
+  "function": "",
+  "description": "10 packages behind on minor/patch (e.g. @aave/core-v3 1.19.2 \u2192 1.19.3) Fix: Run npm update (audit-prep FAIL row, deduction -5; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] unsafe_erc20",
+  "severity": "info",
+  "file": "contracts/core/hooks/UseIERC4626.sol",
+  "lines": "31,40",
+  "function": "approveTokenForVault",
+  "description": "Raw IERC20.approve() in UseIERC4626 without SafeERC20 (return value checked, but non-standard tokens revert) Fix: Use SafeERC20.forceApprove (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] eth_transfer",
+  "severity": "info",
+  "file": "contracts/oracles/PythOracle.sol",
+  "lines": "94",
+  "function": "",
+  "description": "payable(msg.sender).transfer(excessETH) refunds via 2300-gas transfer Fix: Use call{value:} with a checked return (audit-prep FAIL row, deduction -5; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] missing_event",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategyLeverage.sol",
+  "lines": "836",
+  "function": "setDebtOracle",
+  "description": "setDebtOracle() changes the oracle without an event Fix: Emit an event on oracle change (audit-prep FAIL row, deduction -3; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] missing_event",
+  "severity": "info",
+  "file": "contracts/core/strategies/StrategySwapAnd.sol",
+  "lines": "260",
+  "function": "setMaxSlippage",
+  "description": "setMaxSlippage() changes slippage without an event Fix: Emit an event on slippage change (audit-prep FAIL row, deduction -3; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] zero_address",
+  "severity": "info",
+  "file": "contracts/core/governance/BKR.sol",
+  "lines": "27",
+  "function": "constructor",
+  "description": "constructor(initialOwner) does not check address(0) Fix: Add require(initialOwner != address(0)) (audit-prep FAIL row, deduction -3; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] zero_address",
+  "severity": "info",
+  "file": "contracts/core/VaultRouter.sol",
+  "lines": "49",
+  "function": "initialize",
+  "description": "initialize(initialOwner, weth) does not check address(0) Fix: Validate both addresses (audit-prep FAIL row, deduction -3; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] zero_address",
+  "severity": "info",
+  "file": "contracts/oracles/ChainLinkOracle.sol",
+  "lines": "43",
+  "function": "constructor",
+  "description": "constructor(priceFeed, ...) does not check address(0) Fix: Validate priceFeed (audit-prep FAIL row, deduction -3; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] zero_address",
+  "severity": "info",
+  "file": "contracts/oracles/PythOracle.sol",
+  "lines": "38",
+  "function": "constructor",
+  "description": "constructor(priceID, pythContract) does not check address(0) Fix: Validate pythContract (audit-prep FAIL row, deduction -3; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] single_step_ownership",
+  "severity": "info",
+  "file": "contracts/core/governance/BKR.sol; contracts/core/strategies/StrategyPark.sol",
+  "lines": "",
+  "function": "",
+  "description": "BKR and StrategyPark use Ownable without Ownable2Step Fix: Use Ownable2Step (audit-prep FAIL row, deduction -5; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 7] readme_setup",
+  "severity": "info",
+  "file": "README.md",
+  "lines": "",
+  "function": "",
+  "description": "README first 80 lines have no install/build/test commands (\"Running tests\" is at line 277) Fix: Move setup commands near the top of README (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 7] deploy_docs",
+  "severity": "info",
+  "file": "README.md",
+  "lines": "",
+  "function": "",
+  "description": "No deployment procedure, network config or multisig setup documented in README Fix: Add a Deployment section (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 7] hardcoded_address",
+  "severity": "info",
+  "file": "scripts/",
+  "lines": "",
+  "function": "",
+  "description": "2 uncommented hardcoded addresses in scripts (scripts/deposit.ts:6, scripts/tasks/deploy.ts:33) Fix: Comment what each address is or move to config (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 8] no_known_issues",
+  "severity": "info",
+  "file": "n/a",
+  "lines": "",
+  "function": "",
+  "description": "No KNOWN_ISSUES.md or known-issues section Fix: Create KNOWN_ISSUES.md (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ }
+]

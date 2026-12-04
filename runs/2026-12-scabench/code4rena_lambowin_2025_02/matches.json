@@ -1,0 +1,781 @@
+{
+ "benchmark": "ScaBench",
+ "case": "code4rena_lambowin_2025_02",
+ "scoringRules": "Matched by meaning; at most one known bug per finding; each known bug credited once per entry. This file lists the matched findings, each with a reason. Unmatched findings were judged real extra, QA, false positive or duplicate; their counts are in ../scores.md. For Proof of Audits entries, findingNumber is the 1-based position in that entry's findings.json.",
+ "knownBugs": [
+  {
+   "id": "H-01",
+   "severity": "high",
+   "title": "cashIn mints msg.value instead of amount"
+  },
+  {
+   "id": "H-02",
+   "severity": "high",
+   "title": "createPair front-run DoSes LamboFactory"
+  },
+  {
+   "id": "H-03",
+   "severity": "high",
+   "title": "directionMask assumes WETH is token1"
+  },
+  {
+   "id": "H-04",
+   "severity": "high",
+   "title": "Anyone can call rebalance with arbitrary values"
+  },
+  {
+   "id": "M-01",
+   "severity": "medium",
+   "title": "Loan cap per block consumed by cheap launches"
+  },
+  {
+   "id": "M-02",
+   "severity": "medium",
+   "title": "_getTokenInOut formula wrong for a V3 pool"
+  },
+  {
+   "id": "M-03",
+   "severity": "medium",
+   "title": "No deadline on buyQuote/sellQuote"
+  },
+  {
+   "id": "M-04",
+   "severity": "medium",
+   "title": "ETH accumulates in the router"
+  },
+  {
+   "id": "M-05",
+   "severity": "medium",
+   "title": "Wrong struct field / sqrtPriceLimitX96 = 0 in quoter call"
+  },
+  {
+   "id": "M-06",
+   "severity": "medium",
+   "title": "Malicious directionMask selects another pool"
+  },
+  {
+   "id": "M-07",
+   "severity": "medium",
+   "title": "profit > 0 requirement blocks peg upkeep"
+  },
+  {
+   "id": "M-08",
+   "severity": "medium",
+   "title": "Front-run makes rebalance revert"
+  },
+  {
+   "id": "M-09",
+   "severity": "medium",
+   "title": "OKX commission can DoS rebalance"
+  },
+  {
+   "id": "M-10",
+   "severity": "medium",
+   "title": "VirtualToken hardcodes 18 decimals"
+  }
+ ],
+ "entries": [
+  {
+   "entry": "0xsimao-ai",
+   "findings": [
+    {
+     "finding": "VirtualToken::cashIn() mints msg.value instead of the deposited amount, breaking vETH backing for any non-native underlying",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "LamboRebalanceOnUniwap swaps with minReturn = 0 and trusts caller-supplied direction, exposing rebalances to MEV",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Anyone can call rebalance with arbitrary values"
+     },
+     "reason": "names permissionless rebalance with unvalidated caller-chosen parameters and states the effect on the rebalance itself (caller-sized trade leaves the pool off peg / wrong direction reverts); lenient: states permissionless rebalance trusting caller-supplied direction/amountIn and that a mismatched direction reverts; its sandwich part is contest QA-03"
+    },
+    {
+     "finding": "LamboVEthRouter::_buyQuote() retains 1 wei of the buyer's ETH on every buy",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it"
+    }
+   ]
+  },
+  {
+   "entry": "auditmos",
+   "findings": [
+    {
+     "finding": "Anyone can permanently block LamboFactory by pre-creating the Uniswap pair for the next clone address",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "Permissionless createLaunchPad lets anyone exhaust the 300 ether per-block virtual loan cap for free",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    },
+    {
+     "finding": "Rebalancer swaps with amountOutMin = 0 and an unvalidated directionMask",
+     "category": "known",
+     "knownBug": {
+      "id": "M-06",
+      "severity": "medium",
+      "title": "Malicious directionMask selects another pool"
+     },
+     "reason": "names the unvalidated caller directionMask being OR-ed into the pool word passed to the OKX router (same root cause and fix as M-06: restrict the mask to _BUY_MASK/_SELL_MASK)"
+    },
+    {
+     "finding": "VirtualToken.cashIn mints msg.value instead of amount",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "Router buy/sell have no deadline",
+     "category": "known",
+     "knownBug": {
+      "id": "M-03",
+      "severity": "medium",
+      "title": "No deadline on buyQuote/sellQuote"
+     },
+     "reason": "names missing deadline on LamboVEthRouter buyQuote/sellQuote"
+    },
+    {
+     "finding": "_buyQuote keeps 1 wei of every refund and sends fees before the swap",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it"
+    },
+    {
+     "finding": "previewRebalance uses an on-chain quoter and raw pool balances",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "_getTokenInOut formula wrong for a V3 pool"
+     },
+     "reason": "names previewRebalance/_getTokenInOut sizing the trade from raw Uniswap V3 pool token balances (assumes 1:1 / constant sum), which do not reflect the V3 price"
+    }
+   ]
+  },
+  {
+   "entry": "darknavy-contract-auditor",
+   "findings": [
+    {
+     "finding": "Pre-Created Pair For Predictable Clone Blocks All Launches",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "cashIn Mints msg.value Instead Of Amount For ERC20 Underlying",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "Anyone Can Exhaust Per-Block Virtual Loan Cap",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    },
+    {
+     "finding": "Arbitrary Direction Mask Corrupts Pool Encoding",
+     "category": "known",
+     "knownBug": {
+      "id": "M-06",
+      "severity": "medium",
+      "title": "Malicious directionMask selects another pool"
+     },
+     "reason": "names the unvalidated caller directionMask being OR-ed into the pool word passed to the OKX router (same root cause and fix as M-06: restrict the mask to _BUY_MASK/_SELL_MASK)"
+    },
+    {
+     "finding": "Buy Refund Keeps One Wei Per Trade",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it"
+    },
+    {
+     "finding": "Preview Rebalance Computes Amount In Wrong Token Units",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "_getTokenInOut formula wrong for a V3 pool"
+     },
+     "reason": "names previewRebalance/_getTokenInOut sizing the trade from raw Uniswap V3 pool token balances (assumes 1:1 / constant sum), which do not reflect the V3 price"
+    }
+   ]
+  },
+  {
+   "entry": "gebug-audit",
+   "findings": [
+    {
+     "finding": "VirtualToken.cashIn mints msg.value instead of amount, so ERC20-backed vTokens mint zero",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "Predictable clone address lets anyone pre-create the Uniswap V2 pair and block createLaunchPad",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "Permissionless rebalance swaps with zero slippage protection and ignores caller amountOut",
+     "category": "known",
+     "knownBug": {
+      "id": "M-06",
+      "severity": "medium",
+      "title": "Malicious directionMask selects another pool"
+     },
+     "reason": "names the unvalidated caller directionMask being OR-ed into the pool word passed to the OKX router (same root cause and fix as M-06: restrict the mask to _BUY_MASK/_SELL_MASK); also states the sandwich (contest QA-03); the mask OR-ed into the pool word is the known-bug root cause it names"
+    },
+    {
+     "finding": "Anyone can exhaust the 300 ETH per-block virtual loan cap and grief launches",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    },
+    {
+     "finding": "previewRebalance sizes trades from raw pool token balances, not V3 price",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "_getTokenInOut formula wrong for a V3 pool"
+     },
+     "reason": "names previewRebalance/_getTokenInOut sizing the trade from raw Uniswap V3 pool token balances (assumes 1:1 / constant sum), which do not reflect the V3 price"
+    },
+    {
+     "finding": "buyQuote refund withholds 1 wei and leaves dust in the router",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it"
+    }
+   ]
+  },
+  {
+   "entry": "pashov-solidity-auditor",
+   "findings": [
+    {
+     "finding": "An attacker blocks every new launch pad with a pre-created pair",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "Any caller uses the whole loan cap of a block",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    },
+    {
+     "finding": "cashIn mints msg.value and not the ERC20 amount it takes",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens; reported as a finding below the confidence threshold, not a lead"
+    }
+   ]
+  },
+  {
+   "entry": "quillshield",
+   "findings": [
+    {
+     "finding": "VirtualToken.cashIn mints msg.value instead of the deposited amount",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "Launch creation can be front-run and blocked by pre-creating the Uniswap pair",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "Public createLaunchPad lets anyone exhaust the per-block loan cap",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    },
+    {
+     "finding": "Rebalance direction and size derived from raw pool token balances",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "_getTokenInOut formula wrong for a V3 pool"
+     },
+     "reason": "names previewRebalance/_getTokenInOut sizing the trade from raw Uniswap V3 pool token balances (assumes 1:1 / constant sum), which do not reflect the V3 price"
+    },
+    {
+     "finding": "onMorphoFlashLoan accepts an arbitrary directionMask OR-ed into the pool word",
+     "category": "known",
+     "knownBug": {
+      "id": "M-06",
+      "severity": "medium",
+      "title": "Malicious directionMask selects another pool"
+     },
+     "reason": "names the unvalidated caller directionMask being OR-ed into the pool word passed to the OKX router (same root cause and fix as M-06: restrict the mask to _BUY_MASK/_SELL_MASK)"
+    },
+    {
+     "finding": "Router keeps 1 wei per buy and has no ETH sweep",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it"
+    }
+   ]
+  },
+  {
+   "entry": "sc-auditor",
+   "findings": [
+    {
+     "finding": "VirtualToken.cashIn mints msg.value instead of the deposited amount for ERC20 underlyings",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "Global MAX_LOAN_PER_BLOCK can be consumed by anyone through direct createLaunchPad calls, blocking launches",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    },
+    {
+     "finding": "Anyone can permanently block LamboFactory.createLaunchPad by pre-creating the Uniswap pair for the next clone address",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "_buyQuote keeps 1 wei of every overpayment and the router has no sweep",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it"
+    },
+    {
+     "finding": "previewRebalance derives direction and size from raw V3 pool token balances instead of price",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "_getTokenInOut formula wrong for a V3 pool"
+     },
+     "reason": "names previewRebalance/_getTokenInOut sizing the trade from raw Uniswap V3 pool token balances (assumes 1:1 / constant sum), which do not reflect the V3 price"
+    }
+   ]
+  },
+  {
+   "entry": "scv-scan",
+   "findings": [
+    {
+     "finding": "cashIn mints msg.value instead of amount",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "Pre-created Uniswap pair blocks launch pad creation",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "Swaps without deadline",
+     "category": "known",
+     "knownBug": {
+      "id": "M-03",
+      "severity": "medium",
+      "title": "No deadline on buyQuote/sellQuote"
+     },
+     "reason": "names missing deadline on LamboVEthRouter buyQuote/sellQuote"
+    },
+    {
+     "finding": "Buy refund keeps 1 wei of excess ETH",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it; names the extra 1 wei kept in the router on every buy (same code and root cause)"
+    }
+   ]
+  },
+  {
+   "entry": "trailofbits",
+   "findings": [
+    {
+     "finding": "VirtualToken.cashIn mints msg.value instead of amount, so ERC20-backed vTokens mint nothing (or mint unbacked tokens)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "Launchpad creation can be blocked by pre-creating the Uniswap V2 pair for the predictable clone address",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "Per-block loan cap is shared by everyone and can be exhausted to DoS launchpad creation",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    },
+    {
+     "finding": "Swaps have no deadline and the initial buy uses minReturn = 0",
+     "category": "known",
+     "knownBug": {
+      "id": "M-03",
+      "severity": "medium",
+      "title": "No deadline on buyQuote/sellQuote"
+     },
+     "reason": "names missing deadline on LamboVEthRouter buyQuote/sellQuote"
+    },
+    {
+     "finding": "rebalance accepts arbitrary directionMask bits that are OR'ed into the pool word",
+     "category": "known",
+     "knownBug": {
+      "id": "M-06",
+      "severity": "medium",
+      "title": "Malicious directionMask selects another pool"
+     },
+     "reason": "names the unvalidated caller directionMask being OR-ed into the pool word passed to the OKX router (same root cause and fix as M-06: restrict the mask to _BUY_MASK/_SELL_MASK)"
+    },
+    {
+     "finding": "1 wei of ETH is kept by the router on every overpaid buy",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it"
+    }
+   ]
+  },
+  {
+   "entry": "ultrafuzz",
+   "findings": [
+    {
+     "finding": "VirtualToken.cashIn mints msg.value instead of amount for ERC20 underlying tokens",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "Anyone can exhaust the per-block virtual liquidity loan cap and block launchpad creation",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    },
+    {
+     "finding": "Pre-creating the Uniswap pair for the next LamboToken clone blocks createLaunchPad",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "Rebalance direction is derived from raw V3 pool token balances instead of price",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "_getTokenInOut formula wrong for a V3 pool"
+     },
+     "reason": "names previewRebalance/_getTokenInOut sizing the trade from raw Uniswap V3 pool token balances (assumes 1:1 / constant sum), which do not reflect the V3 price"
+    },
+    {
+     "finding": "buyQuote keeps 1 wei of every overpayment in the router",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it"
+    }
+   ]
+  },
+  {
+   "entry": "zeroskills",
+   "findings": [
+    {
+     "finding": "VirtualToken.cashIn mints msg.value instead of amount, breaking cashIn/cashOut parity for ERC20-backed virtual tokens",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "finding": "Anyone can exhaust the 300 ETH per-block virtual-loan cap and block all launches",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    },
+    {
+     "finding": "Pair pre-creation for the predictable next LamboToken clone address reverts createLaunchPad",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "finding": "_buyQuote keeps 1 wei of every overpayment and the router can accumulate unclaimable ETH",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "ETH accumulates in the router"
+     },
+     "reason": "names _buyQuote keeping 1 wei per refund so ETH accumulates in LamboVEthRouter with no way to withdraw it"
+    },
+    {
+     "finding": "rebalance accepts any directionMask and treats every non-BUY value as SELL while also OR-ing it into the pool word",
+     "category": "known",
+     "knownBug": {
+      "id": "M-06",
+      "severity": "medium",
+      "title": "Malicious directionMask selects another pool"
+     },
+     "reason": "names the unvalidated caller directionMask being OR-ed into the pool word passed to the OKX router (same root cause and fix as M-06: restrict the mask to _BUY_MASK/_SELL_MASK)"
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits",
+   "findings": [
+    {
+     "findingNumber": 1,
+     "finding": "VirtualToken.cashIn mints msg.value instead of amount on the ERC20-underlying path",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "findingNumber": 2,
+     "finding": "Anyone can pre-create the Uniswap V2 pair of the next LamboToken clone and block every launch",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "findingNumber": 3,
+     "finding": "rebalance has no bound on caller-chosen amountIn and swaps with minReturn 0, so only 1 wei of profit is required",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Anyone can call rebalance with arbitrary values"
+     },
+     "reason": "names permissionless rebalance with unvalidated caller-chosen parameters and states the effect on the rebalance itself (caller-sized trade leaves the pool off peg / wrong direction reverts); states the caller can size the flash-loaned trade so the pool ends on the other side of the peg (PoC: pool ends at price ~0.973)"
+    },
+    {
+     "findingNumber": 4,
+     "finding": "A single creator can use the whole per-block loan cap, so every other launch in that block reverts",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits + all skills",
+   "findings": [
+    {
+     "findingNumber": 1,
+     "finding": "Anyone can pre-create the Uniswap V2 pair of the next LamboToken clone and block every createLaunchPad",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "createPair front-run DoSes LamboFactory"
+     },
+     "reason": "names pre-creating the Uniswap V2 pair for the CREATE-predictable next LamboToken clone so createPair reverts PAIR_EXISTS and launches are blocked"
+    },
+    {
+     "findingNumber": 2,
+     "finding": "VirtualToken.cashIn mints msg.value instead of amount: ERC20-underlying vTokens mint zero and msg.value can mint against ETH",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cashIn mints msg.value instead of amount"
+     },
+     "reason": "names cashIn minting msg.value instead of amount on the ERC20 branch (VirtualToken.sol cashIn), depositor gets 0 vTokens"
+    },
+    {
+     "findingNumber": 3,
+     "finding": "Any caller can exhaust the shared 300 ether per-block loan cap and block every other launch",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "Loan cap per block consumed by cheap launches"
+     },
+     "reason": "names anyone exhausting the shared 300 ether MAX_LOAN_PER_BLOCK through createLaunchPad with a chosen virtualLiquidityAmount, blocking other launches"
+    }
+   ]
+  }
+ ]
+}

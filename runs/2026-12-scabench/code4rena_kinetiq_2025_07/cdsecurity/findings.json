@@ -1,0 +1,122 @@
+[
+ {
+  "title": "[audit-prep phase 1] coverage_estimated",
+  "severity": "info",
+  "file": "n/a",
+  "lines": "",
+  "function": "",
+  "description": "forge coverage failed (Stack too deep); coverage estimated at 64% from test-file matching (7/11 contracts referenced) Fix: Make coverage run (e.g. forge coverage --ir-minimum) (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] below_threshold",
+  "severity": "info",
+  "file": "n/a",
+  "lines": "",
+  "function": "",
+  "description": "Estimated coverage 64% \u2014 audit requires minimum 90% Fix: Add tests to reach 90%+ branch coverage before scheduling audit (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] no_coverage",
+  "severity": "info",
+  "file": "src/oracles/DefaultAdapter.sol; src/oracles/DefaultOracle.sol; src/validators/ValidatorSanityChecker.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file for DefaultAdapter, DefaultOracle, IValidatorSanityChecker, ValidatorSanityChecker (-15 each, cap -45) Fix: Create test/ValidatorSanityChecker.t.sol and oracle tests (audit-prep FAIL row, deduction -45; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 2] no_integration",
+  "severity": "info",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No Integration/E2E/Fork test files with 11 source contracts Fix: Add integration tests across StakingManager, ValidatorManager, OracleManager (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 3] missing_natspec",
+  "severity": "info",
+  "file": "src/OracleManager.sol",
+  "lines": "108-309",
+  "function": "",
+  "description": "32 public/external functions lack NatSpec, e.g. OracleManager.deauthorizeOracle():108, setOracleActive():114, isAuthorizedOracle():120, isActiveOracle():124, getAuthorizedOracleCount():128, getAuthorizedOracleAt():132, getAuthorizedOracles():136, setMinUpdateInterval():296, setMaxOracleStaleness():302, setSanityChecker():309 Fix: Add /// @notice and /// @param above each function (audit-prep FAIL row, deduction -60; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 3] missing_return",
+  "severity": "info",
+  "file": "src/",
+  "lines": "",
+  "function": "",
+  "description": "Named returns without @return, e.g. OracleManager:136, DefaultAdapter:45, :49, DefaultOracle:152, StakingAccountant:154, StakingManager:767 Fix: Add /// @return tags (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 4] todo",
+  "severity": "info",
+  "file": "src/KHYPE.sol",
+  "lines": "88,97",
+  "function": "mint;burn",
+  "description": "2 TODOs: mint/burn 'update the logic with mirror token' (-3 each) Fix: Resolve or remove the TODOs (audit-prep FAIL row, deduction -6; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 4] floating_pragma",
+  "severity": "info",
+  "file": "src/",
+  "lines": "2",
+  "function": "",
+  "description": "All 11 files use ^0.8.20 Fix: Lock to an exact version (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 5] unverifiable_dependency",
+  "severity": "info",
+  "file": "lib/",
+  "lines": "",
+  "function": "",
+  "description": "lib/forge-std, openzeppelin-contracts, openzeppelin-contracts-upgradeable have no git/submodule metadata; versions unverifiable (-10 each) Fix: Track dependencies as pinned git submodules (audit-prep FAIL row, deduction -30; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] zero_address",
+  "severity": "info",
+  "file": "src/OracleManager.sol",
+  "lines": "309",
+  "function": "setSanityChecker",
+  "description": "setSanityChecker(newChecker) does not check address(0) Fix: Validate newChecker (audit-prep FAIL row, deduction -3; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] missing_event",
+  "severity": "info",
+  "file": "src/OracleManager.sol",
+  "lines": "296",
+  "function": "setMinUpdateInterval",
+  "description": "setMinUpdateInterval() changes MIN_UPDATE_INTERVAL without an event Fix: Emit an event (audit-prep FAIL row, deduction -3; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] no_storage_gap",
+  "severity": "info",
+  "file": "src/StakingManager.sol; src/ValidatorManager.sol; src/OracleManager.sol",
+  "lines": "",
+  "function": "",
+  "description": "Upgradeable contracts have no __gap or ERC-7201 storage Fix: Add storage gaps or ERC-7201 namespaced storage (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 7] readme_setup",
+  "severity": "info",
+  "file": "README.md",
+  "lines": "",
+  "function": "",
+  "description": "README first 80 lines have no build/test commands (\"Running tests\" at line 223) Fix: Move setup commands near the top (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 7] hardcoded_address",
+  "severity": "info",
+  "file": "script/",
+  "lines": "",
+  "function": "",
+  "description": "22 uncommented hardcoded addresses in script/ (DeployCore.s.sol:22, testnet.json:3-6, ...) Fix: Comment each address or move to config (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 8] no_known_issues",
+  "severity": "info",
+  "file": "n/a",
+  "lines": "",
+  "function": "",
+  "description": "No KNOWN_ISSUES.md or known-issues section Fix: Create KNOWN_ISSUES.md (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ }
+]

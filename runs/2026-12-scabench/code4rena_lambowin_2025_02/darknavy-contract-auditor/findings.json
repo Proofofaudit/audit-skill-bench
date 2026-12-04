@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Pre-Created Pair For Predictable Clone Blocks All Launches",
+    "severity": "High",
+    "file": "src/LamboFactory.sol",
+    "lines": "55-83",
+    "function": "createLaunchPad",
+    "description": "`createLaunchPad` deploys the token with plain `Clones.clone` (address derived from the factory nonce) and unconditionally calls `createPair`, which reverts if a pair already exists for that predictable address. Impact: no new launchpads can ever be created through this factory, because the reverting call does not advance the factory nonce, so the same address is predicted again"
+  },
+  {
+    "title": "cashIn Mints msg.value Instead Of Amount For ERC20 Underlying",
+    "severity": "High",
+    "file": "src/VirtualToken.sol",
+    "lines": "72-80",
+    "function": "cashIn",
+    "description": "`cashIn` always mints `msg.value` and emits `msg.value`, so for non-native underlyings the minted amount ignores `amount` that was actually transferred. Impact: depositors receive 0 virtual tokens for their ERC20; any ETH sent with the call mints unbacked vTokens"
+  },
+  {
+    "title": "Anyone Can Exhaust Per-Block Virtual Loan Cap",
+    "severity": "Medium",
+    "file": "src/LamboFactory.sol",
+    "lines": "65-74",
+    "function": "createLaunchPad",
+    "description": "`createLaunchPad` is public with caller-chosen `virtualLiquidityAmount`, so a single caller can consume the 300-ether per-block loan budget shared by all users. Impact: legitimate launches (router `createLaunchPadAndInitialBuy`) revert while the attacker keeps filling `MAX_LOAN_PER_BLOCK`; also lets anyone create pools with arbitrary virtual liquidity"
+  },
+  {
+    "title": "Rebalance Swaps Use Zero Minimum Output",
+    "severity": "Medium",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "62-114",
+    "function": "rebalance / _executeBuy / _executeSell",
+    "description": "`rebalance` is permissionless, ignores the caller's `amountOut`, and both swaps pass `0` as the minimum return, so the only guard is a non-zero WETH gain. Impact: rebalancer profit is captured by the sandwicher; only `profit > 0` (1 wei) is enforced"
+  },
+  {
+    "title": "Arbitrary Direction Mask Corrupts Pool Encoding",
+    "severity": "Medium",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "71-84",
+    "function": "onMorphoFlashLoan",
+    "description": "`directionMask` is not restricted to `_BUY_MASK` or `_SELL_MASK`; any other value falls to `_executeSell` but is still OR'ed into the encoded pool. Impact: caller-controlled high bits are OR'ed into the OKX pool word, selecting different router flags while the code takes the sell branch"
+  },
+  {
+    "title": "Buy Refund Keeps One Wei Per Trade",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "180-183",
+    "function": "_buyQuote",
+    "description": "the refund condition and amount subtract an extra 1 wei that stays in the router. Impact: 1 wei retained per call and exact `msg.value == amountXIn + fee + 1` never refunded"
+  },
+  {
+    "title": "Owner Fee Push Payment Can Block Trading",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "141-155",
+    "function": "_buyQuote / _sellQuote",
+    "description": "fees are pushed to `owner()` inline with `require(success)` instead of being accrued for pull. Impact: all buys and sells revert"
+  },
+  {
+    "title": "Rebalance Implementation Not Locked Against Initialization",
+    "severity": "Low",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "40-53",
+    "function": "initialize",
+    "description": "the UUPS contract has no constructor calling `_disableInitializers()`. Impact: attacker owns the implementation; with UUPS onlyProxy no direct fund loss, but it is a known footgun"
+  },
+  {
+    "title": "Preview Rebalance Computes Amount In Wrong Token Units",
+    "severity": "Low",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "133-148",
+    "function": "_getTokenInOut",
+    "description": "`amountIn` is the surplus of `tokenOut`, not an input size for `tokenIn`, and is only correct if both tokens trade exactly 1:1. Impact: keepers get a size derived from the excess of the other token (vETH excess used as WETH input) and the equal-balance case reverts"
+  },
+  {
+    "title": "takeLoan Is Payable And Traps ETH",
+    "severity": "Low",
+    "file": "src/VirtualToken.sol",
+    "lines": "88-100",
+    "function": "takeLoan",
+    "description": "`takeLoan` is `payable` but never uses `msg.value`. Impact: ETH sent is not minted or recorded and becomes backing nobody owns"
+  }
+]

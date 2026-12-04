@@ -1,0 +1,106 @@
+[
+  {
+    "title": "Withdrawal amount is fixed at queue time, so stakers escape slashing reported during the delay",
+    "severity": "High",
+    "file": "src/StakingManager.sol",
+    "lines": "256-296",
+    "function": "queueWithdrawal()",
+    "description": "queueWithdrawal converts kHYPE to HYPE with the current exchange ratio and stores hypeAmount. The kHYPE stays in supply until confirmation, but the payout no longer moves with the ratio. When a slashing event is reported during the 7-day delay, the loss is spread over the remaining holders while queued withdrawers are paid the pre-slash amount. Anyone watching validator performance (or the oracle tx in the mempool) can queue first."
+  },
+  {
+    "title": "Rewards are recognised in one 24h step, letting stakers buy in just before the update",
+    "severity": "Medium",
+    "file": "src/OracleManager.sol",
+    "lines": "262-282",
+    "function": "generatePerformance() / StakingAccountant._getExchangeRatio()",
+    "description": "Accrued rewards enter totalRewards only when generatePerformance runs (at most once per MIN_UPDATE_INTERVAL). The exchange ratio jumps at that moment. A staker who stakes right before the update and queues a withdrawal right after captures a day's rewards for one block of exposure, paying only the 0.1% unstake fee."
+  },
+  {
+    "title": "Slashing and rewards cannot be reported for a deactivated validator",
+    "severity": "Medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": "409-436",
+    "function": "reportRewardEvent / reportSlashingEvent / updateValidatorPerformance",
+    "description": "All three oracle entry points carry validatorActive. Deactivating a validator (for example because it misbehaved) stops any later slashing from reaching totalSlashing, while the stake may still be delegated to it until rebalanced. generatePerformance reverts for such validators."
+  },
+  {
+    "title": "Deactivating the delegated validator blocks all staking and withdrawal requests",
+    "severity": "Medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": "155-167",
+    "function": "deactivateValidator / getDelegation",
+    "description": "getDelegation requires the delegated validator to be active. After deactivateValidator, stake() (through _distributeStake) and queueWithdrawal both call getDelegation and revert until a manager calls setDelegation."
+  },
+  {
+    "title": "User withdrawals always undelegate from the current delegation, not where stake sits",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "291-293",
+    "function": "queueWithdrawal()",
+    "description": "queueWithdrawal queues the L1 undelegation against validatorManager.getDelegation(this). After a delegation change, the new validator may hold far less than requested. HyperCore L1 actions fail silently, so the request is recorded while no HYPE is actually freed."
+  },
+  {
+    "title": "Rebalance redelegation and cancelled-withdrawal redelegation check the EVM balance but never move EVM HYPE",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "485-501",
+    "function": "_distributeStake (SpotDeposit/RebalanceDeposit), processValidatorRedelegation, redelegateWithdrawnHYPE",
+    "description": "processValidatorRedelegation and redelegateWithdrawnHYPE require address(this).balance >= amount, but the RebalanceDeposit and SpotDeposit branches never send EVM HYPE to L1 (only UserDeposit does). Rebalance withdrawals only undelegate on L1, so the funds are on HyperCore staking, not in the EVM contract. The check either reverts closeRebalanceRequests or passes using the buffer and user claim liquidity. cancelWithdrawal also adds the full hypeAmount to _cancelledWithdrawalAmount even when the request was served from the buffer or its L1 withdrawal was already queued."
+  },
+  {
+    "title": "Exchange ratio reverts when slashing plus claims exceed staked plus rewards",
+    "severity": "Medium",
+    "file": "src/StakingAccountant.sol",
+    "lines": "197-219",
+    "function": "_getExchangeRatio()",
+    "description": "totalHYPE = totalStaked + rewards - totalClaimed - slashing underflows and reverts if a large slash is reported. Every stake, queueWithdrawal and preview then reverts."
+  },
+  {
+    "title": "HYPE sent to StakingManager.receive() is staked and mints kHYPE to the sender",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "208-211",
+    "function": "receive()",
+    "description": "receive() calls stake(). HYPE that returns to the contract from HyperCore (withdrawFromSpot / sendCWithdrawal) or any operational transfer is treated as a new user stake: it mints kHYPE to the sending system address and is re-routed through the buffer/L1 instead of funding confirmWithdrawal. With the whitelist enabled, amounts not divisible by 1e10, or below minStakeAmount, the transfer reverts."
+  },
+  {
+    "title": "Pausing StakingManager blocks withdrawal confirmations",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "302-331",
+    "function": "confirmWithdrawal / batchConfirmWithdrawals",
+    "description": "Matured withdrawals carry whenNotPaused; kHYPE transfers also stop when kHYPE is paused. Users whose 7-day delay has passed cannot claim during a pause."
+  },
+  {
+    "title": "Deauthorizing a paused contract in PauserRegistry leaves it paused forever",
+    "severity": "Medium",
+    "file": "src/PauserRegistry.sol",
+    "lines": "100-145",
+    "function": "deauthorizeContract / unpauseContract",
+    "description": "deauthorizeContract removes the address but keeps isPaused[address] = true. unpauseContract requires the contract to be authorized, so the contract stays paused until it is re-authorized."
+  },
+  {
+    "title": "User deposits must be multiples of 1e10 and the remainder branch is dead code",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "439-472",
+    "function": "_distributeStake()",
+    "description": "UserDeposit requires amount % 1e10 == 0 before buffering, so the later remainder handling never runs and any stake with dust reverts, including HYPE arriving through receive()."
+  },
+  {
+    "title": "Unstake fee rounds down to zero for small withdrawals",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "269-274",
+    "function": "queueWithdrawal()",
+    "description": "kHYPEFee = kHYPEAmount * unstakeFeeRate / 10000 rounds down; amounts below 1000 wei pay no fee."
+  },
+  {
+    "title": "Oracle averages of cumulative rewards/slashing drop when the oracle set changes",
+    "severity": "Low",
+    "file": "src/OracleManager.sol",
+    "lines": "167-282",
+    "function": "generatePerformance()",
+    "description": "Cumulative reward and slash values are averaged over whichever oracles are valid in that call. If one oracle goes stale or is removed, the average can fall below the previous recorded value, so new rewards or slashes are ignored until the average catches up."
+  }
+]

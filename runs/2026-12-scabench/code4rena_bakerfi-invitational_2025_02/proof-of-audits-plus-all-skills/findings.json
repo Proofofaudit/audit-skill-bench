@@ -1,0 +1,352 @@
+[
+  {
+    "title": "VaultRouter PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata: anyone can move tokens a user approved to the router",
+    "severity": "critical",
+    "file": "contracts/core/hooks/UseTokenActions.sol",
+    "lines": [
+      54,
+      97
+    ],
+    "description": "pullTokenFrom and pushTokenFrom (UseTokenActions) check only token.allowance(from, router) >= amount and never require from == msg.sender. VaultRouter.execute is permissionless and _handlePullTokenFrom / _handlePushTokenFrom read `from` straight from calldata.\n\nImpact: Every token balance of any user who approved the router (the normal way to use it, often with type(uint256).max) can be sent to the attacker in one execute call. The loss is bounded only by min(balance, allowance)."
+  },
+  {
+    "title": "VaultRouter ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata: anyone can redeem vault shares that a user approved to the router",
+    "severity": "critical",
+    "file": "contracts/core/hooks/UseIERC4626.sol",
+    "lines": [
+      126,
+      153
+    ],
+    "description": "_handleVaultRedeem and _handleVaultWithdraw decode owner and receiver from calldata and call vault.redeem/withdraw(..., receiver, owner) with the router as msg.sender. The vault checks only allowance(owner, router), so any caller who names an owner that approved the router receives the assets.\n\nImpact: Shares a user approved to the router (needed for any redeem through it) can be redeemed by anyone to an attacker address, up to the approved amount."
+  },
+  {
+    "title": "ERC4626 supply strategy: undeploy sends the vault only the shares burned but reports the requested amount, so once the target share price exceeds 1 every redeem and withdraw of the vault reverts",
+    "severity": "high",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": [
+      110,
+      129
+    ],
+    "description": "StrategySupplyERC4626._undeploy returns the target-vault shares burned by withdraw(amount) (finding 4), StrategySupplyBase.undeploy transfers that share count of the asset to the vault but returns `amount` (finding 14), and VaultBase._redeemInternal pays the receiver the returned `amount`.\n\nImpact: While the target ERC4626 vault's share price is above 1 (any yield), every redeem and withdraw on a Vault or MultiStrategyVault that uses StrategySupplyERC4626 reverts: the strategy sends the vault w/p tokens but reports w, and the vault then tries to pay w. All depositors' funds are frozen until the contracts are upgraded or the vault gets enough extra tokens to cover the gap."
+  },
+  {
+    "title": "StrategySupplyERC4626 counts the target vault's shares as assets: totalAssets, deployed amount and undeploy mix units, so the vault share price lags real value and new depositors take yield",
+    "severity": "high",
+    "file": "contracts/core/strategies/StrategySupplyERC4626.sol",
+    "lines": [
+      39,
+      60
+    ],
+    "description": "_deploy returns the shares minted by the target vault, _getBalance returns _vault.balanceOf(this) (shares), and _undeploy returns the shares burned by _vault.withdraw(amount assets). The base strategy treats all three as asset amounts.\n\nImpact: Once the target vault's share price is above 1, StrategySupplyERC4626.totalAssets reports the share count, so MultiStrategyVault/Vault.totalAssets understates the position. A depositor mints shares at the low price and captures yield that belongs to earlier holders; exits book fewer 'assets' than they remove, so accounting drifts further."
+  },
+  {
+    "title": "StrategySupplyAAVEv3 reports balances in 18 decimals while deploy and undeploy use token units: a 6-decimal asset gives later depositors zero shares and blocks exits",
+    "severity": "high",
+    "file": "contracts/core/strategies/StrategySupplyAAVEv3.sol",
+    "lines": [
+      42,
+      64
+    ],
+    "description": "_getBalance converts the aToken balance with toDecimals(aTokenDecimals, 18) while _deploy returns the raw amount and _undeploy withdraws raw units. totalAssets is therefore 10^(18-d) times the units the vault, shares and Aave use.\n\nImpact: For any supply-strategy asset with decimals below 18 (USDC, USDT, WBTC; low decimals are in the README's scope list) the second depositor receives about zero shares and loses the deposit, and exits ask Aave for 10^(18-d) times the balance and revert. Performance fees are minted on a fake profit."
+  },
+  {
+    "title": "Leverage swaps default to zero slippage protection (maxSlippage 0 gives amountOutMinimum 0): every deposit and redeem swap can be sandwiched",
+    "severity": "high",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": [
+      640,
+      700
+    ],
+    "description": "_initLeverageSettings sets _maxSlippage = 0 and _convertToCollateral/_convertToDebt compute amountOutMinimum only when getMaxSlippage() > 0, so exact-input swaps run with a minimum of 0.\n\nImpact: A searcher moves the DEX pool, the user's deposit or redeem swaps at a worse price, and the loss lands on the depositor and existing holders. The governor can set a slippage value, but the shipped default leaves value-moving swaps unprotected."
+  },
+  {
+    "title": "VaultBase exits use IERC20.transfer without SafeERC20: no-return tokens such as USDT make every redeem and withdraw revert and freeze deposits",
+    "severity": "high",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": [
+      373,
+      427
+    ],
+    "description": "_redeemInternal sends the payout with IERC20Upgradeable(_asset()).transfer(receiver, amount) and the fee with .transfer. The interface declares a bool return, so a token that returns no data makes the ABI decoder revert. Deposits use safeTransferFrom and succeed.\n\nImpact: With a USDT-style asset (README lists missing return values as in scope) users can deposit but can never exit; funds are frozen until an upgrade. A token returning false instead of reverting would silently lose funds."
+  },
+  {
+    "title": "Leverage strategies scale getBalances to 18 decimals while deploy, flash-loan and withdraw amounts are in token units: a non-18-decimal debt or collateral token mis-prices the position",
+    "severity": "high",
+    "file": "contracts/core/strategies/StrategyLeverageAAVEv3.sol",
+    "lines": [
+      69,
+      78
+    ],
+    "description": "StrategyLeverageAAVEv3.getBalances and StrategyLeverageMorphoBlue.getBalances call toDecimals(..., SYSTEM_DECIMALS), and StrategyLeverage.totalAssets, harvest and _undeploy then mix those values with the token-unit flash-loan and withdraw amounts.\n\nImpact: With a debt or collateral token whose decimals differ from 18 (README accepts any ERC20, including low decimals) share prices and exits are off by 10^(18-d). The shipped markets use 18-decimal WETH/wstETH, so the reachable case is a governor-configured non-18 market."
+  },
+  {
+    "title": "Pending performance fee is not in the share price: holders who exit before the harvest avoid the fee and depositors who join after the profit pay it",
+    "severity": "high",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": [
+      134,
+      152
+    ],
+    "description": "Fee shares are minted only in _harvestAndMintFees, which runs when VaultManager calls rebalance(HARVEST_VAULT). Until then totalAssets includes the profit with no fee reserved, so deposits and redeems trade at a price that ignores the fee owed.\n\nImpact: Fee burden falls on whoever holds at harvest time: a depositor who joins after profit pays part of the fee on profit that was not his (about 0.5 of a 10% fee on 100 profit in the PoC); an exiting holder escapes it. The fee receiver also gets fewer shares than the configured fee because currentPosition already includes the fee."
+  },
+  {
+    "title": "PULL_TOKEN_WITH_PERMIT takes the token owner from calldata: any caller can use a victim's permit signature, pull the victim's tokens into the router and sweep them",
+    "severity": "high",
+    "file": "contracts/core/hooks/UsePermitTransfers.sol",
+    "lines": [
+      19,
+      35
+    ],
+    "description": "pullTokensWithPermit(token, amount, owner, deadline, v, r, s) calls token.permit(owner, router, ...) and then safeTransferFrom(owner, router, amount) with owner read from the command data. Nothing ties owner to msg.sender, and the permit names the router as spender, not the caller. The router then holds the tokens, and SWEEP_TOKENS sends the router's whole balance to any address the caller chooses.\n\nImpact: A user who signs a permit for the router and submits execute([PULL_TOKEN_WITH_PERMIT, ...]) exposes the signature in the public mempool. An attacker submits the same signature first with a SWEEP_TOKENS command and receives the permitted amount. The user's own transaction then reverts on the used nonce. For tokens without permit (WETH-style fallback) the permit call is a silent no-op and the same command spends any existing allowance (that case is the root cause of finding 1)."
+  },
+  {
+    "title": "Leverage vault deposits are valued at the lagging feed price while exits sell a share of the position at market: when new deposits are levered differently from the existing position, anyone can deposit and redeem in one transaction and take value from holders",
+    "severity": "medium",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": [
+      743,
+      756
+    ],
+    "description": "_supplyBorrow (StrategyLeverage L743-L756) books a deposit as collateralIn valued at the feed price minus the loan, and VaultBase._depositInternal prices it against totalAssets, also at the feed price. _undeploy (L517-L575) turns the requested amount into a percentage of equity and sells that percentage of the whole position at the market price. A feed error inside its deviation band changes the equity of a position in proportion to its leverage, so when new deposits are levered differently from the existing position (the target LTV was changed, or the price moved since the last rebalance: harvest only deleverages above max LTV and never re-levers), the new shares are mispriced against the existing ones by about (leverage gap) x (feed error). The exit then pays the market value of that mispriced share.\n\nImpact: Existing holders lose up to (leverage gap) x (feed error) of each round-trip deposit, repeatable on every in-band lag, flash-loan sized and atomic. PoC: +0.048 WETH net on 13 WETH (0.37%) after a 80% -> 50% target-LTV change and a 0.49% move on the harness pool (0.05% fee); +0.029 WETH (0.22%) with no privileged action on a 0.01% pool (the route's configured tier) after a 10% rise and a 0.49% dip; alice's position loses the same. Bounded by the 0.5% band times the leverage gap, and only profitable when it exceeds the round-trip swap fees."
+  },
+  {
+    "title": "First-depositor share inflation still works with the 1000-share minimum: the first depositor owns every share, so a strategy donation makes later deposits round to zero shares and the attacker redeems the victims' assets",
+    "severity": "medium",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": [
+      237,
+      271
+    ],
+    "description": "_depositInternal mints total.toBase(deployedAmount, false) shares (VaultBase L259) with no virtual shares or offset and no zero-shares check; only the first deposit must mint _MINIMUM_SHARE_BALANCE (L262). totalAssets counts strategy positions anyone can add to (Aave supply onBehalfOf, Morpho supply onBehalf, ERC4626 share transfers). The 1000 minimum makes the first depositor hold 1000 shares, which an attacker can do for 1000 wei.\n\nImpact: A deposit V after a donation D mints floor(V*1000/(1000+D)) shares; at D >= 1000*V it mints 0 and the attacker, who holds all 1000 shares, redeems D plus V. PoC: 1000 DAI donated, the victim's 1 DAI deposit mints 0 shares, the attacker ends exactly 1 DAI up; with 500 DAI donated the victim gets 1 share and recovers about 0.5 DAI, the attacker gains about 0.5 DAI. The capital needed is about 1000x the stolen deposit and is recovered in full."
+  },
+  {
+    "title": "Anyone can call StrategySupplyBase.harvest and reset _deployedAmount, so the vault never charges a performance fee on yield accrued before that call",
+    "severity": "medium",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": [
+      110,
+      129
+    ],
+    "description": "harvest() has no access control. It sets _deployedAmount = getBalance(), so the profit is consumed by the first caller. When the vault later runs _harvestAndMintFees, strategy.harvest() returns 0 and no fee shares are minted.\n\nImpact: The fee receiver loses the performance fee on all yield accrued up to the attacker's call, at any time and for any supply strategy. No user funds are taken."
+  },
+  {
+    "title": "StrategySupplyBase.undeploy never lowers _deployedAmount and returns the requested amount, so later profit is netted against a stale baseline and fees are hidden",
+    "severity": "medium",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": [
+      89,
+      136
+    ],
+    "description": "undeploy(amount) withdraws from the protocol but only decrements a local copy of the balance for the event. _deployedAmount keeps its pre-withdrawal value and the function returns `amount` instead of the value the strategy actually received. harvest() compares the live balance with the stale baseline.\n\nImpact: After partial exits harvest reports a loss, and later profit is absorbed by the gap (550 live against 1000 booked in the PoC), so no performance fee is charged until the balance exceeds the old baseline. Where the withdrawn value differs from `amount` (ERC4626 shares, rounding), the vault is told a wrong number."
+  },
+  {
+    "title": "MultiStrategy._deallocateAssets calls undeploy(0) on every strategy that holds nothing, so after a normal addStrategy every redeem and withdraw reverts until the manager removes it",
+    "severity": "medium",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": [
+      143,
+      196
+    ],
+    "description": "_deallocateAssets computes fractAmount = amount * currentAssets[i] / totalAssets for each strategy and calls undeploy(fractAmount) with no zero check. StrategySupplyBase.undeploy reverts ZeroAmount for 0. addStrategy appends a strategy with weight 0 and no assets.\n\nImpact: Every redeem/withdraw reverts while a zero-asset strategy is registered (a normal state after addStrategy, or after weights give a strategy a rounding-zero share). The VaultManager can recover by removeStrategy, so the freeze is temporary."
+  },
+  {
+    "title": "A 1-wei donation of aTokens (or target-vault shares) to a supply strategy before the first deposit makes totalAssets > 0 with totalSupply 0 and every deposit reverts with InvalidAssetsState",
+    "severity": "medium",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": [
+      237,
+      271
+    ],
+    "description": "VaultBase._depositInternal reverts InvalidAssetsState unless both totalAssets and totalSupply are zero or both are positive. Strategy totalAssets reads a balance anyone can raise (Aave supply on behalf, aToken or share transfer). There is no sweep.\n\nImpact: A fresh vault (or one whose holders all exited) is unusable for one wei; the deployer must redeploy."
+  },
+  {
+    "title": "Leverage harvest sets _deployedAssets from the pre-adjustment position and books neither the profit nor the flash-fee and swap cost of the debt adjustment",
+    "severity": "medium",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": [
+      410,
+      470
+    ],
+    "description": "In harvest(), newDeployedAmount = collateral - debt is read before _adjustDebt. When ltv > maxLTV, deltaDebt != 0, so the profit/loss branch (guarded by deltaDebt == 0) is skipped and balanceChange stays 0, yet _deployedAssets is overwritten with the pre-adjustment value.\n\nImpact: The profit since the last harvest is never charged a performance fee and the adjustment cost is never booked as a loss; the next harvest compares the live (lower) position with an inflated baseline and reports a loss. Fee revenue is lost whenever a harvest has to deleverage, which a normal LTV change by the governor triggers."
+  },
+  {
+    "title": "MultiStrategy.addStrategy neither approves the new strategy nor checks its asset, so giving it weight blocks every deposit",
+    "severity": "medium",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": [
+      107,
+      112
+    ],
+    "description": "Approvals to strategies exist only in MultiStrategyVault.initialize. addStrategy pushes the strategy and a zero weight; after setWeights gives it weight, _allocateAssets calls strategy.deploy, whose safeTransferFrom(vault) fails for lack of allowance. There is no function to approve later.\n\nImpact: The documented way to add a strategy cannot be completed: deposits revert once it has weight, and the manager must set the weight back to zero. Rebalance deploys to it revert as well."
+  },
+  {
+    "title": "With the shipped maxSlippage of 0, _payDebt sets amountInMax to the exact oracle amount, so every deleveraging harvest reverts as soon as the pool charges its fee",
+    "severity": "medium",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": [
+      588,
+      630
+    ],
+    "description": "_initLeverageSettings sets _maxSlippage = 0. _payDebt computes amountInMax = collateralAmount * (1e9 + maxSlippage) / 1e9 from the oracle price and swaps EXACT_OUTPUT for debtAmount + fee. With maxSlippage 0 the maximum input equals the oracle-priced input, so any pool fee or price gap above the oracle makes the swap revert.\n\nImpact: Once ltv exceeds maxLoanToValue (the default is 85%), harvest() calls _adjustDebt, whose flash-loan callback runs _payDebt and reverts. The position cannot be deleveraged, and every rebalance(HARVEST_VAULT) on a vault using the strategy reverts, which also stops fee minting. The loss is the liquidation risk of a position the keeper cannot repair, until the governor sets maxSlippage (a normal setting, which the PoC shows restores harvest)."
+  },
+  {
+    "title": "A leverage strategy inside a MultiStrategyVault that falls underwater blocks harvest and every exit of the whole vault, including the funds in healthy strategies",
+    "severity": "medium",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": [
+      410,
+      470
+    ],
+    "description": "StrategyLeverage.harvest reverts CollateralLowerThanDebt and _undeploy reverts NoCollateralMarginToScale when collateral value is at or below the debt. MultiStrategy._deallocateAssets and _harvestStrategies call every strategy on every exit and harvest, and setWeights does not remove a strategy from those loops, so one broken strategy stops all of them.\n\nImpact: When the collateral/debt price falls far enough (about 20% at the default 80% LTV), no holder can redeem and the manager cannot harvest. Moving the weight to the healthy strategy does not restore exits. The healthy strategy's share of every holder's funds stays frozen until the strategy is fixed or the vault is upgraded."
+  },
+  {
+    "title": "Anything left in the router between transactions can be wrapped and swept by any caller, and UNWRAP_ETH always leaves its ETH there because no command sends ETH out",
+    "severity": "medium",
+    "file": "contracts/core/hooks/UseWETH.sol",
+    "lines": [
+      64,
+      87
+    ],
+    "description": "SWEEP_TOKENS sends the router's whole token balance to a caller-chosen address, WRAP_ETH wraps any amount up to the router's ETH balance, and no command moves native ETH out of the router (PUSH_TOKEN calls IERC20.transfer, which fails for the ETH sentinel). The router is stateless by design, but UNWRAP_ETH is the one provided command that can only end with ETH in the router.\n\nImpact: A user who unwraps WETH through the router cannot withdraw the ETH in the same or a later call; the next caller wraps it and sweeps it. The user's unwrapped amount is lost to whoever calls first."
+  },
+  {
+    "title": "Disabling one swap route sets the shared swap router's allowance to 0 for both tokens, which also breaks every other enabled route that uses the same router and one of those tokens",
+    "severity": "medium",
+    "file": "contracts/core/hooks/swappers/UseUnifiedSwapper.sol",
+    "lines": [
+      83,
+      93
+    ],
+    "description": "enableRoute approves routeInfo.router for tokenIn and tokenOut. disableRoute(tokenIn, tokenOut) sets approve(router, 0) on both tokens, although the allowance is per token and router and is shared by every route that uses that router and token (for example WETH/USDC and WETH/DAI on one Uniswap router). Nothing re-approves the other routes.\n\nImpact: After the governor disables an unwanted route in normal operation, the other enabled routes that share the router and a token revert on the swap (the router cannot pull the token), while isRouteEnabled still returns true. Router swap commands and leverage-strategy swaps (deposits, redeems, deleveraging) on those routes fail until the governor re-enables the disabled pair (which restores the approvals but also brings the unwanted route back) or disables and re-enables the affected route. Temporary freeze, no theft."
+  },
+  {
+    "title": "mint(shares) can mint fewer shares than requested and withdraw(assets) pays less than requested: ERC4626 rounding is in the user's disfavour",
+    "severity": "low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": [
+      155,
+      350
+    ],
+    "description": "mint computes assets = convertToAssets(shares) rounding down, then _depositInternal re-derives shares from assets rounding down, so the caller receives up to one share unit less than asked. withdraw computes shares with convertToShares rounding down and then pays shares * totalAssets / totalSupply rounded down, which is at most the requested assets.\n\nImpact: Integrators that rely on EIP-4626 exactness (the README lists EIP-4626 compliance) receive a unit less. The vault never pays more than it should, so there is no extraction."
+  },
+  {
+    "title": "MultiStrategy.removeStrategy reverts when the removed strategy holds all the weight and re-deploys the reported totalAssets instead of what undeploy returned",
+    "severity": "low",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": [
+      251,
+      279
+    ],
+    "description": "removeStrategy subtracts the strategy's weight from _totalWeight before _allocateAssets(strategyAssets), so with a single weighted strategy the division by _totalWeight reverts. It also re-allocates strategyAssets (the reported value) rather than the amount undeploy returned, and emits RemoveStrategy for the last strategy instead of the removed one.\n\nImpact: The manager cannot remove the strategy that carries all the weight until he reweights, and a shortfall on undeploy makes the removal revert. Funds stay in the strategy; there is a workaround (setWeights first)."
+  },
+  {
+    "title": "PULL_TOKEN_WITH_PERMIT calls permit without try/catch, so a front-run copy of the permit makes the user's whole execute revert",
+    "severity": "low",
+    "file": "contracts/core/hooks/UsePermitTransfers.sol",
+    "lines": [
+      21,
+      35
+    ],
+    "description": "pullTokensWithPermit calls IERC20Permit.permit(owner, router, amount, deadline, v, r, s) and then transferFrom. If anyone submits the same signature first, the nonce is used and the router's permit call reverts.\n\nImpact: A griefer can make a user's multi-command execute revert; the user retries with the allowance already set. No funds are lost."
+  },
+  {
+    "title": "The per-wallet max-deposit cap checks msg.sender's balance but mints to the receiver, so it can be bypassed",
+    "severity": "low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": [
+      237,
+      271
+    ],
+    "description": "_depositInternal computes depositInAssets from balanceOf(msg.sender) while shares go to `receiver`. Depositing to a fresh receiver (or from many accounts) never counts the receiver's balance.\n\nImpact: The admin-set cap per wallet is not enforced for whitelisted users who name other receivers. No fund loss."
+  },
+  {
+    "title": "enableRoute and approveTokenForVault require approve() to return true, which reverts for no-return tokens such as USDT",
+    "severity": "low",
+    "file": "contracts/core/hooks/swappers/UseUnifiedSwapper.sol",
+    "lines": [
+      66,
+      93
+    ],
+    "description": "enableRoute and approveTokenForVault call IERC20.approve with a bool return and revert when it is false; USDT's approve returns no data, so the ABI decode reverts.\n\nImpact: Routes and vaults for USDT-style tokens cannot be enabled. The governor loses a feature, no funds are at risk."
+  },
+  {
+    "title": "VaultRouter compares PULL_TOKEN with the whole action word, so any input mapping on it makes the command invalid and the whole execute reverts",
+    "severity": "low",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": [
+      78,
+      130
+    ],
+    "description": "dispatch() extracts actionToExecute = action & 0xFFFFFFFF and compares every command with it except PULL_TOKEN, which is tested with `action == Commands.PULL_TOKEN`. A PULL_TOKEN command with a non-zero input mapping (bits 32 and up) matches no branch and reverts InvalidCommand. The documented mapping, which lets the amount come from an earlier command's output, therefore cannot be used with PULL_TOKEN.\n\nImpact: A user chaining a swap or vault output into PULL_TOKEN's amount gets a revert of the whole execute. No funds move; the user has to pass the amount directly."
+  },
+  {
+    "title": "A whitelisted VaultRouter lets every address deposit into a whitelist-restricted vault, because onlyWhiteListed checks msg.sender, which is the router",
+    "severity": "low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": [
+      60,
+      64
+    ],
+    "description": "onlyWhiteListed tests isAccountEnabled(msg.sender). When a user deposits through VaultRouter (ERC4626_VAULT_DEPOSIT / MINT), msg.sender at the vault is the router, not the user. The router can only deposit if the ADMIN_ROLE has whitelisted it, and once it is whitelisted, every caller of VaultRouter.execute passes the check. The router has no whitelist of its own.\n\nImpact: A vault that the admin restricted to chosen accounts (the whitelist is the only access control the vault has) can be entered by any address through the router. No funds are lost; the restriction the admin set is not enforced. Redeems through the router work the same way."
+  },
+  {
+    "title": "previewRedeem and previewWithdraw ignore the withdrawal fee, so they report more than redeem and withdraw pay",
+    "severity": "low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": [
+      346,
+      348
+    ],
+    "description": "previewRedeem returns convertToAssets(shares) and previewWithdraw returns convertToShares(assets). _redeemInternal pays amount - fee, where fee = amount * getWithdrawalFee() once a fee receiver is set (default fee 1%). The previews never subtract the fee. EIP-4626 requires previews to include fees; the README lists ERC4626 compliance.\n\nImpact: Integrators and users who trust previewRedeem receive up to the fee percentage less than quoted, with no minimum-out parameter on redeem. The loss is the fee the user already knowingly pays; only the quote is wrong."
+  },
+  {
+    "title": "maxDeposit and maxMint always return type(uint256).max and maxRedeem/maxWithdraw ignore pause, whitelist and the redeem floor, so they contradict EIP-4626 whenever deposits or exits revert",
+    "severity": "low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": [
+      188,
+      190
+    ],
+    "description": "maxDeposit(address) and maxMint(address) are `pure` and return type(uint256).max. deposit/mint revert while paused (whenNotPaused), for non-whitelisted callers, and above the per-wallet cap (MaxDepositReached). maxWithdraw and maxRedeem return the holder's full balance although exits revert while paused, for non-whitelisted accounts, and under the 1000-share floor. EIP-4626 says max functions return 0 when the action is disabled and must not overstate.\n\nImpact: Integrations that size an operation with the max functions get a revert. No funds are lost."
+  },
+  {
+    "title": "removeStrategy emits RemoveStrategy with the address of the strategy that remains, not the one removed",
+    "severity": "low",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": [
+      268,
+      279
+    ],
+    "description": "removeStrategy moves the last strategy into the removed slot (_strategies[index] = _strategies[lastIndex]) and then emits RemoveStrategy(address(_strategies[lastIndex])). For index < lastIndex, that is the strategy that stays in the vault. The removed strategy's address is never emitted.\n\nImpact: Off-chain monitors and UIs that follow the event believe the wrong strategy was removed. No on-chain loss."
+  },
+  {
+    "title": "Removing the last whitelisted account makes isAccountEnabled true for everyone, so the vault becomes open to all while the admin meant to restrict it further",
+    "severity": "low",
+    "file": "contracts/core/VaultSettings.sol",
+    "lines": [
+      108,
+      130
+    ],
+    "description": "isAccountEnabled returns `_enabledAccounts.length() == 0 || contains(account)`: an empty set means no whitelist. enableAccount(account, false) can remove the last entry, which silently switches the vault from restricted to open. The other side of the same rule: a holder who is removed from a non-empty whitelist cannot redeem or withdraw (all exits carry onlyWhiteListed) until the admin adds the account again.\n\nImpact: An admin who removes the final account (to stop all access, for example after an incident) opens deposits to every address instead. Removed holders are frozen out of exits while the whitelist lasts. No theft; the effect follows an admin action that looks safe."
+  },
+  {
+    "title": "StrategySupplyMorpho._undeploy sizes the full-withdraw decision with stale Morpho totals, so a withdrawal near the balance withdraws the whole position and the vault is credited only the requested amount",
+    "severity": "low",
+    "file": "contracts/core/strategies/StrategySupplyMorpho.sol",
+    "lines": [
+      71,
+      93
+    ],
+    "description": "_undeploy reads totalSupplyAssets and totalSupplyShares from storage with _morpho.totalSupplyAssets(id), which excludes interest not yet accrued, while _getBalance uses expectedSupplyAssets (accrued). assetsMax is therefore slightly below the real balance. For amount between assetsMax and the real balance, the code withdraws all shares and receives the real balance, transfers it to the vault, and StrategySupplyBase.undeploy returns `amount` (the existing finding 14 return-value issue). The vault pays the holder `amount`; the difference stays as idle assets in the vault, which totalAssets (strategy balance, now 0) does not count.\n\nImpact: The remaining holders lose the interest accrued since the market's last update on that withdrawal (the part of the position above `amount`). The window is a redeem within the accrued interest of the whole position, so the amount is small on an active market."
+  },
+  {
+    "title": "rebalance (harvest, fee-share mint, strategy rebalance) is not blocked by pause although the contract documents that deposit, withdraw and rebalance cannot be called while paused",
+    "severity": "informational",
+    "file": "contracts/core/Vault.sol",
+    "lines": [
+      175,
+      188
+    ],
+    "description": "The natspec of pause() says deposit, withdraw and rebalance revert while paused. deposit/mint/withdraw/redeem carry whenNotPaused; Vault.rebalance and MultiStrategyVault.rebalance carry only nonReentrant and onlyRole(VAULT_MANAGER_ROLE).\n\nImpact: While exits are paused, the VaultManager can still harvest, mint performance-fee shares to the fee receiver and rebalance strategies. The documentation and the code disagree; whether harvest should run during a pause is a design choice. No user loss follows from the difference itself."
+  }
+]

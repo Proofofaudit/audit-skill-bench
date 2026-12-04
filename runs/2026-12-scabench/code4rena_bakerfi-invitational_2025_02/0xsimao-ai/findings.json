@@ -1,0 +1,82 @@
+[
+  {
+    "title": "StrategySupplyERC4626::_getBalance() returns vault shares instead of underlying assets, mispricing the whole vault",
+    "severity": "High",
+    "file": "contracts/core/strategies/StrategySupplyERC4626.sol",
+    "lines": "57-59",
+    "function": "_getBalance",
+    "description": "_getBalance returns _vault.balanceOf(address(this)) (ERC4626 shares), but totalAssets() of the strategy is summed by MultiStrategyVault as an asset amount to price brETH. For any yield-bearing ERC4626 the share/asset rate differs from 1, so the vault's totalAssets and every deposit/redeem price are wrong. Sibling strategies (Morpho expectedSupplyAssets, AAVE aToken balance) return assets. Fix: convertToAssets(balanceOf(this))."
+  },
+  {
+    "title": "StrategySupplyBase::undeploy() returns the requested amount instead of the amount actually withdrawn; WithdrawalValueMismatch never enforced",
+    "severity": "High",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "102-122",
+    "function": "undeploy",
+    "description": "undeploy transfers withdrawalValue = _undeploy(amount) to the vault but returns amount. MultiStrategy::_deallocateAssets sums these returns and VaultBase::_redeemInternal pays the redeemer from that figure, so whenever withdrawalValue < amount the vault pays out more than it received, taking from other depositors or reverting. StrategySupplyERC4626::_undeploy additionally returns shares burned by _vault.withdraw rather than assets. The declared WithdrawalValueMismatch error is unused."
+  },
+  {
+    "title": "StrategyLeverage::totalAssets() prices the position with maxAge = 0 and maxConf = 0",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": "totalAssets()",
+    "function": "totalAssets",
+    "description": "totalAssets builds PriceOptions({maxAge: 0, maxConf: 0}) while harvest/_undeploy use the configured getPriceMaxAge/getPriceMaxConf. totalAssets drives brETH share pricing on deposit and redemption, so share price can be computed from a stale or low-confidence oracle price."
+  },
+  {
+    "title": "Leverage strategy swaps execute with amountOutMinimum = 0 when getMaxSlippage() is zero",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": "_convertToCollateral / _convertToDebt",
+    "function": "_convertToCollateral / _convertToDebt",
+    "description": "The minimum-out floor is only computed inside if (getMaxSlippage() > 0); otherwise the deploy/undeploy swaps of vault funds run with amountOutMinimum = 0 and can be sandwiched."
+  },
+  {
+    "title": "MultiStrategy::_deallocateAssets() divides by summed totalAssets with no zero guard, bricking withdrawals",
+    "severity": "Medium",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "_deallocateAssets",
+    "function": "_deallocateAssets",
+    "description": "fractAmount = (amount * currentAssets[i]) / totalAssets reverts on division by zero if every strategy reports 0 while shares exist, so all redemptions revert. Proportional rounding down also makes totalUndeployed fall short of the requested amount."
+  },
+  {
+    "title": "StrategyLeverage::harvest() reports no balance change when a debt adjustment happens, so no performance fee is minted",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": "harvest()",
+    "function": "harvest",
+    "description": "balanceChange is only set inside if (deltaDebt == 0). When harvest rebalances LTV, _deployedAssets is updated to newDeployedAmount but balanceChange stays 0, so _harvestAndMintFees mints no performance fee for that period's profit and the profit is folded silently into the baseline."
+  },
+  {
+    "title": "MultiStrategy::removeStrategy() emits RemoveStrategy with the surviving strategy's address",
+    "severity": "Low",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "removeStrategy",
+    "function": "removeStrategy",
+    "description": "After moving the last strategy into the removed slot, the event emits _strategies[lastIndex], which is the strategy that stays, not the removed one."
+  },
+  {
+    "title": "Per-wallet maxDeposit cap is bypassable via receiver and share transfers",
+    "severity": "Low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "_depositInternal",
+    "function": "_depositInternal",
+    "description": "The cap is checked against balanceOf(msg.sender) only; depositing to another receiver or transferring shares away lets any user exceed it."
+  },
+  {
+    "title": "VaultBase::_redeemInternal() uses unchecked IERC20.transfer on the ERC20 branch",
+    "severity": "Low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "_redeemInternal",
+    "function": "_redeemInternal",
+    "description": "transfer(receiver, amount - fee) and transfer(feeReceiver, fee) ignore the return value; with a no-revert-on-failure asset the shares are burned and the user receives nothing."
+  },
+  {
+    "title": "StrategySupplyBase::harvest() is permissionless",
+    "severity": "Info",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "harvest()",
+    "function": "harvest",
+    "description": "Anyone can call harvest and reset _deployedAmount to the current balance; it is inconsistent with owner-gated deploy/undeploy and lets a third party sync the profit baseline."
+  }
+]

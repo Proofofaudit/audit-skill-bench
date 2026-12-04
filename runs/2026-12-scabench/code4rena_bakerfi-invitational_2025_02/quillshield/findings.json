@@ -1,0 +1,162 @@
+[
+ {
+  "title": "VaultRouter lets anyone move tokens from any address that approved the router",
+  "severity": "Critical",
+  "file": "contracts/core/VaultRouter.sol",
+  "lines": "186-251",
+  "function": "_handlePullTokenFrom",
+  "description": "from is decoded from user calldata and only the allowance of from to the router is checked. There is no from == msg.sender check. Impact: Theft of all tokens any user has approved to the router."
+ },
+ {
+  "title": "VaultRouter redeem/withdraw accept an arbitrary share owner",
+  "severity": "Critical",
+  "file": "contracts/core/VaultRouter.sol",
+  "lines": "409-457",
+  "function": "_handleVaultRedeem",
+  "description": "owner comes from calldata; the vault checks the allowance of owner to the router (msg.sender), so any share allowance granted to the router can be spent by anyone with any receiver. Impact: Theft of vault positions of every user who approved shares to the router."
+ },
+ {
+  "title": "StrategySupplyERC4626 reports and tracks vault shares as assets",
+  "severity": "High",
+  "file": "contracts/core/strategies/StrategySupplyERC4626.sol",
+  "lines": "43-59",
+  "function": "_deploy",
+  "description": "_deploy returns vault.deposit() (shares), _getBalance returns vault.balanceOf() (shares), but undeploy/withdraw(amount) treat amounts as assets. totalAssets of the BakerFi vault is in shares of the underlying vault. Impact: Mispricing of every deposit/withdraw for vaults using this strategy; yield lost or bank-run insolvency."
+ },
+ {
+  "title": "Supply/leverage strategies normalize balances to 18 decimals while vault and lending calls use native decimals",
+  "severity": "High",
+  "file": "contracts/core/strategies/StrategySupplyAAVEv3.sol",
+  "lines": "57-64",
+  "function": "_getBalance",
+  "description": "toDecimals(reserveDecimals, SYSTEM_DECIMALS) scales a 6-decimal USDC balance to 18 decimals; deposits, undeploy amounts, and _withdraw/_repay use token-native units. Equity, percentages to burn and the amounts passed to AAVE/Morpho are mixed. Impact: Broken share pricing and fee minting for any non-18-decimal asset."
+ },
+ {
+  "title": "StrategySupplyBase.harvest is callable by anyone and resets the profit baseline",
+  "severity": "Medium",
+  "file": "contracts/core/strategies/StrategySupplyBase.sol",
+  "lines": "90-105",
+  "function": "harvest",
+  "description": "Semantic guard inconsistency: deploy and undeploy are onlyOwner nonReentrant; harvest has no guard and sets _deployedAmount = newBalance. Impact: Protocol loses all performance fees on supply strategies."
+ },
+ {
+  "title": "StrategySupplyBase.undeploy never reduces _deployedAmount and returns the requested amount",
+  "severity": "Medium",
+  "file": "contracts/core/strategies/StrategySupplyBase.sol",
+  "lines": "110-129",
+  "function": "undeploy",
+  "description": "balance -= amount updates a local; _deployedAmount keeps the pre-withdraw principal. The function returns amount instead of withdrawalValue. Impact: Performance fees lost and withdrawal accounting drift."
+ },
+ {
+  "title": "MultiStrategy.addStrategy does not approve the new strategy or check its asset",
+  "severity": "Medium",
+  "file": "contracts/core/MultiStrategy.sol",
+  "lines": "107-116",
+  "function": "addStrategy",
+  "description": "Max approval to strategies happens only in initialize. Strategies pull funds with safeTransferFrom(msg.sender), so any deploy to an added strategy reverts. The asset match check is also only done at init. Impact: DoS of deposits after adding a strategy; wrong-asset strategy can be added."
+ },
+ {
+  "title": "Withdrawals revert when any strategy holds zero assets",
+  "severity": "Medium",
+  "file": "contracts/core/MultiStrategy.sol",
+  "lines": "160-178",
+  "function": "_deallocateAssets",
+  "description": "_deallocateAssets calls undeploy(fractAmount) for every strategy, including those with currentAssets[i] == 0; undeploy(0) reverts with ZeroAmount. If all strategies are empty, it divides by zero. Impact: Funds locked until the manager intervenes."
+ },
+ {
+  "title": "removeStrategy breaks when the removed strategy carries all weight and re-allocates the requested, not received, amount",
+  "severity": "Medium",
+  "file": "contracts/core/MultiStrategy.sol",
+  "lines": "251-279",
+  "function": "removeStrategy",
+  "description": "After _totalWeight -= _weights[index], _totalWeight can be 0 and _allocateAssets divides by zero. _allocateAssets(strategyAssets) uses the pre-withdraw figure rather than the return of undeploy, which can differ (slippage, decimals). Impact: Strategy removal reverts or leaves funds idle and unaccounted (not in totalAssets)."
+ },
+ {
+  "title": "Allocation rounding dust stays idle in the vault and is excluded from totalAssets",
+  "severity": "Low",
+  "file": "contracts/core/MultiStrategy.sol",
+  "lines": "143-155",
+  "function": "_allocateAssets",
+  "description": "amount * w / total truncation and weights below 10000 leave assets in the vault that _totalAssets does not count; depositors receive shares only for totalDeployed."
+ },
+ {
+  "title": "maxDeposit limit checks msg.sender instead of receiver",
+  "severity": "Medium",
+  "file": "contracts/core/VaultBase.sol",
+  "lines": "237-268",
+  "function": "_depositInternal",
+  "description": "The per-account cap uses balanceOf(msg.sender); deposits for another receiver, or via VaultRouter (which holds no shares), bypass the cap. Impact: Deposit limit (a launch-risk control) is ineffective."
+ },
+ {
+  "title": "withdraw() rounds shares down and mint() rounds assets down in the user's favor",
+  "severity": "Medium",
+  "file": "contracts/core/VaultBase.sol",
+  "lines": "323-330",
+  "function": "",
+  "description": "withdraw burns convertToShares(assets) rounded down; mint charges convertToAssets(shares) rounded down and then mints shares computed from deployed amount, not shares. ERC4626 requires rounding up in both cases. Impact: Repeated small withdrawals/mints extract value from other holders; integrators relying on ERC4626 semantics get wrong amounts."
+ },
+ {
+  "title": "Performance fee shares computed against pre-harvest assets",
+  "severity": "Low",
+  "file": "contracts/core/VaultBase.sol",
+  "lines": "134-152",
+  "function": "_harvestAndMintFees",
+  "description": "sharesToMint = fee * totalSupply / currentPosition uses the position before profit, and does not account for the dilution from the minted shares; the fee receiver gets more than performanceFee of profit."
+ },
+ {
+  "title": "Leverage totalAssets uses an unchecked oracle price while deploy/undeploy use the safe price",
+  "severity": "Medium",
+  "file": "contracts/core/strategies/StrategyLeverage.sol",
+  "lines": "213-218",
+  "function": "totalAssets",
+  "description": "totalAssets() passes maxAge: 0, maxConf: 0 (no freshness/confidence checks); vault share pricing (deposit/redeem) therefore uses a possibly stale price. Impact: Value extraction from vault holders during oracle lag."
+ },
+ {
+  "title": "Leverage harvest skips profit/loss reporting whenever debt is adjusted",
+  "severity": "Low",
+  "file": "contracts/core/strategies/StrategyLeverage.sol",
+  "lines": "410-466",
+  "function": "harvest",
+  "description": "When deltaDebt != 0, balanceChange stays 0 but _deployedAssets is overwritten with newDeployedAmount computed before the adjustment (ignoring the flash fee/slippage). Profit is never charged and the baseline is off."
+ },
+ {
+  "title": "Router assets (stray tokens/ETH) can be swept or swapped by anyone",
+  "severity": "Low",
+  "file": "contracts/core/VaultRouter.sol",
+  "lines": "140-155",
+  "function": "_handleSwap",
+  "description": "Commands act on the router's whole balance with user-supplied recipients; leftover amounts from another user's multi-step flow are claimable by the next caller."
+ },
+ {
+  "title": "Permit pull can be front-run to revert the user's multicall",
+  "severity": "Low",
+  "file": "contracts/core/hooks/UsePermitTransfers.sol",
+  "lines": "21-35",
+  "function": "pullTokensWithPermit",
+  "description": "permit is not wrapped in try/catch; a front-runner submitting the same signature makes the user's execute revert."
+ },
+ {
+  "title": "PULL_TOKEN dispatch compares the full action word, and mapping fields are truncated to 16 bits",
+  "severity": "Low",
+  "file": "contracts/core/VaultRouter.sol",
+  "lines": "85-101",
+  "function": "dispatch",
+  "description": "action == Commands.PULL_TOKEN fails when input mapping bits are set; uint16(...) truncates the 32-bit mapping fields so slots 3-4 are ignored."
+ },
+ {
+  "title": "Swap paths with maxSlippage = 0 use amountOutMinimum = 0",
+  "severity": "Low",
+  "file": "contracts/core/strategies/StrategyLeverage.sol",
+  "lines": "640-695",
+  "function": "_convertToCollateral",
+  "description": "If governor sets max slippage to 0, swaps run with no minimum output and are sandwichable."
+ },
+ {
+  "title": "Unsafe ERC20 transfer and approve patterns",
+  "severity": "Low",
+  "file": "contracts/core/VaultBase.sol",
+  "lines": "405-424",
+  "function": "",
+  "description": "Tokens without return values (USDT) break withdrawals; re-enabling a route for USDT-like tokens reverts; approved-vault list is not checked by router deposits."
+ }
+]

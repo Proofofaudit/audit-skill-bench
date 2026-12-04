@@ -1,0 +1,66 @@
+[
+  {
+    "title": "VirtualToken.cashIn mints msg.value instead of amount for ERC20 underlying tokens",
+    "severity": "Medium",
+    "file": "src/VirtualToken.sol",
+    "lines": "72-80",
+    "function": "cashIn",
+    "description": "When `underlyingToken` is an ERC20, `cashIn` pulls `amount` of the underlying with `_transferAssetFromUser(amount)` but then calls `_mint(msg.sender, msg.value)` and emits `CashIn(msg.sender, msg.value)`. A non-payable ERC20 deposit has `msg.value == 0`, so the depositor receives no virtual tokens and the underlying stays locked in the contract. A caller can also attach ETH to an ERC20 cash-in and be minted virtual tokens for ETH that is not the underlying."
+  },
+  {
+    "title": "Anyone can exhaust the per-block virtual liquidity loan cap and block launchpad creation",
+    "severity": "Medium",
+    "file": "src/LamboFactory.sol",
+    "lines": "65-83",
+    "function": "createLaunchPad",
+    "description": "`createLaunchPad` is public for any whitelisted virtual token, and the caller chooses `virtualLiquidityAmount`, which is minted as debt-backed vETH by `VirtualToken.takeLoan`. `takeLoan` enforces a global `MAX_LOAN_PER_BLOCK = 300 ether`. An attacker can create one launchpad per block with `virtualLiquidityAmount = 300 ether` (costing only gas, since the loan needs no collateral), so every other user's `createLaunchPad` or `createLaunchPadAndInitialBuy` in that block reverts with `Loan limit per block exceeded`."
+  },
+  {
+    "title": "Pre-creating the Uniswap pair for the next LamboToken clone blocks createLaunchPad",
+    "severity": "Medium",
+    "file": "src/LamboFactory.sol",
+    "lines": "55-79",
+    "function": "createLaunchPad / _deployLamboToken",
+    "description": "`_deployLamboToken` uses `Clones.clone`, which deploys with CREATE, so the next quote token address is predictable from the factory's nonce. `createLaunchPad` then calls `IPoolFactory.createPair(virtualLiquidityToken, quoteToken)`, which reverts with `PAIR_EXISTS` if the pair was already created. An attacker can call the Uniswap V2 factory's `createPair(vETH, predictedClone)` ahead of each launch so the launch transaction reverts."
+  },
+  {
+    "title": "Permissionless rebalance swaps with zero minimum output, so MEV can take the rebalancing profit",
+    "severity": "Medium",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "62-114",
+    "function": "rebalance / _executeBuy / _executeSell",
+    "description": "`rebalance` can be called by anyone with any `directionMask` and `amountIn`; `amountOut` is decoded but never used. Both swap paths call `IDexRouter.uniswapV3SwapTo(..., amountIn, 0, pools)` with a minimum return of 0, and the only protection is `profit > 0` on the WETH balance. A searcher can move the V3 pool, call `rebalance` with a chosen size so the contract trades at the manipulated price while still showing 1 wei of profit, and back-run, capturing almost all of the arbitrage that should accrue to the protocol."
+  },
+  {
+    "title": "Rebalance direction is derived from raw V3 pool token balances instead of price",
+    "severity": "Low",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "128-148",
+    "function": "_getTokenInOut / previewRebalance",
+    "description": "`_getTokenInOut` treats `(wethBalance + vethBalance) / 2` held by the Uniswap V3 pool as the target and sizes `amountIn` from the difference. V3 pool balances include out-of-range liquidity and uncollected fees and do not represent the 1:1 price, so `previewRebalance` returns wrong direction and size, and anyone can skew it by donating tokens to the pool."
+  },
+  {
+    "title": "buyQuote keeps 1 wei of every overpayment in the router",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "180-183",
+    "function": "_buyQuote",
+    "description": "The refund condition is `msg.value > amountXIn + fee + 1` and the refund is `msg.value - amountXIn - fee - 1`, so one wei is always withheld from the buyer, and an overpayment of exactly 1 wei is not refunded. The withheld ETH accumulates in the router with no withdrawal function."
+  },
+  {
+    "title": "Router fee transfer to owner can block all buys and sells",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "141-155",
+    "function": "_buyQuote / _sellQuote",
+    "description": "Both trade paths push the fee to `owner()` with a low-level call and `require(success)`. If the owner is a contract that reverts on receiving ETH, for example a multisig without a `receive` function, every buy and sell reverts."
+  },
+  {
+    "title": "vETH obtained outside the router cannot be redeemed by non-whitelisted holders",
+    "severity": "Low",
+    "file": "src/VirtualToken.sol",
+    "lines": "82-86",
+    "function": "cashOut",
+    "description": "`cashOut` is `onlyWhiteListed`. Users who sell LamboToken directly on the Uniswap V2 pair (the pool is public) receive vETH that they can only spend back into pools; they cannot convert it to ETH unless the owner whitelists them, so value is stuck for ordinary users trading outside the router."
+  }
+]

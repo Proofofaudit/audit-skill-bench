@@ -1,0 +1,90 @@
+[
+  {
+    "title": "VirtualToken.cashIn mints msg.value instead of amount, so ERC20-backed vTokens mint nothing (or mint unbacked tokens)",
+    "severity": "High",
+    "file": "src/VirtualToken.sol",
+    "lines": "72-80",
+    "function": "cashIn",
+    "description": "cashIn pulls `amount` of the underlying ERC20 via _transferAssetFromUser when underlyingToken != NATIVE_TOKEN, but always mints `msg.value` and emits CashIn with msg.value. For an ERC20 underlying a whitelisted caller sends msg.value = 0 and receives 0 vTokens while its `amount` of underlying is locked in the contract. Conversely a caller can send ETH with an ERC20-backed VirtualToken and mint vTokens backed by ETH that cashOut will never return (cashOut pays in the ERC20), breaking the 1:1 backing. Mint `amount`, and require msg.value == 0 on the ERC20 path."
+  },
+  {
+    "title": "Launchpad creation can be blocked by pre-creating the Uniswap V2 pair for the predictable clone address",
+    "severity": "Medium",
+    "file": "src/LamboFactory.sol",
+    "lines": "55-71",
+    "function": "createLaunchPad / _deployLamboToken",
+    "description": "_deployLamboToken uses Clones.clone (CREATE), so the next LamboToken address is derived from the factory address and nonce and is known in advance. createLaunchPad then calls IPoolFactory.createPair(virtualLiquidityToken, quoteToken), which reverts with PAIR_EXISTS if the pair already exists. Anyone can call UniswapV2Factory.createPair(vETH, predictedToken) first (pairs for not-yet-deployed tokens are allowed), causing every createLaunchPad / createLaunchPadAndInitialBuy to revert until the nonce changes; repeating this per nonce DoSes the factory. Use cloneDeterministic with a caller-bound salt, or handle an existing pair (getPair) instead of always calling createPair."
+  },
+  {
+    "title": "Per-block loan cap is shared by everyone and can be exhausted to DoS launchpad creation",
+    "severity": "Medium",
+    "file": "src/VirtualToken.sol",
+    "lines": "88-100",
+    "function": "takeLoan",
+    "description": "takeLoan enforces a global MAX_LOAN_PER_BLOCK of 300 ether across all callers. createLaunchPad is permissionless (only the vToken must be whitelisted) and the caller chooses virtualLiquidityAmount freely, so one actor can create a launchpad with virtualLiquidityAmount = 300 ether (or several smaller ones) at the start of each block and make all other launchpad creations in that block revert with 'Loan limit per block exceeded'. The cost is only gas. Consider per-creator limits, a fixed virtual liquidity amount, or bounding virtualLiquidityAmount."
+  },
+  {
+    "title": "Creator-chosen virtualLiquidityAmount is unbounded, allowing launches with manipulated initial price",
+    "severity": "Low",
+    "file": "src/LamboFactory.sol",
+    "lines": "65-83",
+    "function": "createLaunchPad",
+    "description": "virtualLiquidityAmount is a free parameter with no minimum or maximum. A creator can seed a pool with a dust amount of virtual vETH against the full 1e26 quote-token supply, making the initial price close to zero and letting the creator (via createLaunchPadAndInitialBuy) acquire almost the entire supply for negligible ETH, or with a huge amount to distort pricing. Enforce protocol-defined bounds or a fixed virtual liquidity per vToken."
+  },
+  {
+    "title": "Swaps have no deadline and the initial buy uses minReturn = 0",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "41-56, 85-99",
+    "function": "createLaunchPadAndInitialBuy / buyQuote / sellQuote",
+    "description": "buyQuote and sellQuote accept minReturn but no deadline, so a signed transaction can be held and executed later at a worse (but still above-minimum) price. createLaunchPadAndInitialBuy hard-codes minReturn = 0 for the creator's initial buy, so the creator has no slippage protection on that buy (for example if the pair was pre-funded or other transactions are ordered ahead). Add a deadline parameter and let the creator pass minReturn for the initial buy."
+  },
+  {
+    "title": "Rebalance swaps through the OKX router with amountOutMin = 0",
+    "severity": "Low",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "62-114",
+    "function": "rebalance / _executeBuy / _executeSell",
+    "description": "rebalance is callable by anyone with arbitrary directionMask, amountIn and amountOut; amountOut is decoded but never used, and both _executeBuy and _executeSell call uniswapV3SwapTo with minReturn 0. The only protection is the final `profit > 0` check on the contract's WETH balance, so the swap can be sandwiched down to 1 wei of profit and the value of the arbitrage is extracted by MEV rather than the protocol. Use the provided amountOut as the minimum output and consider restricting the caller."
+  },
+  {
+    "title": "rebalance accepts arbitrary directionMask bits that are OR'ed into the pool word",
+    "severity": "Low",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "71-87",
+    "function": "onMorphoFlashLoan",
+    "description": "directionMask is user-supplied and is OR'ed into uint160(uniswapPool) to build the OKX pool descriptor. Any value other than _BUY_MASK is routed to _executeSell, but the extra bits are still passed to the OKX router, which interprets high bits as flags (direction, WETH unwrap, etc.). Validate that directionMask is exactly _BUY_MASK or _SELL_MASK."
+  },
+  {
+    "title": "Owner fee is pushed with a low-level call; a reverting owner blocks all buys and sells",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "137-145, 152-156",
+    "function": "_sellQuote / _buyQuote",
+    "description": "Both swap paths send the fee to owner() with call{value: fee} and require success. If the owner (multisig) is a contract whose receive reverts or runs out of gas, every buy and sell reverts. Accrue fees in the contract and let the owner withdraw them (pull pattern)."
+  },
+  {
+    "title": "1 wei of ETH is kept by the router on every overpaid buy",
+    "severity": "Informational",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "180-183",
+    "function": "_buyQuote",
+    "description": "The refund is msg.value - amountXIn - fee - 1 and is only sent when msg.value > amountXIn + fee + 1, so 1 wei (or the whole excess when it is exactly 1 wei) accumulates in the router with no withdrawal function, since receive() accepts ETH but nothing can send it out."
+  },
+  {
+    "title": "LamboRebalanceOnUniwap implementation does not disable initializers",
+    "severity": "Informational",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "17-53",
+    "function": "initialize",
+    "description": "The UUPS implementation has no constructor calling _disableInitializers(), so anyone can initialize the implementation contract and become its owner. OZ v5 onlyProxy prevents upgrading the implementation directly, so impact is limited, but it is a standard hardening step flagged by slither-check-upgradeability practice."
+  },
+  {
+    "title": "VirtualToken (ERC20) is not protected against the approve race condition and takeLoan is needlessly payable",
+    "severity": "Informational",
+    "file": "src/VirtualToken.sol",
+    "lines": "88-100",
+    "function": "takeLoan",
+    "description": "slither-check-erc reports VirtualToken is not protected for the ERC20 approval race condition (standard OZ ERC20 behaviour). takeLoan is marked payable although no ETH is expected; ETH sent there is stuck because it is not credited."
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "title": "VaultRouter PULL_TOKEN_FROM / PUSH_TOKEN_FROM let anyone spend any user's router approval",
+    "severity": "High",
+    "file": "contracts/core/hooks/UseTokenActions.sol",
+    "lines": "54-94",
+    "function": "pullTokenFrom / pushTokenFrom (via VaultRouter._handlePullTokenFrom / _handlePushTokenFrom)",
+    "description": "VaultRouter.execute is public (MultiCommand.sol L72) and the PULL_TOKEN_FROM and PUSH_TOKEN_FROM commands decode `from` straight from calldata (VaultRouter.sol L186-L252). pullTokenFrom/pushTokenFrom only check token.allowance(from, router) (UseTokenActions.sol L58, L91) and never check that from == msg.sender. Users must approve the router to deposit, often with unlimited allowance, so an attacker can call execute([PUSH_TOKEN_FROM(token, victim, attacker, allowance)]) and transfer the victim's tokens to themselves. Slither arbitrary-send-erc20 flags both functions. Fix: require from == msg.sender (or remove the *_FROM commands)."
+  },
+  {
+    "title": "Router ERC4626 redeem/withdraw accepts arbitrary owner, so anyone can redeem shares approved to the router",
+    "severity": "High",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "409-458",
+    "function": "_handleVaultRedeem / _handleVaultWithdraw",
+    "description": "_handleVaultRedeem and _handleVaultWithdraw take `owner` and `receiver` from calldata (L419-L424, L448-L453) and call vault.redeem/withdraw(shares, receiver, owner) (UseIERC4626.sol L126-L153). In VaultBase._redeemInternal the vault only checks allowance(holder, msg.sender) where msg.sender is the router (VaultBase.sol L384-L387). Any user who approved vault shares to the router (needed for router-based withdrawals) can have those shares redeemed by anyone with receiver = attacker. Fix: force owner == msg.sender in the router."
+  },
+  {
+    "title": "StrategySupplyERC4626 reports vault shares as assets",
+    "severity": "High",
+    "file": "contracts/core/strategies/StrategySupplyERC4626.sol",
+    "lines": "43-59",
+    "function": "_deploy / _getBalance",
+    "description": "_getBalance returns _vault.balanceOf(address(this)) (L58), which is a share count, and _deploy returns the shares minted by deposit (L44), while _undeploy withdraws `amount` in assets (L51). totalAssets() of the strategy, and therefore the BakerFi vault share price, the harvest profit and the undeploy balance check (StrategySupplyBase.sol L114-L115), are all wrong whenever the underlying vault's share price is not 1. Depositors get mispriced shares and withdrawals can revert or pay out the wrong amount. Fix: return _vault.convertToAssets(balanceOf) and the deposited asset amount."
+  },
+  {
+    "title": "StrategySupplyBase.harvest is permissionless, letting anyone reset _deployedAmount and erase performance fees",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "90-105",
+    "function": "harvest",
+    "description": "harvest() has no onlyOwner (L90) and sets _deployedAmount = newBalance (L104). Accrued yield is only charged a performance fee when the vault calls _harvestAndMintFees (VaultBase.sol L134-L148) and receives a positive balanceChange. Anyone can call strategy.harvest() directly beforehand, so the vault's later harvest sees zero change and mints no fee shares. Fix: add onlyOwner."
+  },
+  {
+    "title": "StrategySupplyBase.undeploy never reduces _deployedAmount and returns the requested amount instead of the withdrawn amount",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "110-129",
+    "function": "undeploy",
+    "description": "undeploy decrements a local `balance` (L124) but not _deployedAmount, so after withdrawals the next harvest computes newBalance - _deployedAmount as a loss and yield since the last harvest is not charged fees (or a real loss is hidden). It also returns `amount` (L128) although it transferred withdrawalValue (L118-L122). VaultBase._redeemInternal then transfers `amount` to the user (VaultBase.sol L393-L421); if the protocol returned less (rounding in Aave/Morpho/ERC4626), the shortfall is paid from other users' idle assets or the call reverts. Fix: track _deployedAmount -= amount and return withdrawalValue."
+  },
+  {
+    "title": "MultiStrategyVault.addStrategy does not approve the new strategy, so deposits revert once it has weight",
+    "severity": "Medium",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "107-112",
+    "function": "addStrategy",
+    "description": "MultiStrategyVault only approves strategies passed to initialize (MultiStrategyVault.sol L94-L99). addStrategy pushes a new strategy with weight 0 (L107-L112) but never approves it. StrategySupplyBase.deploy pulls funds with safeTransferFrom(msg.sender) (StrategySupplyBase.sol L73), so as soon as setWeights gives the new strategy weight, every deposit (_allocateAssets L143-L153) and every rebalance deploy to it reverts. Fix: approve the asset to the strategy in addStrategy and revoke in removeStrategy."
+  },
+  {
+    "title": "removeStrategy re-allocates the full totalAssets figure and divides by a possibly zero total weight",
+    "severity": "Medium",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "251-279",
+    "function": "removeStrategy",
+    "description": "removeStrategy undeploys strategyAssets and calls _allocateAssets(strategyAssets) (L263-L265) instead of using the amount actually received, so any rounding shortfall makes the re-deploy revert. If the removed strategy held all the weight, _totalWeight becomes 0 (L259) and _allocateAssets divides by zero (L146), so the strategy cannot be removed. Leftover allowance to the removed strategy is not revoked. Fix: allocate the returned amount and require remaining weight > 0."
+  },
+  {
+    "title": "Decimal mismatch: strategies return 18-decimal balances but act on native-decimal amounts",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategySupplyAAVEv3.sol",
+    "lines": "57-64",
+    "function": "_getBalance",
+    "description": "StrategySupplyAAVEv3._getBalance converts the aToken balance to SYSTEM_DECIMALS (L62), and StrategyLeverageAAVEv3/MorphoBlue.getBalances do the same (StrategyLeverageAAVEv3.sol L76-L77, StrategyLeverageMorphoBlue.sol L125-L126). The vault, however, deposits, withdraws and transfers in the asset's native decimals (VaultBase.sol L227, L390-L421) and the leverage paths pass 18-decimal results of _toCollateral/_calcDeltaPosition into _withdraw/_repay (StrategyLeverage.sol L541-L556, L602-L608). For a 6-decimal asset like USDC, totalAssets is inflated by 1e12, shares are mispriced and withdrawals revert or over-withdraw. Fix: keep all strategy accounting in the asset's native decimals."
+  },
+  {
+    "title": "Whitelisted VaultRouter lets any address bypass the vault whitelist and per-account max deposit",
+    "severity": "Low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "62-65, 249-254",
+    "function": "onlyWhiteListed / _depositInternal",
+    "description": "onlyWhiteListed checks msg.sender (L63) and the max-deposit check uses balanceOf(msg.sender) (L251), not the receiver. When the router is whitelisted, any address deposits through it with receiver = self, and the max-deposit limit is applied to the router's own (zero) share balance, so neither control holds. Depositing directly with receiver = another address also bypasses the per-account cap."
+  },
+  {
+    "title": "ERC4626 rounding and limits are not compliant (withdraw/mint round in the user's favor, maxDeposit ignores caps and pause)",
+    "severity": "Low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "155-200, 323-330",
+    "function": "withdraw / mint / maxDeposit / maxMint",
+    "description": "withdraw computes shares with convertToShares rounding down (L328) and mint computes assets with convertToAssets rounding down (L179), both favoring the caller over the vault; EIP-4626 requires rounding up there. maxDeposit and maxMint always return type(uint256).max (L155-L157, L188-L190) even when the max-deposit cap or pause applies. Integrators relying on EIP-4626 semantics get wrong limits and small value can be extracted per call."
+  },
+  {
+    "title": "VaultRouter PULL_TOKEN only matches when no input mapping is set, and mappings are truncated to 16 bits",
+    "severity": "Low",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "85-100",
+    "function": "dispatch",
+    "description": "dispatch compares the full `action` word to Commands.PULL_TOKEN (L99) while every other command compares actionToExecute, so PULL_TOKEN with any input/output mapping reverts InvalidCommand. inputMapping and outputMapping are also cast through uint16 (L88, L91), dropping slots 3-4 of the 32-bit mapping."
+  },
+  {
+    "title": "Vault._deploy uses safeApprove, which reverts if a previous approval was not fully consumed",
+    "severity": "Low",
+    "file": "contracts/core/Vault.sol",
+    "lines": "122-127",
+    "function": "_deploy",
+    "description": "safeApprove reverts when changing a non-zero allowance to another non-zero value (L124). If a strategy's deploy ever pulls less than `assets`, the leftover allowance makes every later deposit revert until governance intervenes."
+  }
+]

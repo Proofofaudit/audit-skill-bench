@@ -1,0 +1,106 @@
+[
+  {
+    "title": "Exchange ratio mixes 18-decimal stake accounting with 8-decimal reward/slashing accounting",
+    "severity": "High",
+    "file": "src/StakingAccountant.sol",
+    "lines": "197-220",
+    "function": "_getExchangeRatio",
+    "description": "totalStaked and totalClaimed are recorded from msg.value and hypeAmount (18 decimals, StakingManager.stake/confirmWithdrawal), while ValidatorManager.totalRewards and totalSlashing are documented as 8 decimals (ValidatorManager.sol:54,57) and come from L1 oracle data. _getExchangeRatio adds them directly: totalHYPE = totalStaked + rewards - totalClaimed - slashing. If oracles report L1 (8-decimal) values, rewards and slashing are under-weighted by 1e10, so the kHYPE price barely moves with rewards or slashing; holders do not receive yield and slashing losses are not reflected (early exiters escape losses). The same mix is used for the stakingLimit check in StakingManager.stake (230-236). Normalise all amounts to one unit (e.g. scale L1 values by 1e10) before combining."
+  },
+  {
+    "title": "Exchange ratio computation can underflow and brick staking and withdrawals",
+    "severity": "Medium",
+    "file": "src/StakingAccountant.sol",
+    "lines": "214-216",
+    "function": "_getExchangeRatio",
+    "description": "totalHYPE = totalStaked + rewardsAmount - totalClaimed - slashingAmount is checked arithmetic. totalSlashing is global (all validators, all StakingManagers) and totalStaked/totalClaimed are aggregated only from authorised managers; after large slashing or after a manager is deauthorised the subtraction can revert. HYPEToKHYPE and kHYPEToHYPE are on the path of stake() and queueWithdrawal(), so both revert and user funds are stuck until admin intervention. Saturate at zero or handle insolvency explicitly."
+  },
+  {
+    "title": "Queued withdrawals lock the HYPE amount at request time and escape slashing reported during the delay",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "256-296, 378-407",
+    "function": "queueWithdrawal / _processConfirmation",
+    "description": "hypeAmount is computed with the exchange ratio at queue time and paid unchanged after withdrawalDelay (7 days). Slashing reported in that window lowers the ratio only for holders who did not queue. A user watching validator behaviour (or the oracle update that will report a slash, which generatePerformance can only push every MIN_UPDATE_INTERVAL) can queue first and shift the loss to remaining kHYPE holders. Recompute the payout at confirmation as min(queued amount, current value of the locked kHYPE)."
+  },
+  {
+    "title": "Deactivating the delegated validator blocks all staking and withdrawals",
+    "severity": "Medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": "155-169, 463-468",
+    "function": "deactivateValidator / getDelegation",
+    "description": "getDelegation reverts when the delegated validator is inactive. StakingManager.stake (via _distributeStake) and queueWithdrawal both call getDelegation, so after deactivateValidator (e.g. in response to misbehaviour) every stake and every withdrawal request reverts until a manager calls setDelegation with another active validator. Withdrawal requests do not need an active target; let queueWithdrawal proceed (buffer first, then queue against the validator that holds the stake) and decouple deactivation from user exits."
+  },
+  {
+    "title": "Rewards and slashing cannot be reported for an inactive validator or one with a pending rebalance",
+    "severity": "Medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": "304-310, 409-433",
+    "function": "reportRewardEvent / reportSlashingEvent / updateValidatorPerformance",
+    "description": "reportRewardEvent, reportSlashingEvent and updateValidatorPerformance carry validatorActive(validator), and OracleManager.generatePerformance (OracleManager.sol:151) also refuses validators with a pending rebalance. A validator is typically deactivated and rebalanced away precisely after it misbehaves, so slashing that occurred (or is only observed) afterwards is never recorded in totalSlashing. The exchange ratio then overstates backing and late withdrawers bear the loss. Allow reporting for any existing validator regardless of active/rebalance state."
+  },
+  {
+    "title": "cancelWithdrawal leaves the queued L1 undelegation and the consumed buffer in place; redelegation always uses SpotDeposit",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "919-957",
+    "function": "cancelWithdrawal / redelegateWithdrawnHYPE",
+    "description": "queueWithdrawal reduces hypeBuffer and queues a UserWithdrawal L1 operation (undelegate + cWithdrawal). cancelWithdrawal returns the kHYPE but neither restores hypeBuffer nor removes the pending L1 operation, so funds are still undelegated and the buffer stays depleted. redelegateWithdrawnHYPE then requires the full amount as EVM balance but sends it with SpotDeposit, which only does sendCDeposit from the spot balance and never moves EVM HYPE to L1. The part that was served from the EVM buffer is therefore never redelegated (sits idle and unaccounted), and the require on address(this).balance can consume HYPE that belongs to other users' pending withdrawals. Track where cancelled funds are (buffer vs L1) and restore them accordingly."
+  },
+  {
+    "title": "processValidatorRedelegation requires EVM balance for funds that are on L1",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "362-369",
+    "function": "processValidatorRedelegation",
+    "description": "Rebalance withdrawals only undelegate on L1 (no cWithdrawal), so the HYPE stays in the L1 staking balance. closeRebalanceRequests then calls processValidatorRedelegation, which requires address(this).balance >= amount on the EVM side although only a RebalanceDeposit delegation is queued. The check either blocks rebalancing when the EVM buffer is small or is satisfied by HYPE that belongs to the buffer and pending withdrawals, giving no real guarantee. Remove the EVM balance check or check the L1 staking balance."
+  },
+  {
+    "title": "L1 operations are marked processed without confirmation; withdrawals processed before deposits may fail silently",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "627-757",
+    "function": "processL1Operations / _processL1Withdrawals / _processL1Deposits",
+    "description": "L1Write calls are asynchronous and do not return success. The queues are cleared as soon as the precompile calls are emitted. Withdrawals are processed before deposits, so an undelegation for stake that is still waiting in _pendingDeposits can fail on L1 while the EVM side considers it done; the user's later confirmWithdrawal then lacks funds. resetL1OperationsQueue (963-975) likewise drops queued user operations without compensating accounting. Add reconciliation against L1 state before marking operations done."
+  },
+  {
+    "title": "withdrawalDelay changes apply retroactively and are not tied to the L1 unstaking period",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "378-383, 814-817",
+    "function": "setWithdrawalDelay / _processConfirmation",
+    "description": "_processConfirmation uses the current withdrawalDelay, not the one in force when the request was queued, so increasing it delays existing requests and decreasing it below the L1 unstaking queue lets confirmations run before HYPE is back on the EVM, causing 'Insufficient contract balance' reverts or paying from the buffer that other users rely on. Store the unlock time in the request and bound withdrawalDelay below by the L1 delay."
+  },
+  {
+    "title": "Whitelist removal locks a staker's funds",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "256-261",
+    "function": "queueWithdrawal",
+    "description": "When whitelistEnabled, queueWithdrawal requires the caller to be whitelisted. Removing an address (or enabling the whitelist after public staking) prevents existing holders from exiting through the protocol. Apply the whitelist to stake() only."
+  },
+  {
+    "title": "Unchecked return values of kHYPE transfer/transferFrom",
+    "severity": "Informational",
+    "file": "src/StakingManager.sol",
+    "lines": "277, 402, 935",
+    "function": "queueWithdrawal / _processConfirmation / cancelWithdrawal",
+    "description": "Slither unchecked-transfer. kHYPE is an OpenZeppelin ERC20 that reverts on failure, so there is no exploitable path today, but SafeERC20 is already imported and should be used for consistency."
+  },
+  {
+    "title": "stake() requires msg.value divisible by 1e10; remainder handling is dead code; SENTINEL_ROLE is never granted",
+    "severity": "Informational",
+    "file": "src/StakingManager.sol",
+    "lines": "219-252, 434-506, 1046-1063",
+    "function": "stake / _distributeStake / executeEmergencyWithdrawal",
+    "description": "_distributeStake requires amount % 1e10 == 0 for user deposits, so plain transfers to receive() with arbitrary values revert and the later remainder-to-buffer branch is only reachable for the buffer split. SENTINEL_ROLE is not granted in initialize, so executeEmergencyWithdrawal is unusable until the admin grants it. executeEmergencyWithdrawal undelegates without updating any accounting."
+  },
+  {
+    "title": "Upgradeable contracts: initializers not disabled in implementations; KHYPE approve race",
+    "severity": "Informational",
+    "file": "src/KHYPE.sol",
+    "lines": "48-78",
+    "function": "initialize",
+    "description": "slither-check-upgradeability reports each contract needs to be initialized; none of the implementations call _disableInitializers() in a constructor. slither-check-erc reports the standard ERC20 approve race for KHYPE."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "VirtualToken::cashIn() mints msg.value instead of the deposited amount, breaking vETH backing for any non-native underlying",
+    "severity": "Medium",
+    "file": "src/VirtualToken.sol",
+    "lines": "72-80",
+    "function": "cashIn",
+    "description": "cashIn credits the caller with _mint(msg.sender, msg.value) rather than _mint(msg.sender, amount). On the ERC20 branch it pulls `amount` of underlyingToken but mints msg.value (typically 0) vETH, so the depositor loses the deposit or mints vETH denominated in ETH-value while the backing asset is an ERC20, breaking the 1:1 backing invariant. Latent for the native-ETH deployment where msg.value == amount is enforced; active for any ERC20-backed VirtualToken the constructor explicitly supports."
+  },
+  {
+    "title": "LamboRebalanceOnUniwap swaps with minReturn = 0 and trusts caller-supplied direction, exposing rebalances to MEV",
+    "severity": "Medium",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "60-66, 68-86, 88-104, 106-111",
+    "function": "rebalance / onMorphoFlashLoan / _executeBuy / _executeSell",
+    "description": "rebalance() is permissionless and forwards caller-supplied directionMask/amountIn/amountOut into onMorphoFlashLoan, which runs the OKX/Uniswap V3 swaps with the minimum-out argument hardcoded to 0; the passed amountOut is never used as a slippage bound. The terminal require(profit > 0) prevents an outright protocol loss but not sandwiching that captures most of the intended arbitrage, nor a mismatched direction that grief-reverts the keeper."
+  },
+  {
+    "title": "LamboFactory::createLaunchPad() gates the token, not the caller, so launches are fully permissionless",
+    "severity": "Low",
+    "file": "src/LamboFactory.sol",
+    "lines": "40-43, 64-82",
+    "function": "createLaunchPad / onlyWhiteListed",
+    "description": "The onlyWhiteListed modifier validates that the virtualLiquidityToken is whitelisted, not that the caller is authorized. Any address can call createLaunchPad directly with a whitelisted vETH and arbitrary virtualLiquidityAmount up to MAX_LOAN_PER_BLOCK, setting an arbitrary initial price. No direct theft because the token is freshly minted and the LP is burned, but the permissionlessness is likely unintended."
+  },
+  {
+    "title": "LamboVEthRouter::_buyQuote() retains 1 wei of the buyer's ETH on every buy",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "178-182",
+    "function": "_buyQuote",
+    "description": "The refund branch returns msg.value - amountXIn - fee - 1, leaving 1 wei of the buyer's ETH trapped in the router on each buy with no dedicated withdrawal path. Dust-scale, no amplification."
+  },
+  {
+    "title": "VirtualToken::cashIn() does not reject stray msg.value on the ERC20 branch",
+    "severity": "Low",
+    "file": "src/VirtualToken.sol",
+    "lines": "72-80",
+    "function": "cashIn",
+    "description": "On the non-native branch msg.value is neither required to be zero nor refunded, so ETH sent alongside an ERC20 deposit is silently locked (and, with the M-1 defect, mis-minted). Requires a whitelisted caller sending ETH to an ERC20-backed vault."
+  },
+  {
+    "title": "VirtualToken::repayLoan() is unused, so pool loan debt is permanent",
+    "severity": "Info",
+    "file": "src/VirtualToken.sol",
+    "lines": "101-105",
+    "function": "repayLoan",
+    "description": "repayLoan is documented as unused, so _debt recorded by takeLoan is never cleared. This is the intended mechanism pinning virtual liquidity in each pool and keeping cashOut solvent; flagged so a future change does not enable repayment without re-checking the solvency invariant."
+  }
+]

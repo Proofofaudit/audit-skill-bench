@@ -1,0 +1,6 @@
+[
+  {"title": "cashIn mints msg.value instead of amount", "severity": "Medium", "file": "src/VirtualToken.sol", "lines": "72-80", "function": "cashIn", "description": "On the ERC20 underlying path cashIn pulls `amount` tokens but mints `msg.value` vTokens, so deposits are lost and backing breaks."},
+  {"title": "Pre-created Uniswap pair blocks launch pad creation", "severity": "Medium", "file": "src/LamboFactory.sol", "lines": "55-73", "function": "createLaunchPad", "description": "Clone address is predictable (CREATE); anyone can create the vETH/token pair first so createPair reverts and launches are blocked."},
+  {"title": "Swaps without deadline", "severity": "Low", "file": "src/LamboVEthRouter.sol", "lines": "85-99", "function": "buyQuote, sellQuote", "description": "Swaps have minReturn but no deadline, so pending transactions can be executed much later."},
+  {"title": "Buy refund keeps 1 wei of excess ETH", "severity": "Low", "file": "src/LamboVEthRouter.sol", "lines": "180-183", "function": "_buyQuote", "description": "Refund condition and amount subtract an extra 1 wei, so users lose 1 wei per buy and an excess of exactly 1 wei is never refunded."}
+]

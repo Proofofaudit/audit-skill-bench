@@ -1,0 +1,552 @@
+{
+ "benchmark": "ScaBench",
+ "case": "code4rena_kinetiq_2025_07",
+ "scoringRules": "Matched by meaning; at most one known bug per finding; each known bug credited once per entry. This file lists the matched findings, each with a reason. Unmatched findings were judged real extra, QA, false positive or duplicate; their counts are in ../scores.md. For Proof of Audits entries, findingNumber is the 1-based position in that entry's findings.json.",
+ "knownBugs": [
+  {
+   "id": "H-01",
+   "severity": "high",
+   "title": "cancelWithdrawal does not restore hypeBuffer"
+  },
+  {
+   "id": "H-02",
+   "severity": "high",
+   "title": "Queued withdrawals escape a later slash"
+  },
+  {
+   "id": "H-03",
+   "severity": "high",
+   "title": "receive() restakes HYPE returned from HyperCore"
+  },
+  {
+   "id": "M-01",
+   "severity": "medium",
+   "title": "processValidatorRedelegation checks the EVM balance"
+  },
+  {
+   "id": "M-02",
+   "severity": "medium",
+   "title": "confirmWithdrawal ignores withdrawalPaused"
+  },
+  {
+   "id": "M-03",
+   "severity": "medium",
+   "title": "cancelWithdrawal leaves buffer and pending L1 withdrawal"
+  },
+  {
+   "id": "M-04",
+   "severity": "medium",
+   "title": "Withdrawals processed before deposits"
+  },
+  {
+   "id": "M-05",
+   "severity": "medium",
+   "title": "Deleting a huge `_pendingDeposits` array exceeds gas"
+  }
+ ],
+ "entries": [
+  {
+   "entry": "0xsimao-ai",
+   "findings": [
+    {
+     "finding": "Queued withdrawals lock a fixed hypeAmount, so withdrawers escape slashing that lands before confirmation",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "redelegateWithdrawnHYPE() checks the EVM balance but SpotDeposit only moves L1 spot balance",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    },
+    {
+     "finding": "processValidatorRedelegation() requires an EVM balance for funds that remain in the L1 staking balance",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    }
+   ]
+  },
+  {
+   "entry": "auditmos",
+   "findings": [
+    {
+     "finding": "Withdrawal amount is fixed at queue time, so stakers escape slashing reported during the delay",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "Rebalance redelegation and cancelled-withdrawal redelegation check the EVM balance but never move EVM HYPE",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    },
+    {
+     "finding": "HYPE sent to StakingManager.receive() is staked and mints kHYPE to the sender",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "receive() restakes HYPE returned from HyperCore"
+     },
+     "reason": "receive() calls stake(), so HYPE returned from HyperCore is restaked/minted as kHYPE instead of funding withdrawals (key H-03)"
+    }
+   ]
+  },
+  {
+   "entry": "darknavy-contract-auditor",
+   "findings": [
+    {
+     "finding": "Withdrawal Amount Fixed At Queue Lets Stakers Dodge Slashing",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "Redelegating Cancelled Withdrawals Never Moves EVM HYPE To L1",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    },
+    {
+     "finding": "Rebalance Close Checks EVM Balance For Funds Still On L1",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    }
+   ]
+  },
+  {
+   "entry": "gebug-audit",
+   "findings": [
+    {
+     "finding": "Withdrawal amount is fixed at queue time, letting users snipe rewards and dodge slashing",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "Rebalance redelegation checks EVM balance for HYPE that never left L1",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    }
+   ]
+  },
+  {
+   "entry": "pashov-solidity-auditor",
+   "findings": [
+    {
+     "finding": "A queued withdrawal keeps its HYPE amount after a slash",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "HYPE that returns from L1 goes through stake again",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "receive() restakes HYPE returned from HyperCore"
+     },
+     "reason": "receive() calls stake(), so HYPE returned from HyperCore is restaked/minted as kHYPE instead of funding withdrawals (key H-03)"
+    }
+   ]
+  },
+  {
+   "entry": "quillshield",
+   "findings": [
+    {
+     "finding": "Withdrawal amount locked at queue time lets users front-run slashing and back-run rewards",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "confirmWithdrawal ignores the withdrawalPaused flag",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "confirmWithdrawal ignores withdrawalPaused"
+     },
+     "reason": "confirmWithdrawal/batchConfirmWithdrawals lack whenWithdrawalNotPaused, so pauseWithdrawal does not stop payouts (key M-02)"
+    },
+    {
+     "finding": "Rebalance redelegation checks the EVM balance for funds that stay on L1",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    },
+    {
+     "finding": "cancelWithdrawal leaves the queued L1 withdrawal and the consumed buffer in place",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    }
+   ]
+  },
+  {
+   "entry": "sc-auditor",
+   "findings": [
+    {
+     "finding": "receive() restakes every native HYPE transfer, including HYPE returned from L1 for withdrawals",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "receive() restakes HYPE returned from HyperCore"
+     },
+     "reason": "receive() calls stake(), so HYPE returned from HyperCore is restaked/minted as kHYPE instead of funding withdrawals (key H-03)"
+    },
+    {
+     "finding": "Withdrawal amount is fixed at queue time, so stakers can capture reward steps and escape slashing reports",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "closeRebalanceRequests reverts unless the EVM balance covers funds that stay delegated on L1",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    },
+    {
+     "finding": "cancelWithdrawal does not restore hypeBuffer and redelegateWithdrawnHYPE re-deposits from spot HYPE that is actually on the EVM",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    }
+   ]
+  },
+  {
+   "entry": "scv-scan",
+   "findings": [
+    {
+     "finding": "Withdrawal value locked at queue time lets users front-run slashing reports",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "Cancelled withdrawals break buffer and spot accounting",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    }
+   ]
+  },
+  {
+   "entry": "trailofbits",
+   "findings": [
+    {
+     "finding": "Queued withdrawals lock the HYPE amount at request time and escape slashing reported during the delay",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "cancelWithdrawal leaves the queued L1 undelegation and the consumed buffer in place; redelegation always uses SpotDeposit",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    },
+    {
+     "finding": "processValidatorRedelegation requires EVM balance for funds that are on L1",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    },
+    {
+     "finding": "L1 operations are marked processed without confirmation; withdrawals processed before deposits may fail silently",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "Withdrawals processed before deposits"
+     },
+     "reason": "processL1Operations runs all withdrawals before deposits, so undelegations for not-yet-delegated stake fail on L1 (key M-04 ordering root cause)"
+    }
+   ]
+  },
+  {
+   "entry": "ultrafuzz",
+   "findings": [
+    {
+     "finding": "Queued withdrawals lock the pre-slash exchange rate, shifting slashing losses to remaining kHYPE holders",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "Rebalance redelegation checks the EVM balance although rebalanced funds stay on HyperCore",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    },
+    {
+     "finding": "cancelWithdrawal does not restore the buffer and redelegates buffer HYPE without bridging it",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    }
+   ]
+  },
+  {
+   "entry": "zeroskills",
+   "findings": [
+    {
+     "finding": "Withdrawal amount is fixed at queue time, so queued withdrawers escape slashing (and the loss falls on remaining holders)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "finding": "cancelWithdrawal does not restore the buffer or the L1 withdrawal, and redelegation assumes the HYPE is in spot",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    },
+    {
+     "finding": "processValidatorRedelegation checks the whole EVM balance, letting rebalance redelegation consume HYPE owed to queued withdrawals",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    },
+    {
+     "finding": "receive() routes every incoming HYPE transfer into stake()",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "receive() restakes HYPE returned from HyperCore"
+     },
+     "reason": "receive() calls stake(), so HYPE returned from HyperCore is restaked/minted as kHYPE instead of funding withdrawals (key H-03)"
+    },
+    {
+     "finding": "confirmWithdrawal and batchConfirmWithdrawals ignore withdrawalPaused",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "confirmWithdrawal ignores withdrawalPaused"
+     },
+     "reason": "confirmWithdrawal/batchConfirmWithdrawals lack whenWithdrawalNotPaused, so pauseWithdrawal does not stop payouts (key M-02)"
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits",
+   "findings": [
+    {
+     "findingNumber": 3,
+     "finding": "Withdrawal requests fix the HYPE amount at request time, so a holder who sees a slash on L1 exits at the pre-slash ratio",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "findingNumber": 5,
+     "finding": "Cancelling a withdrawal served from the buffer does not restore hypeBuffer, and redelegateWithdrawnHYPE sends nothing to L1",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    },
+    {
+     "findingNumber": 6,
+     "finding": "closeRebalanceRequests needs the rebalanced amount as EVM balance, though rebalance withdrawals only undelegate on L1",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    },
+    {
+     "findingNumber": 7,
+     "finding": "receive() calls stake(), so HYPE credited from HyperCore is staked again and mints kHYPE to the system address",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "receive() restakes HYPE returned from HyperCore"
+     },
+     "reason": "receive() calls stake(), so HYPE returned from HyperCore is restaked/minted as kHYPE instead of funding withdrawals (key H-03)"
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits + all skills",
+   "findings": [
+    {
+     "findingNumber": 3,
+     "finding": "queueWithdrawal fixes the HYPE payout at queue time, so a holder who exits before a slash is reported leaves the loss to the remaining holders",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Queued withdrawals escape a later slash"
+     },
+     "reason": "queueWithdrawal fixes hypeAmount at the pre-slash ratio and confirmation pays it unchanged, so the slash falls on the remaining holders (key H-02)"
+    },
+    {
+     "findingNumber": 7,
+     "finding": "cancelWithdrawal does not restore the buffer or the L1 operation, and redelegateWithdrawnHYPE checks EVM balance but moves L1 spot balance, so the cancelled HYPE is never delegated",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "cancelWithdrawal does not restore hypeBuffer"
+     },
+     "reason": "cancelWithdrawal does not give back the hypeBuffer that queueWithdrawal consumed, so the HYPE stays on the EVM untracked (key H-01 root cause)"
+    },
+    {
+     "findingNumber": 8,
+     "finding": "receive() calls stake(), so HYPE credited to the staking manager by HyperCore is staked again (kHYPE minted to the system address) or reverts",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "receive() restakes HYPE returned from HyperCore"
+     },
+     "reason": "receive() calls stake(), so HYPE returned from HyperCore is restaked/minted as kHYPE instead of funding withdrawals (key H-03)"
+    },
+    {
+     "findingNumber": 9,
+     "finding": "processValidatorRedelegation (closeRebalanceRequests) requires the full rebalance amount as EVM balance although a rebalance withdrawal only undelegates on L1",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "processValidatorRedelegation checks the EVM balance"
+     },
+     "reason": "processValidatorRedelegation requires address(this).balance (EVM) for rebalance funds that stay on HyperCore (key M-01)"
+    }
+   ]
+  }
+ ]
+}

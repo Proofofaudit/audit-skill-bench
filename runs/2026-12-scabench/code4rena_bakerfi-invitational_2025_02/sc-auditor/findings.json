@@ -1,0 +1,90 @@
+[
+ {
+  "title": "VaultRouter PULL_TOKEN_FROM / PUSH_TOKEN_FROM / permit pull let anyone move tokens of any address that approved the router",
+  "severity": "High",
+  "file": "contracts/core/hooks/UseTokenActions.sol",
+  "lines": "54-94",
+  "function": "pushTokenFrom / pullTokenFrom",
+  "description": "`VaultRouter.execute` is callable by anyone and dispatches `PULL_TOKEN_FROM`, `PUSH_TOKEN_FROM` and `PULL_TOKEN_WITH_PERMIT` with a `from`/`owner` address taken from calldata. The only check is that `from` has given the router enough allowance. Users must approve the router to use it, typically with large or unlimited allowances, so any attacker can transfer those tokens to themselves (`PUSH_TOKEN_FROM`) or pull them into the router and sweep them. A permit signature seen in the mempool can likewise be front-run and used to pull the owner's tokens into the router before the attacker sweeps them. The same applies to ERC4626 vault shares approved to the router (redeem with `owner` = victim)."
+ },
+ {
+  "title": "MultiStrategyVault withdrawals revert when any strategy holds zero assets",
+  "severity": "Medium",
+  "file": "contracts/core/MultiStrategy.sol",
+  "lines": "160-175",
+  "function": "_deallocateAssets",
+  "description": "`_deallocateAssets` computes each strategy's share `amount * currentAssets[i] / totalAssets` and calls `undeploy` on every strategy without skipping zero amounts. Supply strategies revert with `ZeroAmount` on `undeploy(0)`. A newly added strategy (`addStrategy` pushes weight 0), a strategy with weight 0, or one whose share rounds to 0 blocks every withdrawal from the vault until the manager rebalances or removes it. Rounding of each fraction also leaves dust undeployed."
+ },
+ {
+  "title": "Permissionless StrategySupplyBase.harvest resets the baseline, so anyone can erase performance fees",
+  "severity": "Medium",
+  "file": "contracts/core/strategies/StrategySupplyBase.sol",
+  "lines": "90-105",
+  "function": "harvest",
+  "description": "`StrategySupplyBase.harvest()` is external without `onlyOwner` and overwrites `_deployedAmount` with the current balance. The vault mints performance fees from the `balanceChange` returned by the strategy's harvest during `rebalance(HARVEST_VAULT)`. Anyone (for example a large depositor) can call the strategy's `harvest` first; the vault's harvest then sees no change and mints no fee. Together with `undeploy` not reducing `_deployedAmount` (BF-003), withdrawals are booked as losses on the next harvest, which also hides subsequent profit from fees."
+ },
+ {
+  "title": "StrategySupplyERC4626 reports vault shares as assets and withdraws shares-denominated amounts as assets",
+  "severity": "Medium",
+  "file": "contracts/core/strategies/StrategySupplyERC4626.sol",
+  "lines": "43-59",
+  "function": "_getBalance / _undeploy",
+  "description": "`_getBalance` returns `_vault.balanceOf(address(this))`, a share balance, and `_deploy` returns the shares minted by `deposit`. These feed `totalAssets()` and `_deployedAmount`, which the BakerFi vault treats as asset amounts. `_undeploy(amount)` then calls `_vault.withdraw(amount, ...)`, where `amount` is an asset amount computed from those share-based numbers. As soon as the underlying vault's share price differs from 1 (any yield-bearing ERC4626), BakerFi's share price, harvest profit and withdrawal amounts are wrong: yield is never reported (no performance fees, depositors under-paid), and withdrawals request the wrong number of assets."
+ },
+ {
+  "title": "StrategySupplyBase.undeploy returns the requested amount instead of the amount actually withdrawn",
+  "severity": "Medium",
+  "file": "contracts/core/strategies/StrategySupplyBase.sol",
+  "lines": "110-129",
+  "function": "undeploy",
+  "description": "`undeploy` sends `withdrawalValue` (what the venue actually returned) to the vault but returns `amount`. `VaultBase._redeemInternal` and `MultiStrategy.removeStrategy` use the returned value as the amount received. Whenever the venue returns less (Morpho `withdraw` with share rounding, AAVE decimal conversion, ERC4626 share/asset mismatch from BF-002), the vault transfers more than it received, either failing the redemption or paying the withdrawer out of other users' assets. `removeStrategy` then re-allocates `strategyAssets` that the vault may not hold. In addition `undeploy` never reduces `_deployedAmount` (the `balance -= amount` local is discarded), which BF-005 relies on."
+ },
+ {
+  "title": "Leverage strategy swaps run without slippage protection by default",
+  "severity": "Medium",
+  "file": "contracts/core/strategies/StrategyLeverage.sol",
+  "lines": "640-695",
+  "function": "_convertToCollateral / _convertToDebt",
+  "description": "`StrategyLeverageSettings` initialises `_maxSlippage = 0` ('By Default there is no slippage protection'), and `_convertToCollateral` / `_convertToDebt` only set `amountOutMinimum` when it is non-zero. Every deposit swaps the leveraged amount (deposit plus flash loan) and every withdrawal swaps collateral back with a zero minimum, so these large swaps can be sandwiched; the loss lands on vault share price."
+ },
+ {
+  "title": "StrategyLeverage.harvest drops profit/loss whenever it adjusts debt",
+  "severity": "Low",
+  "file": "contracts/core/strategies/StrategyLeverage.sol",
+  "lines": "410-467",
+  "function": "harvest",
+  "description": "When `harvest` has to deleverage (`deltaDebt > 0`), it returns `balanceChange = 0` but still sets `_deployedAssets = newDeployedAmount` (computed from balances read before the debt adjustment). Profit in that period escapes performance fees, and the baseline no longer reflects the post-adjustment position."
+ },
+ {
+  "title": "Max deposit limit is checked against msg.sender, not the receiver",
+  "severity": "Low",
+  "file": "contracts/core/VaultBase.sol",
+  "lines": "249-254",
+  "function": "_depositInternal",
+  "description": "`getMaxDeposit` is enforced on `balanceOf(msg.sender)` while shares are minted to `receiver`. Depositing to another address (or transferring shares away) bypasses the per-wallet cap."
+ },
+ {
+  "title": "StrategyLeverage.totalAssets prices collateral with maxAge 0 while operations use priceMaxAge",
+  "severity": "Low",
+  "file": "contracts/core/strategies/StrategyLeverage.sol",
+  "lines": "213-218",
+  "function": "totalAssets",
+  "description": "`totalAssets` (used for share pricing on deposit and withdraw) disables the staleness and confidence checks, while deploy/undeploy/harvest enforce the configured `priceMaxAge`/`priceMaxConf`. Shares can be minted or burned at a stale price."
+ },
+ {
+  "title": "removeStrategy can divide by zero and re-allocates the requested amount instead of the received amount",
+  "severity": "Low",
+  "file": "contracts/core/MultiStrategy.sol",
+  "lines": "251-279",
+  "function": "removeStrategy",
+  "description": "`removeStrategy` subtracts the strategy's weight before `_allocateAssets(strategyAssets)`, which divides by `_totalWeight`; removing the last weighted strategy reverts. It also re-allocates `strategyAssets` rather than the amount `undeploy` actually returned, and the removed strategy (weight now 0) is still in the array during allocation."
+ },
+ {
+  "title": "withdraw() rounds shares down, in the withdrawer's favour",
+  "severity": "Informational",
+  "file": "contracts/core/VaultBase.sol",
+  "lines": "323-330",
+  "function": "withdraw",
+  "description": "`withdraw`/`withdrawNative` convert assets to shares rounding down instead of up, contrary to ERC4626; `previewWithdraw` and `previewMint`/`mint` round the wrong way too."
+ }
+]

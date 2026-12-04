@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Anyone can pre-create the Uniswap V2 pair of the next LamboToken clone and block every createLaunchPad",
+    "severity": "high",
+    "file": "src/LamboFactory.sol",
+    "lines": [
+      54,
+      83
+    ],
+    "description": "_deployLamboToken uses Clones.clone (CREATE), so the next clone address is a pure function of the factory nonce; createLaunchPad then calls the permissionless UniswapV2Factory.createPair(vETH, clone), which reverts PAIR_EXISTS when the pair is already there. A reverted launch does not advance the nonce, so every later call hits the same address.\n\nImpact: All launches through LamboFactory.createLaunchPad and LamboVEthRouter.createLaunchPadAndInitialBuy revert until the owner migrates to a new factory, whose address the attacker can also predict and block for one cheap transaction."
+  },
+  {
+    "title": "VirtualToken.cashIn mints msg.value instead of amount: ERC20-underlying vTokens mint zero and msg.value can mint against ETH",
+    "severity": "medium",
+    "file": "src/VirtualToken.sol",
+    "lines": [
+      72,
+      86
+    ],
+    "description": "cashIn pulls `amount` of the ERC20 underlying on the non-native branch but runs _mint(msg.sender, msg.value) and emits msg.value. For an ERC20 underlying msg.value is 0, so the depositor receives nothing; if the caller sends ETH with the ERC20 branch, vTokens are minted against ETH that is not the underlying and are redeemable by cashOut for the ERC20.\n\nImpact: On any ERC20-backed VirtualToken (README lists USDC and USDT as the ERC20s used) a deposit is lost to the contract, and a whitelisted caller can mint vTokens for wei and cash out the ERC20 held for other depositors. Deployed native vETH (msg.value == amount) is unaffected."
+  },
+  {
+    "title": "Any caller can exhaust the shared 300 ether per-block loan cap and block every other launch",
+    "severity": "medium",
+    "file": "src/VirtualToken.sol",
+    "lines": [
+      88,
+      100
+    ],
+    "description": "createLaunchPad is permissionless and takes a caller-chosen virtualLiquidityAmount; VirtualToken.takeLoan enforces MAX_LOAN_PER_BLOCK = 300 ether across all callers. One call with 300 ether at the start of a block leaves no room for any other launch in that block, and costs the caller only gas because the vETH is minted into a pair whose LP is burned.\n\nImpact: A griefer who repeats the call each block keeps launches from succeeding for everyone else, at a gas-only cost per block. No funds lost."
+  },
+  {
+    "title": "Permissionless rebalance swaps with minReturn 0 and checks only profit > 0, so a sandwich takes the repeg gain",
+    "severity": "medium",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": [
+      62,
+      114
+    ],
+    "description": "rebalance(directionMask, amountIn, amountOut) is callable by anyone; amountOut is decoded and never used; both OKX uniswapV3SwapTo calls pass minReturn 0; the only guard is balanceAfter - balanceBefore > 0 in WETH. Anyone can move the V3 price before the call and reverse it after.\n\nImpact: The protocol's rebalance contract still ends above its WETH balance, so the call passes, but the arbitrage that restores the peg goes largely to the sandwicher. PoC: honest profit 0.0590 ETH, sandwiched 0.0154 ETH, attacker +0.0292 ETH (mock V3 pool, constant product)."
+  }
+]

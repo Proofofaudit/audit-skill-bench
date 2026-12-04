@@ -1,0 +1,138 @@
+[
+  {
+    "title": "Any caller pulls tokens from any user who approved the router",
+    "severity": "finding, confidence 100",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "186-202",
+    "function": "VaultRouter._handlePullTokenFrom",
+    "description": "Any caller sends PULL_TOKEN_FROM with a victim as from, so the router takes the approved tokens of the victim and a SWEEP_TOKENS gives them to the caller."
+  },
+  {
+    "title": "Any caller moves tokens of any user who approved the router",
+    "severity": "finding, confidence 100",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "234-252",
+    "function": "VaultRouter._handlePushTokenFrom",
+    "description": "Any caller sends PUSH_TOKEN_FROM with a victim as from and the caller as to, so the caller takes all tokens the victim approved to the router."
+  },
+  {
+    "title": "Any caller redeems vault shares of a user who approved the router",
+    "severity": "finding, confidence 90",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "409-429",
+    "function": "VaultRouter._handleVaultRedeem",
+    "description": "Any caller sends ERC4626_VAULT_REDEEM with a victim as owner and the caller as receiver, so the vault spends the router allowance and pays the caller."
+  },
+  {
+    "title": "Any caller withdraws vault assets of a user who approved the router",
+    "severity": "finding, confidence 90",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "438-458",
+    "function": "VaultRouter._handleVaultWithdraw",
+    "description": "Any caller sends ERC4626_VAULT_WITHDRAW with a victim as owner and the caller as receiver, so the caller gets the assets of the victim."
+  },
+  {
+    "title": "The ERC4626 strategy reports vault shares as assets",
+    "severity": "finding, confidence 85",
+    "file": "contracts/core/strategies/StrategySupplyERC4626.sol",
+    "lines": "43-59",
+    "function": "StrategySupplyERC4626._getBalance",
+    "description": "_getBalance, _deploy and _undeploy return share counts and not asset amounts, so the vault prices its shares wrong and pays the wrong amount on withdrawal."
+  },
+  {
+    "title": "One empty strategy blocks every withdrawal from the multi-strategy vault",
+    "severity": "finding, confidence 80",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "160-175",
+    "function": "MultiStrategy._deallocateAssets",
+    "description": "_deallocateAssets calls undeploy(0) on a strategy with no assets, and StrategySupplyBase.undeploy reverts with ZeroAmount, so all redeems revert."
+  },
+  {
+    "title": "Any caller resets the supply strategy profit before the vault harvests",
+    "severity": "finding, confidence 80",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "90-105",
+    "function": "StrategySupplyBase.harvest",
+    "description": "harvest has no access control, so any caller sets _deployedAmount to the current balance and the vault harvest then sees no profit and mints no fee."
+  },
+  {
+    "title": "Undeploy does not lower the deployed amount, so harvest records a loss",
+    "severity": "finding, confidence 75",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "110-129",
+    "function": "StrategySupplyBase.undeploy",
+    "description": "undeploy lowers a local balance and not _deployedAmount, so every withdrawal shows as a loss at harvest and real yield earns no fee."
+  },
+  {
+    "title": "The AAVE supply strategy scales its balance to 18 decimals",
+    "severity": "finding, confidence 75",
+    "file": "contracts/core/strategies/StrategySupplyAAVEv3.sol",
+    "lines": "57-64",
+    "function": "StrategySupplyAAVEv3._getBalance",
+    "description": "For a 6-decimal asset _getBalance returns the balance times 1e12, so the vault share price and the undeploy balance check use the wrong unit."
+  },
+  {
+    "title": "A user passes the deposit limit with a second receiver",
+    "severity": "finding, confidence 75",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "237-271",
+    "function": "VaultBase._depositInternal",
+    "description": "The max deposit check reads balanceOf(msg.sender) and not the receiver, so a user deposits again and again to another address without a limit."
+  },
+  {
+    "title": "A strategy added after initialize gets no token approval",
+    "severity": "finding, confidence 65 (below threshold)",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "107-112",
+    "function": "MultiStrategy.addStrategy",
+    "description": "initialize approves each strategy but addStrategy does not, so when the new strategy gets a weight every deposit reverts in safeTransferFrom."
+  },
+  {
+    "title": "Harvest reports no change when it adjusts the debt",
+    "severity": "finding, confidence 65 (below threshold)",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": "410-467",
+    "function": "StrategyLeverage.harvest",
+    "description": "When deltaDebt is above zero, balanceChange stays zero but _deployedAssets changes, so the profit of that period earns no fee and a loss is hidden."
+  },
+  {
+    "title": "Redeem uses a plain transfer for the asset",
+    "severity": "lead",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "373-427",
+    "function": "VaultBase._redeemInternal",
+    "description": "IERC20Upgradeable(_asset()).transfer with the return value not checked; a token that returns false keeps the funds after the shares are burned."
+  },
+  {
+    "title": "Withdraw rounds the share count down",
+    "severity": "lead",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "323-330",
+    "function": "VaultBase.withdraw",
+    "description": "convertToShares rounds down for withdraw and previewWithdraw; the user gets less than the asked asset amount, which breaks ERC-4626."
+  },
+  {
+    "title": "The leverage strategy uses 18-decimal values as token amounts",
+    "severity": "lead",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": "517-575",
+    "function": "StrategyLeverage._undeploy",
+    "description": "getBalances scales to SYSTEM_DECIMALS but _withdraw and the flash loan take the result as token units; wrong amounts for non-18-decimal tokens."
+  },
+  {
+    "title": "The dispatcher compares PULL_TOKEN against the full action word",
+    "severity": "lead",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "78-130",
+    "function": "VaultRouter.dispatch",
+    "description": "action == Commands.PULL_TOKEN and not actionToExecute; the input mapping is also cut to 16 bits, so a PULL_TOKEN with an input mapping reverts."
+  },
+  {
+    "title": "Remove strategy reallocates the reported balance, not the received amount",
+    "severity": "lead",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "251-279",
+    "function": "MultiStrategy.removeStrategy",
+    "description": "The return value of undeploy is ignored and _allocateAssets(strategyAssets) uses the earlier figure."
+  }
+]

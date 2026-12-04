@@ -1,0 +1,42 @@
+[
+  {
+    "title": "VirtualToken.cashIn mints msg.value instead of amount on the ERC20-underlying path",
+    "severity": "medium",
+    "file": "src/VirtualToken.sol",
+    "lines": [
+      72,
+      86
+    ],
+    "description": "src/VirtualToken.sol:78 `_mint(msg.sender, msg.value)` and the event use msg.value on both branches. For a non-native underlying `_transferAssetFromUser` pulls `amount` of the ERC20 but msg.value is 0, so nothing is minted. A caller that also sends ETH mints vTokens that no ERC20 backs.\n\nImpact: In a VirtualToken whose underlying is an ERC20 (README Scoping Q&A names USDC and USDT as the ERC20s used, and the constructor accepts any underlying) every whitelisted cashIn loses the deposited tokens to the contract. Backing no longer matches supply. The deployed vETH uses native ETH, where the branch `require(msg.value == amount)` makes it correct."
+  },
+  {
+    "title": "Anyone can pre-create the Uniswap V2 pair of the next LamboToken clone and block every launch",
+    "severity": "medium",
+    "file": "src/LamboFactory.sol",
+    "lines": [
+      55,
+      83
+    ],
+    "description": "LamboFactory._deployLamboToken uses Clones.clone (CREATE), so the next quoteToken address is computeCreateAddress(factory, nonce). createLaunchPad then calls the permissionless UniswapV2Factory.createPair(vETH, quoteToken), which reverts PAIR_EXISTS when the pair exists. A reverted launch does not advance the factory nonce.\n\nImpact: One createPair call by anyone makes every createLaunchPad and createLaunchPadAndInitialBuy revert for as long as the factory nonce does not move, which is permanently for that factory. The owner must deploy and list a new factory, and the attacker can repeat it against the new address. No funds are lost; the launchpad is unusable."
+  },
+  {
+    "title": "rebalance has no bound on caller-chosen amountIn and swaps with minReturn 0, so only 1 wei of profit is required",
+    "severity": "medium",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": [
+      62,
+      114
+    ],
+    "description": "LamboRebalanceOnUniwap.rebalance (line 62) is permissionless. The caller picks directionMask and amountIn, amountOut is decoded and ignored, both OKX swaps pass minReturn 0 (lines 94-99, 113) and the only check is balanceAfter - balanceBefore > 0 (line 68).\n\nImpact: An attacker can size the flash-loaned trade so the rebalancer ends a few wei up while the V3 pool is pushed through the peg to the other side, or can sandwich a keeper's call. The protocol's arbitrage profit (the subsidy for LP fees in the README's peg design) goes to whoever trades around it. The rebalancer cannot lose its own WETH: the profit check and the flash-loan repayment revert first."
+  },
+  {
+    "title": "A single creator can use the whole per-block loan cap, so every other launch in that block reverts",
+    "severity": "low",
+    "file": "src/VirtualToken.sol",
+    "lines": [
+      62,
+      100
+    ],
+    "description": "VirtualToken.takeLoan keeps one MAX_LOAN_PER_BLOCK (300 ether) counter for all launches, and createLaunchPad lets the creator choose virtualLiquidityAmount up to that cap without paying for it.\n\nImpact: A creator launching with 300 ether first in a block makes all other launches in that block revert 'Loan limit per block exceeded'. The attacker pays gas for a real launch each block. No funds are lost."
+  }
+]

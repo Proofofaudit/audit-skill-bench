@@ -1,0 +1,172 @@
+[
+  {
+    "title": "Rewards and slashing in 8 decimals are added to 18-decimal stake accounting in the exchange ratio",
+    "severity": "high",
+    "file": "src/StakingAccountant.sol",
+    "lines": [
+      197,
+      220
+    ],
+    "description": "ValidatorManager.totalRewards and totalSlashing are documented 'In 8 decimals' (ValidatorManager.sol L54, L57; StakingAccountant.sol L213) and are filled with the amounts the oracle reports. StakingManager.stake records msg.value (wei) through recordStake and confirmations record hypeAmount (wei) through recordClaim. _getExchangeRatio computes totalStaked + rewards - totalClaimed - slashing with no 1e10 scaling; the stake() limit check adds the same two units.\n\nImpact: Rewards and slashing barely move the kHYPE price: 10 HYPE of rewards lift the value of 100 kHYPE by 1e9 wei instead of 10 HYPE, and a 50 HYPE slash is invisible. Stakers earn no yield through the ratio, slashes are never shared, and early exits are paid in full out of what later holders own. Every stake and exit is mispriced while any reward or slash exists."
+  },
+  {
+    "title": "deauthorizeStakingManager drops a manager's kHYPE supply from the shared exchange ratio while its stake stays in totalStaked, mispricing every other kHYPE token and freezing the retired manager's exits",
+    "severity": "medium",
+    "file": "src/StakingAccountant.sol",
+    "lines": [
+      99,
+      124
+    ],
+    "description": "deauthorizeStakingManager (L99-L124) removes the manager and, when no other manager uses its kHYPE token, removes the token from _uniqueTokens, without checking that the token still has supply. _getExchangeRatio (L197-L220) sums supply over _uniqueTokens only, while totalStaked and totalClaimed are global and keep the retired manager's stake. recordClaim and recordStake (L128-L136) are onlyAuthorizedManager, so the retired manager's confirmWithdrawal (StakingManager L307) and stake revert.\n\nImpact: With two managers of equal size, retiring one doubles the price of the other token: in the PoC each remaining kHYPE redeems for 2 HYPE, the first holder to exit books 99.9 HYPE for 50 kHYPE and the manager owes 199.8 HYPE against the 100 HYPE it received, so later holders of that manager are left short. The retired manager's holders can queue but cannot confirm until the admin re-authorizes it. Re-authorizing restores the ratio but not the exits already paid at the wrong price. The loss is bounded by the retired manager's share of the stake."
+  },
+  {
+    "title": "queueWithdrawal fixes the HYPE payout at queue time, so a holder who exits before a slash is reported leaves the loss to the remaining holders",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      256,
+      296
+    ],
+    "description": "queueWithdrawal stores hypeAmount = kHYPEToHYPE(postFeeKHYPE) at the current ratio (L274, L280-L285) and moves the kHYPE into escrow without burning it, so the escrowed kHYPE stays in the supply that totalHYPE is divided by. _processConfirmation pays the stored hypeAmount (L382-L406). A slash recorded during the 7-day delay lowers the ratio for everyone except requests already queued.\n\nImpact: A holder who queues before a slash is reported is paid the pre-slash value; the remaining holders carry the whole slash. Reports come at most once per 24 h per validator through generatePerformance (and are skipped while a rebalance is pending), while a slash is visible on HyperCore first. In the PoC a 20 HYPE slash falls entirely on the holder who stayed: his 100 kHYPE are worth less than 80.1 HYPE while the exiting holder receives 99.9 HYPE."
+  },
+  {
+    "title": "queueWithdrawal always undelegates from the current delegation target, so after a delegation change the L1 undelegation fails and the request is never funded",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      289,
+      294
+    ],
+    "description": "queueWithdrawal queues its UserWithdrawal against validatorManager.getDelegation(this) (L291-L293) and _processL1Withdrawals then calls sendTokenDelegate(validator, amount, true) and sendCWithdrawal for that validator. After setDelegation moves the target, the old stake is still delegated to the previous validator, so HyperCore drops the undelegation (the new validator holds nothing) and the following cWithdrawal (nothing in the staking balance). The queue entry is consumed (L704-L711) and no event or state records the failure.\n\nImpact: Every withdrawal queued after a delegation change, until the stake is moved with a rebalance, is booked on the EVM side (totalQueuedWithdrawals, kHYPE escrowed) but no HYPE ever returns: confirmWithdrawal reverts with 'Insufficient contract balance' however long the user waits, and the operator has to re-queue the operation by hand through queueL1Operations. Setting the delegation is a normal manager operation."
+  },
+  {
+    "title": "Deactivating the delegated validator makes getDelegation revert, which blocks every stake and every queueWithdrawal until a second transaction changes the delegation",
+    "severity": "medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": [
+      463,
+      468
+    ],
+    "description": "deactivateValidator (L155-L169) only flips the active flag. getDelegation requires the delegated validator to be active (L466), and both stake() (through _distributeStake L436) and queueWithdrawal (L291) call it, so with the delegated validator inactive both revert 'Delegated validator not active'. setDelegation to another active validator is a separate manager transaction.\n\nImpact: While the delegated validator is inactive users cannot stake or queue a withdrawal, including withdrawals the buffer could serve. Deactivating a misbehaving validator is the normal response, so the exit stop follows from routine operation. It ends when the manager sets a new delegation."
+  },
+  {
+    "title": "Slashing and rewards of a deactivated validator cannot be reported, so the exchange ratio stays stale while its stake is still delegated",
+    "severity": "medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": [
+      409,
+      440
+    ],
+    "description": "reportRewardEvent, reportSlashingEvent and updateValidatorPerformance all carry validatorActive (L311, L412, L430), and OracleManager.generatePerformance calls updateValidatorPerformance first (OracleManager.sol L262). deactivateValidator does not move the stake (it stays delegated on HyperCore until a rebalance), so after deactivation generatePerformance reverts for that validator and a slash it suffers never reaches totalSlashing.\n\nImpact: A validator is typically deactivated because it misbehaves, which is when it gets slashed. While it is inactive the slash cannot be recorded, kHYPE keeps its pre-slash price, and holders who exit in that window are paid in full; the remaining holders absorb the loss when (and if) the validator is reactivated and reported."
+  },
+  {
+    "title": "cancelWithdrawal does not restore the buffer or the L1 operation, and redelegateWithdrawnHYPE checks EVM balance but moves L1 spot balance, so the cancelled HYPE is never delegated",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      919,
+      957
+    ],
+    "description": "queueWithdrawal serves part of a request from hypeBuffer (L519-L528) or queues an L1 undelegation (L542-L545). cancelWithdrawal returns the kHYPE and adds hypeAmount to _cancelledWithdrawalAmount but restores neither (L930-L938). redelegateWithdrawnHYPE requires address(this).balance >= amount (L948) and then runs the SpotDeposit branch of _distributeStake, which only sends cDeposit from the L1 spot balance and queues a delegation (L485-L494): it never sends the EVM HYPE to L1 as the UserDeposit branch does (L476).\n\nImpact: The cancelled HYPE stays on the EVM outside hypeBuffer (buffer too small, liquidity understated) while HyperCore receives a deposit and a delegation it cannot cover and drops both, or consumes spot HYPE that belongs to other users' pending exits. The HYPE earns no yield and the redelegation event reports a delegation that did not happen."
+  },
+  {
+    "title": "receive() calls stake(), so HYPE credited to the staking manager by HyperCore is staked again (kHYPE minted to the system address) or reverts",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      208,
+      212
+    ],
+    "description": "receive() forwards every native transfer to stake() (L208-L211): whitelist, min/max stake, staking limit, pause flags and the 1e10 divisibility rule apply, kHYPE is minted to msg.sender and everything above the buffer target is sent back to L1. withdrawFromSpot (L994-L997) brings HYPE from HyperCore spot to the EVM; Hyperliquid credits that HYPE to the contract as a native transfer from the system address 0x2222...2222 (the transfer costs 200k gas on the receiving side, per the Hyperliquid docs on Core to EVM transfers).\n\nImpact: If the credit executes receive(), the HYPE that should fund confirmWithdrawal is staked again: kHYPE is minted to the system address (unredeemable), totalStaked grows, and the HYPE goes back to L1 beyond the buffer target. With the whitelist on, below min stake or above max stake the credit reverts. Either way queued withdrawals stay unfunded until the operator works around it."
+  },
+  {
+    "title": "processValidatorRedelegation (closeRebalanceRequests) requires the full rebalance amount as EVM balance although a rebalance withdrawal only undelegates on L1",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      362,
+      368
+    ],
+    "description": "A RebalanceWithdrawal only calls sendTokenDelegate(..., true) (L693) and never sendCWithdrawal (L696), so the HYPE stays in the L1 staking balance. closeRebalanceRequests then calls processValidatorRedelegation, which requires address(this).balance >= amount (L365) and only queues a delegation from the staking balance (L495-L501). The EVM balance check protects nothing and fails whenever the staking manager holds less than the rebalanced amount, or passes only because user buffer and claim funds sit in the contract.\n\nImpact: The rebalance cannot be closed: the validator stays in the pending-rebalance set, which blocks generatePerformance (OracleManager L151) and reactivateValidator (ValidatorManager L183) for it, until enough HYPE is on the EVM (user buffer or claim funds), and a close that passes lets rebalance accounting lean on funds users are waiting for."
+  },
+  {
+    "title": "Deactivating the delegated validator leaves every exit unfunded: the fix for finding 5 (setDelegation) triggers finding 4, and the rebalance that should move the stake cannot be closed (finding 9)",
+    "severity": "medium",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      256,
+      296
+    ],
+    "description": "Exits are tied to the current delegation target with no record of where stake actually sits: getDelegation reverts for an inactive target (finding 5), queueWithdrawal undelegates from whatever the target is now (finding 4), and the rebalance close that should move stake to the new target requires EVM balance that an L1 undelegation never produces (finding 9).\n\nImpact: After the routine deactivation of the delegated validator and the setDelegation that finding 5 names as its end condition, every exit queued afterwards is escrowed and booked but never funded (HyperCore drops the undelegation and cWithdrawal), and the documented rebalance of the old validator's stake cannot be closed, so that validator stays pending (no reactivation, no performance report). User kHYPE is frozen until the operator rebuilds each request by hand with queueL1Operations or the EVM holds enough buffer HYPE for the close. Temporary freeze with a manual way back, so medium; it is above finding 5's own scope, which assumed the freeze ends at setDelegation."
+  },
+  {
+    "title": "resetL1OperationsQueue deletes pending user deposits and withdrawals without reconciling them, so the HYPE of those users is never delegated or returned until the operator re-queues each operation by hand",
+    "severity": "low",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      963,
+      975
+    ],
+    "description": "resetL1OperationsQueue deletes both pending arrays and the indices (L967-L970). The UserDeposit delegations and UserWithdrawal undelegations queued for users are dropped while their accounting (totalStaked, totalQueuedWithdrawals, escrowed kHYPE, cDeposit already executed in stake()) stays.\n\nImpact: Stake already moved to the L1 staking balance stays undelegated and withdrawal requests stay unfunded until the operator rebuilds each dropped operation from events through queueL1Operations. No principal is lost, and the reset is an emergency tool."
+  },
+  {
+    "title": "generatePerformance averages cumulative rewards and slashing over whichever oracles are valid in that call, so a changing oracle set books spurious deltas or hides real ones",
+    "severity": "low",
+    "file": "src/OracleManager.sol",
+    "lines": [
+      142,
+      286
+    ],
+    "description": "Each adapter returns a cumulative accRewardAmount/accSlashAmount. generatePerformance sums them over the oracles that are active, fresh and within bounds in this call, divides by their count (L225-L232) and books only the increase over the stored validatorRewards/validatorSlashing (L272-L279). When the set changes (an oracle goes stale, is deactivated, or is added with a lower cumulative value) the average moves although nothing happened on L1: a drop suppresses real deltas until the average catches up, a rise is booked and never reversed.\n\nImpact: Rewards or slashing are recognised late or too early after oracle membership changes, so the ratio is briefly wrong (a delayed slash lets exits happen at the old price). It needs oracles that report different cumulative values; with one oracle or identical data it does not occur."
+  },
+  {
+    "title": "Deauthorizing a paused contract in PauserRegistry leaves isPaused true and unpauseContract then reverts until the contract is authorized again",
+    "severity": "low",
+    "file": "src/PauserRegistry.sol",
+    "lines": [
+      100,
+      146
+    ],
+    "description": "deauthorizeContract removes the address from _authorizedContracts without clearing isPaused (L141-L146); unpauseContract requires the address to be authorized (L101), and the protocol contracts read isPaused directly.\n\nImpact: A contract paused for an incident and then deauthorized (registry maintenance, migration) stays paused: StakingManager, KHYPE and others keep reverting 'Contract is paused' until the admin re-authorizes the address and the unpauser unpauses it. No funds are lost; the way back exists."
+  },
+  {
+    "title": "setWithdrawalDelay applies to requests already queued (the delay is read at confirmation) and has no bound",
+    "severity": "low",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      378,
+      383
+    ],
+    "description": "_processConfirmation compares block.timestamp with request.timestamp + withdrawalDelay using the current global delay (L382); the request stores no deadline, and setWithdrawalDelay (L814-L817) accepts any value.\n\nImpact: A delay increase applied after users queued lengthens every pending lock, and a decrease below the L1 unbonding lets confirmations run before the HYPE is back, so matured requests can take buffer HYPE other users rely on. The change is a normal manager operation."
+  },
+  {
+    "title": "Whitelist applies to queueWithdrawal as well as stake, so a holder who is removed from the list or never was on it cannot exit while the whitelist is enabled",
+    "severity": "low",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      256,
+      261
+    ],
+    "description": "queueWithdrawal runs the same whitelist check as stake() (L258-L260). The whitelist is described as a staking whitelist (enableWhitelist: 'Enable whitelist for staking'), kHYPE is freely transferable, and enabling it or removing an address blocks exits of holders who staked while it was off or received kHYPE by transfer.\n\nImpact: Holders outside the list cannot queue a withdrawal until the manager re-adds them or disables the whitelist; their kHYPE keeps its value but they cannot exit through the protocol."
+  },
+  {
+    "title": "stake() requires msg.value % 1e10 == 0 before the buffer step, so the remainder-to-buffer branch is dead code and any stake with sub-1e10 dust reverts",
+    "severity": "low",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      434,
+      472
+    ],
+    "description": "_distributeStake for UserDeposit requires amount % 1e10 == 0 on the full amount (L441) before it handles the buffer, so the later code that adds a remainder to the buffer (L461-L472, with the comment that the contract keeps those decimals) can never run, and receive() with an arbitrary amount reverts.\n\nImpact: Stakes of 1.23456789012 HYPE or plain transfers with dust revert 'Amount must be divisible by 1e10' although the code and comments say the dust goes to the buffer. Funds are not lost (the call reverts)."
+  },
+  {
+    "title": "The stakingLimit check uses totalStaked + rewards - totalClaimed, ignoring slashing and queued withdrawals",
+    "severity": "low",
+    "file": "src/StakingManager.sol",
+    "lines": [
+      230,
+      237
+    ],
+    "description": "stake() computes netStaked = totalStaked + validatorManager.totalRewards() - totalClaimed (L234-L235) and compares it with stakingLimit; totalSlashing is not subtracted (the exchange ratio does subtract it) and the rewards are in 8 decimals (finding 1).\n\nImpact: After a slash the limit is reached earlier than the real stake warrants, so valid stakes are refused (deposit DoS up to the slashed amount); the limit is a protocol parameter and the effect ends when the manager raises it."
+  }
+]

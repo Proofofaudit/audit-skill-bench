@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Anyone can permanently block LamboFactory by pre-creating the Uniswap pair for the next clone address",
+    "severity": "High",
+    "file": "src/LamboFactory.sol",
+    "lines": "55-80",
+    "function": "createLaunchPad / _deployLamboToken",
+    "description": "Clones.clone uses CREATE, so the next LamboToken address is fully determined by the factory's nonce. createLaunchPad then calls UniswapV2Factory.createPair(vETH, quoteToken), which reverts with PAIR_EXISTS if the pair already exists. An attacker computes the next clone address and calls createPair on the public Uniswap factory first. A failed createLaunchPad does not consume the nonce, so every later call targets the same address and reverts."
+  },
+  {
+    "title": "Permissionless createLaunchPad lets anyone exhaust the 300 ether per-block virtual loan cap for free",
+    "severity": "Medium",
+    "file": "src/VirtualToken.sol",
+    "lines": "88-100",
+    "function": "takeLoan (via LamboFactory.createLaunchPad)",
+    "description": "createLaunchPad has no access control or fee and takes a vETH loan of a caller-chosen size. The loan costs the caller nothing because vETH is minted into the pool. Calling it with virtualLiquidityAmount = 300 ether at the start of each block fills MAX_LOAN_PER_BLOCK, so legitimate launches revert with 'Loan limit per block exceeded'."
+  },
+  {
+    "title": "createLaunchPadAndInitialBuy performs the initial buy with minReturn = 0",
+    "severity": "Medium",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "41-57",
+    "function": "createLaunchPadAndInitialBuy()",
+    "description": "The creator's initial buy calls _buyQuote(quoteToken, buyAmount, 0). The pool and its address are visible in the mempool transaction, and the token is predictable, so a searcher can front-run by creating/buying right after the pool exists within the same block ordering (or by bundling) and sell into the creator's buy."
+  },
+  {
+    "title": "Rebalancer swaps with amountOutMin = 0 and an unvalidated directionMask",
+    "severity": "Medium",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "62-114",
+    "function": "rebalance / onMorphoFlashLoan / _executeBuy / _executeSell",
+    "description": "rebalance() is permissionless. Both OKX uniswapV3SwapTo calls pass 0 as the minimum return, and the caller-supplied directionMask is OR'd into the encoded pool word without validation, so any bits (not only the buy/sell bit) reach the OKX router. The `amountOut` argument is decoded but never used. The only protection is profit > 0 measured in WETH held by the contract."
+  },
+  {
+    "title": "VirtualToken.cashIn mints msg.value instead of amount",
+    "severity": "Medium",
+    "file": "src/VirtualToken.sol",
+    "lines": "72-80",
+    "function": "cashIn()",
+    "description": "For an ERC20 underlying, cashIn pulls `amount` tokens via _transferAssetFromUser but mints msg.value (normally 0) virtual tokens. For a native underlying the two values are equal. Any ERC20-backed VirtualToken deployment loses every deposit; a whitelisted caller sending ETH with an ERC20 underlying mints unbacked tokens."
+  },
+  {
+    "title": "Router buy/sell have no deadline",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "85-99",
+    "function": "buyQuote / sellQuote",
+    "description": "buyQuote and sellQuote accept minReturn but no deadline, so a pending transaction can be executed much later at a price the user no longer wants."
+  },
+  {
+    "title": "Small buys and sells pay zero fee because fees round down",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "132-153",
+    "function": "_sellQuote / _buyQuote",
+    "description": "fee = amount * feeRate / 10000 rounds toward zero, so any trade below 100 wei (at feeRate 100) pays no fee."
+  },
+  {
+    "title": "_buyQuote keeps 1 wei of every refund and sends fees before the swap",
+    "severity": "Low",
+    "file": "src/LamboVEthRouter.sol",
+    "lines": "148-186",
+    "function": "_buyQuote()",
+    "description": "The refund is msg.value - amountXIn - fee - 1, so the router keeps 1 wei whenever the user overpays, and nothing refunds it later. Separately, the owner fee is pushed with a low-level call before the swap; if owner() is a contract that rejects ETH, all buys revert."
+  },
+  {
+    "title": "LamboToken implementation can be initialized by anyone",
+    "severity": "Low",
+    "file": "src/LamboToken.sol",
+    "lines": "30-42",
+    "function": "initialize()",
+    "description": "initialize() is public with only a totalSupply == 0 guard. The implementation contract itself is never initialized, so anyone can call it and mint the full supply on the implementation. Clones are initialized atomically by the factory, so user funds are not at risk."
+  },
+  {
+    "title": "previewRebalance uses an on-chain quoter and raw pool balances",
+    "severity": "Low",
+    "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+    "lines": "116-166",
+    "function": "previewRebalance / _getTokenInOut",
+    "description": "The amount and direction are computed from current pool token balances (which include donations and uncollected fees) and the Uniswap quoter. Keepers that feed this output into rebalance act on manipulable spot data."
+  }
+]

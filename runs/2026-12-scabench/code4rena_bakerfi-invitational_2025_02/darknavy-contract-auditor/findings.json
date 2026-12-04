@@ -1,0 +1,170 @@
+[
+  {
+    "title": "Router Pull/Push-From Commands Spend Any User's Approval",
+    "severity": "Critical",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "186-252",
+    "function": "_handlePullTokenFrom / _handlePushTokenFrom",
+    "description": "`pullTokenFrom` and `pushTokenFrom` take `from` from attacker-controlled calldata and only check `token.allowance(from, address(this))`, never that `from == msg.sender`, so anyone can move a victim's approved tokens into the router (then `SWEEP_TOKENS` to self) or directly to any `to`. Impact: every token balance a user approved to the router can be stolen up to the allowance; with max approvals this is the user's full wallet balance"
+  },
+  {
+    "title": "Router Vault Redeem/Withdraw Accepts Arbitrary Share Owner",
+    "severity": "High",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "409-458",
+    "function": "_handleVaultRedeem / _handleVaultWithdraw",
+    "description": "`owner` is decoded from caller calldata and passed straight to `vault.redeem/withdraw`; the vault checks `allowance(holder, router)`, which the victim granted to the router, so any caller can spend it for their own `receiver`. Impact: attacker redeems the victim's vault position up to the share allowance and receives the underlying assets"
+  },
+  {
+    "title": "ERC4626 Supply Strategy Reports Vault Shares As Assets",
+    "severity": "High",
+    "file": "contracts/core/strategies/StrategySupplyERC4626.sol",
+    "lines": "43-59",
+    "function": "_getBalance / _deploy / _undeploy",
+    "description": "`_getBalance` returns `_vault.balanceOf(address(this))` and `_deploy` returns `_vault.deposit(...)` (shares) while `undeploy` and the BakerFi vault treat these values as asset amounts; `convertToAssets` is never applied. Impact: BakerFi vault `totalAssets` is understated by the underlying share price; depositors get too many shares and existing holders are diluted, profit never registers in `harvest`, and `_deploy` returns shares so `_deployedAmount` is in shares"
+  },
+  {
+    "title": "Permissionless Supply Strategy Harvest Erases Performance Fees",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "90-105",
+    "function": "harvest",
+    "description": "`harvest` has no `onlyOwner`, so anyone can reset the `_deployedAmount` baseline to the current balance, and the vault's later `_harvestAndMintFees` receives `balanceChange == 0`. Impact: protocol performance fee on all accrued yield is lost each time someone front-runs the manager's harvest; cost is gas only"
+  },
+  {
+    "title": "Supply Strategy Undeploy Never Reduces Deployed Baseline",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "110-129",
+    "function": "undeploy",
+    "description": "`undeploy` decrements only a local `balance` copy and emits it, leaving `_deployedAmount` at its pre-withdrawal value, while `harvest` computes `newBalance - _deployedAmount`. Impact: withdrawn principal is counted as a strategy loss, so real yield is offset and performance fees are under-collected; loss events/accounting are wrong"
+  },
+  {
+    "title": "Supply Strategy Undeploy Returns Requested Not Withdrawn Amount",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "118-128",
+    "function": "undeploy",
+    "description": "`undeploy` sends `withdrawalValue` to the vault yet returns the input `amount`, so callers account for assets they did not receive. Impact: redeems revert, or in MultiStrategyVault the shortfall is paid from idle vault funds belonging to others"
+  },
+  {
+    "title": "Added Strategies Lack Vault Allowance So Deposits Revert",
+    "severity": "Medium",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "107-112",
+    "function": "addStrategy",
+    "description": "`MultiStrategyVault.initialize` grants `type(uint256).max` approval only to initial strategies, and `addStrategy` neither approves nor checks `asset()`, so a new strategy's `deploy` cannot pull assets. Impact: deposits into the multi-strategy vault are DoSed until the strategy is removed; rebalances to that strategy also revert"
+  },
+  {
+    "title": "Withdrawals Revert When Any Strategy Holds Zero Assets",
+    "severity": "Medium",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "160-175",
+    "function": "_deallocateAssets",
+    "description": "`_deallocateAssets` calls `undeploy(fractAmount)` for every strategy without skipping `fractAmount == 0`, and strategies revert on zero amounts. Impact: users cannot withdraw until the manager rebalances or removes the strategy"
+  },
+  {
+    "title": "Max Deposit Cap Checks Caller Not Receiver",
+    "severity": "Medium",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "248-254",
+    "function": "_depositInternal",
+    "description": "the cap reads `balanceOf(msg.sender)` but shares go to `receiver`, so depositing to a receiver (or through the router, whose balance is 0) never hits the limit. Impact: per-wallet deposit limit is ineffective; one wallet can accumulate unlimited shares"
+  },
+  {
+    "title": "Vault Mint And Withdraw Round In User's Favor",
+    "severity": "Medium",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "164-182, 287-330",
+    "function": "mint / withdraw / previewMint / previewWithdraw",
+    "description": "`withdraw`, `withdrawNative`, `mint`, `previewMint` and `previewWithdraw` use `toBase/toElastic(..., false)` (round down) where ERC4626 requires rounding up against the user, and `mint` does not guarantee `shares` minted. Impact: each withdraw/mint extracts rounding dust from other holders and violates ERC4626 (previewMint/previewWithdraw must round up); `mint` mints shares from deployed amount, not the requested `shares`"
+  },
+  {
+    "title": "Leverage Swaps Have No Minimum Output When Slippage Unset",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": "640-695",
+    "function": "_convertToCollateral / _convertToDebt",
+    "description": "when `maxSlippage` is 0 the code sets `amountOutMinimum = 0` instead of requiring the oracle quote, so the strategy swaps with no protection. Impact: deposits and withdrawals of leveraged amounts can be sandwiched for the full swap value"
+  },
+  {
+    "title": "Supply Strategies Mix Native And 18-Decimal Units",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategySupplyAAVEv3.sol",
+    "lines": "42-64",
+    "function": "_getBalance",
+    "description": "`_getBalance` converts the aToken balance to `SYSTEM_DECIMALS` while `deploy`, `undeploy` and the vault use native token units. Impact: first harvest reports ~1e12x profit and mints near-total fee shares; `totalAssets` in 18 decimals misprices vault shares vs native-unit deposits"
+  },
+  {
+    "title": "ERC4626 Max Functions Ignore Pause And Deposit Cap",
+    "severity": "Low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "155-157, 188-190, 278-280, 337-339",
+    "function": "maxDeposit / maxMint / maxWithdraw / maxRedeem",
+    "description": "the `max*` views do not account for `paused()`, whitelist or `getMaxDeposit()`, violating ERC4626. Impact: ERC4626 integrators attempt operations that revert"
+  },
+  {
+    "title": "Unchecked ERC20 Transfer In Redemption",
+    "severity": "Low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "413-421",
+    "function": "_redeemInternal",
+    "description": "redemption uses raw `transfer` instead of `safeTransfer` despite importing SafeERC20. Impact: silent failed payouts after shares are burned, or revert for tokens without return values"
+  },
+  {
+    "title": "Pull Token Dispatch Compares Full Action Word",
+    "severity": "Low",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "99-100",
+    "function": "dispatch",
+    "description": "`dispatch` checks `action == Commands.PULL_TOKEN` instead of `actionToExecute`, so mapping bits break the match; mappings are also truncated with `uint16(...)`. Impact: PULL_TOKEN cannot use call-stack inputs; command reverts InvalidCommand"
+  },
+  {
+    "title": "Excess ETH Sent To Router Is Claimable By Anyone",
+    "severity": "Low",
+    "file": "contracts/core/MultiCommand.sol",
+    "lines": "72-87",
+    "function": "execute",
+    "description": "`execute` is payable but never reconciles `msg.value` against `WRAP_ETH` usage or refunds remainder. Impact: residual funds in the router are taken by the next caller"
+  },
+  {
+    "title": "Performance Fee Uses Pre-Harvest Assets And Skips Profit On Debt Adjust",
+    "severity": "Low",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "134-149",
+    "function": "_harvestAndMintFees",
+    "description": "`sharesToMint` divides by pre-harvest `currentPosition`, and `StrategyLeverage.harvest` (L452-466) updates `_deployedAssets` without reporting profit when it adjusts debt. Impact: fee share count computed against `currentPosition` taken before harvest; StrategyLeverage.harvest returns 0 change when `deltaDebt > 0`, dropping that profit from fees"
+  },
+  {
+    "title": "Leverage totalAssets Uses Unbounded-Age Oracle Price",
+    "severity": "Low",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": "213-218",
+    "function": "totalAssets",
+    "description": "`totalAssets` passes `PriceOptions({maxAge: 0, maxConf: 0})`, disabling staleness checks for the vault's pricing input. Impact: share price for deposits/withdrawals uses stale price while undeploy uses fresh-price checks"
+  },
+  {
+    "title": "Disabling One Route Revokes Approvals Shared By Others",
+    "severity": "Low",
+    "file": "contracts/core/hooks/swappers/UseUnifiedSwapper.sol",
+    "lines": "83-93",
+    "function": "disableRoute",
+    "description": "`disableRoute` zeroes token approvals for the router without checking other routes using the same token/router pair. Impact: remaining enabled routes revert on swap until re-enabled"
+  },
+  {
+    "title": "Rebalance Deploys Zero Amount When Vault Balance Empty",
+    "severity": "Low",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "209-242",
+    "function": "_rebalanceStrategies",
+    "description": "`amount` is capped to `balanceOf` and may be 0, and `deploy` reverts on zero; indexes are not checked for duplicates or bounds before use. Impact: rebalance reverts (`deploy(0)`); duplicate `indexes` are not rejected"
+  },
+  {
+    "title": "Removing Last Weighted Strategy Divides By Zero",
+    "severity": "Low",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "251-279",
+    "function": "removeStrategy",
+    "description": "`removeStrategy` reduces `_totalWeight` before `_allocateAssets(strategyAssets)` and uses the pre-withdraw estimate instead of the amount actually received. Impact: removal reverts; if undeploy returns less than `strategyAssets`, reallocation over-deploys and reverts"
+  }
+]

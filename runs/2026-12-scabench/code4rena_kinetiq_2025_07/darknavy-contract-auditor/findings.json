@@ -1,0 +1,90 @@
+[
+  {
+    "title": "Withdrawal Amount Fixed At Queue Lets Stakers Dodge Slashing",
+    "severity": "High",
+    "file": "src/StakingManager.sol",
+    "lines": "256-296, 378-407",
+    "function": "queueWithdrawal",
+    "description": "`queueWithdrawal` snapshots `hypeAmount` from the current exchange ratio and `_processConfirmation` pays that fixed amount after the 7-day delay, ignoring any `totalSlashing` reported in between. Impact: exiting holders escape the slash; remaining holders absorb 100% of it, proportionally more as more holders front-run"
+  },
+  {
+    "title": "Stepwise Reward Reports Can Be Sniped By Short-Term Stakers",
+    "severity": "Medium",
+    "file": "src/OracleManager.sol",
+    "lines": "272-279",
+    "function": "generatePerformance",
+    "description": "rewards enter the exchange ratio in one jump per oracle update with no time-weighting, and stakes mint at the pre-update ratio. Impact: long-term stakers' accrued rewards (up to 24h+ worth per report) are diluted by just-in-time stakers"
+  },
+  {
+    "title": "Inactive Delegated Validator Blocks All Staking And Withdrawals",
+    "severity": "Medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": "155-169, 463-468",
+    "function": "getDelegation / deactivateValidator",
+    "description": "`deactivateValidator` does not move `delegations[stakingManager]`, and `getDelegation` reverts when that validator is inactive, which `stake` and `queueWithdrawal` both require. Impact: users cannot stake or queue withdrawals until a new delegation is set"
+  },
+  {
+    "title": "Slashing On Deactivated Validators Cannot Be Reported",
+    "severity": "Medium",
+    "file": "src/ValidatorManager.sol",
+    "lines": "409-438",
+    "function": "reportSlashingEvent",
+    "description": "`reportSlashingEvent`, `reportRewardEvent` and `updateValidatorPerformance` carry `validatorActive`, so funds still at a deactivated validator are invisible to accounting. Impact: losses on deactivated validators never reduce the kHYPE ratio; the last withdrawers bear the shortfall"
+  },
+  {
+    "title": "Redelegating Cancelled Withdrawals Never Moves EVM HYPE To L1",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "919-957, 485-494",
+    "function": "redelegateWithdrawnHYPE / cancelWithdrawal",
+    "description": "the `SpotDeposit` branch calls `sendCDeposit` and queues a delegate but never transfers HYPE to L1, and `cancelWithdrawal` does not return buffer-sourced amounts to `hypeBuffer`. Impact: queued L1 delegation fails or uses other funds; the HYPE stays on EVM outside `hypeBuffer` accounting and can be paid out to other claimants"
+  },
+  {
+    "title": "Rebalance Close Checks EVM Balance For Funds Still On L1",
+    "severity": "Medium",
+    "file": "src/StakingManager.sol",
+    "lines": "338-368",
+    "function": "processValidatorRedelegation",
+    "description": "`RebalanceWithdrawal` ops only `sendTokenDelegate(..., true)` and keep funds in L1 staking, but redelegation requires an EVM balance for that amount. Impact: closing rebalances reverts unless unrelated user HYPE sits on the contract, which then gates the operation on user funds"
+  },
+  {
+    "title": "Oracle Set Changes Produce Spurious Reward Or Slash Deltas",
+    "severity": "Medium",
+    "file": "src/OracleManager.sol",
+    "lines": "167-279",
+    "function": "generatePerformance",
+    "description": "cumulative reward/slash totals are averaged over whichever oracles are valid that round and compared to the stored cumulative value, so a change in the contributing set shifts the average and is booked as an event that is never reversed (decreases are ignored). Impact: exchange ratio inflates or deflates without real rewards/slashing, mispricing stakes and withdrawals"
+  },
+  {
+    "title": "Exchange Ratio Underflows When Slashing Exceeds Net Stake",
+    "severity": "Low",
+    "file": "src/StakingAccountant.sol",
+    "lines": "197-220",
+    "function": "_getExchangeRatio",
+    "description": "`totalStaked + rewardsAmount - totalClaimed - slashingAmount` is computed with checked arithmetic and no floor. Impact: all stake/withdraw paths revert"
+  },
+  {
+    "title": "Staking Limit Ignores Slashing",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "230-237",
+    "function": "stake",
+    "description": "the limit check omits `totalSlashing`, overstating net staked HYPE. Impact: limit reached earlier than intended"
+  },
+  {
+    "title": "Deauthorized Contract Stays Paused Forever",
+    "severity": "Low",
+    "file": "src/PauserRegistry.sol",
+    "lines": "100-146",
+    "function": "deauthorizeContract",
+    "description": "`deauthorizeContract` does not clear `isPaused`, and `unpauseContract` requires authorization. Impact: contract remains paused until re-authorized"
+  },
+  {
+    "title": "Queue Reset Drops Pending User Delegations",
+    "severity": "Low",
+    "file": "src/StakingManager.sol",
+    "lines": "963-973",
+    "function": "resetL1OperationsQueue",
+    "description": "the reset deletes both queues without re-queuing or recording what was dropped. Impact: user deposits already sent to L1 are never delegated and user withdrawals never undelegated"
+  }
+]

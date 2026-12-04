@@ -1,0 +1,1708 @@
+{
+ "benchmark": "ScaBench",
+ "case": "code4rena_bakerfi-invitational_2025_02",
+ "scoringRules": "Matched by meaning; at most one known bug per finding; each known bug credited once per entry. This file lists the matched findings, each with a reason. Unmatched findings were judged real extra, QA, false positive or duplicate; their counts are in ../scores.md. For Proof of Audits entries, findingNumber is the 1-based position in that entry's findings.json.",
+ "knownBugs": [
+  {
+   "id": "H-01",
+   "severity": "high",
+   "title": "StrategySupplyERC4626 returns shares instead of assets"
+  },
+  {
+   "id": "H-02",
+   "severity": "high",
+   "title": "Anyone can call StrategySupplyBase.harvest"
+  },
+  {
+   "id": "H-03",
+   "severity": "high",
+   "title": "_deployedAmount not updated on undeploy"
+  },
+  {
+   "id": "H-04",
+   "severity": "high",
+   "title": "Decimal conversions between vault and strategy"
+  },
+  {
+   "id": "H-05",
+   "severity": "high",
+   "title": "pullTokensWithPermit front-run steals tokens"
+  },
+  {
+   "id": "H-06",
+   "severity": "high",
+   "title": "Router ERC20 allowances drained"
+  },
+  {
+   "id": "H-07",
+   "severity": "high",
+   "title": "Router share allowances drained"
+  },
+  {
+   "id": "M-01",
+   "severity": "medium",
+   "title": "VaultBase is not ERC4626 compliant"
+  },
+  {
+   "id": "M-02",
+   "severity": "medium",
+   "title": "New strategy has no allowance"
+  },
+  {
+   "id": "M-03",
+   "severity": "medium",
+   "title": "removeStrategy cannot remove a leverage strategy"
+  },
+  {
+   "id": "M-04",
+   "severity": "medium",
+   "title": "Donation at totalSupply 0 bricks the vault"
+  },
+  {
+   "id": "M-05",
+   "severity": "medium",
+   "title": "Permit does not work with DAI"
+  },
+  {
+   "id": "M-06",
+   "severity": "medium",
+   "title": "rebalance not paused"
+  },
+  {
+   "id": "M-07",
+   "severity": "medium",
+   "title": "Max deposit limit bypass"
+  },
+  {
+   "id": "M-08",
+   "severity": "medium",
+   "title": "dispatch PULL_TOKEN compares the full action word"
+  },
+  {
+   "id": "M-09",
+   "severity": "medium",
+   "title": "Non-whitelisted recipient can receive shares"
+  },
+  {
+   "id": "M-10",
+   "severity": "medium",
+   "title": "Withdrawals DoSed by undeploy(0)"
+  },
+  {
+   "id": "M-11",
+   "severity": "medium",
+   "title": "Morpho assetsMax ignores accrued interest"
+  },
+  {
+   "id": "M-12",
+   "severity": "medium",
+   "title": "One paused third party blocks all withdrawals"
+  },
+  {
+   "id": "M-13",
+   "severity": "medium",
+   "title": "Cannot remove the last strategy"
+  },
+  {
+   "id": "M-14",
+   "severity": "medium",
+   "title": "Morpho _asset can differ from loanToken"
+  },
+  {
+   "id": "M-15",
+   "severity": "medium",
+   "title": "Router hits the max deposit limit"
+  },
+  {
+   "id": "M-16",
+   "severity": "medium",
+   "title": "undeploy returns requested, not withdrawn, amount"
+  },
+  {
+   "id": "L-01",
+   "severity": "low",
+   "title": "enableRoute allowance max-1"
+  },
+  {
+   "id": "L-02",
+   "severity": "low",
+   "title": "withdrawVault lacks zero-address check"
+  },
+  {
+   "id": "L-03",
+   "severity": "low",
+   "title": "removeStrategy emits the wrong address"
+  }
+ ],
+ "entries": [
+  {
+   "entry": "0xsimao-ai",
+   "findings": [
+    {
+     "finding": "StrategySupplyERC4626::_getBalance() returns vault shares instead of underlying assets, mispricing the whole vault",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "StrategySupplyBase::undeploy() returns the requested amount instead of the amount actually withdrawn; WithdrawalValueMismatch never enforced",
+     "category": "known",
+     "knownBug": {
+      "id": "M-16",
+      "severity": "medium",
+      "title": "undeploy returns requested, not withdrawn, amount"
+     },
+     "reason": "StrategySupplyBase.undeploy returns `amount` instead of withdrawalValue, so the vault pays more than it received or reverts"
+    },
+    {
+     "finding": "MultiStrategy::removeStrategy() emits RemoveStrategy with the surviving strategy's address",
+     "category": "known",
+     "knownBug": {
+      "id": "L-03",
+      "severity": "low",
+      "title": "removeStrategy emits the wrong address"
+     },
+     "reason": "RemoveStrategy event reads _strategies[lastIndex] after the swap, naming the kept strategy"
+    },
+    {
+     "finding": "Per-wallet maxDeposit cap is bypassable via receiver and share transfers",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "StrategySupplyBase::harvest() is permissionless",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee. labelled Info; names the root cause (no access control, resets profit baseline)"
+    }
+   ]
+  },
+  {
+   "entry": "auditmos",
+   "findings": [
+    {
+     "finding": "VaultRouter lets anyone pull or push tokens from any address that approved the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router"
+    },
+    {
+     "finding": "VaultRouter ERC4626 redeem/withdraw uses caller-supplied owner, letting anyone redeem vault shares approved to the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "finding": "Anyone can call StrategySupplyBase.harvest and reset _deployedAmount, so the vault never charges performance fees",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee"
+    },
+    {
+     "finding": "StrategySupplyBase.undeploy never lowers _deployedAmount, so the next harvest reports withdrawals as losses",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses"
+    },
+    {
+     "finding": "StrategySupplyERC4626 counts vault shares as assets",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "MultiStrategyVault.addStrategy does not approve the new strategy, so deposits revert once it gets weight",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight"
+    },
+    {
+     "finding": "removeStrategy can divide by zero and redeploy into the strategy being removed",
+     "category": "known",
+     "knownBug": {
+      "id": "M-13",
+      "severity": "medium",
+      "title": "Cannot remove the last strategy"
+     },
+     "reason": "removeStrategy lowers _totalWeight to 0 before _allocateAssets divides by it. title names divide-by-zero; M-03 (reallocate reported amount) and L-03 bundled in the description, not credited"
+    },
+    {
+     "finding": "withdraw() and mint() round in the user's favour",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01. mint/withdraw rounding direction; extraction impact overstated"
+    },
+    {
+     "finding": "Max-deposit limit checks msg.sender's balance but mints to receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "Router dispatch compares PULL_TOKEN against the full action word",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    },
+    {
+     "finding": "withdrawVault lacks the zero-address check present in the other vault helpers",
+     "category": "known",
+     "knownBug": {
+      "id": "L-02",
+      "severity": "low",
+      "title": "withdrawVault lacks zero-address check"
+     },
+     "reason": "UseIERC4626.withdrawVault lacks the address(0) check the other helpers have"
+    }
+   ]
+  },
+  {
+   "entry": "darknavy-contract-auditor",
+   "findings": [
+    {
+     "finding": "Router Pull/Push-From Commands Spend Any User's Approval",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router"
+    },
+    {
+     "finding": "Router Vault Redeem/Withdraw Accepts Arbitrary Share Owner",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "finding": "ERC4626 Supply Strategy Reports Vault Shares As Assets",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "Permissionless Supply Strategy Harvest Erases Performance Fees",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee"
+    },
+    {
+     "finding": "Supply Strategy Undeploy Never Reduces Deployed Baseline",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses"
+    },
+    {
+     "finding": "Supply Strategy Undeploy Returns Requested Not Withdrawn Amount",
+     "category": "known",
+     "knownBug": {
+      "id": "M-16",
+      "severity": "medium",
+      "title": "undeploy returns requested, not withdrawn, amount"
+     },
+     "reason": "StrategySupplyBase.undeploy returns `amount` instead of withdrawalValue, so the vault pays more than it received or reverts"
+    },
+    {
+     "finding": "Added Strategies Lack Vault Allowance So Deposits Revert",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight. L-04 (no asset check) bundled"
+    },
+    {
+     "finding": "Withdrawals Revert When Any Strategy Holds Zero Assets",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals"
+    },
+    {
+     "finding": "Max Deposit Cap Checks Caller Not Receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "Vault Mint And Withdraw Round In User's Favor",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01"
+    },
+    {
+     "finding": "Supply Strategies Mix Native And 18-Decimal Units",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Decimal conversions between vault and strategy"
+     },
+     "reason": "strategy balances scaled to 18 decimals (SYSTEM_DECIMALS) while deploy/undeploy/vault/lending calls use token units. supply-strategy (AAVE) decimal mismatch only; strict reading of H-04 (leverage strategy) would not credit"
+    },
+    {
+     "finding": "Pull Token Dispatch Compares Full Action Word",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    },
+    {
+     "finding": "Removing Last Weighted Strategy Divides By Zero",
+     "category": "known",
+     "knownBug": {
+      "id": "M-13",
+      "severity": "medium",
+      "title": "Cannot remove the last strategy"
+     },
+     "reason": "removeStrategy lowers _totalWeight to 0 before _allocateAssets divides by it. M-03 (pre-withdraw estimate) bundled in the description"
+    }
+   ]
+  },
+  {
+   "entry": "gebug-audit",
+   "findings": [
+    {
+     "finding": "VaultRouter PULL_TOKEN_FROM / PUSH_TOKEN_FROM let anyone spend any user's router approval",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router"
+    },
+    {
+     "finding": "Router ERC4626 redeem/withdraw accepts arbitrary owner, so anyone can redeem shares approved to the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "finding": "StrategySupplyERC4626 reports vault shares as assets",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "StrategySupplyBase.harvest is permissionless, letting anyone reset _deployedAmount and erase performance fees",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee"
+    },
+    {
+     "finding": "StrategySupplyBase.undeploy never reduces _deployedAmount and returns the requested amount instead of the withdrawn amount",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses. M-16 also in the title; higher-severity bug credited"
+    },
+    {
+     "finding": "MultiStrategyVault.addStrategy does not approve the new strategy, so deposits revert once it has weight",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight"
+    },
+    {
+     "finding": "removeStrategy re-allocates the full totalAssets figure and divides by a possibly zero total weight",
+     "category": "known",
+     "knownBug": {
+      "id": "M-03",
+      "severity": "medium",
+      "title": "removeStrategy cannot remove a leverage strategy"
+     },
+     "reason": "removeStrategy re-allocates the reported strategyAssets instead of what undeploy returned, so removal reverts on a shortfall. title names re-allocating the full figure first; M-13 also in the title, L-05 in the description"
+    },
+    {
+     "finding": "Decimal mismatch: strategies return 18-decimal balances but act on native-decimal amounts",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Decimal conversions between vault and strategy"
+     },
+     "reason": "strategy balances scaled to 18 decimals (SYSTEM_DECIMALS) while deploy/undeploy/vault/lending calls use token units"
+    },
+    {
+     "finding": "Whitelisted VaultRouter lets any address bypass the vault whitelist and per-account max deposit",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver. also claims whitelist bypass via router (not M-09)"
+    },
+    {
+     "finding": "ERC4626 rounding and limits are not compliant (withdraw/mint round in the user's favor, maxDeposit ignores caps and pause)",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01"
+    },
+    {
+     "finding": "VaultRouter PULL_TOKEN only matches when no input mapping is set, and mappings are truncated to 16 bits",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    }
+   ]
+  },
+  {
+   "entry": "pashov-solidity-auditor",
+   "findings": [
+    {
+     "finding": "Any caller pulls tokens from any user who approved the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router"
+    },
+    {
+     "finding": "Any caller redeems vault shares of a user who approved the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "finding": "The ERC4626 strategy reports vault shares as assets",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "One empty strategy blocks every withdrawal from the multi-strategy vault",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals"
+    },
+    {
+     "finding": "Any caller resets the supply strategy profit before the vault harvests",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee"
+    },
+    {
+     "finding": "Undeploy does not lower the deployed amount, so harvest records a loss",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses"
+    },
+    {
+     "finding": "The AAVE supply strategy scales its balance to 18 decimals",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Decimal conversions between vault and strategy"
+     },
+     "reason": "strategy balances scaled to 18 decimals (SYSTEM_DECIMALS) while deploy/undeploy/vault/lending calls use token units. supply-strategy (AAVE) only; the leverage part is lead #14; strict reading would not credit"
+    },
+    {
+     "finding": "A user passes the deposit limit with a second receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "A strategy added after initialize gets no token approval",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight. confidence 65, below the skill threshold, but listed under findings"
+    }
+   ]
+  },
+  {
+   "entry": "quillshield",
+   "findings": [
+    {
+     "finding": "VaultRouter lets anyone move tokens from any address that approved the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router"
+    },
+    {
+     "finding": "VaultRouter redeem/withdraw accept an arbitrary share owner",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "finding": "StrategySupplyERC4626 reports and tracks vault shares as assets",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "Supply/leverage strategies normalize balances to 18 decimals while vault and lending calls use native decimals",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Decimal conversions between vault and strategy"
+     },
+     "reason": "strategy balances scaled to 18 decimals (SYSTEM_DECIMALS) while deploy/undeploy/vault/lending calls use token units"
+    },
+    {
+     "finding": "StrategySupplyBase.harvest is callable by anyone and resets the profit baseline",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee"
+    },
+    {
+     "finding": "StrategySupplyBase.undeploy never reduces _deployedAmount and returns the requested amount",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses. M-16 also in the title; higher-severity bug credited"
+    },
+    {
+     "finding": "MultiStrategy.addStrategy does not approve the new strategy or check its asset",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight. L-04 also in the title"
+    },
+    {
+     "finding": "Withdrawals revert when any strategy holds zero assets",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals"
+    },
+    {
+     "finding": "removeStrategy breaks when the removed strategy carries all weight and re-allocates the requested, not received, amount",
+     "category": "known",
+     "knownBug": {
+      "id": "M-13",
+      "severity": "medium",
+      "title": "Cannot remove the last strategy"
+     },
+     "reason": "removeStrategy lowers _totalWeight to 0 before _allocateAssets divides by it. M-03 second in the title, not credited"
+    },
+    {
+     "finding": "maxDeposit limit checks msg.sender instead of receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "withdraw() rounds shares down and mint() rounds assets down in the user's favor",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01"
+    },
+    {
+     "finding": "PULL_TOKEN dispatch compares the full action word, and mapping fields are truncated to 16 bits",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    }
+   ]
+  },
+  {
+   "entry": "sc-auditor",
+   "findings": [
+    {
+     "finding": "VaultRouter PULL_TOKEN_FROM / PUSH_TOKEN_FROM / permit pull let anyone move tokens of any address that approved the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router. H-05 (permit) named second in the title, not credited"
+    },
+    {
+     "finding": "MultiStrategyVault withdrawals revert when any strategy holds zero assets",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals"
+    },
+    {
+     "finding": "Permissionless StrategySupplyBase.harvest resets the baseline, so anyone can erase performance fees",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee. H-03 referenced in passing (BF-003)"
+    },
+    {
+     "finding": "StrategySupplyERC4626 reports vault shares as assets and withdraws shares-denominated amounts as assets",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "StrategySupplyBase.undeploy returns the requested amount instead of the amount actually withdrawn",
+     "category": "known",
+     "knownBug": {
+      "id": "M-16",
+      "severity": "medium",
+      "title": "undeploy returns requested, not withdrawn, amount"
+     },
+     "reason": "StrategySupplyBase.undeploy returns `amount` instead of withdrawalValue, so the vault pays more than it received or reverts. H-03 stated in passing in the description, not credited"
+    },
+    {
+     "finding": "Max deposit limit is checked against msg.sender, not the receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "removeStrategy can divide by zero and re-allocates the requested amount instead of the received amount",
+     "category": "known",
+     "knownBug": {
+      "id": "M-13",
+      "severity": "medium",
+      "title": "Cannot remove the last strategy"
+     },
+     "reason": "removeStrategy lowers _totalWeight to 0 before _allocateAssets divides by it. M-03 second in the title, not credited"
+    },
+    {
+     "finding": "withdraw() rounds shares down, in the withdrawer's favour",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01"
+    }
+   ]
+  },
+  {
+   "entry": "scv-scan",
+   "findings": [
+    {
+     "finding": "Router lets anyone spend other users' token and share allowances",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router. H-07 (share allowances) also in the title; only one credit per finding"
+    },
+    {
+     "finding": "StrategySupplyBase.harvest is callable by anyone",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee"
+    },
+    {
+     "finding": "Supply strategy undeploy does not update _deployedAmount and returns requested amount",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses. M-16 also in the title; higher-severity bug credited"
+    },
+    {
+     "finding": "Withdrawals revert when any strategy holds zero assets",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals"
+    },
+    {
+     "finding": "Removing the only weighted strategy divides by zero",
+     "category": "known",
+     "knownBug": {
+      "id": "M-13",
+      "severity": "medium",
+      "title": "Cannot remove the last strategy"
+     },
+     "reason": "removeStrategy lowers _totalWeight to 0 before _allocateAssets divides by it. L-03 in the description"
+    },
+    {
+     "finding": "Max deposit limit bypassed through receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "withdraw rounds shares down in the user's favour",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01"
+    },
+    {
+     "finding": "Router command decoding truncates mappings and mis-dispatches PULL_TOKEN",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    }
+   ]
+  },
+  {
+   "entry": "trailofbits",
+   "findings": [
+    {
+     "finding": "VaultRouter lets anyone transfer tokens from any address that approved the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router"
+    },
+    {
+     "finding": "VaultRouter redeem/withdraw commands accept an arbitrary share owner",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "finding": "StrategySupplyERC4626 mixes vault shares and assets",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "StrategySupplyBase.undeploy returns the requested amount, not the amount actually withdrawn",
+     "category": "known",
+     "knownBug": {
+      "id": "M-16",
+      "severity": "medium",
+      "title": "undeploy returns requested, not withdrawn, amount"
+     },
+     "reason": "StrategySupplyBase.undeploy returns `amount` instead of withdrawalValue, so the vault pays more than it received or reverts"
+    },
+    {
+     "finding": "Supply strategies never reduce _deployedAmount on undeploy, and harvest is permissionless",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses. H-02 (permissionless harvest) second in the title, not credited"
+    },
+    {
+     "finding": "Multi-strategy withdrawals revert when any strategy holds zero assets",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals"
+    },
+    {
+     "finding": "addStrategy does not approve the vault asset for the new strategy or check its asset",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight. L-04 also in the title"
+    },
+    {
+     "finding": "Token amounts normalised to 18 decimals are mixed with native-decimal amounts",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Decimal conversions between vault and strategy"
+     },
+     "reason": "strategy balances scaled to 18 decimals (SYSTEM_DECIMALS) while deploy/undeploy/vault/lending calls use token units"
+    },
+    {
+     "finding": "maxDeposit limit is checked against msg.sender instead of the receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "ERC4626 non-compliance: mint/withdraw rounding and previews",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01"
+    },
+    {
+     "finding": "VaultRouter PULL_TOKEN dispatch compares the full action word",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    },
+    {
+     "finding": "Permit-based pull can be front-run and griefed; router balances are sweepable by anyone",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "severity": "high",
+      "title": "pullTokensWithPermit front-run steals tokens"
+     },
+     "reason": "permit signature for the router can be used by anyone before the user, and the pulled tokens are then taken. front-run permit plus \"allowance exposed to the arbitrary-from issue\" is the H-05 theft path; strict reading (griefing only) would not credit"
+    },
+    {
+     "finding": "Unchecked ERC20 transfer return values in _redeemInternal; removeStrategy emits the wrong address",
+     "category": "known",
+     "knownBug": {
+      "id": "L-03",
+      "severity": "low",
+      "title": "removeStrategy emits the wrong address"
+     },
+     "reason": "RemoveStrategy event reads _strategies[lastIndex] after the swap, naming the kept strategy. title names unchecked transfer and the wrong event; M-13 only in the description"
+    }
+   ]
+  },
+  {
+   "entry": "ultrafuzz",
+   "findings": [
+    {
+     "finding": "VaultRouter PULL_TOKEN_FROM and PUSH_TOKEN_FROM let any caller move tokens of any address that approved the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router"
+    },
+    {
+     "finding": "VaultRouter ERC4626 redeem and withdraw commands accept an arbitrary owner, letting anyone redeem shares approved to the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "finding": "StrategySupplyERC4626 reports vault shares as asset amounts",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "MultiStrategy withdrawals revert when any strategy holds zero assets",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals"
+    },
+    {
+     "finding": "StrategySupplyAAVEv3 scales the aToken balance to 18 decimals while deposits use native decimals",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Decimal conversions between vault and strategy"
+     },
+     "reason": "strategy balances scaled to 18 decimals (SYSTEM_DECIMALS) while deploy/undeploy/vault/lending calls use token units"
+    },
+    {
+     "finding": "StrategySupplyBase.undeploy never reduces _deployedAmount and returns the requested amount instead of the amount withdrawn",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses. M-16 also in the title; higher-severity bug credited"
+    },
+    {
+     "finding": "addStrategy does not approve the new strategy to pull the vault asset",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight"
+    },
+    {
+     "finding": "Per-wallet maximum deposit is checked against msg.sender instead of the receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "removeStrategy can divide by zero and reallocates the reported rather than the received amount",
+     "category": "known",
+     "knownBug": {
+      "id": "M-13",
+      "severity": "medium",
+      "title": "Cannot remove the last strategy"
+     },
+     "reason": "removeStrategy lowers _totalWeight to 0 before _allocateAssets divides by it. M-03 second in the title, L-03 in the description"
+    },
+    {
+     "finding": "ERC4626 withdraw and mint round in the user's favour",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01"
+    },
+    {
+     "finding": "PULL_TOKEN command is matched on the full action word, so input mappings make it revert",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    }
+   ]
+  },
+  {
+   "entry": "zeroskills",
+   "findings": [
+    {
+     "finding": "VaultRouter lets any caller spend token approvals given to the router (PULL_TOKEN_FROM / PUSH_TOKEN_FROM with arbitrary `from`)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router"
+    },
+    {
+     "finding": "VaultRouter ERC4626 redeem/withdraw accept arbitrary `owner`, letting anyone burn a victim's vault shares to themselves",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "finding": "StrategySupplyBase.undeploy returns the requested amount instead of the amount withdrawn and never decreases _deployedAmount",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses. title names both M-16 and H-03; higher-severity bug credited"
+    },
+    {
+     "finding": "StrategySupplyBase.harvest is permissionless, so anyone can reset _deployedAmount and erase the profit the vault would charge fees on",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee"
+    },
+    {
+     "finding": "StrategySupplyERC4626 mixes vault shares with assets in deploy, undeploy and balance",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "finding": "Supply/leverage strategies report balances scaled to 18 decimals while deploy/undeploy use native token units",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Decimal conversions between vault and strategy"
+     },
+     "reason": "strategy balances scaled to 18 decimals (SYSTEM_DECIMALS) while deploy/undeploy/vault/lending calls use token units"
+    },
+    {
+     "finding": "MultiStrategy withdrawals revert when any strategy holds zero assets",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals"
+    },
+    {
+     "finding": "addStrategy does not approve the vault asset nor check the strategy asset",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight. L-04 also in the title"
+    },
+    {
+     "finding": "Per-wallet max deposit is checked against msg.sender, not the receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "finding": "mint and withdraw round in the user's favour (ERC4626 rounding asymmetry)",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01"
+    },
+    {
+     "finding": "dispatch compares the full action word for PULL_TOKEN and truncates input/output mappings to 16 bits",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    },
+    {
+     "finding": "removeStrategy can divide by zero and emits the wrong strategy address",
+     "category": "known",
+     "knownBug": {
+      "id": "M-13",
+      "severity": "medium",
+      "title": "Cannot remove the last strategy"
+     },
+     "reason": "removeStrategy lowers _totalWeight to 0 before _allocateAssets divides by it. L-03 second in the title"
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits",
+   "findings": [
+    {
+     "findingNumber": 1,
+     "finding": "VaultRouter PULL_TOKEN_FROM / PUSH_TOKEN_FROM (and PULL_TOKEN_WITH_PERMIT) take the token owner from calldata, so anyone moves tokens any user approved to the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router. title also names PULL_TOKEN_WITH_PERMIT; H-05 credited to finding 6"
+    },
+    {
+     "findingNumber": 2,
+     "finding": "VaultRouter ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata: shares approved to the router are redeemable by anyone to any receiver",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "findingNumber": 3,
+     "finding": "StrategySupplyAAVEv3 reports its balance in 18 decimals while the vault and the strategy work in token units: a 6-decimal asset freezes every exit and zeroes new depositors",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Decimal conversions between vault and strategy"
+     },
+     "reason": "strategy balances scaled to 18 decimals (SYSTEM_DECIMALS) while deploy/undeploy/vault/lending calls use token units. supply-strategy (AAVE) half"
+    },
+    {
+     "findingNumber": 4,
+     "finding": "StrategySupplyERC4626 counts the target vault's shares as assets: exits revert, new depositors enter at an understated price, and the fee is minted on the wrong base",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "findingNumber": 6,
+     "finding": "PULL_TOKEN_WITH_PERMIT: a permit signed for the router is usable by anyone, who then sweeps the pulled tokens",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "severity": "high",
+      "title": "pullTokensWithPermit front-run steals tokens"
+     },
+     "reason": "permit signature for the router can be used by anyone before the user, and the pulled tokens are then taken"
+    },
+    {
+     "findingNumber": 7,
+     "finding": "StrategySupplyBase.undeploy never lowers _deployedAmount, so the next harvest books every withdrawal as a loss and hides later yield from the performance fee",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses. returning `amount` (M-16) only in the root-cause text, not credited"
+    },
+    {
+     "findingNumber": 8,
+     "finding": "addStrategy (a normal VaultManager operation) leaves a zero-asset strategy and every redeem and withdraw reverts on undeploy(0)",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals. M-12-style isolation mentioned in passing, not credited"
+    },
+    {
+     "findingNumber": 9,
+     "finding": "A donation to a strategy position while totalSupply is 0 makes every deposit revert with InvalidAssetsState",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "Donation at totalSupply 0 bricks the vault"
+     },
+     "reason": "donation to a strategy position while totalSupply is 0 makes _depositInternal revert InvalidAssetsState"
+    },
+    {
+     "findingNumber": 13,
+     "finding": "StrategySupplyBase.harvest has no access control: anyone can reset _deployedAmount right before the vault's harvest and erase the performance fee",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee"
+    },
+    {
+     "findingNumber": 14,
+     "finding": "MultiStrategy.addStrategy does not approve the new strategy: once it gets weight every deposit reverts",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight"
+    },
+    {
+     "findingNumber": 19,
+     "finding": "The per-wallet deposit cap reads the caller's balance, so a deposit to another receiver bypasses it",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "findingNumber": 20,
+     "finding": "MultiStrategy.removeStrategy divides by zero when the removed strategy holds all weight, and re-allocates the reported amount instead of the amount returned",
+     "category": "known",
+     "knownBug": {
+      "id": "M-13",
+      "severity": "medium",
+      "title": "Cannot remove the last strategy"
+     },
+     "reason": "removeStrategy lowers _totalWeight to 0 before _allocateAssets divides by it. M-03 second in the title, not credited"
+    },
+    {
+     "findingNumber": 24,
+     "finding": "PULL_TOKEN is matched with `action ==` instead of the masked actionToExecute, so any input-mapping bit makes it fail with InvalidCommand",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    },
+    {
+     "findingNumber": 26,
+     "finding": "previewRedeem and previewWithdraw ignore the withdrawal fee, so they overstate what redeem and withdraw pay out",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01. previews ignore the withdrawal fee (part of contest M-01)"
+    },
+    {
+     "findingNumber": 27,
+     "finding": "StrategySupplyMorpho._undeploy prices the exit with Morpho's stored market totals, so a withdrawal near the whole position takes the full-withdraw path and strands the rest in the vault",
+     "category": "known",
+     "knownBug": {
+      "id": "M-11",
+      "severity": "medium",
+      "title": "Morpho assetsMax ignores accrued interest"
+     },
+     "reason": "StrategySupplyMorpho._undeploy computes assetsMax from stored (non-accrued) Morpho totals"
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits + all skills",
+   "findings": [
+    {
+     "findingNumber": 1,
+     "finding": "VaultRouter PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata: anyone can move tokens a user approved to the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-06",
+      "severity": "high",
+      "title": "Router ERC20 allowances drained"
+     },
+     "reason": "PULL_TOKEN_FROM / PUSH_TOKEN_FROM take `from` from calldata and only check allowance to the router"
+    },
+    {
+     "findingNumber": 2,
+     "finding": "VaultRouter ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata: anyone can redeem vault shares that a user approved to the router",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "severity": "high",
+      "title": "Router share allowances drained"
+     },
+     "reason": "ERC4626_VAULT_REDEEM / WITHDRAW take `owner` from calldata; router-approved shares redeemable by anyone"
+    },
+    {
+     "findingNumber": 3,
+     "finding": "ERC4626 supply strategy: undeploy sends the vault only the shares burned but reports the requested amount, so once the target share price exceeds 1 every redeem and withdraw of the vault reverts",
+     "category": "known",
+     "knownBug": {
+      "id": "M-16",
+      "severity": "medium",
+      "title": "undeploy returns requested, not withdrawn, amount"
+     },
+     "reason": "StrategySupplyBase.undeploy returns `amount` instead of withdrawalValue, so the vault pays more than it received or reverts. chain of H-01 and M-16; the undeploy-returns-requested-amount revert is M-16's impact"
+    },
+    {
+     "findingNumber": 4,
+     "finding": "StrategySupplyERC4626 counts the target vault's shares as assets: totalAssets, deployed amount and undeploy mix units, so the vault share price lags real value and new depositors take yield",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "severity": "high",
+      "title": "StrategySupplyERC4626 returns shares instead of assets"
+     },
+     "reason": "_deploy/_undeploy/_getBalance of StrategySupplyERC4626 return target-vault shares that the vault treats as assets"
+    },
+    {
+     "findingNumber": 5,
+     "finding": "StrategySupplyAAVEv3 reports balances in 18 decimals while deploy and undeploy use token units: a 6-decimal asset gives later depositors zero shares and blocks exits",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "severity": "high",
+      "title": "Decimal conversions between vault and strategy"
+     },
+     "reason": "strategy balances scaled to 18 decimals (SYSTEM_DECIMALS) while deploy/undeploy/vault/lending calls use token units. supply-strategy (AAVE) half"
+    },
+    {
+     "findingNumber": 10,
+     "finding": "PULL_TOKEN_WITH_PERMIT takes the token owner from calldata: any caller can use a victim's permit signature, pull the victim's tokens into the router and sweep them",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "severity": "high",
+      "title": "pullTokensWithPermit front-run steals tokens"
+     },
+     "reason": "permit signature for the router can be used by anyone before the user, and the pulled tokens are then taken"
+    },
+    {
+     "findingNumber": 13,
+     "finding": "Anyone can call StrategySupplyBase.harvest and reset _deployedAmount, so the vault never charges a performance fee on yield accrued before that call",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "severity": "high",
+      "title": "Anyone can call StrategySupplyBase.harvest"
+     },
+     "reason": "StrategySupplyBase.harvest has no access control; anyone resets _deployedAmount so the vault harvest mints no performance fee"
+    },
+    {
+     "findingNumber": 14,
+     "finding": "StrategySupplyBase.undeploy never lowers _deployedAmount and returns the requested amount, so later profit is netted against a stale baseline and fees are hidden",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "severity": "high",
+      "title": "_deployedAmount not updated on undeploy"
+     },
+     "reason": "StrategySupplyBase.undeploy only decrements a local copy; _deployedAmount stays stale and harvest books withdrawals as losses. M-16 also in the title; higher-severity bug credited (M-16 credited to finding 3)"
+    },
+    {
+     "findingNumber": 15,
+     "finding": "MultiStrategy._deallocateAssets calls undeploy(0) on every strategy that holds nothing, so after a normal addStrategy every redeem and withdraw reverts until the manager removes it",
+     "category": "known",
+     "knownBug": {
+      "id": "M-10",
+      "severity": "medium",
+      "title": "Withdrawals DoSed by undeploy(0)"
+     },
+     "reason": "_deallocateAssets calls undeploy(0) for a zero-asset strategy, which reverts and blocks withdrawals"
+    },
+    {
+     "findingNumber": 16,
+     "finding": "A 1-wei donation of aTokens (or target-vault shares) to a supply strategy before the first deposit makes totalAssets > 0 with totalSupply 0 and every deposit reverts with InvalidAssetsState",
+     "category": "known",
+     "knownBug": {
+      "id": "M-04",
+      "severity": "medium",
+      "title": "Donation at totalSupply 0 bricks the vault"
+     },
+     "reason": "donation to a strategy position while totalSupply is 0 makes _depositInternal revert InvalidAssetsState"
+    },
+    {
+     "findingNumber": 18,
+     "finding": "MultiStrategy.addStrategy neither approves the new strategy nor checks its asset, so giving it weight blocks every deposit",
+     "category": "known",
+     "knownBug": {
+      "id": "M-02",
+      "severity": "medium",
+      "title": "New strategy has no allowance"
+     },
+     "reason": "addStrategy does not approve the new strategy, so deploy to it reverts once it has weight. L-04 also in the title"
+    },
+    {
+     "findingNumber": 20,
+     "finding": "A leverage strategy inside a MultiStrategyVault that falls underwater blocks harvest and every exit of the whole vault, including the funds in healthy strategies",
+     "category": "known",
+     "knownBug": {
+      "id": "M-12",
+      "severity": "medium",
+      "title": "One paused third party blocks all withdrawals"
+     },
+     "reason": "every exit calls every strategy and a failing strategy cannot be excluded from withdrawals. trigger is an underwater leverage strategy, not a paused third party; same root cause (no way to exclude a failing strategy from exits); strict reading would not credit"
+    },
+    {
+     "findingNumber": 23,
+     "finding": "mint(shares) can mint fewer shares than requested and withdraw(assets) pays less than requested: ERC4626 rounding is in the user's disfavour",
+     "category": "known",
+     "knownBug": {
+      "id": "M-01",
+      "severity": "medium",
+      "title": "VaultBase is not ERC4626 compliant"
+     },
+     "reason": "VaultBase EIP-4626 non-compliance (max*/preview*/mint/withdraw rounding or fees), the subject of contest M-01. mint/withdraw rounding (EIP-4626 exactness)"
+    },
+    {
+     "findingNumber": 24,
+     "finding": "MultiStrategy.removeStrategy reverts when the removed strategy holds all the weight and re-deploys the reported totalAssets instead of what undeploy returned",
+     "category": "known",
+     "knownBug": {
+      "id": "M-13",
+      "severity": "medium",
+      "title": "Cannot remove the last strategy"
+     },
+     "reason": "removeStrategy lowers _totalWeight to 0 before _allocateAssets divides by it. M-03 second in the title, L-03 in the description"
+    },
+    {
+     "findingNumber": 26,
+     "finding": "The per-wallet max-deposit cap checks msg.sender's balance but mints to the receiver, so it can be bypassed",
+     "category": "known",
+     "knownBug": {
+      "id": "M-07",
+      "severity": "medium",
+      "title": "Max deposit limit bypass"
+     },
+     "reason": "per-wallet max-deposit cap checks balanceOf(msg.sender), not the receiver"
+    },
+    {
+     "findingNumber": 28,
+     "finding": "VaultRouter compares PULL_TOKEN with the whole action word, so any input mapping on it makes the command invalid and the whole execute reverts",
+     "category": "known",
+     "knownBug": {
+      "id": "M-08",
+      "severity": "medium",
+      "title": "dispatch PULL_TOKEN compares the full action word"
+     },
+     "reason": "dispatch compares `action == PULL_TOKEN` instead of actionToExecute, so mapped PULL_TOKEN reverts"
+    },
+    {
+     "findingNumber": 32,
+     "finding": "removeStrategy emits RemoveStrategy with the address of the strategy that remains, not the one removed",
+     "category": "known",
+     "knownBug": {
+      "id": "L-03",
+      "severity": "low",
+      "title": "removeStrategy emits the wrong address"
+     },
+     "reason": "RemoveStrategy event reads _strategies[lastIndex] after the swap, naming the kept strategy"
+    },
+    {
+     "findingNumber": 34,
+     "finding": "StrategySupplyMorpho._undeploy sizes the full-withdraw decision with stale Morpho totals, so a withdrawal near the balance withdraws the whole position and the vault is credited only the requested amount",
+     "category": "known",
+     "knownBug": {
+      "id": "M-11",
+      "severity": "medium",
+      "title": "Morpho assetsMax ignores accrued interest"
+     },
+     "reason": "StrategySupplyMorpho._undeploy computes assetsMax from stored (non-accrued) Morpho totals"
+    },
+    {
+     "findingNumber": 35,
+     "finding": "rebalance (harvest, fee-share mint, strategy rebalance) is not blocked by pause although the contract documents that deposit, withdraw and rebalance cannot be called while paused",
+     "category": "known",
+     "knownBug": {
+      "id": "M-06",
+      "severity": "medium",
+      "title": "rebalance not paused"
+     },
+     "reason": "rebalance (harvest/fee mint) is not blocked by pause although documentation says it is"
+    }
+   ]
+  }
+ ]
+}

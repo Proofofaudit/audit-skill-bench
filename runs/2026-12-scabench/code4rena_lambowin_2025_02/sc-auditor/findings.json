@@ -1,0 +1,58 @@
+[
+ {
+  "title": "VirtualToken.cashIn mints msg.value instead of the deposited amount for ERC20 underlyings",
+  "severity": "Medium",
+  "file": "src/VirtualToken.sol",
+  "lines": "72-80",
+  "function": "cashIn",
+  "description": "`cashIn(amount)` handles two underlying types. For a native underlying it checks `msg.value == amount`; for an ERC20 underlying it pulls `amount` tokens with `safeTransferFrom`. In both cases it then mints `msg.value` vTokens. For an ERC20-backed VirtualToken a whitelisted depositor receives 0 vTokens for `amount` tokens (funds lost to the contract), and a call with ETH attached and `amount = 0` mints vTokens equal to the ETH sent although no ERC20 was deposited; those vTokens can then be cashed out against the ERC20 backing of other holders. `takeLoan` is also `payable` with no use of msg.value, so ETH sent there is stuck."
+ },
+ {
+  "title": "Global MAX_LOAN_PER_BLOCK can be consumed by anyone through direct createLaunchPad calls, blocking launches",
+  "severity": "Medium",
+  "file": "src/VirtualToken.sol",
+  "lines": "88-100",
+  "function": "takeLoan",
+  "description": "`LamboFactory.createLaunchPad` can be called by anyone, and the caller chooses `virtualLiquidityAmount`. `VirtualToken.takeLoan` enforces one global budget of `MAX_LOAN_PER_BLOCK = 300 ether` per block across all launches. An attacker can spend the whole budget in the first transaction of each block (for example by placing a 300-ether launch at the top of the block), making every honest launch in that block revert. Each griefing launch also mints 300 ether of unbacked, debt-locked vETH into a spam pair."
+ },
+ {
+  "title": "Anyone can permanently block LamboFactory.createLaunchPad by pre-creating the Uniswap pair for the next clone address",
+  "severity": "Medium",
+  "file": "src/LamboFactory.sol",
+  "lines": "54-83",
+  "function": "createLaunchPad",
+  "description": "`_deployLamboToken` deploys the meme token with `Clones.clone`, which uses CREATE, so its address is fully determined by the factory address and nonce. `createLaunchPad` then calls `UniswapV2Factory.createPair(virtualLiquidityToken, quoteToken)`, which reverts when the pair already exists. An attacker can call `createPair(vETH, nextCloneAddress)` beforehand. Because the whole `createLaunchPad` transaction reverts, the factory nonce is not incremented and the same clone address is computed on every retry, so the factory (and `LamboVEthRouter.createLaunchPadAndInitialBuy`) is bricked for that virtual token with a single transaction."
+ },
+ {
+  "title": "Permissionless rebalance swaps with zero minReturn and ignores amountOut, so MEV bots can capture rebalancing profit",
+  "severity": "Low",
+  "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+  "lines": "62-114",
+  "function": "rebalance",
+  "description": "`rebalance(directionMask, amountIn, amountOut)` is callable by anyone. It flash-borrows WETH from Morpho and swaps through the OKX router with `minReturn = 0`; the caller-supplied `amountOut` is decoded but never enforced. The only check is that the contract's WETH balance increased by at least 1 wei. A searcher can sandwich or pre-trade the vETH/WETH pool and then trigger `rebalance` with an amount that leaves the contract a dust profit, keeping the arbitrage value that the rebalancer is meant to capture for the protocol."
+ },
+ {
+  "title": "_buyQuote keeps 1 wei of every overpayment and the router has no sweep",
+  "severity": "Informational",
+  "file": "src/LamboVEthRouter.sol",
+  "lines": "179-182",
+  "function": "_buyQuote",
+  "description": "The refund in `_buyQuote` subtracts an extra 1 wei and is skipped when the overpayment is exactly 1 wei. The retained wei, and any ETH sent to `receive()`, remain in the router because it has no sweep function."
+ },
+ {
+  "title": "previewRebalance derives direction and size from raw V3 pool token balances instead of price",
+  "severity": "Low",
+  "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+  "lines": "116-148",
+  "function": "previewRebalance",
+  "description": "`previewRebalance` decides the trade direction and `amountIn` from the pool's raw WETH and vETH balances, aiming at equal balances. For a Uniswap V3 pool the token balances depend on where liquidity sits and are changed by direct donations, so equal balances do not correspond to a 1:1 price. Keepers using this preview get wrong sizes or directions; donations can steer it."
+ },
+ {
+  "title": "Trading directly on the vETH/meme V2 pair bypasses the router fee",
+  "severity": "Low",
+  "file": "src/LamboVEthRouter.sol",
+  "lines": "85-99",
+  "function": "buyQuote/sellQuote",
+  "description": "The protocol fee is only taken in `LamboVEthRouter`. Anyone holding vETH (available on the vETH/WETH Uniswap V3 pool) can trade the meme token directly on the V2 pair and pay no protocol fee."
+ }
+]

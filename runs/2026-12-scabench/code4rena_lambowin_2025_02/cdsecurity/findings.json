@@ -1,0 +1,234 @@
+[
+ {
+  "title": "[audit-prep phase 1] coverage_estimated",
+  "severity": "info",
+  "file": "n/a",
+  "lines": "",
+  "function": "",
+  "description": "forge coverage failed (Stack too deep); coverage estimated at 70% from test-file matching (7/10 contracts referenced) Fix: Make coverage run (e.g. forge coverage --ir-minimum) and report real numbers (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] below_threshold",
+  "severity": "info",
+  "file": "n/a",
+  "lines": "",
+  "function": "",
+  "description": "Estimated coverage 70% \u2014 audit requires minimum 90% Fix: Add tests to reach 90%+ branch coverage before scheduling audit (audit-prep FAIL row, deduction -0; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] no_coverage",
+  "severity": "info",
+  "file": "src/libraries/AddressLib.sol; src/libraries/ProtocolLib.sol; src/libraries/UniswapV2Library.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file for AddressLib, ProtocolLib, UniswapV2Library (-15 each) Fix: Create unit tests for each library (audit-prep FAIL row, deduction -45; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 1] compiler_warning",
+  "severity": "info",
+  "file": "src/LamboVEthRouter.sol",
+  "lines": "28,181",
+  "function": "_buyQuote",
+  "description": "Compiler warnings: shadowed `success` at LamboVEthRouter:181, constructor visibility ignored at LamboVEthRouter:28, unused locals in tests (-10 each, cap -30) Fix: Rename the shadowing variable and drop `public` from the constructor (audit-prep FAIL row, deduction -30; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 2] assertion_density",
+  "severity": "info",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "0.8 assertions/test (12/15) \u2014 below 1.0 Fix: Add assertions to every test (audit-prep FAIL row, deduction -30; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 2] no_edge_cases",
+  "severity": "info",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No address(0) / type(uint256).max edge-case tests Fix: Add zero-address and max-value tests (audit-prep FAIL row, deduction -25; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 2] negative_tests",
+  "severity": "info",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "7% revert checks (1/15 tests) Fix: Add vm.expectRevert tests for each require (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 2] no_integration",
+  "severity": "info",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No Integration/E2E/Fork-named test files with 10 source contracts Fix: Add integration tests (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 3] missing_natspec",
+  "severity": "info",
+  "file": "src/LamboFactory.sol; src/LamboVEthRouter.sol",
+  "lines": "",
+  "function": "",
+  "description": "24 public/external functions lack NatSpec, e.g. LamboFactory.addVTokenWhiteList():45, removeVTokenWhiteList():50, createLaunchPad():65, LamboVEthRouter.updateFeeRate():35, getBuyQuote():59, getSellQuote():72, buyQuote():85, sellQuote():93, 1inchV6 permit():1804, permitAndCall():2420 Fix: Add /// @notice and /// @param above each function (audit-prep FAIL row, deduction -60; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 3] missing_natspec_contract",
+  "severity": "info",
+  "file": "src/",
+  "lines": "",
+  "function": "",
+  "description": "23 contracts lack contract-level NatSpec, e.g. LamboFactory, LamboToken, LamboVEthRouter, VirtualToken, LamboRebalanceOnUniwap, UniswapV2Library, ProtocolLib Fix: Add /// @title and /// @notice above each contract (audit-prep FAIL row, deduction -20; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 3] missing_return",
+  "severity": "info",
+  "file": "src/",
+  "lines": "",
+  "function": "",
+  "description": "Named returns without @return, e.g. LamboFactory:55, LamboToken:47, :55, LamboVEthRouter:59, :72, :148 Fix: Add /// @return tags (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 4] floating_pragma",
+  "severity": "info",
+  "file": "src/LamboFactory.sol",
+  "lines": "2",
+  "function": "",
+  "description": "9 files use ^0.8.20 Fix: Lock the pragma to one exact version (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 4] inconsistent_pragmas",
+  "severity": "info",
+  "file": "src/libraries/1inchV6.sol",
+  "lines": "",
+  "function": "",
+  "description": "Two pragmas: 0.8.23 (1inchV6.sol) and ^0.8.20 (rest) Fix: Use one compiler version across src/ (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 4] commented_code",
+  "severity": "info",
+  "file": "src/libraries/1inchV6.sol",
+  "lines": "1473",
+  "function": "",
+  "description": "11-line commented block Fix: Delete commented-out code (audit-prep FAIL row, deduction -2; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 4] require_vs_errors",
+  "severity": "info",
+  "file": "src/",
+  "lines": "",
+  "function": "",
+  "description": "Mixed error style: 39 require() and 142 custom error uses Fix: Pick one style (custom errors) (audit-prep FAIL row, deduction -5; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 4] missing_spdx",
+  "severity": "info",
+  "file": "src/libraries/",
+  "lines": "",
+  "function": "",
+  "description": "No SPDX header in AddressLib.sol, ProtocolLib.sol, UniswapV2Library.sol (-2 each) Fix: Add // SPDX-License-Identifier (audit-prep FAIL row, deduction -6; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 4] dead_internal",
+  "severity": "info",
+  "file": "src/libraries/1inchV6.sol",
+  "lines": "3531,3535",
+  "function": "",
+  "description": "Internal functions never called: _msgData():3531, _contextSuffixLength():3535 (-5 each) Fix: Remove unused internal functions (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 5] unverifiable_dependency",
+  "severity": "info",
+  "file": "lib/",
+  "lines": "",
+  "function": "",
+  "description": "lib/forge-std, morpho-blue, openzeppelin-contracts, openzeppelin-contracts-upgradeable, v2-core have no git/submodule metadata; versions unverifiable (-10 each, cap -30) Fix: Track dependencies as pinned git submodules: git submodule update --init --recursive (audit-prep FAIL row, deduction -30; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] single_step_ownership",
+  "severity": "info",
+  "file": "src/LamboVEthRouter.sol",
+  "lines": "",
+  "function": "",
+  "description": "LamboFactory, LamboToken, LamboVEthRouter, VirtualToken use Ownable without Ownable2Step Fix: Use Ownable2Step (audit-prep FAIL row, deduction -5; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] zero_address",
+  "severity": "info",
+  "file": "src/VirtualToken.sol",
+  "lines": "57",
+  "function": "updateFactory",
+  "description": "updateFactory(_factory, isValid) does not check address(0) Fix: Validate _factory (audit-prep FAIL row, deduction -3; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] no_pause",
+  "severity": "info",
+  "file": "src/VirtualToken.sol; src/LamboVEthRouter.sol",
+  "lines": "",
+  "function": "",
+  "description": "VirtualToken and LamboVEthRouter hold user ETH but have no pause mechanism Fix: Add Pausable to cashIn/cashOut/buyQuote/sellQuote (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] missing_initializer",
+  "severity": "info",
+  "file": "src/LamboToken.sol",
+  "lines": "34",
+  "function": "initialize",
+  "description": "LamboToken.initialize() has no `initializer` modifier (guarded only by _totalSupply == 0) Fix: Use OpenZeppelin Initializable with the initializer modifier (audit-prep FAIL row, deduction -20; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] missing_disable_initializers",
+  "severity": "info",
+  "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+  "lines": "40",
+  "function": "initialize",
+  "description": "UUPS LamboRebalanceOnUniwap has no constructor calling _disableInitializers() Fix: Add constructor() { _disableInitializers(); } (audit-prep FAIL row, deduction -20; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 6] no_storage_gap",
+  "severity": "info",
+  "file": "src/rebalance/LamboRebalanceOnUniwap.sol",
+  "lines": "",
+  "function": "",
+  "description": "Upgradeable LamboRebalanceOnUniwap has no __gap or ERC-7201 storage Fix: Add a storage gap or ERC-7201 namespaced storage (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 7] tests_fail",
+  "severity": "info",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "forge test: 0/5 passed; every suite forks mainnet via rpc.ankr.com in setUp Fix: Make RPC configurable via env and add non-fork unit tests (audit-prep FAIL row, deduction -30; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 7] readme_setup",
+  "severity": "info",
+  "file": "README.md",
+  "lines": "",
+  "function": "",
+  "description": "README first 80 lines have no build/test commands (\"Running tests\" at line 138) Fix: Move setup commands near the top (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 7] deploy_docs",
+  "severity": "info",
+  "file": "README.md",
+  "lines": "",
+  "function": "",
+  "description": "No deployment procedure or multisig setup documented Fix: Document deployment order of script/0-3 and the multisig (audit-prep FAIL row, deduction -10; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 7] hardcoded_address",
+  "severity": "info",
+  "file": "script/",
+  "lines": "",
+  "function": "",
+  "description": "14 uncommented hardcoded addresses in script/ (e.g. 1.deployOthers.s.sol:19-21, 2.ownerTransfer.s.sol:14-15) Fix: Comment each address or move to config (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ },
+ {
+  "title": "[audit-prep phase 8] no_known_issues",
+  "severity": "info",
+  "file": "n/a",
+  "lines": "",
+  "function": "",
+  "description": "No KNOWN_ISSUES.md or known-issues section Fix: Create KNOWN_ISSUES.md (audit-prep FAIL row, deduction -15; the skill assigns no severity)"
+ }
+]

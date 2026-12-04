@@ -1,0 +1,130 @@
+[
+  {
+    "title": "VaultRouter lets anyone pull or push tokens from any address that approved the router",
+    "severity": "Critical",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "186-252",
+    "function": "_handlePullTokenFrom / _handlePushTokenFrom (execute)",
+    "description": "PULL_TOKEN_FROM and PUSH_TOKEN_FROM take an arbitrary `from` address from calldata and only check that `from` has given the router an allowance (UseTokenActions.pullTokenFrom/pushTokenFrom). They never check that `from == msg.sender`. Users must approve the router to use it, so any attacker can call execute() with PUSH_TOKEN_FROM(token, victim, attacker, allowance) and move the victim's tokens to themselves."
+  },
+  {
+    "title": "VaultRouter ERC4626 redeem/withdraw uses caller-supplied owner, letting anyone redeem vault shares approved to the router",
+    "severity": "Critical",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "409-458",
+    "function": "_handleVaultRedeem / _handleVaultWithdraw",
+    "description": "The `owner` argument passed to vault.redeem/withdraw comes from calldata. When a user has approved the router to spend their vault shares (needed to redeem through the router), any attacker can call ERC4626_VAULT_REDEEM with owner=victim and receiver=attacker. The vault's allowance check passes because msg.sender is the router."
+  },
+  {
+    "title": "Anyone can call StrategySupplyBase.harvest and reset _deployedAmount, so the vault never charges performance fees",
+    "severity": "High",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "90-105",
+    "function": "harvest()",
+    "description": "harvest() has no onlyOwner modifier, unlike deploy/undeploy. It overwrites _deployedAmount with the current balance. If anyone calls it before the vault's rebalance(HARVEST_VAULT), the vault's subsequent harvest sees balanceChange == 0 and mints no performance fee."
+  },
+  {
+    "title": "StrategySupplyBase.undeploy never lowers _deployedAmount, so the next harvest reports withdrawals as losses",
+    "severity": "High",
+    "file": "contracts/core/strategies/StrategySupplyBase.sol",
+    "lines": "110-129",
+    "function": "undeploy()",
+    "description": "undeploy() decrements only the local `balance` variable (line 124); the storage variable _deployedAmount keeps the pre-withdrawal value. The next harvest() computes getBalance() - _deployedAmount, which counts every user withdrawal as a strategy loss and hides real yield."
+  },
+  {
+    "title": "StrategySupplyERC4626 counts vault shares as assets",
+    "severity": "High",
+    "file": "contracts/core/strategies/StrategySupplyERC4626.sol",
+    "lines": "43-59",
+    "function": "_deploy / _undeploy / _getBalance",
+    "description": "_deploy returns the shares minted by vault.deposit, _undeploy returns shares burned by vault.withdraw, and _getBalance returns _vault.balanceOf(this), i.e. shares. The BakerFi vault treats all three as asset amounts. Once the underlying ERC4626 share price differs from 1, totalAssets, deployed amounts and undeploy limits are wrong."
+  },
+  {
+    "title": "MultiStrategyVault.addStrategy does not approve the new strategy, so deposits revert once it gets weight",
+    "severity": "Medium",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "107-112",
+    "function": "addStrategy()",
+    "description": "initialize() approves each initial strategy for type(uint256).max, but addStrategy only pushes the strategy. Strategies pull funds with safeTransferFrom(msg.sender), so after setWeights gives the new strategy weight, every _allocateAssets call reverts on allowance."
+  },
+  {
+    "title": "removeStrategy can divide by zero and redeploy into the strategy being removed",
+    "severity": "Medium",
+    "file": "contracts/core/MultiStrategy.sol",
+    "lines": "251-279",
+    "function": "removeStrategy()",
+    "description": "_totalWeight is reduced before _allocateAssets runs. If the removed strategy held all weight, _totalWeight becomes 0 and `amount * w / _totalWeight` reverts. Otherwise, the amount returned by undeploy is ignored and strategyAssets (pre-undeploy value) is reallocated, which reverts or uses vault balance when the strategy returned less. The emitted event names the last strategy instead of the removed one."
+  },
+  {
+    "title": "withdraw() and mint() round in the user's favour",
+    "severity": "Medium",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "174-182",
+    "function": "mint() / withdraw()",
+    "description": "mint() charges this.convertToAssets(shares), which rounds down, and withdraw() burns this.convertToShares(assets), which also rounds down (lines 323-330). ERC4626 requires rounding up in both cases. A user can mint shares for less than their value or withdraw assets while burning fewer shares."
+  },
+  {
+    "title": "Max-deposit limit checks msg.sender's balance but mints to receiver",
+    "severity": "Medium",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "249-254",
+    "function": "_depositInternal()",
+    "description": "The per-account cap uses balanceOf(msg.sender) while shares go to `receiver`. A user can deposit repeatedly with a fresh receiver (or transfer shares away) and exceed getMaxDeposit for one beneficiary."
+  },
+  {
+    "title": "Withdrawals use raw ERC20 transfer without checking the return value",
+    "severity": "Medium",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "413-421",
+    "function": "_redeemInternal()",
+    "description": "The vault imports SafeERC20Upgradeable but sends withdrawn assets and fees with IERC20.transfer and ignores the result. For tokens that return false (or do not return a value), shares are burned while no assets are delivered, or the call reverts for USDT-like tokens."
+  },
+  {
+    "title": "Pausing blocks all withdrawals and redemptions",
+    "severity": "Medium",
+    "file": "contracts/core/VaultBase.sol",
+    "lines": "296-362",
+    "function": "withdraw / redeem / withdrawNative / redeemNative",
+    "description": "Every exit path carries whenNotPaused, so a pause traps users in leveraged positions while the strategy may still be exposed to price moves and liquidation on AAVE/Morpho."
+  },
+  {
+    "title": "Leverage strategy swaps run with zero minimum output when maxSlippage is 0",
+    "severity": "Medium",
+    "file": "contracts/core/strategies/StrategyLeverage.sol",
+    "lines": "640-695",
+    "function": "_convertToCollateral / _convertToDebt",
+    "description": "amountOutMinimum stays 0 unless getMaxSlippage() > 0. With the default/zero setting, every deploy and undeploy swap (debt->collateral and back) can be sandwiched without limit. Users cannot pass their own minimum through deposit/redeem."
+  },
+  {
+    "title": "UniV2 swaps use an on-chain quote as minimum and block.timestamp as deadline",
+    "severity": "Medium",
+    "file": "contracts/libraries/UniV2Library.sol",
+    "lines": "43-91",
+    "function": "swapUniV2()",
+    "description": "When amountOut is 0 the minimum is taken from router.getAmountsOut in the same transaction, which reflects an already-manipulated pool. Deadlines for V2 and Aerodrome are block.timestamp, which gives no protection."
+  },
+  {
+    "title": "Router dispatch compares PULL_TOKEN against the full action word",
+    "severity": "Low",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "99-100",
+    "function": "dispatch()",
+    "description": "Every branch compares actionToExecute except PULL_TOKEN, which compares `action`. A PULL_TOKEN command carrying an input mapping in the upper bits falls through to InvalidCommand, so PULL_TOKEN cannot take its amount from the call stack."
+  },
+  {
+    "title": "Input/output mappings are truncated to 16 bits",
+    "severity": "Low",
+    "file": "contracts/core/VaultRouter.sol",
+    "lines": "85-91",
+    "function": "dispatch()",
+    "description": "inputMapping and outputMapping are masked to 32 bits and then cast through uint16, dropping slots 3 and 4. Mappings for positions above 2 silently read the literal value instead of the call stack."
+  },
+  {
+    "title": "withdrawVault lacks the zero-address check present in the other vault helpers",
+    "severity": "Low",
+    "file": "contracts/core/hooks/UseIERC4626.sol",
+    "lines": "126-134",
+    "function": "withdrawVault()",
+    "description": "All other helpers revert with InvalidVaultAddress for address(0); withdrawVault calls vault.withdraw directly."
+  }
+]

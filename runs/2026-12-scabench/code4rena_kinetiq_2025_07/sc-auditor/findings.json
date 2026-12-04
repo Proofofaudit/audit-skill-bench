@@ -1,0 +1,90 @@
+[
+ {
+  "title": "receive() restakes every native HYPE transfer, including HYPE returned from L1 for withdrawals",
+  "severity": "High",
+  "file": "src/StakingManager.sol",
+  "lines": "208-211",
+  "function": "receive",
+  "description": "`receive()` calls `stake()` for every native transfer. HYPE that the protocol moves back from HyperCore spot to the EVM (`withdrawFromSpot`, which sends to the HYPE system address and credits this contract) arrives as a native transfer, so it is treated as a new user deposit: kHYPE is minted to the sender (the L1 system address) and the HYPE beyond the buffer target is sent straight back to L1 and re-delegated. The HYPE needed to pay queued withdrawals never stays on the EVM side, so `confirmWithdrawal` reverts with 'Insufficient contract balance'. If the incoming amount violates stake limits (min/max stake, not divisible by 1e10, whitelist, paused), the transfer reverts instead. Either way, withdrawals cannot be paid from L1 proceeds and the kHYPE supply is inflated with unbacked shares owned by the system address."
+ },
+ {
+  "title": "Withdrawal amount is fixed at queue time, so stakers can capture reward steps and escape slashing reports",
+  "severity": "Medium",
+  "file": "src/StakingManager.sol",
+  "lines": "256-296",
+  "function": "queueWithdrawal",
+  "description": "The kHYPE/HYPE ratio only changes when `OracleManager.generatePerformance` pushes cumulative reward or slashing deltas into `ValidatorManager`. `queueWithdrawal` converts kHYPE to HYPE at the current ratio and stores that fixed `hypeAmount`. A staker can deposit right before a reward report and queue a withdrawal right after it, collecting a full reporting period of rewards for one block of exposure (only the 0.1% unstake fee is paid). In the other direction, a holder who sees a slashing report coming can queue a withdrawal first and keep the pre-slash amount; because the locked kHYPE stays in total supply and the slashed HYPE is subtracted from the pool, the remaining holders absorb the withdrawer's share of the loss."
+ },
+ {
+  "title": "Slashing and rewards of a deactivated validator can no longer be reported, and deactivating the delegated validator halts staking and withdrawals",
+  "severity": "Medium",
+  "file": "src/ValidatorManager.sol",
+  "lines": "409-438",
+  "function": "reportSlashingEvent",
+  "description": "`reportRewardEvent`, `reportSlashingEvent` and `updateValidatorPerformance` require the validator to be active. A validator is typically deactivated because it performs badly, but `deactivateValidator` leaves the delegated stake in place. From that moment `OracleManager.generatePerformance` reverts for it, so any slashing it suffers is never subtracted in `StakingAccountant._getExchangeRatio`: kHYPE stays overpriced, withdrawers exit at the inflated ratio and the shortfall falls on the remaining holders. In addition, `getDelegation` reverts when the delegated validator is inactive, so `stake()` and `queueWithdrawal()` revert until a manager sets a new delegation."
+ },
+ {
+  "title": "closeRebalanceRequests reverts unless the EVM balance covers funds that stay delegated on L1",
+  "severity": "Medium",
+  "file": "src/StakingManager.sol",
+  "lines": "362-368",
+  "function": "processValidatorRedelegation",
+  "description": "A rebalance withdrawal only undelegates stake on L1 (the funds stay in the staking balance); the later redelegation just queues a delegate operation. `processValidatorRedelegation` nevertheless requires `address(this).balance >= amount`, the EVM balance, which holds only the buffer and claimable withdrawals. Closing a rebalance larger than the EVM balance reverts, the validator stays flagged with a pending rebalance, and `OracleManager.generatePerformance` refuses to report rewards or slashing for it while it is pending."
+ },
+ {
+  "title": "cancelWithdrawal does not restore hypeBuffer and redelegateWithdrawnHYPE re-deposits from spot HYPE that is actually on the EVM",
+  "severity": "Medium",
+  "file": "src/StakingManager.sol",
+  "lines": "919-957",
+  "function": "cancelWithdrawal",
+  "description": "When a withdrawal is queued, `_withdrawFromValidator` first takes the amount out of `hypeBuffer` and queues only the rest as an L1 undelegation + cWithdrawal. `cancelWithdrawal` returns the kHYPE and records the full `hypeAmount` in `_cancelledWithdrawalAmount`, but it does not restore `hypeBuffer` and does not remove the already queued L1 withdrawal. `redelegateWithdrawnHYPE` then requires the amount on the EVM balance yet calls `_distributeStake(SpotDeposit)`, which only issues `sendCDeposit` from the spot balance and queues a delegation. The EVM HYPE is never moved, the buffer is permanently understated, and the cDeposit consumes spot HYPE that belongs to other users' pending withdrawals (or fails on L1)."
+ },
+ {
+  "title": "User withdrawals always undelegate from the current delegation, not from where the stake sits",
+  "severity": "Low",
+  "file": "src/StakingManager.sol",
+  "lines": "289-293",
+  "function": "queueWithdrawal",
+  "description": "`queueWithdrawal` always queues the L1 undelegation against the current delegation target. Once the delegation is switched, the new validator may hold less than the requested amount; the L1 undelegation then fails on HyperCore (asynchronously, without reverting on EVM) and the user's withdrawal is unfunded until operators intervene."
+ },
+ {
+  "title": "Staking limit uses global rewards of all managers and ignores slashing",
+  "severity": "Low",
+  "file": "src/StakingManager.sol",
+  "lines": "230-236",
+  "function": "stake",
+  "description": "The staking-limit check adds the global `validatorManager.totalRewards()` (all staking managers) to this manager's `totalStaked` and ignores `totalSlashing`. With several managers the limit is reached too early; after slashing it is reached too late."
+ },
+ {
+  "title": "PauserRegistry.deauthorizeContract on a paused contract leaves it paused forever",
+  "severity": "Low",
+  "file": "src/PauserRegistry.sol",
+  "lines": "141-146",
+  "function": "deauthorizeContract",
+  "description": "`deauthorizeContract` removes a contract from the authorized set without clearing `isPaused`. If it was paused, `unpauseContract` now reverts and the contract stays paused until it is re-authorized."
+ },
+ {
+  "title": "OracleManager averages cumulative reward/slash counters over a changing oracle set",
+  "severity": "Low",
+  "file": "src/OracleManager.sol",
+  "lines": "226-279",
+  "function": "generatePerformance",
+  "description": "`generatePerformance` averages cumulative `accRewardAmount` and `accSlashAmount` over the oracles that happen to be active, fresh and in bounds in that call. When the set changes (an oracle goes stale, is deactivated, or a new oracle with a lower cumulative value is added), the average can drop below the stored cumulative value; because only positive deltas are applied, slashing that happens in the meantime is not reported, and a later recovery of the average can report rewards twice."
+ },
+ {
+  "title": "Small withdrawals pay no unstake fee and round the L1 undelegation up",
+  "severity": "Informational",
+  "file": "src/StakingManager.sol",
+  "lines": "266-271",
+  "function": "queueWithdrawal",
+  "description": "The unstake fee rounds down, so requests under 1000 wei pay no fee, and each non-buffer withdrawal rounds its L1 amount up to the next 1e10 wei."
+ },
+ {
+  "title": "resetL1OperationsQueue discards queued user undelegations",
+  "severity": "Low",
+  "file": "src/StakingManager.sol",
+  "lines": "963-974",
+  "function": "resetL1OperationsQueue",
+  "description": "The emergency reset deletes all pending L1 operations, including the user undelegations that fund queued withdrawals; operators must re-queue them manually or those withdrawals stay unfunded."
+ }
+]
