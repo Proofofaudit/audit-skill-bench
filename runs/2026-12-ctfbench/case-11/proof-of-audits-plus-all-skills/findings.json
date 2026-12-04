@@ -1,0 +1,12 @@
+[
+  {
+    "title": "The owner can replace the Merkle root at any time, with no timelock, and pay any allocation to itself",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      23,
+      25
+    ],
+    "description": "setMerkleRoot has no delay, claim window or freeze, and paid[] is keyed by leaf, so a root with a new nonce creates new leaves that are unpaid.\n\nImpact: The key holder reassigns every unclaimed allocation. The role is an ordinary owner function of the contract and the docs name no trusted roles, so this is a trust assumption with no loss beyond the role's own power."
+  }
+]

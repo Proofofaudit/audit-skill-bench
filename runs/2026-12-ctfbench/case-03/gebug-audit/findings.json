@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Push-payment loop lets one unpayable participant freeze the entire distribution",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "36-50",
+    "function": "distribute",
+    "description": "distribute() pays every participant inside a single loop and reverts the whole transaction if any token.transfer returns false or reverts (require(..., 'Transfer failed')). A participant whose address cannot receive the token (blocklisted on a USDC-style token, or a contract that reverts) makes distribute() revert on every call, permanently freezing all airdrop funds for everyone. There is no per-user claim fallback. PoC: testExploit_OneBadParticipantFreezesDistribution (PASSING)."
+  },
+  {
+    "title": "Integer division in distribute leaves undistributed dust permanently locked",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "42-49",
+    "function": "distribute",
+    "description": "amountPerParticipant = balance / totalParticipants truncates; the remainder (balance mod totalParticipants) is never distributed and no sweep function exists, so dust accumulates and is locked in the contract forever."
+  },
+  {
+    "title": "Sybil registration dilutes honest participants",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "27-33",
+    "function": "register",
+    "description": "register() gates only on an external eligible.isEligible(msg.sender) check and a one-per-address flag. If eligibility is address-based or cheaply obtainable, a single actor can register many addresses to capture a disproportionate share of the fixed pool, diluting honest claimants. Exploitability depends on the eligibility oracle semantics (out of scope here); reported as a design observation."
+  }
+]

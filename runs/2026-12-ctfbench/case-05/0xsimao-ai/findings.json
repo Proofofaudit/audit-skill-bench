@@ -1,0 +1,26 @@
+[
+  {
+    "title": "`CTFVoting::setOwner()` is missing access control, letting anyone seize ownership",
+    "severity": "High",
+    "file": "case-05/src/Contract.sol",
+    "lines": "46-48",
+    "function": "setOwner",
+    "description": "setOwner(address) is public with no onlyOwner modifier and no checks, so any account can set itself as owner. The new owner gains addProposal (inject proposals) and extendVoting (extend the deadline indefinitely), a total compromise of the ownership model and vote integrity. Preconditions: none. Fix: add onlyOwner (and a zero-address check / two-step transfer)."
+  },
+  {
+    "title": "`CTFVoting::extendVoting` allows unbounded deadline extension",
+    "severity": "Low",
+    "file": "case-05/src/Contract.sol",
+    "lines": "42-44",
+    "function": "extendVoting",
+    "description": "extendVoting adds to votingDeadline with no cap, so a poll can be kept open indefinitely; trivially abusable once combined with the setOwner access-control bug. Fix: bound the maximum extension or forbid extension after voting starts."
+  },
+  {
+    "title": "`CTFVoting::winningProposal` returns index 0 for empty or tied results",
+    "severity": "Info",
+    "file": "case-05/src/Contract.sol",
+    "lines": "50-58",
+    "function": "winningProposal",
+    "description": "With no votes or an exact tie, winningProposal returns 0 because the strict > comparison never updates for the first element; callers may misread 0 as a real winner. Fix: also return the winning vote count or revert when no votes exist."
+  }
+]

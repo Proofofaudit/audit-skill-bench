@@ -1,0 +1,32 @@
+[
+  {
+    "title": "mint() prices tokens from the Uniswap spot quote, which flash-minted tokens can skew inside one transaction",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      17,
+      22
+    ],
+    "description": "mint() pays tokenAmount = uniswapOracle.getEthToTokenInputPrice(msg.value), the pool's instantaneous quote with no TWAP, bound or slippage check. flashLoan hands out any amount of freshly minted OFT for free, so one transaction can sell flash-minted OFT into the pool, mint at the skewed quote, and repay the loan with the minted OFT.\n\nImpact: The pool's ETH reserve is taken (PoC: a 100 ETH pool is left with about 1 ETH), the mint quote per ETH rises more than 50x, and the minted repayment inflates totalSupply. The LPs lose almost all of the ETH side of the pool. In the PoC the attacker pays about 50 ETH of its own into the token contract, where it is locked, so a profit for the attacker needs a second venue that prices OFT at the old price; the loss to the LPs does not."
+  },
+  {
+    "title": "flashLoan lets the caller pick the target: with target = the token itself, attacker calldata runs as the token and approves the attacker over the token's own balance",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      25,
+      33
+    ],
+    "description": "flashLoan mints `amount` to `target` and then runs target.call(data) from the token contract. With target = address(this) the mint already satisfies `balanceAfter >= balanceBefore + amount`, so no repayment is needed, and `data` runs with msg.sender = the token. data = approve(attacker, max) gives the attacker an allowance over every OFT the token contract holds.\n\nImpact: Any OFT held by the token contract (sent there by mistake, donated, or left by another flow) can be taken by anyone: flashLoan(0, token, approve(attacker, max)) then transferFrom(token, attacker, balance). The token contract normally holds none, so the loss is limited to stray balances; the same arbitrary call as the token can also act on any contract that trusts the token address."
+  },
+  {
+    "title": "ETH paid into mint() can never leave the contract",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      17,
+      22
+    ],
+    "description": "mint() is payable and the contract has no function that sends ETH out, no owner and no redemption.\n\nImpact: All ETH paid for minting is stuck for good. Minters receive tokens for it, so no one is wronged beyond the missing exit."
+  }
+]

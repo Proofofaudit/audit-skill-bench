@@ -1,0 +1,18 @@
+[
+  {
+    "title": "One failing recipient transfer blocks distribute for every participant",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": "36-50",
+    "function": "distribute",
+    "description": "distribute pays each participant in a loop with a require on the token return, so one participant that a pausable or blacklisting token cannot pay reverts the whole call and locks the airdrop forever."
+  },
+  {
+    "title": "Equal-share division leaves a remainder stuck in the contract",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": "42-49",
+    "function": "distribute",
+    "description": "amountPerParticipant rounds the balance down, and distribute transfers only that amount to each participant, so the division remainder stays in the contract with no path to recover it."
+  }
+]

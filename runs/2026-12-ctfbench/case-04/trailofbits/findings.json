@@ -1,0 +1,18 @@
+[
+  {
+    "title": "64-byte Merkle leaf lets any internal node be claimed as a leaf (second-preimage), draining the airdrop",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "37-66",
+    "function": "claim / verifyProof",
+    "description": "The leaf is keccak256(abi.encodePacked(uint96 nonce, address receiver, uint256 amount)) = 12 + 20 + 32 = 64 bytes, exactly the size of an internal node preimage keccak256(left || right). For any internal node with children (lo, hi), choosing nonce = top 12 bytes of lo, receiver = low 20 bytes of lo, amount = hi and the proof from that node upward passes verifyProof. amount is then a 256-bit hash value, so the payout check at L39 allows payout = the full contract balance. The tokens go to an address derived from a hash that nobody controls, so the whole airdrop can be destroyed by anyone who knows the tree. Fix: hash the leaf twice or use a leaf length different from 64 bytes, and domain-separate leaves from nodes."
+  },
+  {
+    "title": "Owner can replace the Merkle root at any time",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "A single owner key can swap in a root that pays any address any amount and drain the contract. No timelock or event. Centralization risk to document."
+  }
+]

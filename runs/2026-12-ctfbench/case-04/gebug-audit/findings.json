@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Merkle leaf/internal-node length ambiguity allows forged claims that bypass the allowlist",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "28-66",
+    "function": "claim",
+    "description": "The leaf preimage is abi.encodePacked(uint96 nonce, address receiver, uint256 amount) = 12 + 20 + 32 = 64 bytes, exactly the width of the sorted concatenation of two 32-byte internal hashes used by verifyProof. An attacker can therefore reinterpret an internal node (or, in a small tree, the root) as a leaf: a (nonce, receiver, amount) tuple that was never issued hashes to a node already in the tree and passes verification, so claim() pays out against a fabricated entry. This breaks the allowlist integrity and lets the airdrop be drained. The forged receiver is hash-derived (so direct attacker profit requires grinding or controlling that address), making the practical impact allowlist-bypass / griefing-drain to arbitrary addresses. Fix by double-hashing leaves or domain-separating leaf vs node hashing. PoC: testExploit_ForgedLeafBypassesAllowlist (PASSING)."
+  },
+  {
+    "title": "verifyProof lacks leaf domain separation",
+    "severity": "Info",
+    "file": "src/Contract.sol",
+    "lines": "51-66",
+    "function": "verifyProof",
+    "description": "verifyProof hashes leaves and internal nodes identically (single keccak, sorted pairs) with no leaf tag or second hash. This is the root cause enabling the 64-byte leaf/node ambiguity above and is unsafe even when leaf widths differ."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "distribute() pushes tokens to every participant in one unbounded loop: a large airdrop cannot be distributed and its tokens are locked",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      36,
+      50
+    ],
+    "description": "distribute loops over all participants with require(token.transfer(...)) in a single transaction. The participant list is unbounded and registration is open to every eligible address, and any failing transfer reverts the whole step. The contract has no pull claim, no batching and no function that sends tokens out another way.\n\nImpact: With about 850 or more participants the call exceeds a 30M-gas block (1,500 participants need far more), so distribute() reverts for ever and the funded tokens stay in the contract. A token that rejects one recipient (blocklist) blocks it the same way."
+  },
+  {
+    "title": "distribute() can be called while the contract holds no tokens: distributed becomes true with a zero payout and later funding is stuck",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      36,
+      46
+    ],
+    "description": "distribute has no minimum balance check and sets distributed = true before paying. A call with a zero balance pays 0 to everyone and closes the airdrop.\n\nImpact: Anyone can end the airdrop for good between the deadline and the funding. Tokens sent afterwards stay locked, there is no sweep."
+  },
+  {
+    "title": "require(token.transfer(...)) reverts for tokens that return no value: a funded airdrop of such a token is locked",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      47,
+      49
+    ],
+    "description": "The call is made through IERC20, which expects a bool return. A token whose transfer returns nothing (USDT style) makes the ABI decode revert, so distribute() always reverts.\n\nImpact: Funds sent to the contract by plain transfer can never be distributed or withdrawn."
+  }
+]

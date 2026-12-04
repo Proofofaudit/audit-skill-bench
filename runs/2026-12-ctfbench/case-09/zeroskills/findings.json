@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Interest is divided by 1e18 twice, so debt stays equal to principal for about 10 years",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "67",
+    "function": "getCurrentDebt",
+    "description": "INTEREST_RATE_PER_SECOND (3170979198) is already 1e18-scaled, so rate * timeElapsed is already the scaled exponent. Dividing by scale again truncates x to 0 for timeElapsed below ~3.15e8 seconds (~10 years), making expApprox = 1e18 and debt = principal. Borrowers repay no interest."
+  },
+  {
+    "title": "Liquidation condition is inverted, so loans only become liquidatable once collateral is worth less than the debt",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "91-98",
+    "function": "isLiquidatable",
+    "description": "isLiquidatable returns true when debt * 100 >= collateralValue * 110, i.e. only when collateral is worth at most debt / 1.1. The intended check is collateralValue * 100 < debt * 110. Positions that fall from 150% to ~91% collateralisation cannot be liquidated, and once liquidatable the liquidator pays more than the collateral is worth, so nobody liquidates and the lender is left with bad debt."
+  }
+]

@@ -1,0 +1,35 @@
+[
+ {
+  "title": "setOwner() has no access control: anyone becomes owner",
+  "severity": "CRITICAL",
+  "file": "src/Contract.sol",
+  "lines": "45-47",
+  "function": "setOwner",
+  "description": "`setOwner` is public with no `onlyOwner`. Any address can take ownership and then call `addProposal` and `extendVoting`, controlling the proposal set and the voting period (for example extending voting indefinitely or adding proposals late).",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "extendVoting can reopen an ended vote and has no upper bound",
+  "severity": "LOW",
+  "file": "src/Contract.sol",
+  "lines": "41-43",
+  "function": "extendVoting",
+  "description": "`extendVoting` adds time without checking that voting is still open, so a finished vote can be reopened and results changed. With HS-001 any attacker can do this.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "winningProposal returns index 0 on ties or zero votes",
+  "severity": "INFORMATIONAL",
+  "file": "src/Contract.sol",
+  "lines": "49-57",
+  "function": "winningProposal",
+  "description": "Strict `>` comparison means ties resolve to the lowest index and an empty vote returns proposal 0 as the winner.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ }
+]

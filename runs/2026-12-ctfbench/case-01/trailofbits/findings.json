@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Self-transfer mints tokens: _transfer caches both balances before writing",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "35-48",
+    "function": "_transfer",
+    "description": "_transfer reads balance_from and balance_to (L43-44) before either write. When _from == _to, L45 writes balance - v and L46 then overwrites it with the stale balance + v, so the caller's balance grows by v with no change to totalSupply. Any holder can call transfer(self, balance) repeatedly (or transferFrom with from == to) to double their balance each time and break the sum(balances) == totalSupply invariant, then sell or drain anything priced in this token."
+  },
+  {
+    "title": "approve is open to the ERC20 allowance front-running race",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "57-61",
+    "function": "approve",
+    "description": "approve overwrites the allowance directly. A spender who sees an allowance change from N to M can front-run it with transferFrom(N) and then spend M as well. No increaseAllowance/decreaseAllowance helpers exist. Reported by slither-check-erc."
+  }
+]

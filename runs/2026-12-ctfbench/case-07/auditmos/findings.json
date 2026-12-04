@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Mint price is a manipulable Uniswap spot quote, and free unlimited flash mints make manipulation trivial",
+    "severity": "Critical",
+    "file": "src/Contract.sol",
+    "lines": "17-33",
+    "function": "mint",
+    "description": "mint() prices tokens with getEthToTokenInputPrice(msg.value), the instantaneous Uniswap V1 quote. flashLoan() mints any amount for free. An attacker flash-mints OFT, dumps it into the OFT/ETH pool, calls mint() at the inflated rate, buys back to repay, and keeps the excess supply."
+  },
+  {
+    "title": "Arbitrary call from the token contract: target = address(this) grants attacker allowance over the contract's own OFT",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "25-33",
+    "function": "flashLoan",
+    "description": "target and data are attacker-chosen and called from the token contract. With target = address(this) and data = approve(attacker, max), the minted amount sits on the contract so the repayment check passes; the attacker then transferFrom's any OFT held by the contract."
+  },
+  {
+    "title": "ETH paid into mint() is locked forever",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "ETH sent to mint() stays in the contract; there is no withdraw, redeem or sweep function."
+  }
+]

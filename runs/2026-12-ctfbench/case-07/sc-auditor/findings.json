@@ -1,0 +1,46 @@
+[
+ {
+  "title": "mint() prices with a manipulable Uniswap spot quote",
+  "severity": "HIGH",
+  "file": "src/Contract.sol",
+  "lines": "17-22",
+  "function": "mint",
+  "description": "`mint` uses `getEthToTokenInputPrice(msg.value)`, a spot quote from pool reserves. An attacker skews the pool (e.g. with a flash loan) to make the quote large, mints far more tokens than the ETH is worth, then restores the pool.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "flashLoan makes an arbitrary call from the token contract (target and data user-chosen)",
+  "severity": "HIGH",
+  "file": "src/Contract.sol",
+  "lines": "25-33",
+  "function": "flashLoan",
+  "description": "`flashLoan` executes `target.call(data)` with both values chosen by the caller, and the call comes from the token contract. With `target = address(this)` and `data = approve(attacker, max)`, the token contract approves the attacker over its own balance (amount 0 so repayment check passes). Any tokens held by the contract can then be taken, and any external approval/permission granted to the token address can be abused.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "ETH paid to mint() is locked forever (no withdraw/burn-for-ETH)",
+  "severity": "MEDIUM",
+  "file": "src/Contract.sol",
+  "lines": "17-22",
+  "function": "mint",
+  "description": "The contract accepts ETH in `mint` but has no function to withdraw or redeem it. All ETH is permanently locked (Slither locked-ether).",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Unlimited fee-free flash mint",
+  "severity": "LOW",
+  "file": "src/Contract.sol",
+  "lines": "25-33",
+  "function": "flashLoan",
+  "description": "Any amount can be flash-minted for free, which amplifies attacks on integrations that read balances or totalSupply of this token.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ }
+]

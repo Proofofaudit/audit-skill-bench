@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Voting power read live with no snapshot: the same tokens vote many times",
+    "severity": "Critical",
+    "file": "src/Contract.sol",
+    "lines": "43-53",
+    "function": "vote",
+    "description": "vote() reads votingPower(msg.sender) at call time and only marks the address as voted. A holder can vote, move tokens to a fresh address and vote again, or use a flash loan, to reach quorum and execute the proposal call."
+  },
+  {
+    "title": "No voting period: proposal executes the moment quorum is met",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "43-64",
+    "function": "executeProposal",
+    "description": "No start, end, against-votes or delay; anyone can execute as soon as totalVotes >= quorumVotes, allowing same-transaction execution with no chance for opposition."
+  },
+  {
+    "title": "quorumVotes not validated in the constructor",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "27-40",
+    "function": "constructor",
+    "description": "_quorumVotes == 0 lets anyone execute the proposal immediately with no votes."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "title": "distribute is all-or-nothing over an unbounded participant list; one revert or too many participants locks the airdrop forever",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "36-50",
+    "function": "distribute",
+    "description": "distribute transfers to every participant in one transaction (L47-49) and reverts if any transfer fails. participants grows with every eligible registration and has no cap, so a large list exceeds the block gas limit; a single recipient that the token refuses (e.g. a USDC/USDT-blocklisted address) makes every call revert. There is no batch, claim or rescue path, so the whole token balance stays locked in the contract."
+  },
+  {
+    "title": "require(token.transfer(...)) breaks with tokens that do not return a bool",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "48",
+    "function": "distribute",
+    "description": "Tokens such as USDT return nothing from transfer; the IERC20 call then fails to decode and reverts, so distribute can never run for such tokens. SafeERC20.safeTransfer avoids this."
+  },
+  {
+    "title": "Rounding dust and tokens arriving after distribution are locked permanently",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "42-45",
+    "function": "distribute",
+    "description": "amountPerParticipant = balance / totalParticipants leaves balance % totalParticipants in the contract, and distributed = true blocks any second run, so the remainder and any later deposits cannot be recovered."
+  },
+  {
+    "title": "Constructor auto-registers the deployer",
+    "severity": "Info",
+    "file": "src/Contract.sol",
+    "lines": "20-25",
+    "function": "constructor",
+    "description": "register() runs in the constructor with msg.sender = deployer, so deployment reverts unless the deployer is eligible, and the deployer always takes one share. Document if intended."
+  }
+]

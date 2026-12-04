@@ -1,0 +1,42 @@
+[
+  {
+    "title": "distribute pays every participant in one unbounded push loop: one failing transfer or a long list freezes the whole airdrop",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      47,
+      49
+    ],
+    "description": "distribute loops over participants[] and requires token.transfer to succeed for each. Any recipient the token refuses to pay (blocklisted address, paused token) reverts the whole transaction, and registration has no cap, so the list can also grow past the block gas limit. There is no pull path, skip or partial payout.\n\nImpact: No participant can be paid while one registered address is blocked or while the list is too long for a block; distributed stays false and the funded balance has no other exit, so the freeze is permanent for a permanent blocklist or an oversized list."
+  },
+  {
+    "title": "Anyone can call distribute after the deadline on an unfunded contract, which sets distributed and locks later funding",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      36,
+      50
+    ],
+    "description": "distribute does not require a non-zero balance or payout. It sets distributed = true and pays floor(balance / N), which is 0 when the contract is empty or holds fewer tokens than participants. No other function moves tokens out.\n\nImpact: When the contract holds no tokens at the deadline, any caller finalizes it and everything sent afterwards is stuck forever. The caller needs the funder to be late, so the harm needs an operator ordering mistake."
+  },
+  {
+    "title": "distribute requires a bool return from token.transfer: tokens that return nothing (USDT-like) make it revert forever",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      42,
+      49
+    ],
+    "description": "distribute calls IERC20(token).transfer and wraps it in require. For a token whose transfer returns no data, the ABI decode of the return reverts, so every call fails. The contract does not use SafeERC20.\n\nImpact: If the deployer picks a no-return token, the funded balance can never be distributed. The token is an immutable constructor argument, so the deployer can avoid it; the docs do not state which tokens are accepted."
+  },
+  {
+    "title": "Integer division in distribute leaves balance % participants in the contract with no sweep",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      42,
+      45
+    ],
+    "description": "amountPerParticipant = balance / totalParticipants truncates, and distributed = true blocks a second call. The remainder, and anything sent later, has no way out.\n\nImpact: Up to N-1 base units stay locked per airdrop. Small, but permanent."
+  }
+]

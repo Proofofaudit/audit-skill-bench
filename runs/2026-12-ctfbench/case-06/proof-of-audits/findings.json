@@ -1,0 +1,12 @@
+[
+  {
+    "title": "vote reads live voting power with no snapshot: the same power votes again from each new address until quorum",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      43,
+      53
+    ],
+    "description": "vote() adds votingPowerContract.votingPower(msg.sender) read at the current block and only marks the address in hasVoted. Power that can move (token transfer, flash loan, purchase) counts again at every fresh address, and nothing is locked or snapshotted.\n\nImpact: One holder, or a flash loan inside one transaction, reaches quorumVotes with a fraction of the real power and then calls executeProposal, which runs proposalTarget.call(proposalData) at once. The proposal is executed without real support."
+  }
+]

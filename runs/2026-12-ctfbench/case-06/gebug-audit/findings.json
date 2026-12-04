@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Vote weight read live without a snapshot lets a single stake be reused to reach quorum",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "43-64",
+    "function": "vote",
+    "description": "vote() reads votingPowerContract.votingPower(msg.sender) at call time and only guards against double-voting per address via hasVoted. If voting power tracks a transferable balance (the normal case), an attacker votes from one address, transfers the same stake to a fresh address, votes again, and repeats, accumulating totalVotes far beyond the stake actually held. Once totalVotes >= quorumVotes, executeProposal() performs an arbitrary low-level call to proposalTarget, so the attacker passes and executes any proposal with a fraction of the intended stake (or flash-borrowed funds). Needs a snapshot/lock of voting power at proposal creation. PoC: testExploit_SingleStakeReusedToReachQuorum (PASSING)."
+  },
+  {
+    "title": "No voting deadline and permanent vote accumulation",
+    "severity": "Info",
+    "file": "src/Contract.sol",
+    "lines": "43-57",
+    "function": "vote",
+    "description": "There is no voting period; totalVotes only ever increases and votes are never revocable or decremented, so quorum, once reached by any means, is permanent. This amplifies the vote-reuse finding above."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Liquidation is reachable only once debt exceeds 110% of the collateral value: liquidators lose money and bad debt builds up",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      91,
+      98
+    ],
+    "description": "isLiquidatable returns debt * 100 >= collateralValue * LIQUIDATION_THRESHOLD, that is debt >= 1.1 x collateral value. The intended test is collateral below 110% of debt (collateralValue * 100 < debt * 110). The roles are swapped.\n\nImpact: A loan opened at the 150% minimum is not liquidatable until the price has dropped by more than 40%, at which point the collateral is already worth less than the debt. A liquidator pays the debt and receives less than it paid, so nobody liquidates and the lender absorbs the loss."
+  },
+  {
+    "title": "No function returns tokens to the lender: deposited liquidity, repayments and liquidation proceeds are locked",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      40,
+      42
+    ],
+    "description": "depositLiquidity pulls tokens in, repayLoan and liquidate also pull tokens in, and no function sends tokens to the owner or lender. The contract's token balance leaves only through new loans.\n\nImpact: Lender capital and everything repaid stay in the contract for ever, and an underwater loan has no write-off. The lender cannot exit."
+  },
+  {
+    "title": "Interest never accrues: the per-second rate is divided by 1e18 a second time",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      61,
+      75
+    ],
+    "description": "getCurrentDebt computes x = INTEREST_RATE_PER_SECOND * timeElapsed / 1e18, but the rate is already scaled by 1e18, so x is the exponent already scaled and the division truncates it to 0 for anything below roughly ten years. expApprox stays at 1e18 and debt equals principal.\n\nImpact: Borrowers repay only the principal at any time, the lender earns no interest, and positions never go underwater from interest."
+  }
+]

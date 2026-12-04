@@ -1,0 +1,22 @@
+[
+  {
+    "title": "processRelease reads the recipient from the wrong calldata bytes: released ETH goes to a truncated address and no depositor can receive it",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      27,
+      41
+    ],
+    "description": "processRelease ignores its address parameter and reads shr(96, calldataload(36)). calldataload(36) is the 32-byte ABI word that holds the right-aligned address (12 zero bytes + 20 address bytes); shifting it right by 96 bits keeps the top 20 bytes of the word, which are the 12 zero bytes plus only the first 8 bytes of the address. processReleaseForMyself calls processRelease internally with the 36-byte calldata of the outer call, so calldataload(36) reads zero and the call reverts with 'Invalid recipient'.\n\nImpact: Every successful release sends the ETH to an address below 2^64 (a burn address), whatever recipient the caller names. The depositor's balance is debited and the ETH is lost. The convenience wrapper always reverts. No depositor can get its deposited ETH back to a usable address."
+  },
+  {
+    "title": "The one-week lock is armed only by the first deposit and never re-armed",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      14,
+      21
+    ],
+    "description": "deposit() sets releaseTime[msg.sender] only while it is 0 and nothing resets it, so a deposit made after the first week (or after a full withdrawal) is withdrawable at once.\n\nImpact: The lock does not apply to later deposits. Only the depositor's own funds are affected, no other user loses anything."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "title": "processRelease reads the recipient from a fixed calldata offset",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": "27-41",
+    "function": "processRelease",
+    "description": "The function ignores its named address parameter and reads the recipient from calldata offset 36 in assembly, so the caller sends their own deposit to any address the raw calldata encodes."
+  },
+  {
+    "title": "processReleaseForMyself reverts because the calldata offset holds no address",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "processReleaseForMyself",
+    "description": "This entry point passes msg.sender as the ignored parameter, but the assembly in processRelease reads calldata offset 36, which is past this call's data, so the recipient is zero and the require reverts for every caller."
+  }
+]

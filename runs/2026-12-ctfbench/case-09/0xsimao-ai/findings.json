@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`MinimalLending` prices collateral from an unguarded `oracle.getPrice()` spot read in borrow/isLiquidatable/liquidate",
+    "severity": "High",
+    "file": "case-09/src/Contract.sol",
+    "lines": "46-58",
+    "function": "borrow",
+    "description": "borrow() computes collateralValue = (msg.value * price)/1e18 and isLiquidatable()/liquidate() reuse oracle.getPrice() with no TWAP, staleness or deviation check. With a manipulable (spot) oracle an attacker inflates the price to over-borrow against worthless ETH and default (draining owner-supplied liquidity), or distorts it to force-liquidate healthy borrowers / dodge liquidation of their own loan. Victims: lender and healthy borrowers. Fix: use a manipulation-resistant oracle (Chainlink with staleness+band, or TWAP)."
+  },
+  {
+    "title": "`MinimalLending::liquidate` is unprofitable by construction, so underwater loans are never liquidated and bad debt accrues",
+    "severity": "Medium",
+    "file": "case-09/src/Contract.sol",
+    "lines": "92-110",
+    "function": "liquidate",
+    "description": "isLiquidatable triggers at debt*100 >= collateralValue*110 (collateral <= ~0.909*debt), but liquidate() requires paying the full debt in tokens to receive collateral worth less, with no bonus. No rational liquidator calls it, so positions stay open, collateral keeps falling, and the lender absorbs the shortfall; there is no bad-debt clearing path. Fix: pay a liquidation bonus (seize collateral worth > repaid) and/or allow partial liquidation, triggered while collateral still exceeds debt."
+  },
+  {
+    "title": "`MinimalLending::getCurrentDebt` interest truncates to zero for any realistic loan duration",
+    "severity": "Medium",
+    "file": "case-09/src/Contract.sol",
+    "lines": "61-75",
+    "function": "getCurrentDebt",
+    "description": "x = (INTEREST_RATE_PER_SECOND * timeElapsed)/1e18 with rate ~3.17e9 requires timeElapsed > ~3.15e8 s (~10 years) for x to reach 1; otherwise x=x2=x3=0 and expApprox=scale, so getCurrentDebt returns exactly principal. Interest is effectively never charged and the lender earns nothing. Fix: accumulate interest in higher precision / a RAY-scaled index rather than truncating rate*t/1e18 to zero."
+  },
+  {
+    "title": "`MinimalLending` tracks no outstanding principal or available liquidity; `borrow` can revert ungracefully",
+    "severity": "Low",
+    "file": "case-09/src/Contract.sol",
+    "lines": "46-59",
+    "function": "borrow",
+    "description": "No aggregate of lent tokens vs available balance is tracked; borrow() relies on the raw token balance and reverts (DoS) if liquidity is insufficient, with no accounting of how much is lent out. Minor relative to the oracle and liquidation findings. Fix: track totalBorrowed/available liquidity and check before lending."
+  }
+]

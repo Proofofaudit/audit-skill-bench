@@ -1,0 +1,18 @@
+[
+  {
+    "title": "setOwner has no access control, so any caller takes ownership",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": "45-47",
+    "function": "setOwner",
+    "description": "setOwner writes owner from any caller with no check, so any account becomes owner and then calls the onlyOwner functions addProposal and extendVoting."
+  },
+  {
+    "title": "New owner can extend the voting deadline without limit",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": "41-43",
+    "function": "extendVoting",
+    "description": "extendVoting adds any amount to votingDeadline, so the attacker who seized ownership keeps voting open forever and adds proposals after the original deadline."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Unsnapshotted Voting Power Lets Same Tokens Vote Repeatedly",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "43-53",
+    "function": "vote",
+    "description": "`vote` reads live `votingPower(msg.sender)` and only blocks the same address, so moving the tokens to a new address restores full voting power and `totalVotes` counts them again. Impact: any holder can reach `quorumVotes` alone by recycling the same tokens across fresh addresses (or by flash-loaning), forcing execution of the proposal call against the will of real voters"
+  },
+  {
+    "title": "Quorum Is The Only Execution Condition",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "55-61",
+    "function": "executeProposal",
+    "description": "there is no voting period or opposing tally, so once enough yes-power ever accumulates the proposal is executable by anyone at any time. Impact: opponents have no way to block a proposal; support accumulates indefinitely"
+  }
+]

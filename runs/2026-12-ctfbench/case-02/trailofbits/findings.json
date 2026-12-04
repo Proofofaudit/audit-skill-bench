@@ -1,0 +1,26 @@
+[
+  {
+    "title": "processRelease decodes the recipient with shr(96, calldataload(36)) and sends ETH to a wrong address",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "27-41",
+    "function": "processRelease",
+    "description": "The address argument is ABI-encoded as a 32-byte word at calldata offset 36 with 12 leading zero bytes. shr(96, calldataload(36)) keeps the top 20 bytes of that word, i.e. 12 zero bytes plus the first 8 bytes of the real address, and drops the rest. The resulting _recipient is a different address that nobody controls (for any normal address it is a value below 2^64), so every release burns the user's ETH: the balance is debited at L37 and the ETH is sent to the truncated address at L38. Correct decoding is the named parameter (or calldataload(36) without the shift)."
+  },
+  {
+    "title": "processReleaseForMyself always reverts",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "processReleaseForMyself",
+    "description": "processReleaseForMyself calls processRelease internally, so the calldata is still the outer call's: selector + one uint256 (36 bytes). calldataload(36) reads past the end and returns 0, _recipient is address(0), and the require at L33 reverts with 'Invalid recipient'. The self-withdraw path never works; users must use processRelease, which loses the funds (previous finding)."
+  },
+  {
+    "title": "Lock is only set on a user's first deposit; later deposits are withdrawable immediately",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "14-21",
+    "function": "deposit",
+    "description": "releaseTime[msg.sender] is written only when it is 0 (L17-19) and is never reset, even after a full withdrawal. Any deposit made after the first week is not locked at all, so the 1-week vesting promise holds only for the first deposit."
+  }
+]

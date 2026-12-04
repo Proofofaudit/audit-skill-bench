@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Unprotected setOwner Lets Anyone Seize Poll Ownership",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "45-47",
+    "function": "setOwner",
+    "description": "`setOwner` lacks `onlyOwner`, so the single privileged role guarding `addProposal` and `extendVoting` is claimable by anyone in one call. Impact: attacker becomes owner, locks out the real owner, adds arbitrary proposals and moves the deadline (extend indefinitely or reopen a closed vote), controlling the poll's outcome"
+  },
+  {
+    "title": "extendVoting Can Reopen Closed Votes Without Bound",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "41-43",
+    "function": "extendVoting",
+    "description": "`extendVoting` has no check that voting is still open and no cap, so the owner can revive a finished poll once the current result is known. Impact: results can be changed after voting has ended"
+  },
+  {
+    "title": "winningProposal Returns Index Zero For Ties And No Votes",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "49-57",
+    "function": "winningProposal",
+    "description": "the loop only updates on strictly greater counts starting from 0, so ties and empty polls silently report proposal 0. Impact: integrators cannot tell 'proposal 0 won' from 'no votes' or a tie"
+  }
+]

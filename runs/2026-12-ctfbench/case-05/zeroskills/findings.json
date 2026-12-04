@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Anyone can overwrite owner through setOwner and take over the vote",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "45-47",
+    "function": "setOwner",
+    "description": "setOwner has no access control, so any caller can make themselves owner. The new owner can call extendVoting (which has no deadline check, so it can reopen a finished vote) and addProposal, controlling when voting ends and which proposals exist."
+  }
+]

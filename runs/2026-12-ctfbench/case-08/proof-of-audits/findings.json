@@ -1,0 +1,22 @@
+[
+  {
+    "title": "vestedAmount is rebuilt from the live balance: a balance drop makes releasableAmount underflow and blocks release",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      25,
+      46
+    ],
+    "description": "vestedAmount() uses balanceOf(this) + released as the total and then scales it by elapsed time. After a release the total only stays constant when the balance falls by exactly the released amount. Any other drop (negative rebase, slashing, a token that takes a fee from the vesting contract's balance) can leave vestedAmount() below released, and `vestedAmount() - released` reverts.\n\nImpact: release() and releasableAmount() revert until enough time passes for the scaled total to catch up (or until the end of the schedule, when the full balance is vested). The beneficiary's release is delayed; no tokens are lost. It needs a token whose balance can change without a transfer, and the docs name no accepted token."
+  },
+  {
+    "title": "Tokens added after the start vest retroactively: the allocation is the live balance, not a fixed amount",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      33,
+      42
+    ],
+    "description": "vestedAmount() = (balanceOf(this) + released) * elapsed / duration, so the total allocation is whatever the contract holds now. Tokens sent at t = start + duration/2 are half-vested at once.\n\nImpact: A top-up or a donation unlocks its elapsed share immediately, so the schedule cannot be relied on for later funding. The tokens go to the beneficiary either way; the loss is the funder's intended timing."
+  }
+]

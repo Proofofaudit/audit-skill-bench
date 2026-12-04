@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Interest Scaled Down Twice So Debt Never Accrues",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "67-74",
+    "function": "getCurrentDebt",
+    "description": "`INTEREST_RATE_PER_SECOND` is already a 1e18-scaled per-second rate, so `rate * t` is already the 1e18-scaled exponent; dividing by `scale` again truncates it to zero. Impact: borrowers repay exactly the principal; the lender loses all interest (≈10% APR intended). `x` stays 0 until `timeElapsed ≥ 1e18 / 3170979198 ≈ 3.15e8 s` (≈10 years) and is a few wei afterwards"
+  },
+  {
+    "title": "Inverted Liquidation Threshold Only Triggers On Underwater Loans",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "91-98",
+    "function": "isLiquidatable",
+    "description": "the comparison puts the 110 factor on the collateral side, which tests debt/collateral ≥ 110% instead of collateral/debt ≤ 110%. Impact: loans become liquidatable only when debt ≥ 1.1 × collateral value, so a liquidator always pays more tokens than the ETH received; positions are never liquidated and the lender absorbs the shortfall"
+  },
+  {
+    "title": "Lender Liquidity And Repayments Have No Withdrawal Path",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "40-42",
+    "function": "depositLiquidity",
+    "description": "tokens enter via `depositLiquidity`, `repayLoan` (L85) and `liquidate` (L106) but the only outflow is `borrow`, so the owner can never recover principal or repayments. Impact: all deposited liquidity not currently borrowed, plus every repayment, is permanently stuck"
+  },
+  {
+    "title": "Stray Closing Brace Makes Contract Uncompilable",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "88-89",
+    "function": "repayLoan",
+    "description": "an extra `}` after `repayLoan` ends the contract body, so the following `public` functions become invalid free functions. Impact: the contract cannot compile; removing the functions to compile would leave no liquidation path"
+  },
+  {
+    "title": "Zero-Principal Borrow Locks And Overwrites Collateral",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "44-56",
+    "function": "borrow",
+    "description": "`borrow` accepts `borrowAmount == 0`, but `repayLoan` treats `principal == 0` as no loan and `borrow`'s existing-loan check passes, so the record is overwritten. Impact: the user's ETH collateral cannot be withdrawn and is forgotten when they borrow again"
+  },
+  {
+    "title": "Oracle Price Used Without Sanity Or Staleness Checks",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "48-50,95-97",
+    "function": "borrow",
+    "description": "`getPrice()` is consumed without bounds, freshness or zero checks. Impact: over-borrowing or wrongful liquidation"
+  }
+]

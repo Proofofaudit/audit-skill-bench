@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Self-transfer (from == to) mints tokens: _transfer overwrites the debit with a stale cached balance",
+    "severity": "critical",
+    "file": "src/Contract.sol",
+    "lines": [
+      43,
+      46
+    ],
+    "description": "_transfer reads balanceOf[_from] and balanceOf[_to] into locals, writes the debit, then writes balance_to + _value. When _from == _to the second write overwrites the first, so the account ends with balance + _value.\n\nImpact: Any holder doubles its balance with one transfer(self, balance) call, and repeats it. totalSupply stays fixed, so the sum of balances exceeds it and the token is worthless. transferFrom(from == to) does the same for any spender holding an allowance."
+  }
+]

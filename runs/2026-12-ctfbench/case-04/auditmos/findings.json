@@ -1,0 +1,18 @@
+[
+  {
+    "title": "64-byte leaf preimage allows Merkle second-preimage: internal nodes can be claimed as leaves",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "37-46",
+    "function": "claim",
+    "description": "The leaf preimage abi.encodePacked(uint96 nonce, address receiver, uint256 amount) is 64 bytes, the same as an internal node (left||right), and leaves are not double-hashed. Setting nonce||receiver = left child and amount = right child makes the leaf equal an internal node, so the shorter proof verifies; amount is then a huge number and the whole token balance can be paid out to an address derived from a hash."
+  },
+  {
+    "title": "Claims have no expiration and the root can be swapped at any time",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "No claim deadline or recovery of unclaimed tokens; the owner can replace the root at any moment and invalidate pending claims."
+  }
+]

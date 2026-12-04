@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Voting power is read live with no snapshot; the same tokens vote again from new addresses",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "43-53",
+    "function": "vote",
+    "description": "vote() records hasVoted per address but reads votingPower(msg.sender) at the current block. If voting power follows a transferable balance (the usual case), a holder votes, moves the tokens to a fresh address and votes again, repeating until totalVotes >= quorumVotes; flash-loaned tokens work the same way within one transaction. executeProposal() then makes the arbitrary proposalTarget.call(proposalData). Fix: use checkpointed power at a snapshot block (e.g. ERC20Votes getPastVotes)."
+  },
+  {
+    "title": "No voting period and no way to vote against",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "43-64",
+    "function": "vote / executeProposal",
+    "description": "There is no deadline and no opposing tally: votes accumulate forever and the proposal executes whenever quorum is reached, however long it takes. Holders who oppose it have no action available."
+  }
+]

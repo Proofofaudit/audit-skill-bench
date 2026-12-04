@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Merkle second-preimage: internal nodes are accepted as leaves, draining the airdrop",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "28-49",
+    "function": "claim",
+    "description": "The leaf preimage abi.encodePacked(uint96 nonce, address receiver, uint256 amount) is exactly 64 bytes, the same as an internal node (left || right), with no leaf/node domain separation. Any internal node's sorted children decode as (nonce, receiver, amount) with amount = a 256-bit hash, so the payout cap is effectively unlimited. Anyone can claim the whole contract balance to a hash-derived receiver nobody controls, wiping out the airdrop. PoC confirmed in Foundry."
+  },
+  {
+    "title": "Owner can replace the Merkle root at any time",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "No timelock or claim-period rules; a compromised owner can redirect all unclaimed tokens with a new root. No rescue for unclaimed tokens."
+  },
+  {
+    "title": "No proof-length limit; empty proof accepted when leaf == root",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "51-66",
+    "function": "verifyProof",
+    "description": "A zero-length proof verifies a leaf equal to the root and proof length is unbounded (informational)."
+  }
+]

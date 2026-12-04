@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Voting power is read live with no snapshot: the same tokens vote again from every new address",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      43,
+      64
+    ],
+    "description": "vote() adds votingPower(msg.sender) at the current block and only blocks a repeat vote by the same address (hasVoted). Moving the underlying balance to a fresh address allows another vote with the same power.\n\nImpact: totalVotes exceeds the real supply of voting power, so a holder of a fraction of the supply reaches quorum alone and executes the proposal's arbitrary call (the immutable target and data) from the Voting contract."
+  }
+]

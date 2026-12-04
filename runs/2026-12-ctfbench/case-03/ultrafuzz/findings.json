@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Anyone can trigger `distribute` before the airdrop is funded, permanently locking later funding",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "36-50",
+    "function": "distribute",
+    "description": "Attacker can call `distribute` immediately after `registrationDeadline` while the contract holds zero (or only part of the) tokens, which leads to `distributed` being set with `amountPerParticipant` computed from the current balance. Any tokens the sponsor transfers afterwards can never be distributed because `distribute` is one-shot and the contract has no other withdrawal path, so those tokens are locked forever."
+  },
+  {
+    "title": "Unbounded participant loop lets registrations push `distribute` past the block gas limit",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "39-49",
+    "function": "distribute",
+    "description": "Attacker can register many eligible addresses which leads to `distribute` iterating over the whole `participants` array in one transaction. With about 1500 participants the call needs over 43M gas, above a 30M block gas limit, so distribution can never execute and every participant's share is locked."
+  },
+  {
+    "title": "Integer division leaves undistributable remainder tokens",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "42-43",
+    "function": "distribute",
+    "description": "Sponsor funds the airdrop with an amount not divisible by the participant count, which leads to `balance % totalParticipants` tokens remaining in the contract with no way to recover them."
+  }
+]

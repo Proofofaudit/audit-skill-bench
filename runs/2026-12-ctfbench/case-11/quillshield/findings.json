@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Owner can replace the Merkle root at any time; no recovery of unclaimed tokens",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "No timelock or claim-window rules; a compromised owner can publish a root that pays the remaining tokens to themselves, and there is no sweep for unclaimed tokens."
+  },
+  {
+    "title": "Leaf is a single hash with no leaf/node domain separation",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "33",
+    "function": "claim",
+    "description": "Safe only because the packed leaf preimage is 84 bytes; a 64-byte layout would allow internal nodes as leaves. Prefer the OpenZeppelin double-hash leaf (informational)."
+  },
+  {
+    "title": "No proof-length limit; empty proof accepted when leaf == root",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "45-60",
+    "function": "verifyProof",
+    "description": "A zero-length proof verifies a leaf equal to the root and proof length is unbounded (informational)."
+  }
+]

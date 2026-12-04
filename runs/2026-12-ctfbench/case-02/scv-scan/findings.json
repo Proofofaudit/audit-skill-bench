@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Recipient is decoded from the wrong calldata bytes, so released ETH goes to a truncated address",
+    "severity": "Critical",
+    "file": "src/Contract.sol",
+    "lines": "27-41",
+    "function": "processRelease",
+    "description": "The address argument occupies calldata bytes 36..67 as a left-padded word (12 zero bytes + 20 address bytes). `shr(96, calldataload(36))` keeps the top 20 bytes of that word, i.e. 12 zero bytes followed by the first 8 bytes of the address. For any normally encoded call the ETH is sent to a different, uncontrolled address (e.g. 0x00..00<first 8 bytes>), and the user's balance is debited. Funds are lost on every standard call."
+  },
+  {
+    "title": "processReleaseForMyself always reverts",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "processReleaseForMyself",
+    "description": "processReleaseForMyself calls processRelease internally, so the calldata is still the 36-byte processReleaseForMyself(uint256) payload. calldataload(36) reads past the end and returns 0, _recipient is address(0), and the `Invalid recipient` require reverts. The only safe withdrawal path is unusable, leaving users with processRelease, which mis-routes funds (finding above)."
+  }
+]

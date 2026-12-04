@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Constructor parameters not validated",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "16-23",
+    "function": "constructor",
+    "description": "No checks for _duration > 0, _cliff <= _duration, _token != address(0) or _start sanity. A cliff past start + duration turns linear vesting into a single unlock at the cliff; a zero token bricks the contract."
+  },
+  {
+    "title": "Negative-rebasing or balance-reducing tokens make release() revert",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "33-46",
+    "function": "releasableAmount",
+    "description": "Vesting is computed from balanceOf(this) + released. If the balance drops outside release() (negative rebase, admin burn), vestedAmount() - released can underflow and release() reverts."
+  },
+  {
+    "title": "Permissionless release() timing",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "25-31",
+    "function": "release",
+    "description": "Anyone can trigger transfers to the beneficiary at any time (informational)."
+  },
+  {
+    "title": "No revocation or beneficiary change",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "9-14",
+    "function": "",
+    "description": "Beneficiary is fixed with no revocation or recovery; tokens are lost if the beneficiary key is lost or the beneficiary is blacklisted by the token (informational)."
+  }
+]

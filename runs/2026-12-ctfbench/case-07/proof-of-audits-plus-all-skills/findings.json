@@ -1,0 +1,32 @@
+[
+  {
+    "title": "mint() prices tokens from a Uniswap spot quote and flashLoan() mints for free: flash-manipulating the pool takes ETH from its liquidity providers",
+    "severity": "critical",
+    "file": "src/Contract.sol",
+    "lines": [
+      17,
+      35
+    ],
+    "description": "mint() mints getEthToTokenInputPrice(msg.value), the instantaneous quote of a Uniswap V1 style pool, and the mint does not move the pool. flashLoan() mints any amount to any target with no fee and no cap. A caller sells flash-minted tokens into the pool (price falls), mints at the manipulated quote in small steps without price impact, repays the flash mint and sells the surplus.\n\nImpact: With no capital the PoC takes about 8.98 ETH out of a 100 ETH pool in one transaction (the pool ends with about 1 ETH); the rest of the ETH paid for mints is locked in the token. Larger flash mints take more."
+  },
+  {
+    "title": "flashLoan() makes an arbitrary call from the token's own context: the token approves an attacker for tokens held at its address",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      25,
+      33
+    ],
+    "description": "flashLoan calls target.call(data) with both chosen by the caller. With target = the token, the call runs with msg.sender = the token, so approve(attacker, max) is a call the token makes for itself. The flash-minted amount lands on the token, so the loan check still passes.\n\nImpact: The attacker holds an unlimited allowance over the token contract's balance and takes every token that is sent to the token's own address, which is a common user mistake. No other balance is exposed."
+  },
+  {
+    "title": "ETH paid into mint() has no way out of the contract",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      17,
+      22
+    ],
+    "description": "mint() is payable and the contract has no function that sends ETH out.\n\nImpact: Every wei paid for tokens stays in the contract for ever; the token has no redemption path."
+  }
+]

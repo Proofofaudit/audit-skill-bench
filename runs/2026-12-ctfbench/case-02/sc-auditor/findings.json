@@ -1,0 +1,35 @@
+[
+ {
+  "title": "processRelease sends ETH to a wrong address (bad calldata decoding)",
+  "severity": "HIGH",
+  "file": "src/Contract.sol",
+  "lines": "27-41",
+  "function": "processRelease",
+  "description": "`processRelease` ignores its `address` parameter and decodes the recipient with `shr(96, calldataload(36))`. ABI-encoded addresses are right-aligned, so this keeps the 12 zero padding bytes plus the first 8 bytes of the address. ETH is sent to an unrelated address and is lost. A left-aligned crafted encoding is rejected by the ABI decoder (PoC), so users cannot release funds to the address they intend.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "processReleaseForMyself always reverts (reads recipient past end of calldata)",
+  "severity": "MEDIUM",
+  "file": "src/Contract.sol",
+  "lines": "23-33",
+  "function": "processReleaseForMyself",
+  "description": "`processReleaseForMyself` calls `processRelease` internally; the assembly still reads the outer calldata at offset 36, which is past the end of the 36-byte call, so the recipient is 0 and the call reverts. The self-release path is unusable; combined with HS-001, depositors have no working way to withdraw to themselves.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Later deposits bypass the one-week lock",
+  "severity": "LOW",
+  "file": "src/Contract.sol",
+  "lines": "14-21",
+  "function": "deposit",
+  "description": "`releaseTime` is written only when it is zero, so any deposit made after the first lock expires is withdrawable immediately. The one-week lock applies only to the first deposit.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ }
+]

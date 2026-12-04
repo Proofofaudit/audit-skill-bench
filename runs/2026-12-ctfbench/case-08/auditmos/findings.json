@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Balance-based accounting reverts for tokens whose balance can drop (negative rebase / fee on transfer)",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "33-46",
+    "function": "releasableAmount",
+    "description": "vestedAmount() uses balanceOf(this) + released. If the balance drops after a release, vestedAmount() < released and releasableAmount() underflows, blocking release() until the balance recovers."
+  },
+  {
+    "title": "Schedule parameters not validated in the constructor",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "16-23",
+    "function": "constructor",
+    "description": "_cliff may exceed _duration, _duration may be 0 and _start may be far in the future, which locks tokens or releases everything at once; the beneficiary is immutable."
+  }
+]

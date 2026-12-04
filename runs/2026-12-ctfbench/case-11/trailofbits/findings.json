@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Owner can replace the Merkle root at any time",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "A single owner key can set a root paying any address any amount and drain the contract. No timelock or event. Centralization risk to document."
+  }
+]

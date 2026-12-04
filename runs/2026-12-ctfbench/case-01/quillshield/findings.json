@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Self-transfer mints tokens: cached balances overwrite each other in _transfer",
+    "severity": "Critical",
+    "file": "src/Contract.sol",
+    "lines": "35-48",
+    "function": "_transfer",
+    "description": "_transfer caches balance_from and balance_to before writing. When _from == _to the second write (balance_to + _value) overwrites the first, so a self-transfer of B turns a balance of B into 2B. Any holder can mint unlimited tokens via transfer(self, balance) or transferFrom(self, self, x); totalSupply == sum(balances) is broken. PoC confirmed in Foundry."
+  },
+  {
+    "title": "approve() allowance race (front-running of allowance changes)",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "57-61",
+    "function": "approve",
+    "description": "approve overwrites the allowance directly; a spender can front-run a change from N to M and spend N + M. No increase/decreaseAllowance helpers."
+  }
+]

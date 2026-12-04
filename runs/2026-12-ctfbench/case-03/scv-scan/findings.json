@@ -1,0 +1,34 @@
+[
+  {
+    "title": "One reverting transfer in the distribution loop freezes the whole airdrop",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "36-50",
+    "function": "distribute",
+    "description": "distribute pushes tokens to every participant in one transaction and requires every transfer to succeed. If any participant cannot receive (blocklisted by a USDC/USDT-style token, or a token hook that reverts), the whole call reverts. There is no other way to withdraw, and `distributed` cannot be set otherwise, so the entire token balance is locked permanently."
+  },
+  {
+    "title": "Unbounded participants array makes distribute exceed the block gas limit",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "27-33, 47-49",
+    "function": "register, distribute",
+    "description": "register appends to `participants` with no cap, and distribute iterates over all of them in a single transaction with no batching. With enough eligible registrations the loop cannot fit in a block and the tokens are stuck forever."
+  },
+  {
+    "title": "Raw IERC20.transfer return value is required; non-compliant tokens make distribution impossible",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "48",
+    "function": "distribute",
+    "description": "`require(token.transfer(...))` reverts for tokens that return no bool (e.g. USDT). With such a token distribute can never succeed and all tokens remain locked."
+  },
+  {
+    "title": "Division remainder is left locked in the contract",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "42-45",
+    "function": "distribute",
+    "description": "amountPerParticipant = balance / totalParticipants truncates. The remainder (up to totalParticipants - 1 units), and any tokens sent after distribution, stay in the contract forever because distribute can run only once and there is no sweep function."
+  }
+]

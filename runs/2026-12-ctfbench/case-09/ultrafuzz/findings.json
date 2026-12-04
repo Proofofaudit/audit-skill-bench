@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Liquidation condition is inverted: positions become liquidatable only after they are already 10% underwater",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "91-98",
+    "function": "isLiquidatable",
+    "description": "Liquidator can only liquidate once `debt * 100 >= collateralValue * 110`, which leads to healthy-threshold breaches and even underwater loans being non-liquidatable. A loan with collateral worth 105% or 95% of the debt cannot be liquidated; it becomes liquidatable only when collateral is worth at most debt / 1.1, when a liquidator would pay more tokens than the collateral is worth. No rational liquidator acts, so the lender carries the bad debt."
+  },
+  {
+    "title": "Lender has no way to withdraw liquidity or repaid tokens",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "40-42",
+    "function": "depositLiquidity",
+    "description": "Owner deposits liquidity with `depositLiquidity`, which leads to the tokens (and all later repayments and liquidation payments) being locked, because the contract has no function that transfers tokens to the owner."
+  },
+  {
+    "title": "Interest term truncates to zero, so loans accrue no interest for about ten years",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "61-75",
+    "function": "getCurrentDebt",
+    "description": "Borrower can hold a loan for years and repay only the principal, which leads to the lender earning no interest. `INTEREST_RATE_PER_SECOND` is already scaled by 1e18 (about 10% a year), but `getCurrentDebt` divides `INTEREST_RATE_PER_SECOND * timeElapsed` by `scale` before the series, so `x` stays 0 until `timeElapsed` exceeds about 10 years, and even then is 1 wei of a 1e18-scaled exponent."
+  },
+  {
+    "title": "Stray closing brace puts `isLiquidatable` and `liquidate` outside the contract, so the file does not compile",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "88-111",
+    "function": "repayLoan",
+    "description": "Deployer cannot compile `Contract.sol` because the extra `}` on line 89 closes `MinimalLending` early, leaving `isLiquidatable` and `liquidate` as free functions that reference contract state; `forge build` fails with error 7858 at line 111. A version that drops these functions to compile ships with no liquidation at all."
+  },
+  {
+    "title": "Borrowing zero tokens locks the collateral, and a later borrow overwrites it",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "44-59",
+    "function": "borrow",
+    "description": "User calls `borrow(0)` with ETH, which leads to a loan with `principal == 0`: `repayLoan` reverts with `No active loan`, and the next `borrow` passes the `principal == 0` check and overwrites the record, so the first collateral is no longer tracked and cannot be recovered."
+  }
+]

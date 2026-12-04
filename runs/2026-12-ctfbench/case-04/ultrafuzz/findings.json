@@ -1,0 +1,10 @@
+[
+  {
+    "title": "64-byte leaf encoding allows an internal Merkle node to be claimed as a leaf and drain the airdrop",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "28-49",
+    "function": "claim",
+    "description": "Attacker can submit an internal tree node as a leaf which leads to the whole airdrop balance being paid out to an address nobody controls. The leaf is `keccak256(abi.encodePacked(uint96 nonce, address receiver, uint256 amount))`, which is exactly 64 bytes, the same length as the preimage `computedHash || proofElement` that `verifyProof` hashes for internal nodes. Splitting a sorted pair of child hashes into `nonce` (first 12 bytes), `receiver` (next 20 bytes) and `amount` (second hash as a huge integer) gives a `leaf` equal to the parent node, and the remaining siblings form a valid proof. Because `amount` is about 2^255, the `payouts[leaf] + payout <= amount` cap allows any `payout`, so one call transfers the full balance and legitimate claimants can no longer be paid."
+  }
+]

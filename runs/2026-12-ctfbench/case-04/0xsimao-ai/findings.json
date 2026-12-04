@@ -1,0 +1,18 @@
+[
+  {
+    "title": "`MerkleAirdrop::claim` leaf and node preimages are both 64 bytes with no domain separation, enabling second-preimage claim forgery",
+    "severity": "High",
+    "file": "case-04/src/Contract.sol",
+    "lines": "29-48",
+    "function": "claim",
+    "description": "leaf = keccak256(abi.encodePacked(nonce(uint96=12B), receiver(20B), amount(32B))) is a 64-byte preimage, identical in length to an internal node keccak256(abi.encodePacked(hash, hash)). With no leaf domain separation, any internal node can be reinterpreted as a leaf (nonce||receiver||amount); an attacker uses a known sibling-pair hash as a 'leaf', takes receiver from the controlled 20-byte offset and amount from the trailing 32 bytes (typically huge), and drains tokens. Victims: legitimate claimants and the funding treasury. Fix: double-hash/prefix leaves and use OZ MerkleProof with abi.encode."
+  },
+  {
+    "title": "`MerkleAirdrop::setMerkleRoot` allows the owner to redirect unclaimed funds; `payouts` persists across roots",
+    "severity": "Low",
+    "file": "case-04/src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "Owner can change merkleRoot with no timelock, making prior allocations unclaimable or adding new ones against the same balance; payouts[leaf] counters carry across roots so reused (nonce,receiver,amount) tuples inherit prior consumption. Centralization/trust property, not an unprivileged exploit. Fix: timelock or per-campaign immutable root and namespace payouts by root."
+  }
+]

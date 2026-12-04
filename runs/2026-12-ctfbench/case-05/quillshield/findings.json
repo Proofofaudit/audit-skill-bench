@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Unprotected setOwner(): anyone can take ownership",
+    "severity": "Critical",
+    "file": "src/Contract.sol",
+    "lines": "45-47",
+    "function": "setOwner",
+    "description": "setOwner has no onlyOwner modifier while all other privileged functions use it. Any caller becomes owner, then can add proposals, extend or reopen voting, and steer the outcome; owner can also be set to address(0). PoC confirmed in Foundry."
+  },
+  {
+    "title": "extendVoting can reopen a finished vote",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "41-43",
+    "function": "extendVoting",
+    "description": "extendVoting does not require voting to be active (vote and addProposal do), so the owner can revive an ended vote after seeing the result. No cap on extension."
+  },
+  {
+    "title": "winningProposal tie and no-vote handling",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "49-57",
+    "function": "winningProposal",
+    "description": "Ties resolve to the lowest index; with no votes or no proposals it returns 0, indistinguishable from a real winner."
+  },
+  {
+    "title": "Unbounded proposals array iterated in winningProposal",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "36-39, 51",
+    "function": "addProposal",
+    "description": "No cap on proposals; combined with the open setOwner anyone can grow the array until winningProposal exceeds gas limits for on-chain callers."
+  },
+  {
+    "title": "One vote per address (Sybil)",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "28-34",
+    "function": "vote",
+    "description": "No voter registry or weighting; any number of fresh addresses can vote (informational)."
+  }
+]

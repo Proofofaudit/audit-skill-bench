@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Vesting amount derived from live token balance lets late deposits vest retroactively",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "33-46",
+    "function": "vestedAmount",
+    "description": "vestedAmount computes the vested total as (token.balanceOf(this) + released) * (block.timestamp - start) / duration. Because it reads the current balance rather than a fixed allocation captured at construction, any tokens transferred into the contract after `start` are treated as if they had been vesting since `start` and become immediately releasable at the current linear fraction. This also means the schedule silently changes if the funder tops up or under-funds. Not externally exploitable for third-party fund loss, but it breaks the intended per-deposit linear schedule."
+  },
+  {
+    "title": "No validation of duration or start in the constructor",
+    "severity": "Info",
+    "file": "src/Contract.sol",
+    "lines": "16-23",
+    "function": "constructor",
+    "description": "The constructor does not check duration > 0 or that start/cliff are sane. With duration == 0 the linear branch would divide by zero, though in practice the block.timestamp >= start + duration branch returns early; recorded as a hardening item."
+  }
+]

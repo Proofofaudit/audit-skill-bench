@@ -1,0 +1,18 @@
+[
+  {
+    "title": "setOwner has no access control: anyone can take ownership",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "45-47",
+    "function": "setOwner",
+    "description": "setOwner is public with no onlyOwner modifier. Any account can make itself owner and then call extendVoting (keep voting open indefinitely or push the deadline to overflow-revert) and addProposal, manipulating the vote outcome or locking out the real owner."
+  },
+  {
+    "title": "winningProposal returns index 0 when there are no votes or a tie",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "49-57",
+    "function": "winningProposal",
+    "description": "With no votes cast, or with proposals tied, the function returns index 0 (or the earliest tied index) as the winner without signalling that there is no clear winner, and it does not check that voting has ended."
+  }
+]

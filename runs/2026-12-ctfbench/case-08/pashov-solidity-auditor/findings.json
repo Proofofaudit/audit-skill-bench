@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Vesting amount is computed from the live token balance, so a transfer changes the schedule",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": "33-42",
+    "function": "vestedAmount",
+    "description": "vestedAmount reads token.balanceOf(address(this)) each call, so anyone who sends extra tokens to the contract raises the amount the beneficiary can release beyond the intended allocation."
+  }
+]

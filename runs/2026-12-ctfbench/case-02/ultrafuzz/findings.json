@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Inline assembly decodes the release recipient from the wrong bytes, sending ETH to a truncated address",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "27-41",
+    "function": "processRelease",
+    "description": "Depositor can call `processRelease(_amount, recipient)` after the lock, which leads to the ETH being sent to an address nobody controls. The assembly `shr(96, calldataload(36))` reads the ABI word of the second argument and keeps its top 160 bits; because ABI encoding left-pads an address with 12 zero bytes, the result is `recipient >> 96` (12 zero bytes followed by the first 8 bytes of the intended address). The balance is debited and the ETH is transferred to that truncated address and is lost. The same decoding makes `processReleaseForMyself` unusable: it calls `processRelease` internally, so the calldata is only 36 bytes long, `calldataload(36)` returns zero and the call always reverts with `Invalid recipient`."
+  }
+]

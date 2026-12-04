@@ -1,0 +1,10 @@
+[
+  {
+    "title": "`SimpleToken::approve()` is vulnerable to the standard ERC-20 allowance front-running race",
+    "severity": "Info",
+    "file": "case-01/src/Contract.sol",
+    "lines": "56-60",
+    "function": "approve",
+    "description": "approve() overwrites the allowance with no compare-and-set, so a spender can race an allowance change and spend both the old and new allowance. Accepted ERC-20 limitation, affects only an owner re-approving an already-approved spender; reported for completeness. Mitigation: provide increase/decreaseAllowance or require setting to zero first."
+  }
+]

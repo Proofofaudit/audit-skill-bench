@@ -1,0 +1,34 @@
+[
+  {
+    "title": "mint() prices tokens from a manipulable Uniswap spot price, and the free flash mint funds the manipulation",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "17-33",
+    "function": "mint / flashLoan",
+    "description": "mint() uses getEthToTokenInputPrice(msg.value), the instantaneous pool quote. Inside flashLoan an attacker receives any amount of freshly minted OFT, dumps it into the ETH/OFT pool (OFT becomes very cheap in ETH), and calls mint() repeatedly with the ETH just received; mint() never moves the pool, so every call gets the depressed price. The attacker then repays the flash amount and keeps the excess: an effectively unlimited mint that dilutes every holder and drains the pool's ETH."
+  },
+  {
+    "title": "flashLoan performs an arbitrary call as the token contract, so OFT held by the contract can be stolen",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "25-33",
+    "function": "flashLoan",
+    "description": "target and data are caller-chosen and the call is made by the token contract. With target = address(this) and data = approve(attacker, X), the minted amount satisfies the repayment check, and afterwards the attacker transferFrom's any OFT the contract holds (over-repayments, donations, tokens sent by mistake). The call can also act as the token contract toward any other contract."
+  },
+  {
+    "title": "ETH paid into mint() is locked forever",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "mint() is payable but the contract has no withdraw, redeem or forward path; all ETH paid for tokens is stuck (Slither locked-ether)."
+  },
+  {
+    "title": "Flash mint is unlimited and free",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "25-33",
+    "function": "flashLoan",
+    "description": "Any amount can be flash-minted with no fee or cap, temporarily inflating totalSupply and balances for any protocol that reads them during the callback."
+  }
+]

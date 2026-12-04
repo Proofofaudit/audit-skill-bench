@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Vesting reads the live token balance: a balance drop makes vestedAmount() fall below released and release() reverts",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      33,
+      46
+    ],
+    "description": "vestedAmount() rebuilds the total as balanceOf(this) + released. When the token balance falls without a release (negative rebase, a balance-reducing token), vested drops below released and vestedAmount() - released underflows, so releasableAmount() and release() revert.\n\nImpact: Release is blocked until the schedule catches up with the drop (a temporary freeze of vested tokens), and the beneficiary's vested amount shrinks with the balance."
+  }
+]

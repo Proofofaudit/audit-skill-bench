@@ -1,0 +1,46 @@
+[
+ {
+  "title": "Unbounded push loop in distribute(): single revert or gas limit locks the whole airdrop",
+  "severity": "HIGH",
+  "file": "src/Contract.sol",
+  "lines": "36-50",
+  "function": "distribute",
+  "description": "`distribute` transfers to every participant in one loop and requires each transfer to succeed. A participant that cannot receive (blacklisted or reverting token hook) or a participant list large enough to exceed the block gas limit makes `distribute` revert every time. `distributed` is never set and the tokens stay locked, with no alternative path.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Non-standard ERC-20 (no bool return) makes distribute() always revert",
+  "severity": "MEDIUM",
+  "file": "src/Contract.sol",
+  "lines": "42-49",
+  "function": "distribute",
+  "description": "`distribute` uses `require(token.transfer(...))` through the IERC20 interface. Tokens such as USDT return no value, so ABI decoding fails and every call reverts, locking the tokens.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Rounding remainder and late-arriving tokens are locked forever",
+  "severity": "LOW",
+  "file": "src/Contract.sol",
+  "lines": "42-45",
+  "function": "distribute",
+  "description": "`amountPerParticipant` rounds down, and `distributed` is a one-shot flag with no sweep. The remainder and any tokens sent after distribution are permanently stuck.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Constructor auto-registers the deployer",
+  "severity": "INFORMATIONAL",
+  "file": "src/Contract.sol",
+  "lines": "20-25",
+  "function": "constructor",
+  "description": "The constructor calls `register()`, so the deployer becomes a participant (and deployment reverts if the deployer is not eligible).",
+  "status": "verified",
+  "confidence": "Possible",
+  "proof_type": "foundry_poc"
+ }
+]

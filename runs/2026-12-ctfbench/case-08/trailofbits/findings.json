@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Vesting math uses the live token balance; a balance decrease makes release revert",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "33-46",
+    "function": "vestedAmount / releasableAmount",
+    "description": "vestedAmount = (balanceOf(this) + released) * elapsed / duration. If the balance shrinks (negative rebase, a token that charges fees on holdings, or admin burns), vestedAmount can fall below released and releasableAmount underflows, so release() reverts until the balance recovers."
+  },
+  {
+    "title": "Constructor does not validate duration, cliff or start",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "16-23",
+    "function": "constructor",
+    "description": "duration = 0, a cliff longer than duration, or a start far in the future are accepted silently, producing all-at-cliff or never-vesting schedules. OpenZeppelin's TokenVesting rejects these."
+  }
+]

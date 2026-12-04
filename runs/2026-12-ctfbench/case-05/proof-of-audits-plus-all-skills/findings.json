@@ -1,0 +1,22 @@
+[
+  {
+    "title": "setOwner has no access control: anyone becomes owner and controls proposals and the deadline",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      45,
+      47
+    ],
+    "description": "setOwner(address) writes owner = newOwner with no onlyOwner or other check.\n\nImpact: Any account takes over the owner role and then uses addProposal and extendVoting to steer the vote."
+  },
+  {
+    "title": "extendVoting has no 'still open' check: a closed vote is reopened and its result changed",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      41,
+      43
+    ],
+    "description": "extendVoting adds extraTime to votingDeadline with no check that block.timestamp < votingDeadline and no upper bound.\n\nImpact: After voting closed and a winner emerged, the owner role (open to anyone through setOwner) extends the deadline past the current time, new votes arrive, and the winner changes."
+  }
+]

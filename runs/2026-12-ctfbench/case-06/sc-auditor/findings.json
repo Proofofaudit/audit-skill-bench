@@ -1,0 +1,24 @@
+[
+ {
+  "title": "Voting power read live with no snapshot: same tokens vote again from new addresses",
+  "severity": "HIGH",
+  "file": "src/Contract.sol",
+  "lines": "43-53",
+  "function": "vote",
+  "description": "`vote` uses `votingPower(msg.sender)` at call time and only marks the address as voted. If voting power follows a transferable balance, a holder votes, moves the tokens to a fresh address and votes again, repeating until quorum. There is no snapshot block or deadline.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "No voting deadline or cancellation; quorum may be 0",
+  "severity": "LOW",
+  "file": "src/Contract.sol",
+  "lines": "27-64",
+  "function": "constructor / executeProposal",
+  "description": "The proposal has no end time; votes can accumulate forever and execution can happen at any later time when state may differ. `quorumVotes` is not validated, so 0 lets anyone execute immediately.",
+  "status": "judge_confirmed",
+  "confidence": "Likely",
+  "proof_type": "none"
+ }
+]

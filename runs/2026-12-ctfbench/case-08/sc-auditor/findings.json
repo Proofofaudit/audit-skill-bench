@@ -1,0 +1,24 @@
+[
+ {
+  "title": "vestedAmount uses live balanceOf: any balance decrease makes releasableAmount underflow and release() revert",
+  "severity": "MEDIUM",
+  "file": "src/Contract.sol",
+  "lines": "33-46",
+  "function": "vestedAmount / releasableAmount",
+  "description": "`vestedAmount` is `(balanceOf(this) + released) * elapsed / duration`. If the balance drops (rebasing/slashing or fee-on-transfer token), the vested figure can fall below `released`, so `vestedAmount() - released` underflows and `release()` reverts until enough time passes or more tokens arrive.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Tokens added later vest immediately pro-rata (balance-based schedule)",
+  "severity": "INFORMATIONAL",
+  "file": "src/Contract.sol",
+  "lines": "33-42",
+  "function": "vestedAmount",
+  "description": "Because the schedule uses the current balance, tokens sent later are treated as if vesting from `start`, so a large share becomes releasable immediately.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "setOwner has no access control: anyone becomes owner and controls proposals and the voting deadline",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      45,
+      47
+    ],
+    "description": "setOwner(address) is public and sets owner = newOwner with no onlyOwner modifier or any other check.\n\nImpact: Any address takes ownership at any time, then calls extendVoting and addProposal at will: it can keep voting open, add proposals mid-vote and steer which proposal wins."
+  },
+  {
+    "title": "extendVoting has no 'voting still open' check: a closed vote can be reopened and its result changed",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      41,
+      47
+    ],
+    "description": "extendVoting adds extraTime to votingDeadline without requiring block.timestamp < votingDeadline, and has no bound. After the deadline it moves the deadline into the future, which re-enables vote() and addProposal().\n\nImpact: A decided result can be overturned by reopening voting and adding a proposal or collecting new votes. The caller is the owner, and with V1-01 any address."
+  },
+  {
+    "title": "winningProposal returns index 0 for a tie or when no votes were cast",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      49,
+      57
+    ],
+    "description": "winningProposal starts with index 0 and count 0 and updates only on a strict >, so no votes, an empty list or a tie returns 0.\n\nImpact: Callers of the view cannot tell 'proposal 0 won' from 'no winner' or 'tie', so a consumer can act on a wrong result."
+  }
+]

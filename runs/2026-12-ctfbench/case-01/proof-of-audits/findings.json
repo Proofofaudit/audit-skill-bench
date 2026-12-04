@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Self-transfer mints tokens: _transfer caches both balances, so _from == _to credits _value out of nothing",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      43,
+      46
+    ],
+    "description": "_transfer reads balanceOf[_from] and balanceOf[_to] into locals, then writes balanceOf[_from] = from - value and balanceOf[_to] = to + value. With _from == _to the second write wins and stores balance + value. No _from != _to check exists.\n\nImpact: Any holder doubles their balance per call (10 calls turn 100e18 into 102,400e18) while totalSupply stays fixed, so sum(balanceOf) > totalSupply. The inflated tokens can be sold into any market or pool that prices the token, draining real assets."
+  },
+  {
+    "title": "approve overwrites a non-zero allowance, so a spender can spend the old and the new allowance",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      57,
+      61
+    ],
+    "description": "approve sets allowance[msg.sender][_spender] = _value with no check of the current value and no increase/decrease helper.\n\nImpact: When an owner lowers or replaces a non-zero allowance, the spender can front-run with transferFrom of the old amount and spend the new amount after, taking old + new. Loss is bounded by the two allowances and needs the owner to change a live allowance."
+  }
+]

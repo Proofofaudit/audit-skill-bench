@@ -1,0 +1,24 @@
+[
+ {
+  "title": "Self-transfer mints tokens (cached balance_to in _transfer)",
+  "severity": "CRITICAL",
+  "file": "src/Contract.sol",
+  "lines": "37-49",
+  "function": "_transfer / transfer / transferFrom",
+  "description": "`_transfer` reads `balance_from` and `balance_to` before writing either. When `_from == _to`, `balanceOf[_from] = balance_from - _value` is overwritten by `balanceOf[_to] = balance_to + _value`, so a self-transfer increases the caller's balance by `_value`. Any holder can repeat this to create unlimited tokens; `totalSupply` no longer matches the sum of balances.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "approve() allowance-change race (front-running)",
+  "severity": "LOW",
+  "file": "src/Contract.sol",
+  "lines": "57-61",
+  "function": "approve",
+  "description": "`approve` overwrites the allowance. If an owner changes a non-zero allowance, the spender can front-run and spend both the old and new allowance.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ }
+]

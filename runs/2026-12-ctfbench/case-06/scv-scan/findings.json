@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Voting power is read live with no snapshot: the same tokens can vote from many addresses",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "43-53",
+    "function": "vote",
+    "description": "vote() reads votingPowerContract.votingPower(msg.sender) at call time and only marks the address as voted. If voting power follows a transferable balance, a holder can vote, move the tokens to a new address, vote again, and repeat, inflating totalVotes until quorum is reached and executing the proposal with a fraction of the real support."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Voting power read live without snapshot: the same tokens vote many times (and flash loans work)",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "43-53",
+    "function": "vote",
+    "description": "vote reads the current votingPower(msg.sender) and only blocks repeat votes per address. Transferable power can be voted, moved to a fresh address and voted again (or flash-borrowed), inflating totalVotes until quorum and letting anyone execute the proposal. PoC confirmed in Foundry with balance-based power."
+  },
+  {
+    "title": "No voting period, no opposing votes, quorum can be zero",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "27-40, 55-64",
+    "function": "executeProposal",
+    "description": "No deadline or against votes; execution happens once the threshold is crossed at any time. quorumVotes is not validated, so 0 allows immediate execution by anyone."
+  },
+  {
+    "title": "Return data from proposal target copied to memory and emitted",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "60-63",
+    "function": "executeProposal",
+    "description": "Unbounded return data is copied and logged; a large return makes execution costly (informational, target fixed at deploy)."
+  }
+]

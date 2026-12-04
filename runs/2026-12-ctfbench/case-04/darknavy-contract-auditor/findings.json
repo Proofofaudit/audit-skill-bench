@@ -1,0 +1,10 @@
+[
+  {
+    "title": "64-Byte Packed Leaf Allows Internal Node Second-Preimage Claims",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "37-46",
+    "function": "claim",
+    "description": "because `uint96 ‖ address ‖ uint256` packs to exactly 64 bytes, any internal node's children `(a, b)` decode to a valid `(nonce, receiver, amount)` with a huge `amount`, so the node itself passes as a leaf, the `payouts` cap is meaningless, and `payout` can equal the contract balance. Impact: the whole token balance can be sent to the address encoded in bytes 12-31 of child `a`; legitimate claimers receive nothing"
+  }
+]

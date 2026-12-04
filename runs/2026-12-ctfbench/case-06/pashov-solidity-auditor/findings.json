@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Voting power is read live, so one token holder votes many times across addresses",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": "43-53",
+    "function": "vote",
+    "description": "vote reads votingPower at call time and marks only msg.sender as voted, so a holder votes, moves the same tokens to a fresh address, and votes again to reach quorum with one balance."
+  }
+]

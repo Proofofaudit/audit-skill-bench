@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Recipient parsed from raw calldata sends released ETH to an unrecoverable address",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "27-41",
+    "function": "processRelease",
+    "description": "processRelease ignores its named `address` parameter and instead reads the recipient via inline assembly as shr(96, calldataload(36)), i.e. the top 8 bytes of the address word. Strict ABI decoding forces that word to be a clean right-aligned address (high 96 bits zero), so the parsed recipient is always a value < 2^64 (an address of the form 0x0000...{8 bytes}) that no depositor controls. The caller's balance is debited and the ETH is sent to that garbage address, so deposited funds are permanently lost. PoC: testFundsSentToUnrecoverableGarbageAddress (PASSING)."
+  },
+  {
+    "title": "Documented self-release entrypoint always reverts, blocking legitimate withdrawals",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "23-34",
+    "function": "processReleaseForMyself",
+    "description": "processReleaseForMyself makes an internal Solidity call to processRelease, so the assembly `calldataload(36)` reads the outer calldata (selector + amount only, 36 bytes) and returns zero past its end, yielding recipient == address(0) and reverting with 'Invalid recipient'. The only documented withdrawal path is therefore unusable, contributing to permanent lock of user deposits. PoC: testSelfReleasePathIsBroken (PASSING)."
+  }
+]

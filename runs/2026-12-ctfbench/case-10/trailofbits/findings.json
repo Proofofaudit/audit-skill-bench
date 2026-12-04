@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Source does not compile: a stray closing brace ends the contract before isLiquidatable and liquidate",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "89",
+    "function": "contract body",
+    "description": "Line 89 contains an extra '}' that closes MinimalLending after repayLoan. solc 0.8.20 rejects the file (error at L111), so the contract cannot be built or deployed as written; if the brace is removed differently the liquidation functions could be lost. The remaining findings were analysed on a copy with only that brace removed."
+  },
+  {
+    "title": "Interest always rounds to zero: x = RATE * t / 1e18",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "61-75",
+    "function": "getCurrentDebt",
+    "description": "INTEREST_RATE_PER_SECOND (3170979198) is already a 1e18-scaled rate (about 10% a year). Dividing RATE * timeElapsed by 1e18 again at L67 gives 0 for any timeElapsed below about 3.15e8 seconds (10 years), so x, x2 and x3 are 0 and the debt equals the principal. Borrowers never pay interest and the lender earns nothing."
+  },
+  {
+    "title": "Liquidation only triggers once debt exceeds 110% of collateral value, so liquidations are unprofitable and bad debt accrues",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "91-98",
+    "function": "isLiquidatable / liquidate",
+    "description": "isLiquidatable returns debt * 100 >= collateralValue * 110, i.e. collateral value <= 91% of debt. Positions between 150% and 91% collateralisation (including 100%) cannot be liquidated, and once they can, the liquidator must pay the full debt to receive collateral worth less than it. Nobody liquidates and the lender absorbs the loss. The intended check is collateralValue * 100 < debt * LIQUIDATION_THRESHOLD."
+  },
+  {
+    "title": "Lender has no way to withdraw liquidity or repaid tokens",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "40-42",
+    "function": "depositLiquidity",
+    "description": "The owner deposits tokens with depositLiquidity but there is no withdraw function; repaid principal and liquidation proceeds also stay in the contract. The owner's capital can only leave through new loans."
+  },
+  {
+    "title": "Oracle price used without any validation",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "48-50",
+    "function": "borrow / isLiquidatable",
+    "description": "oracle.getPrice() is trusted as is: no zero, staleness or bounds check, and the 1e18 decimals assumption is undocumented. A faulty or manipulable oracle lets users over-borrow or blocks liquidation."
+  },
+  {
+    "title": "borrow(0) with ETH locks the collateral",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "44-59",
+    "function": "borrow",
+    "description": "borrowAmount = 0 passes all checks and stores a loan with principal 0. repayLoan then reverts ('No active loan'), isLiquidatable returns false, and a later borrow overwrites the record, so the ETH is stuck."
+  },
+  {
+    "title": "require(token.transfer/transferFrom(...)) breaks with tokens that do not return a bool",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "41,58,85,106",
+    "function": "depositLiquidity / borrow / repayLoan / liquidate",
+    "description": "Non-standard tokens such as USDT revert on the bool decode, making the market unusable. Use SafeERC20."
+  }
+]

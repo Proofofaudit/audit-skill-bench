@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Claims have no expiration and the root can be swapped at any time",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "No claim deadline or recovery of unclaimed tokens; the owner can replace the root at any moment (no event) and invalidate pending claims."
+  },
+  {
+    "title": "Leaves are single-hashed with abi.encodePacked (no leaf/node domain separation)",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "33",
+    "function": "claim",
+    "description": "Leaves are not double-hashed. The 84-byte preimage cannot equal a 64-byte internal node, so no second-preimage attack today, but it departs from the OpenZeppelin convention."
+  }
+]

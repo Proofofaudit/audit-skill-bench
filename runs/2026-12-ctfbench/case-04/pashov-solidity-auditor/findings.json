@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Owner can replace the merkle root and redirect unclaimed tokens",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "setMerkleRoot lets the owner write any root at any time, so the owner commits a new tree that assigns the remaining token balance to an address the owner controls and claims it."
+  }
+]

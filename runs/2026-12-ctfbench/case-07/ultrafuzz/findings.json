@@ -1,0 +1,26 @@
+[
+  {
+    "title": "`mint` prices tokens from a manipulable spot quote, and the free flash loan funds the manipulation",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "17-33",
+    "function": "mint",
+    "description": "Attacker can flash-mint a large amount of OFT, sell it into the OFT/ETH Uniswap pool to crash the spot price, and call `mint` while `getEthToTokenInputPrice` returns an inflated token amount, which leads to OFT being minted far below fair value. The attacker then buys back the borrowed amount, repays the flash loan and keeps the difference in ETH, paid by pool liquidity providers. In the harness, 1 ETH turned into 51.78 ETH taken from a 100 ETH / 100k OFT pool in one transaction."
+  },
+  {
+    "title": "ETH paid to `mint` is locked in the token contract",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "User pays ETH to `mint` which leads to the ETH staying in `OracleFlashToken` forever, because the contract has no function that sends ETH out."
+  },
+  {
+    "title": "`flashLoan` makes arbitrary calls from the token contract, letting a caller approve itself on tokens the contract holds",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "25-33",
+    "function": "flashLoan",
+    "description": "Attacker can call `flashLoan(amount, address(token), approve(attacker, max))`, which leads to the token contract approving the attacker. The repayment check passes because the flash-minted tokens are minted to the token itself. The attacker can then `transferFrom` any OFT that users mistakenly sent to the token contract."
+  }
+]

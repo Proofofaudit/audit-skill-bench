@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Mint Prices Off Manipulable Uniswap Spot Quote",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "`mint` trusts the instantaneous `getEthToTokenInputPrice` output, which a single swap (funded for free by this contract's own `flashLoan` when the pool trades OFT) can move arbitrarily inside one transaction. Impact: attacker mints tokens far above the fair rate per ETH, diluting every holder; profit equals the inflated mint minus swap fees/slippage, repeatable every block"
+  },
+  {
+    "title": "Arbitrary Call From Token Contract Exposes Its Own Balance",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "25-33",
+    "function": "flashLoan",
+    "description": "`target` and `data` are fully caller-controlled, so `target = address(this)` makes the token call itself; the mint to `target` already satisfies the balance check and the self-call can grant the attacker an allowance over the contract's tokens. Impact: any OFT balance held by the contract can be taken by the first caller"
+  },
+  {
+    "title": "ETH Paid Into mint Is Permanently Locked",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "the contract accepts ETH in `mint` but defines no function that sends ETH out, so the backing can never be used or redeemed. Impact: all ETH ever paid for tokens is stuck; there is no redemption or treasury withdrawal"
+  }
+]

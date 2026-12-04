@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Merkle second preimage: the 64-byte leaf preimage lets an inner tree node be claimed as a leaf with a huge amount",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      37,
+      65
+    ],
+    "description": "The leaf is keccak256(abi.encodePacked(uint96 nonce, address receiver, uint256 amount)), which hashes 12 + 20 + 32 = 64 bytes, the same layout as an inner node keccak256(a || b) of the sorted-pair tree. Leaves are not domain-separated or double-hashed, so the pair (a, b) of any inner node (including the root's two children, with an empty proof) can be passed as nonce||receiver = a and amount = b. verifyProof accepts it, and the amount b is a random 256-bit value.\n\nImpact: Anyone who holds the published tree can claim up to the contract's whole token balance in one call. The receiver is derived from the hash, so the attacker does not control it: the airdrop balance is paid to an address no one holds, and the real claimants cannot be paid."
+  },
+  {
+    "title": "The owner can replace the Merkle root at any time and re-allocate every unclaimed token",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      23,
+      25
+    ],
+    "description": "setMerkleRoot has no timelock, claim window or freeze, and payouts are keyed by leaf, so a new root brings fresh leaves with payouts[leaf] == 0. The docs list no trusted roles, so the owner is judged like any other actor that can hurt claimants.\n\nImpact: The owner can swap the root to one whose single leaf pays the whole balance to itself, taking tokens that eligible users have not claimed yet. Claimants lose their allocation. The power belongs to a deployer who also funds the airdrop."
+  }
+]

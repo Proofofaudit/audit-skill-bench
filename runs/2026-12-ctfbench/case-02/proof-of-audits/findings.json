@@ -1,0 +1,32 @@
+[
+  {
+    "title": "processRelease decodes the recipient with shr(96, calldataload(36)): ETH goes to a truncated address, never to the one named",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      27,
+      41
+    ],
+    "description": "An ABI-encoded address sits in the low 20 bytes of its 32-byte word. calldataload(36) returns that word (12 zero bytes, then the address), and shr(96) keeps the top 20 bytes: 12 zero bytes plus the first 8 address bytes. The `_recipient != 0` check runs on that value and the call sends ETH to it. The named `address` parameter is ignored.\n\nImpact: A depositor who calls processRelease(amount, recipient) with normal ABI encoding has the balance debited and the ETH sent to address(first 8 bytes of recipient), an address nobody controls (or the call reverts when those 8 bytes are zero, as for small addresses). Every standard-caller withdrawal after the lock is lost or blocked. Only hand-built calldata (address in the high 20 bytes) pays out correctly."
+  },
+  {
+    "title": "processReleaseForMyself always reverts: the internal call reads calldataload(36) from the 36-byte outer calldata, so the recipient is zero",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      23,
+      25
+    ],
+    "description": "processReleaseForMyself(uint256) calls processRelease(_amount, msg.sender) as an internal call. The assembly in processRelease reads the outer calldata, which is selector + one word (36 bytes). calldataload(36) is past the end and returns 0, so `_recipient != address(0)` reverts.\n\nImpact: The documented self-release entry point never works; funds can only leave through processRelease, which truncates the recipient (V1-01). Together a depositor has no normal way to withdraw to themselves."
+  },
+  {
+    "title": "The one-week lock is set only on the first deposit: later deposits are releasable at once",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      14,
+      21
+    ],
+    "description": "deposit writes releaseTime[msg.sender] only while it is 0 and release never resets it, so every deposit after the first unlock time is already past its release time.\n\nImpact: A depositor can withdraw a later deposit in the same block it is made, so the lock does not apply to it. Only the depositor's own funds are affected, so no third party loses value; the vesting guarantee is broken."
+  }
+]

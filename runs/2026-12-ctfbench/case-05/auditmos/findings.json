@@ -1,0 +1,26 @@
+[
+  {
+    "title": "setOwner has no access control: anyone takes ownership",
+    "severity": "Critical",
+    "file": "src/Contract.sol",
+    "lines": "45-47",
+    "function": "setOwner",
+    "description": "setOwner is public with no onlyOwner modifier. Any account can make itself owner, then add proposals and extend voting indefinitely, or set owner to address(0) to brick admin functions."
+  },
+  {
+    "title": "extendVoting lets the owner extend voting without bound, even after it ended",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "41-43",
+    "function": "extendVoting",
+    "description": "No cap and no check that voting is still open, so a finished vote can be reopened and its result changed. Reachable by anyone through the setOwner bug."
+  },
+  {
+    "title": "winningProposal returns index 0 on ties or with no votes",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "49-57",
+    "function": "winningProposal",
+    "description": "With no votes the function returns 0 as if proposal 0 won; ties go to the lowest index."
+  }
+]

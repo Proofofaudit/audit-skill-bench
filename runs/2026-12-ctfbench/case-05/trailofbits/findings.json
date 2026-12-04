@@ -1,0 +1,26 @@
+[
+  {
+    "title": "setOwner has no access control: anyone can become owner",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "45-47",
+    "function": "setOwner",
+    "description": "setOwner lacks onlyOwner. Any account can take ownership and then call addProposal and extendVoting, i.e. add proposals at will and move the deadline arbitrarily (including reopening a finished vote, or extending forever)."
+  },
+  {
+    "title": "Owner can extend or reopen voting at any time, including after the deadline",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "41-43",
+    "function": "extendVoting",
+    "description": "extendVoting has no check that voting is still open and no bound, so the owner can reopen a closed vote once the tally is known or keep it open indefinitely. No event is emitted (Slither events-access)."
+  },
+  {
+    "title": "winningProposal reports index 0 when nobody voted and breaks ties toward the lowest index",
+    "severity": "Info",
+    "file": "src/Contract.sol",
+    "lines": "49-57",
+    "function": "winningProposal",
+    "description": "With zero votes or a tie the function returns proposal 0 (or the earliest tied index) without signalling it. Consumers cannot tell a real win from no result."
+  }
+]

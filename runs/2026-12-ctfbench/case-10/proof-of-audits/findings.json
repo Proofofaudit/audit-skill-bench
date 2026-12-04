@@ -1,0 +1,52 @@
+[
+  {
+    "title": "isLiquidatable is inverted: a loan opens for liquidation only when debt is at least 110% of the collateral value, so liquidators lose and bad debt builds up",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      91,
+      109
+    ],
+    "description": "isLiquidatable returns (debt * 100) >= (collateralValue * LIQUIDATION_THRESHOLD), that is debt >= 1.1 x collateral. The intended check against a 110% threshold is collateralValue * 100 < debt * 110 (collateral below 110% of debt). The loan therefore stays healthy on paper while collateral sinks from 150% to under 100% of debt.\n\nImpact: A loan that is already under water cannot be liquidated until collateral is about 91% of debt. Whoever then liquidates pays the full debt and receives collateral worth less, so nobody liquidates and the lender is left with the loss."
+  },
+  {
+    "title": "No function lets the owner withdraw the deposited liquidity or the repayments",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": [
+      40,
+      42
+    ],
+    "description": "depositLiquidity moves tokens in; repayLoan and liquidate also send tokens in; the only outflow is borrow(). There is no withdraw, no owner exit and no bad-debt write-off.\n\nImpact: The owner's deposit, the interest and all repayments stay in the contract for good, except what borrowers take. The lender can never get liquidity back."
+  },
+  {
+    "title": "getCurrentDebt divides the already 1e18-scaled rate by 1e18 again: no interest accrues for about ten years",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": [
+      61,
+      75
+    ],
+    "description": "INTEREST_RATE_PER_SECOND (3170979198, about 10% a year at 1e18 scale) is multiplied by timeElapsed and divided by 1e18 before being used as a 1e18-scaled exponent term. x = rate * t / 1e18 stays 0 until t reaches about 3.15e8 seconds, so x, x2 and x3 are 0, expApprox = 1e18 and debt equals principal.\n\nImpact: Every loan is interest-free for any realistic duration and debt never drifts toward liquidation through interest. The lender (the owner who deposits liquidity) earns no yield."
+  },
+  {
+    "title": "borrow(0) with ETH stores a zero-principal loan: the ETH cannot be repaid out and the next borrow overwrites it",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      44,
+      59
+    ],
+    "description": "borrow accepts borrowAmount = 0 and writes a Loan with the collateral. principal == 0 is also the 'no loan' flag, so repayLoan reverts with 'No active loan' and the next borrow passes the existing-loan check and overwrites the record.\n\nImpact: A borrower who sends ETH with borrow(0) loses the recorded collateral on the next borrow, and the ETH has no claimant. It is the caller's own funds."
+  },
+  {
+    "title": "Token transfers assume a plain ERC20: no-return tokens revert and fee-on-transfer tokens leave the pool short",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      41,
+      109
+    ],
+    "description": "The contract wraps token.transfer and token.transferFrom in require(...) without SafeERC20, so a token that returns nothing makes every call revert, and it books the full debt as repaid with no balance-before/after check, so a fee-on-transfer token leaves the pool short on each repayment.\n\nImpact: Only for such tokens, which the deployer chooses at construction; the docs name no accepted token. The pool can be locked or lose the fee on each repayment."
+  }
+]

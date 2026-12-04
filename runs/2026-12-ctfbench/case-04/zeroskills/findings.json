@@ -1,0 +1,10 @@
+[
+  {
+    "title": "64-byte leaf equals an internal-node preimage, so internal nodes pass as leaves and the airdrop can be drained",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "37-46,51-66",
+    "function": "claim",
+    "description": "The leaf is keccak256(abi.encodePacked(uint96 nonce, address receiver, uint256 amount)), a 64-byte preimage, the same length as an internal node keccak256(a || b) in verifyProof. With no domain separation, any internal node can be replayed as a leaf: nonce||receiver = left child, amount = uint256(right child), proof = path from that node. amount is then astronomically large, so payouts[leaf] + payout <= amount lets anyone send the whole token balance to the node-derived receiver address, which no one controls."
+  }
+]

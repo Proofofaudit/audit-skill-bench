@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Assembly Recipient Decode Sends Released ETH To Unowned Address",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "29-31,38",
+    "function": "processRelease",
+    "description": "the ABI word at calldata offset 36 is `0x00…00 ‖ recipient` (address in the low 20 bytes), so `shr(96, …)` discards the low 12 bytes of the address and keeps the zero padding, which yields a different, unowned recipient for every normally encoded call. Impact: the full released amount goes to an address made of 12 zero bytes plus the first 8 bytes of the intended recipient; no one holds its key, so the depositor's ETH is permanently lost"
+  },
+  {
+    "title": "processReleaseForMyself Always Reverts On Out-Of-Bounds Calldata Read",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "23-25,30,33",
+    "function": "processReleaseForMyself",
+    "description": "the internal call passes `msg.sender` as a Solidity argument, but the assembly still reads the original external calldata, which is only 36 bytes long, so `calldataload(36)` returns zero and the zero-address check reverts. Impact: the documented self-release path never works; combined with finding 1, no standard-ABI call releases funds to the depositor, so deposits are locked unless the user appends hand-crafted trailing calldata"
+  },
+  {
+    "title": "Lock Set Only On First Deposit Leaves Later Deposits Unlocked",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "17-19",
+    "function": "deposit",
+    "description": "`releaseTime` is written only when zero, so all deposits after the first share the first deposit's expiry instead of getting their own lock. Impact: later deposits skip the one-week lock that the contract applies to the first deposit"
+  }
+]

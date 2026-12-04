@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Balance-based vesting underflows if the token balance shrinks",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "33-46",
+    "function": "releasableAmount",
+    "description": "vestedAmount derives the total from the current token balance plus `released`. With rebasing-down or fee-charging tokens, or any balance reduction, vestedAmount can drop below `released`, so `vestedAmount() - released` reverts and release() is blocked until the balance recovers."
+  }
+]

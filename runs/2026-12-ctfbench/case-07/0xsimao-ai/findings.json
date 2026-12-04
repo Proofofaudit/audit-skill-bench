@@ -1,0 +1,18 @@
+[
+  {
+    "title": "`OracleFlashToken::mint()` mints against a manipulable Uniswap spot price, allowing unbounded cheap minting",
+    "severity": "High",
+    "file": "case-07/src/Contract.sol",
+    "lines": "19-24",
+    "function": "mint",
+    "description": "mint() sets the minted token amount to uniswapOracle.getEthToTokenInputPrice(msg.value), an instantaneous single-pool spot quote with no TWAP/staleness/sanity check. An attacker skews the pool (flash liquidity) so a small ETH input quotes a huge token output, mints far more than deposited value, and dilutes all holders / downstream value consumers. Preconditions: move the pool spot price within a block. Fix: use a TWAP or a Chainlink feed with staleness and deviation checks, not a single-block spot quote."
+  },
+  {
+    "title": "`OracleFlashToken::flashLoan()` issues an arbitrary call to an attacker-controlled target and calldata",
+    "severity": "Medium",
+    "file": "case-07/src/Contract.sol",
+    "lines": "27-35",
+    "function": "flashLoan",
+    "description": "flashLoan executes target.call(data) with target and data chosen by an unprivileged caller from the token contract's own context. The repayment check guards loan accounting but the raw call acts as a general proxy (invoke any contract as OracleFlashToken; abuse approvals/allowlists/msg.sender-based auth) and can manipulate the oracle pool mid-flash to feed the mint() bug. Fix: constrain the callback to a known onFlashLoan interface on the borrower and add a reentrancy guard; never let an unprivileged caller choose both call target and calldata."
+  }
+]

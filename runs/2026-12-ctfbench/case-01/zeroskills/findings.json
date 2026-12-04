@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Self-transfer mints tokens: cached destination balance overwrites the sender debit",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "43-46",
+    "function": "_transfer",
+    "description": "_transfer caches balanceOf[_from] and balanceOf[_to] before writing. When _from == _to, the second write (balance_to + _value) overwrites the first (balance_from - _value), so the debit is lost and the caller's balance grows by _value. transfer(self, balance) doubles a balance each call without changing totalSupply, giving unlimited inflation."
+  }
+]

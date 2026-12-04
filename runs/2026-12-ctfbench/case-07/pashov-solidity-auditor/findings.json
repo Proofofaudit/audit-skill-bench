@@ -1,0 +1,18 @@
+[
+  {
+    "title": "mint trusts a Uniswap spot price, so a manipulated price mints excess tokens",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "mint sets the minted amount from uniswapOracle.getEthToTokenInputPrice read in the same transaction, so an attacker who moves the pool price before minting receives far more tokens than the ETH is worth."
+  },
+  {
+    "title": "flashLoan mints tokens and makes an attacker-controlled call with no fee",
+    "severity": "medium",
+    "file": "src/Contract.sol",
+    "lines": "25-33",
+    "function": "flashLoan",
+    "description": "flashLoan mints the requested amount to an attacker target and calls arbitrary calldata before the burn, so the attacker holds a large free balance in one transaction to manipulate the price that mint reads."
+  }
+]

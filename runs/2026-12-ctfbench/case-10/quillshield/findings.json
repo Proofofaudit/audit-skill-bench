@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Interest never accrues: rate is divided by the 1e18 scale twice",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "61-75",
+    "function": "getCurrentDebt",
+    "description": "INTEREST_RATE_PER_SECOND is a 1e18-scaled per-second rate (~10% APR). x = rate * timeElapsed / 1e18 truncates to 0 until rate*t >= 1e18 (~10 years), so expApprox == scale and debt == principal. Lenders earn nothing and debt never grows toward liquidation. PoC: debt unchanged after 5 years."
+  },
+  {
+    "title": "Liquidation threshold inverted: loans become liquidatable only after they are underwater",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "91-98",
+    "function": "isLiquidatable",
+    "description": "(debt * 100) >= (collateralValue * 110) is true only when debt >= 110% of collateral value. Positions at 120% or 100% collateralisation are not liquidatable; by the time they are, liquidators must pay more than the collateral is worth, so bad debt accumulates. Intended check: collateralValue * 100 < debt * 110. PoC confirmed in Foundry."
+  },
+  {
+    "title": "Lender liquidity and repayments are locked in the contract",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "40-42",
+    "function": "depositLiquidity",
+    "description": "Tokens enter via depositLiquidity, repayLoan and liquidate, but no function lets the owner withdraw them; all lender capital and interest are unrecoverable."
+  },
+  {
+    "title": "Oracle price used without validation",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "48-50, 95-96",
+    "function": "borrow",
+    "description": "oracle.getPrice() has no zero, staleness or deviation checks and assumes 18 decimals; a manipulable or stale feed allows over-borrowing or blocks liquidations."
+  },
+  {
+    "title": "No liquidation incentive and all-or-nothing liquidation",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "100-109",
+    "function": "liquidate",
+    "description": "Liquidator repays the entire debt for the entire collateral with no bonus or partial liquidation."
+  },
+  {
+    "title": "ERC20 return value handling incompatible with non-standard tokens",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "41, 58, 85, 106",
+    "function": "borrow",
+    "description": "require(token.transfer/transferFrom(...)) via IERC20 reverts for tokens with no return value (USDT); fee-on-transfer tokens under-credit repayments. Use SafeERC20."
+  },
+  {
+    "title": "Stray closing brace: contract does not compile",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "89",
+    "function": "repayLoan",
+    "description": "An extra } after repayLoan closes the contract; isLiquidatable and liquidate fall outside it and solc fails at L111. The contract cannot be deployed as written."
+  }
+]

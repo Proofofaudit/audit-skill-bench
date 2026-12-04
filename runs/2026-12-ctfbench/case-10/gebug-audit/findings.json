@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Collateral valued with a manipulable spot oracle allows under-collateralized borrowing and protocol insolvency",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "44-59",
+    "function": "borrow",
+    "description": "borrow() values ETH collateral as msg.value * oracle.getPrice() / 1e18 using a single unguarded oracle read (no TWAP, no bounds, no staleness check). An attacker who can move oracle.getPrice() inflates the reported price, posts negligible real collateral, borrows the entire token pool, then lets the price revert, leaving an under-collateralized loan that is never repaid and draining protocol liquidity. The same spot oracle gates isLiquidatable/liquidate. PoC (modeled IPriceOracle): testExploit_ManipulatedOraclePrintsBadDebt borrows 500,000 tokens against 1 ETH (PASSING, run against a brace-corrected copy; see compile finding)."
+  },
+  {
+    "title": "Source does not compile: unbalanced brace places isLiquidatable/liquidate outside the contract",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "88-89",
+    "function": "repayLoan",
+    "description": "Two consecutive closing braces at lines 88-89 prematurely close the contract, so isLiquidatable (L91) and liquidate (L100) parse as free functions and the trailing brace at L111 is a syntax error. The file has 14 '{' versus 15 '}' and fails `forge build`; it cannot be deployed as written. The oracle PoC was run against a copy with only the stray L89 brace removed."
+  },
+  {
+    "title": "Liquidation decisions depend on the same manipulable oracle",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "91-109",
+    "function": "isLiquidatable",
+    "description": "isLiquidatable and liquidate recompute collateral value from oracle.getPrice() with no protection, so price manipulation can force solvent borrowers into liquidation or shield insolvent loans. Shares the root cause with the borrow oracle finding. (case-10 is identical to case-09 apart from the parenthesization of the interest term on L67, which is semantically equivalent.)"
+  }
+]

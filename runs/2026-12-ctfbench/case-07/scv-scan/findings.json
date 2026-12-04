@@ -1,0 +1,26 @@
+[
+  {
+    "title": "mint prices tokens from a manipulable Uniswap spot price",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "mint uses getEthToTokenInputPrice(msg.value), an instantaneous pool quote. An attacker can skew the pool (flash loan or sandwich) right before calling mint to receive far more OFT than the ETH is worth, then restore the pool, inflating supply and diluting holders."
+  },
+  {
+    "title": "flashLoan makes an arbitrary call as the token contract; target = address(this) lets the caller act for the contract",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "25-33",
+    "function": "flashLoan",
+    "description": "flashLoan calls any `target` with any `data`. With target = address(this), the minted amount lands in the contract's own balance, so the repayment check passes automatically, while the call runs token functions with msg.sender == the token contract, e.g. approve(attacker, max). The attacker can then transferFrom any OFT the contract holds. The same primitive lets anyone make the token contract call arbitrary third-party contracts."
+  },
+  {
+    "title": "ETH paid into mint is locked forever",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "mint accepts ETH but the contract has no function that withdraws or forwards ETH, and burning tokens does not return ETH. All ETH sent to mint is permanently stuck."
+  }
+]

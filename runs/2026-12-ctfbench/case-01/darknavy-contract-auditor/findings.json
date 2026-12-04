@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Cached Recipient Balance Lets Self-Transfer Mint Tokens",
+    "severity": "Critical",
+    "file": "src/Contract.sol",
+    "lines": "43-46",
+    "function": "_transfer",
+    "description": "`_transfer` reads `balance_from` and `balance_to` before writing, so when `_from == _to` the second write `balanceOf[_to] = balance_to + _value` overwrites the debit and credits `_value` out of nothing. Impact: caller doubles their balance per call (b → 2b), unbounded with repetition; `totalSupply` no longer matches balances, so every holder and any pool pricing the token is diluted to near zero"
+  }
+]

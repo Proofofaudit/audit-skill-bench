@@ -1,0 +1,34 @@
+[
+  {
+    "title": "All-Or-Nothing Push Loop Lets One Recipient Lock The Airdrop",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "39-49",
+    "function": "distribute",
+    "description": "`distribute` requires every push transfer in a single unbounded loop to succeed, so one reverting recipient or an oversized `participants` array makes the only exit path revert permanently. Impact: `distribute` can never succeed, and with no alternative withdrawal path the entire token balance is locked in the contract for all participants"
+  },
+  {
+    "title": "Rounding Dust And Late Deposits Are Permanently Stranded",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "42-45",
+    "function": "distribute",
+    "description": "integer division leaves up to `totalParticipants - 1` units behind and `distributed` blocks any second run, with no sweep function. Impact: leftover tokens can never be distributed or recovered"
+  },
+  {
+    "title": "Bool-Return Requirement Breaks Tokens Without Return Values",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "48",
+    "function": "distribute",
+    "description": "calling `IERC20.transfer` directly expects a `bool` return; tokens that return nothing make the call revert, where `SafeERC20.safeTransfer` would succeed. Impact: `distribute` always reverts, locking the airdrop"
+  },
+  {
+    "title": "Constructor Auto-Registers Deployer And Requires Deployer Eligibility",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "24",
+    "function": "constructor",
+    "description": "the constructor calls `register()`, so the deployer is silently enrolled as a participant and must itself pass `isEligible`. Impact: deployer always takes one share; deployment fails if the deployer is not eligible"
+  }
+]

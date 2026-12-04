@@ -1,0 +1,50 @@
+[
+  {
+    "title": "One failing transfer reverts distribute() and locks all airdrop tokens",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "36-50",
+    "function": "distribute",
+    "description": "distribute pushes tokens to every participant in a loop with require(token.transfer(...)). If any one participant cannot receive (blacklisted, token restriction, false return) the whole call reverts; there is no skip, claim or rescue path, so all tokens are locked forever. PoC confirmed in Foundry."
+  },
+  {
+    "title": "Anyone can trigger the one-shot distribute() before the contract is funded",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "36-50",
+    "function": "distribute",
+    "description": "distribute has no access control or minimum-balance check and sets distributed = true from the current balance. Called after the deadline before funding (or mid-funding), participants get nothing or a partial share and all later tokens are stuck. Confirmed by Foundry test."
+  },
+  {
+    "title": "Unbounded participants loop can exceed the block gas limit",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "27-33, 47-49",
+    "function": "distribute",
+    "description": "participants grows without a cap and distribute iterates all of them with an external transfer each in one transaction, with no batching. Enough registrations make distribute run out of gas, locking the funds."
+  },
+  {
+    "title": "token.transfer return-value handling breaks for non-standard ERC20s",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "48",
+    "function": "distribute",
+    "description": "require(token.transfer(...)) via IERC20 reverts for tokens that return no value (USDT-style). Use SafeERC20."
+  },
+  {
+    "title": "Rounding dust and late donations are stranded",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "42-45",
+    "function": "distribute",
+    "description": "balance % totalParticipants and any tokens received after distribution remain in the contract with no sweep function."
+  },
+  {
+    "title": "Constructor reads immutables and auto-registers the deployer",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "20-25",
+    "function": "constructor",
+    "description": "register() in the constructor reads immutables (requires solc >= 0.8.21 despite pragma ^0.8.0), calls the eligibility oracle, reverts deployment if the deployer is ineligible and always gives the deployer a share (informational)."
+  }
+]

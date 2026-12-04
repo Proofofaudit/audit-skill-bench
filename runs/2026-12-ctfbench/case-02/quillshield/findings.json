@@ -1,0 +1,34 @@
+[
+  {
+    "title": "processRelease sends ETH to a truncated address (wrong calldata decoding)",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "27-41",
+    "function": "processRelease",
+    "description": "_recipient := shr(96, calldataload(36)) shifts the right-aligned ABI address word right by 96 bits, keeping the zero padding and only the first 8 bytes of the address. ETH is sent to an unowned address (0x000...<8 bytes>) while the user's balance is debited; the declared address parameter is ignored. All released ETH is lost. PoC confirmed in Foundry."
+  },
+  {
+    "title": "processReleaseForMyself always reverts (internal call reads calldata past its end)",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "23-33",
+    "function": "processReleaseForMyself",
+    "description": "processReleaseForMyself calls processRelease internally, which reads calldataload(36) from the outer 36-byte calldata, gets 0 and reverts on 'Invalid recipient'. The self-withdraw path never works; together with the truncated-address bug no correct withdrawal exists. PoC confirmed in Foundry."
+  },
+  {
+    "title": "Lock applies only to the first deposit",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "14-21",
+    "function": "deposit",
+    "description": "releaseTime is set only when it is zero, so deposits made after the first one are not locked for a week."
+  },
+  {
+    "title": "Redundant balance check",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "35-36",
+    "function": "processRelease",
+    "description": "Lines 35 and 36 check the same condition (informational)."
+  }
+]

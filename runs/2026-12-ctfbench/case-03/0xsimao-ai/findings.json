@@ -1,0 +1,26 @@
+[
+  {
+    "title": "`Airdrop::distribute()` push loop reverts on any single failing `token.transfer`, permanently bricking the airdrop",
+    "severity": "Medium",
+    "file": "case-03/src/Contract.sol",
+    "lines": "37-50",
+    "function": "distribute",
+    "description": "distribute() transfers to every participant in one loop under require(token.transfer(...)). A single reverting/false-returning transfer (blacklisted recipient on a USDC/USDT-style token, or a non-receiving address) reverts the whole transaction including the distributed flag, so the one-shot airdrop can never complete and all tokens are stuck. Victim: all honest participants. Fix: use a pull/claim pattern instead of a push loop."
+  },
+  {
+    "title": "`Airdrop::register()` has no sybil resistance; one actor with many eligible addresses dilutes honest participants",
+    "severity": "Medium",
+    "file": "case-03/src/Contract.sol",
+    "lines": "27-34",
+    "function": "register",
+    "description": "Each distinct registered address gets an equal balance/totalParticipants share with no cap on registrations per actor. If the external IEligible gate admits addresses the attacker can create, the attacker registers N addresses for N shares, diluting honest participants pro-rata. Reachability depends on the eligible contract (not exploitable against a strict allow-list), hence Medium. Fix: weight by a sybil-resistant property or a fixed snapshot."
+  },
+  {
+    "title": "`Airdrop::distribute()` integer division locks the remainder permanently",
+    "severity": "Low",
+    "file": "case-03/src/Contract.sol",
+    "lines": "44-49",
+    "function": "distribute",
+    "description": "amountPerParticipant = balance / totalParticipants truncates; balance % totalParticipants (up to totalParticipants-1 token units) is never transferred and has no sweep path, so it is locked forever. Dust-scale unless the token has very low decimals. Fix: route the remainder to a designated address or add a residual sweep."
+  }
+]

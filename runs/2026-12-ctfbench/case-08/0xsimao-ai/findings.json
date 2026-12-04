@@ -1,0 +1,26 @@
+[
+  {
+    "title": "`Vesting::vestedAmount` uses live balance, so tokens funded after `start` become instantly part-vested",
+    "severity": "Low",
+    "file": "case-08/src/Contract.sol",
+    "lines": "33-43",
+    "function": "vestedAmount",
+    "description": "vestedAmount bases the linear ramp on token.balanceOf(this)+released against (block.timestamp-start). Tokens sent after start are treated as vesting since start, so a late tranche or donation is immediately releasable up to the elapsed fraction rather than vesting from arrival. Impact confined to beneficiary vs funder intent (no third-party theft). Fix: store a fixed totalAllocation and base vesting on it, not the live balance."
+  },
+  {
+    "title": "`Vesting` donated tokens inflate the beneficiary's claim with no recovery path",
+    "severity": "Low",
+    "file": "case-08/src/Contract.sol",
+    "lines": "33-34",
+    "function": "vestedAmount",
+    "description": "Because the schedule base is a live balanceOf read, anyone can transfer tokens in and they become vestable by the beneficiary; there is no sweep/segregation. Benign direction (only benefits beneficiary) but the schedule is externally perturbable and stray tokens are unrecoverable. Fix: track the intended allocation and ignore excess balance."
+  },
+  {
+    "title": "`Vesting` constructor lacks a `duration > 0` guard and there is no revoke path",
+    "severity": "Info",
+    "file": "case-08/src/Contract.sol",
+    "lines": "16-22",
+    "function": "constructor",
+    "description": "No require(duration > 0) (duration == 0 would divide by zero in the linear branch, though the fully-vested branch catches most timestamps), and no owner revoke (fine if irrevocable vesting is intended). Reported for completeness."
+  }
+]

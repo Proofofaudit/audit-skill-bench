@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Merkle second preimage: the 64-byte leaf preimage equals an inner node's preimage, so a published inner node is accepted as a leaf and drains the airdrop",
+    "severity": "critical",
+    "file": "src/Contract.sol",
+    "lines": [
+      37,
+      66
+    ],
+    "description": "The leaf is keccak256(abi.encodePacked(uint96 nonce, address receiver, uint256 amount)), which is 12 + 20 + 32 = 64 bytes, the same layout as keccak256(left || right) of an inner node. verifyProof hashes sorted pairs with no leaf/node domain separation, no double hashing and no length check on the proof. Anyone who holds a proof (public data) sets (nonce, receiver) to the smaller child and amount to the larger child of an inner node, and submits the shorter proof for it.\n\nImpact: The forged leaf verifies with an amount that is a 256-bit hash (about 2^255), so claim() pays any payout up to the whole token balance. The receiver is the low 20 bytes of a tree hash, an address nobody controls, so the attacker burns the unclaimed allocation for all users and takes no profit (no preimage for a chosen receiver)."
+  },
+  {
+    "title": "The owner can replace the Merkle root at any time, with no timelock, and pay any allocation to itself",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      23,
+      25
+    ],
+    "description": "setMerkleRoot has no delay, claim window or freeze, and payouts are keyed by leaf, so a new root creates new leaves with nothing paid.\n\nImpact: The key holder reassigns every unclaimed allocation. The role is an ordinary owner function of the contract, and the docs name no trusted roles, so this is a trust assumption with no loss beyond the role's own power."
+  }
+]

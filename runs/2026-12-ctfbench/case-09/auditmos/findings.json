@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Liquidation only possible once the loan is already underwater: liquidators always lose money, bad debt accumulates",
+    "severity": "Critical",
+    "file": "src/Contract.sol",
+    "lines": "91-109",
+    "function": "isLiquidatable",
+    "description": "isLiquidatable returns true only when debt >= 110% of collateral value (comparison inverted). The liquidator pays the full debt and receives only the collateral, so every allowed liquidation loses at least ~9% of the debt; nobody liquidates and the protocol accumulates bad debt. No bonus and no bad-debt handling."
+  },
+  {
+    "title": "Interest term divided by 1e18 a second time: debt never grows for ~10 years",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "61-75",
+    "function": "getCurrentDebt",
+    "description": "INTEREST_RATE_PER_SECOND is already WAD-scaled; x = rate * timeElapsed / 1e18 divides by the scale again, so x rounds to 0 until about 10 years have elapsed. getCurrentDebt returns the principal and lenders earn no interest."
+  },
+  {
+    "title": "Stray closing brace ends the contract early: isLiquidatable and liquidate are outside the contract and the file does not compile",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "88-91",
+    "function": "isLiquidatable",
+    "description": "Line 89 closes the contract, so isLiquidatable and liquidate are file-level functions with visibility that access storage, which is a compile error; the protocol cannot deploy or has no liquidation path."
+  },
+  {
+    "title": "borrow(0) creates a zero-principal loan that locks collateral and can be overwritten",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "44-59",
+    "function": "borrow",
+    "description": "borrowAmount may be 0, so the existing-loan check (principal == 0) does not protect the record; a second borrow overwrites the collateral, and repayLoan requires principal > 0, so the ETH is locked forever."
+  },
+  {
+    "title": "Repaid tokens and liquidity cannot be withdrawn by the lender",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "40-42",
+    "function": "depositLiquidity",
+    "description": "The owner deposits liquidity and repayments flow in, but no function withdraws tokens; lender capital is locked permanently."
+  },
+  {
+    "title": "Oracle price used with no staleness, zero or decimal checks",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "48-50",
+    "function": "borrow",
+    "description": "getPrice() is assumed fresh and 1e18-scaled with an 18-decimal token; stale or wrong-precision prices allow over-borrowing and bad debt, and a reverting oracle blocks borrowing and liquidation."
+  },
+  {
+    "title": "require(token.transfer...) incompatible with tokens that return no bool",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "41, 58, 85, 106",
+    "function": "borrow",
+    "description": "USDT-style tokens revert on return-value decode; use SafeERC20."
+  }
+]

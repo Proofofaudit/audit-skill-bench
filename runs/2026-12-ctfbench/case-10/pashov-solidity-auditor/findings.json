@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Lending uses a spot oracle price, so a manipulated price drains the pool",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": "44-59",
+    "function": "borrow",
+    "description": "borrow values ETH collateral with oracle.getPrice read in the same transaction, so an attacker who raises the reported price borrows almost all tokens against collateral worth far less."
+  },
+  {
+    "title": "Manipulated oracle price prevents or forces liquidation",
+    "severity": "high",
+    "file": "src/Contract.sol",
+    "lines": "91-109",
+    "function": "isLiquidatable",
+    "description": "isLiquidatable and liquidate read oracle.getPrice live, so an attacker who moves the price keeps an insolvent loan unliquidatable or liquidates a healthy borrower to take the collateral."
+  },
+  {
+    "title": "Interest Taylor approximation understates debt and truncates to zero for small loans",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": "61-75",
+    "function": "getCurrentDebt",
+    "description": "getCurrentDebt approximates compound interest with a four-term series and integer division, so the debt is understated and rounds down, which lets a borrower repay less than the true accrued interest."
+  }
+]

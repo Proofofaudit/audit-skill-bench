@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Voting power is read live at vote time, so the same tokens can vote again from each new address",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "43-53",
+    "function": "vote",
+    "description": "Attacker can vote, transfer the underlying voting power to a fresh address, and vote again, which leads to `totalVotes` counting the same power many times until `quorumVotes` is reached and anyone can run `executeProposal`. `vote` reads `votingPowerContract.votingPower(msg.sender)` at the current block and only blocks repeat votes per address; there is no snapshot block or lock of the counted power."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "title": "`Voting::vote()` counts live voting power with no snapshot, allowing power to be recycled across addresses or flash-loaned to reach quorum",
+    "severity": "Medium",
+    "file": "case-06/src/Contract.sol",
+    "lines": "45-55",
+    "function": "vote",
+    "description": "vote() reads votingPowerContract.votingPower(msg.sender) at call time and adds it to totalVotes; hasVoted only blocks the same address. If voting power tracks a transferable token balance, an attacker votes, transfers the tokens to a new address, and votes again, counting the same weight repeatedly; a flash-loanable source reaches quorum in one transaction. Quorum then lets anyone fire proposalTarget.call(proposalData). Exploitability depends on the external power source (non-transferable/snapshot blocks it), hence Medium. Fix: use a proposal-creation snapshot / getPastVotes."
+  },
+  {
+    "title": "`Voting::executeProposal` is permissionless with no timelock once quorum is reached",
+    "severity": "Info",
+    "file": "case-06/src/Contract.sol",
+    "lines": "57-65",
+    "function": "executeProposal",
+    "description": "Any address can execute the proposal's arbitrary call once totalVotes >= quorumVotes, with no proposer/queue/timelock, leaving no reaction window if quorum was reached via vote-power recycling. By-design note. Fix: consider a short timelock before execution."
+  }
+]

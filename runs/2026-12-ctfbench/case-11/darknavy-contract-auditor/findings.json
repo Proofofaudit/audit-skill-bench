@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Owner Can Replace Merkle Root At Any Time",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "`setMerkleRoot` has no timelock or freeze, so eligibility can change after users rely on the published tree. Impact: the owner can reassign every unclaimed token without delay or notice"
+  },
+  {
+    "title": "Single-Hash Packed Leaf Lacks Node Domain Separation",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "33",
+    "function": "claim",
+    "description": "leaves and internal nodes use the same single keccak with no prefix or double hashing, so safety depends on the leaf field widths. Impact: none today; narrowing `nonce` to `uint96` would create 64-byte leaves and enable internal-node claims"
+  }
+]

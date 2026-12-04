@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Balance-Derived Vesting Underflows When Token Balance Shrinks",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "34,45",
+    "function": "releasableAmount",
+    "description": "`vestedAmount` recomputes the total from the live balance, so any external balance reduction makes the vested figure fall below `released` and the subtraction reverts. Impact: `release` and the view functions revert until the balance recovers, stalling vesting"
+  }
+]

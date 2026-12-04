@@ -1,0 +1,18 @@
+[
+  {
+    "title": "`setOwner` has no access control, so anyone can seize ownership and reopen or extend the vote",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "45-47",
+    "function": "setOwner",
+    "description": "Attacker can call `setOwner(attacker)` which leads to the attacker passing every `onlyOwner` check. The attacker can then call `extendVoting` after `votingDeadline` has passed to reopen a finished vote, add their own proposals with `addProposal`, and keep extending the deadline until their proposal wins, overturning the original result."
+  },
+  {
+    "title": "One vote per address lets any user cast unlimited votes from fresh addresses",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "28-34",
+    "function": "vote",
+    "description": "Attacker can create any number of addresses and call `vote` from each, which leads to arbitrary vote counts for a chosen proposal, because `vote` checks only `hasVoted[msg.sender]` and has no voter registry, weight or eligibility check."
+  }
+]

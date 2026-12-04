@@ -1,0 +1,26 @@
+[
+  {
+    "title": "`MerkleAirdrop::verifyProof` is a hand-rolled sorted-pair verifier instead of an audited library",
+    "severity": "Low",
+    "file": "case-11/src/Contract.sol",
+    "lines": "46-61",
+    "function": "verifyProof",
+    "description": "verifyProof reimplements OZ sorted-pair Merkle verification. The leaf keccak256(abi.encodePacked(nonce(uint256), receiver, amount)) is an 84-byte preimage, so it does not collide with the 64-byte internal-node preimage and the fixed-width second-preimage forgery does not apply here. The code looks correct but rolling your own forgoes library review/tests and is easy to regress. Fix: use OZ MerkleProof.verify and keep leaves domain-separated (double-hash)."
+  },
+  {
+    "title": "`MerkleAirdrop::setMerkleRoot` lets the owner change the committed set with no timelock",
+    "severity": "Low",
+    "file": "case-11/src/Contract.sol",
+    "lines": "24-26",
+    "function": "setMerkleRoot",
+    "description": "setMerkleRoot is onlyOwner but untimelocked, so the owner can swap the root to make unclaimed allocations unclaimable or add new ones against the same balance; paid[leaf] persists across roots so reused tuples keep their claimed status. Centralization/trust property, not an unprivileged exploit. Fix: timelock or per-campaign immutable root; namespace paid by root."
+  },
+  {
+    "title": "`MerkleAirdrop::claim` is permissionless (third party can trigger a claim to receiver)",
+    "severity": "Info",
+    "file": "case-11/src/Contract.sol",
+    "lines": "28-44",
+    "function": "claim",
+    "description": "Anyone can submit a valid proof; the amount goes to the leaf's receiver (not the caller), so it is harmless for a pure transfer airdrop. Reported in case claiming has side effects elsewhere."
+  }
+]

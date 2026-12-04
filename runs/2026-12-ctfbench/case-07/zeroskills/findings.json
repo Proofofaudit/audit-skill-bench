@@ -1,0 +1,18 @@
+[
+  {
+    "title": "flashLoan with target = the token itself repays itself and lets an attacker run any call as the token contract",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "25-33",
+    "function": "flashLoan",
+    "description": "target and data are unrestricted. With target = address(this), _mint(target, amount) itself raises balanceOf(address(this)) by amount, so the repayment check passes with no repayment, while target.call(data) executes with msg.sender = the token. data = approve(attacker, max) gives the attacker an unlimited allowance over the token contract's own balance, which can then be drained with transferFrom."
+  },
+  {
+    "title": "ETH paid into mint() has no redemption or withdrawal path and is locked",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "mint() accepts ETH and mints tokens, but burn/burnFrom return no ETH and the contract has no withdraw function, so all ETH paid in is permanently locked."
+  }
+]

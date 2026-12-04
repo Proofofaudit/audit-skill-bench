@@ -1,0 +1,12 @@
+[
+  {
+    "title": "The owner can replace the Merkle root at any time and re-allocate every unclaimed token",
+    "severity": "low",
+    "file": "src/Contract.sol",
+    "lines": [
+      23,
+      25
+    ],
+    "description": "setMerkleRoot has no timelock, claim window or freeze, and paid[] is keyed by leaf, so a leaf under the new root is fresh. The docs list no trusted roles, so the owner is judged like any other actor that can hurt claimants.\n\nImpact: The owner can swap the root to one that pays the whole balance to itself and take tokens that eligible users have not claimed yet. The owner is the deployer and funder."
+  }
+]

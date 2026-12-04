@@ -1,0 +1,13 @@
+[
+ {
+  "title": "No way to recover unclaimed or surplus tokens",
+  "severity": "LOW",
+  "file": "src/Contract.sol",
+  "lines": "8-60",
+  "function": "contract",
+  "description": "There is no owner withdraw/sweep; tokens not claimed (or surplus funding) stay locked forever, and a root change cannot recover them.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ }
+]

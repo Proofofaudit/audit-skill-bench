@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Unbounded participant loop and all-or-nothing transfers can lock the whole airdrop",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "27-50",
+    "function": "distribute",
+    "description": "register() appends to participants with no cap and distribute() pays everyone in one transaction. Enough registrations exceed the block gas limit, and one failing transfer (blocklisted recipient) reverts the whole loop. There is no batching or recovery, so all tokens stay locked."
+  },
+  {
+    "title": "require(token.transfer(...)) breaks with tokens that return no value",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "48",
+    "function": "distribute",
+    "description": "Tokens like USDT return no bool from transfer, so the IERC20 call reverts on decode and distribute() can never succeed. Use SafeERC20."
+  },
+  {
+    "title": "Division remainder and late deposits are locked forever",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "42-45",
+    "function": "distribute",
+    "description": "balance / totalParticipants rounds down and the remainder, plus any tokens sent after distribution, stay in the contract with no sweep function."
+  },
+  {
+    "title": "Constructor auto-registers the deployer and depends on eligibility at deploy time",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "20-25",
+    "function": "constructor",
+    "description": "The constructor calls register(), so the deployer always takes a share, and deployment reverts if the deployer is not eligible or the deadline has passed."
+  }
+]

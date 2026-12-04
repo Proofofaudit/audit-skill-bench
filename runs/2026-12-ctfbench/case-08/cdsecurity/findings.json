@@ -1,0 +1,218 @@
+[
+  {
+    "title": "[Phase 1 Test Coverage] below_threshold",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "Branch coverage 0% (estimated) — audit requires minimum 90% (deduction 0). Fix: Add tests to reach 90%+ branch coverage before scheduling audit"
+  },
+  {
+    "title": "[Phase 1 Test Coverage] coverage_estimated",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "forge coverage failed (compile error); coverage estimated at 0% from test-file matching (deduction -10). Fix: Make the project compile, then run forge coverage"
+  },
+  {
+    "title": "[Phase 1 Test Coverage] no_coverage",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "",
+    "function": "",
+    "description": "No test file for Vesting (no test/ directory) (deduction -15). Fix: Create test/Vesting.t.sol with unit tests"
+  },
+  {
+    "title": "[Phase 2 Test Quality] no_edge_cases",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No edge-case tests (address(0), type(uint256).max) — 0 test files (deduction -25). Fix: Add tests for zero address, zero amounts and max values"
+  },
+  {
+    "title": "[Phase 2 Test Quality] assertion_density",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "0 assertions/test (0/0) — below 1.0 threshold (deduction -30). Fix: Write tests with assert/expectRevert/expectEmit checks"
+  },
+  {
+    "title": "[Phase 2 Test Quality] negative_tests",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "0% revert checks (0/0 tests) — below 20% (deduction -15). Fix: Add vm.expectRevert tests for every require/revert path"
+  },
+  {
+    "title": "[Phase 3 Documentation] missing_natspec",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "25",
+    "function": "release",
+    "description": "release() missing @notice and @param tags (deduction -3). Fix: Add /// @notice and /// @param above the function"
+  },
+  {
+    "title": "[Phase 3 Documentation] missing_natspec",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "33",
+    "function": "vestedAmount",
+    "description": "vestedAmount() missing @notice and @param tags (deduction -3). Fix: Add /// @notice and /// @param above the function"
+  },
+  {
+    "title": "[Phase 3 Documentation] missing_natspec",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "44",
+    "function": "releasableAmount",
+    "description": "releasableAmount() missing @notice and @param tags (deduction -3). Fix: Add /// @notice and /// @param above the function"
+  },
+  {
+    "title": "[Phase 3 Documentation] missing_natspec_contract",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "6",
+    "function": "Vesting",
+    "description": "Vesting has no @title/@notice NatSpec (deduction -5). Fix: Add /// @title and /// @notice above Vesting"
+  },
+  {
+    "title": "[Phase 4 Code Hygiene] floating_pragma",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "1",
+    "function": "",
+    "description": "Floating pragma (^0.8.x) allows untested compiler versions (deduction -10). Fix: Lock the pragma to a single version, e.g. pragma solidity 0.8.x"
+  },
+  {
+    "title": "[Phase 4 Code Hygiene] missing_spdx",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "1",
+    "function": "",
+    "description": "File has no SPDX-License-Identifier header (deduction -2). Fix: Add // SPDX-License-Identifier: <license> as line 1"
+  },
+  {
+    "title": "[Phase 5 Dependencies] uninit_submodule",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "@openzeppelin/contracts is imported but there is no lib/ submodule (and no git repository), so the dependency is missing and its version unverifiable (deduction -10). Fix: Run: forge install OpenZeppelin/openzeppelin-contracts@<pinned tag>"
+  },
+  {
+    "title": "[Phase 5 Dependencies] lock_file",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No remappings.txt, foundry.toml or foundry.lock pinning the OpenZeppelin dependency (deduction -10). Fix: Add foundry.toml with remappings and commit the lock/submodule pin"
+  },
+  {
+    "title": "[Phase 6 Best Practices] zero_address",
+    "severity": "Informational",
+    "file": "src/Contract.sol",
+    "lines": "16",
+    "function": "constructor",
+    "description": "_token (fund-controlling address) not checked against address(0) (deduction -3). Fix: Add require(address(_token) != address(0)) in the constructor"
+  },
+  {
+    "title": "[Phase 7 Deployment] build_failed",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "forge build failed: Sources \"@openzeppelin/contracts/...\" (IERC20, SafeERC20) not found (no lib/ or remappings) (deduction -50). Fix: Install dependencies / fix the source so `forge build` succeeds"
+  },
+  {
+    "title": "[Phase 7 Deployment] tests_failed",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "forge test could not run because compilation failed (0 tests) (deduction -30). Fix: Fix the build and add a passing test suite"
+  },
+  {
+    "title": "[Phase 7 Deployment] no_deploy_scripts",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No script/Deploy*, scripts/deploy*, deploy/ or ignition/ found (deduction -30). Fix: Create script/DeployVesting.s.sol"
+  },
+  {
+    "title": "[Phase 7 Deployment] no_verification",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No --verify/etherscan/blockscout/sourcify setup in config or scripts (deduction -15). Fix: Add etherscan config to foundry.toml and --verify to deploy commands"
+  },
+  {
+    "title": "[Phase 7 Deployment] no_readme_setup",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No README.md with install/build/test instructions (deduction -15). Fix: Create README.md with forge install / build / test commands"
+  },
+  {
+    "title": "[Phase 7 Deployment] no_deploy_docs",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No deployment procedure, network config or multisig documentation (deduction -10). Fix: Document deployment steps and target networks in README or docs/"
+  },
+  {
+    "title": "[Phase 7 Deployment] git_cleanliness",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "Project is not a git repository; working-tree state cannot be checked (informational) (deduction 0). Fix: Initialize a git repository and commit the audited code"
+  },
+  {
+    "title": "[Phase 8 Project Docs] no_architecture",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No README.md or docs/ describing the system or contract relationships (deduction -30). Fix: Write an architecture overview in README.md"
+  },
+  {
+    "title": "[Phase 8 Project Docs] no_trust_model",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No SECURITY.md or trust-assumption section (roles, privileged actions) (deduction -25). Fix: Create SECURITY.md with admin roles, trust boundaries, known risks"
+  },
+  {
+    "title": "[Phase 8 Project Docs] no_invariants",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No documented system invariants (deduction -20). Fix: Create docs/invariants.md listing properties that must always hold"
+  },
+  {
+    "title": "[Phase 8 Project Docs] no_known_issues",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No KNOWN_ISSUES.md or known-limitations section (deduction -15). Fix: Create KNOWN_ISSUES.md"
+  },
+  {
+    "title": "[Phase 8 Project Docs] no_scope_definition",
+    "severity": "Informational",
+    "file": "n/a",
+    "lines": "",
+    "function": "",
+    "description": "No scope.md/scope.json defining in-scope contracts and chains (deduction -10). Fix: Create scope.md listing src/Contract.sol, target chains and entry points"
+  }
+]

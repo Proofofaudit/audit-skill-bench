@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Recipient decoded from the wrong bytes: released ETH goes to a truncated address",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "27-38",
+    "function": "processRelease",
+    "description": "shr(96, calldataload(36)) keeps the top 20 bytes of the right-aligned address word (12 zero bytes plus the first 8 address bytes). The balance is debited and ETH is sent to an address nobody controls, so every release loses the funds."
+  },
+  {
+    "title": "processReleaseForMyself always reverts",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "23-33",
+    "function": "processReleaseForMyself",
+    "description": "The internal call keeps the 36-byte calldata of processReleaseForMyself, so calldataload(36) returns 0, _recipient is address(0) and the call reverts with 'Invalid recipient'. The self-withdraw path is unusable."
+  },
+  {
+    "title": "Lock period only applies to the first deposit",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "14-21",
+    "function": "deposit",
+    "description": "releaseTime is set only when zero, so after the first week every later deposit can be withdrawn immediately; a 1-wei early deposit bypasses the one-week lock."
+  }
+]

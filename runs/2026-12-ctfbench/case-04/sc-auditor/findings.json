@@ -1,0 +1,13 @@
+[
+ {
+  "title": "Merkle second-preimage: 64-byte leaf preimage equals internal-node encoding, forged leaf drains the airdrop",
+  "severity": "CRITICAL",
+  "file": "src/Contract.sol",
+  "lines": "28-66",
+  "function": "claim / verifyProof",
+  "description": "The leaf is `keccak256(abi.encodePacked(uint96, address, uint256))`, which is exactly 64 bytes, the same length as an internal node `keccak256(abi.encodePacked(a, b))`. The leaf is not double-hashed or domain-separated. An attacker takes any internal node's two children (x, y) in sorted order, sets nonce = top 12 bytes of x, receiver = low 20 bytes of x, amount = uint256(y), and claims with the proof above that node (an empty proof when the node is the root). `amount` is then a huge number, so `payouts[leaf] + payout <= amount` allows taking the whole balance.",
+  "status": "verified",
+  "confidence": "Likely",
+  "proof_type": "foundry_poc"
+ }
+]

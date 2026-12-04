@@ -1,0 +1,18 @@
+[
+  {
+    "title": "mint() prices with a manipulable Uniswap spot quote, enabling near-unlimited minting",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "17-22",
+    "function": "mint",
+    "description": "mint() computes the amount of OFT to issue as uniswapOracle.getEthToTokenInputPrice(msg.value), an instantaneous spot quote with no TWAP, no sanity bound, and no slippage control. An attacker skews the pool (e.g. with a flash swap) immediately before calling mint(), so the same ETH mints orders of magnitude more tokens than fair value; the attacker then dumps the minted supply. PoC (modeled constant-product pool): testExploit_SpotManipulationInflatesMint shows 1 ETH minting ~1000x the fair amount after a spot skew (PASSING)."
+  },
+  {
+    "title": "flashLoan mints unbacked supply to an arbitrary target",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "25-33",
+    "function": "flashLoan",
+    "description": "flashLoan mints `amount` tokens to an arbitrary target, invokes an arbitrary callback, and only requires the contract's own balance to be restored. The temporarily minted supply can be used within the callback to manipulate external price sources (including the very Uniswap pool that mint() above trusts), compounding the oracle-manipulation finding. No reentrancy guard protects concurrent mint/flashLoan interleaving. Reported as a force-multiplier for the mint oracle issue."
+  }
+]

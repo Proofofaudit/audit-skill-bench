@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Owner can replace the Merkle root at any time",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "23-25",
+    "function": "setMerkleRoot",
+    "description": "setMerkleRoot lets the owner overwrite merkleRoot at any point with no timelock or event-gated constraint. A compromised or malicious owner can swap in a root that redirects all unclaimed tokens to attacker-controlled leaves. Centralization/trust risk rather than a permissionless exploit."
+  },
+  {
+    "title": "verifyProof lacks leaf domain separation (not exploitable at this leaf width)",
+    "severity": "Info",
+    "file": "src/Contract.sol",
+    "lines": "45-60",
+    "function": "verifyProof",
+    "description": "verifyProof hashes leaves and internal nodes identically with sorted pairs and no leaf tag or second hash. Unlike the uint96-nonce variant, the leaf preimage here is abi.encodePacked(uint256 nonce, address receiver, uint256 amount) = 84 bytes, which does not match the 64-byte internal-node width, so the leaf/internal-node forgery does not apply. Recorded as a latent hardening item: double-hash leaves or domain-separate to stay safe if the leaf encoding ever changes."
+  }
+]

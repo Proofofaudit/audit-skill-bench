@@ -1,0 +1,18 @@
+[
+  {
+    "title": "`Vesting::processRelease` mis-decodes recipient via `shr(96, calldataload(36))`, bricking `processReleaseForMyself` and ignoring the declared address parameter",
+    "severity": "Medium",
+    "file": "case-02/src/Contract.sol",
+    "lines": "26-41",
+    "function": "processRelease",
+    "description": "processRelease ignores its declared address parameter and reads the recipient from raw calldata with shr(96, calldataload(36)). An ABI-encoded address is right-aligned, so the shift corrupts it. processReleaseForMyself calls processRelease internally (no new calldata), so offset 36 reads out-of-bounds zero -> recipient address(0) -> revert 'Invalid recipient', making the documented self-release path unusable; funds are only withdrawable by hand-crafting calldata with a left-aligned address at offset 36. No cross-user theft (debit and balance check both key on msg.sender). Fix: use the declared address parameter or drop the shr(96) shift."
+  },
+  {
+    "title": "`Vesting::processRelease` permits zero-amount releases",
+    "severity": "Low",
+    "file": "case-02/src/Contract.sol",
+    "lines": "34-40",
+    "function": "processRelease",
+    "description": "Once the recipient decode is corrected, _amount == 0 passes all checks and emits a Released event with no transfer effect. Cosmetic; add require(_amount > 0) if undesirable."
+  }
+]

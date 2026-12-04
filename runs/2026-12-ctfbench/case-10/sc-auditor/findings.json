@@ -1,0 +1,57 @@
+[
+ {
+  "title": "Stray closing brace at line 89 ends the contract: file does not compile",
+  "severity": "HIGH",
+  "file": "src/Contract.sol",
+  "lines": "86-111",
+  "function": "repayLoan / isLiquidatable / liquidate",
+  "description": "An extra `}` at line 89 closes `MinimalLending` right after `repayLoan`. `isLiquidatable` and `liquidate` then sit outside the contract and solc rejects the file (`Expected pragma, import directive or contract...` at line 111). As written the contract cannot be deployed; if the brace is removed elsewhere instead, liquidation logic would be lost.",
+  "status": "judge_confirmed",
+  "confidence": "Likely",
+  "proof_type": "none"
+ },
+ {
+  "title": "Interest exponent divided by 1e18 twice: x truncates to 0, loans accrue no interest",
+  "severity": "HIGH",
+  "file": "src/Contract.sol",
+  "lines": "61-75",
+  "function": "getCurrentDebt",
+  "description": "`INTEREST_RATE_PER_SECOND = 3170979198` is already a 1e18-scaled per-second rate (~10%/yr). `x = rate * timeElapsed / 1e18` divides by the scale a second time, so x = 0 for any elapsed time under ~10 years and stays tiny after. `expApprox` is then 1e18 and debt equals principal: borrowers repay with no interest.",
+  "status": "judge_confirmed",
+  "confidence": "Likely",
+  "proof_type": "none"
+ },
+ {
+  "title": "Liquidation condition inverted: loans only liquidatable once debt exceeds 110% of collateral",
+  "severity": "HIGH",
+  "file": "src/Contract.sol",
+  "lines": "91-98",
+  "function": "isLiquidatable",
+  "description": "`isLiquidatable` returns `debt*100 >= collateralValue*110`, i.e. debt >= 1.1x collateral. The intended rule (threshold 110% collateral ratio) is `collateralValue*100 < debt*110`. Loans are liquidatable only when already underwater by 10%, so liquidators never profit and bad debt accumulates.",
+  "status": "judge_confirmed",
+  "confidence": "Likely",
+  "proof_type": "none"
+ },
+ {
+  "title": "Oracle price used without validation (zero/stale/manipulated) for borrow and liquidation",
+  "severity": "MEDIUM",
+  "file": "src/Contract.sol",
+  "lines": "44-59",
+  "function": "borrow / isLiquidatable",
+  "description": "`oracle.getPrice()` is trusted without bounds, staleness or zero checks. A manipulable or stale price lets a borrower over-borrow or blocks/forces liquidation.",
+  "status": "judge_confirmed",
+  "confidence": "Likely",
+  "proof_type": "none"
+ },
+ {
+  "title": "borrow(0) records collateral with principal 0; a second borrow overwrites it and the ETH is lost",
+  "severity": "LOW",
+  "file": "src/Contract.sol",
+  "lines": "44-59",
+  "function": "borrow",
+  "description": "The existing-loan check uses `principal == 0`. Borrowing 0 stores collateral with principal 0; `repayLoan` rejects principal 0, and a later `borrow` overwrites the struct, so the first collateral is unrecoverable.",
+  "status": "judge_confirmed",
+  "confidence": "Likely",
+  "proof_type": "none"
+ }
+]

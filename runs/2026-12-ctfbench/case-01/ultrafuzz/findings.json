@@ -1,0 +1,10 @@
+[
+  {
+    "title": "Self-transfer credits the sender twice and inflates balances",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "35-48",
+    "function": "_transfer",
+    "description": "Token holder can call `transfer` (or `transferFrom`) with `_to == _from` which leads to the holder's balance increasing by `_value` out of thin air. `_transfer` caches `balance_from` and `balance_to` before writing; when both addresses are the same, the second write `balanceOf[_to] = balance_to + _value` overwrites the debit with the stale pre-transfer balance plus `_value`. Repeating the call doubles the balance each time while `totalSupply` is unchanged, so the holder can mint unbounded tokens and sell them against other holders."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Unprotected setOwner allows anyone to seize ownership",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "45-47",
+    "function": "setOwner",
+    "description": "setOwner has no access-control modifier, so any address can call it and set itself as owner. Ownership gates addProposal and extendVoting (both onlyOwner), so an attacker takes over the contract and can inject proposals or extend/stall the vote indefinitely. PoC: testExploit_AttackerSeizesOwnership (PASSING)."
+  },
+  {
+    "title": "Owner can extend the voting deadline without bound",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "41-43",
+    "function": "extendVoting",
+    "description": "extendVoting adds arbitrary time to votingDeadline with no cap. Combined with the unprotected setOwner above, any attacker who seizes ownership can keep voting open forever, a denial of finalization. Reported as the secondary impact of the setOwner defect."
+  }
+]

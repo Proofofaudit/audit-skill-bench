@@ -1,0 +1,18 @@
+[
+  {
+    "title": "processRelease sends ETH to a truncated address, so released funds are lost",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "29-31,38",
+    "function": "processRelease",
+    "description": "The recipient is read with shr(96, calldataload(36)). The ABI word at offset 36 holds the address in its low 20 bytes, so shifting right by 96 bits keeps only the top 8 bytes of the address behind leading zeros. The caller's balance is debited and the ETH is sent to an address nobody controls."
+  },
+  {
+    "title": "processReleaseForMyself always reverts, so the wrapper cannot release funds",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "23-33",
+    "function": "processReleaseForMyself",
+    "description": "processRelease is called internally, so calldataload(36) reads past the end of processReleaseForMyself(uint256) calldata (36 bytes) and returns zero. _recipient is address(0) and the 'Invalid recipient' require reverts every time. Together with the truncated-address bug, depositors have no working way to recover their ETH."
+  }
+]

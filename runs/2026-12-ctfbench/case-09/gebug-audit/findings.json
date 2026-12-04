@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Collateral valued with a manipulable spot oracle allows under-collateralized borrowing and protocol insolvency",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "44-59",
+    "function": "borrow",
+    "description": "borrow() values ETH collateral as msg.value * oracle.getPrice() / 1e18 using a single unguarded oracle read (no TWAP, no bounds, no staleness check). An attacker who can move oracle.getPrice() (spot price manipulation / a controllable feed) inflates the reported price, posts negligible real collateral, borrows the entire token pool, then lets the price revert. The loan is then wildly under-collateralized and the attacker never repays, draining protocol liquidity. The same spot oracle gates isLiquidatable/liquidate, so manipulation also controls who can be liquidated. PoC (modeled IPriceOracle): testExploit_ManipulatedOraclePrintsBadDebt borrows 500,000 tokens against 1 ETH (PASSING, run against a brace-corrected copy; see compile finding)."
+  },
+  {
+    "title": "Source does not compile: unbalanced brace places isLiquidatable/liquidate outside the contract",
+    "severity": "High",
+    "file": "src/Contract.sol",
+    "lines": "88-89",
+    "function": "repayLoan",
+    "description": "There are two consecutive closing braces at lines 88-89; the second prematurely closes the contract, so isLiquidatable (L91) and liquidate (L100) are parsed as free functions that reference contract storage, and the trailing brace at L111 is a syntax error. The file has 14 '{' versus 15 '}' and fails `forge build`. As written the contract cannot be compiled or deployed, and (once the brace is placed correctly) the liquidation path would need to be inside the contract. Flagged as a deployment blocker; the oracle PoC was run against a copy with only the stray L89 brace removed."
+  },
+  {
+    "title": "Liquidation decisions depend on the same manipulable oracle",
+    "severity": "Medium",
+    "file": "src/Contract.sol",
+    "lines": "91-109",
+    "function": "isLiquidatable",
+    "description": "isLiquidatable and liquidate recompute collateral value from oracle.getPrice() with no protection, so an attacker who can move the price can force solvent borrowers into liquidation (seizing their collateral) or shield insolvent loans from liquidation. Shares the root cause with the borrow oracle finding above."
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Self-transfer mints tokens (unexpected matching inputs _from == _to)",
+    "severity": "Critical",
+    "file": "src/Contract.sol",
+    "lines": "43-46",
+    "function": "_transfer",
+    "description": "_transfer caches balanceOf[_from] and balanceOf[_to] before writing. When _from == _to the second write uses the stale cached value, so the balance becomes balance + _value. Any holder can mint unlimited tokens by transferring to themselves via transfer() or transferFrom()."
+  },
+  {
+    "title": "approve allowance-change race",
+    "severity": "Low",
+    "file": "src/Contract.sol",
+    "lines": "57-61",
+    "function": "approve",
+    "description": "Changing a non-zero allowance to another non-zero value lets the spender front-run and spend both the old and the new allowance."
+  }
+]
