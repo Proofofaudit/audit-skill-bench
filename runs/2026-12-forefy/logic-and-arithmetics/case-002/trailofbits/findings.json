@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Borrow shares truncate to whole units: borrow up to 1e18-1 wei per call for free",
+    "severity": "Critical",
+    "file": "src/LendingPool.sol",
+    "lines": "87-96",
+    "function": "borrow",
+    "description": "shares = amount / borrowIndex with borrowIndex starting at 1e18, so borrowing 0.999... ETH records 0 shares and 1.9 ETH records 1 share. The borrower keeps the ETH and owes nothing (or about half). Repeating the call drains every deposit. Even without the rounding, borrow has no collateral check, so anyone can borrow the whole pool balance."
+  },
+  {
+    "title": "Borrowing requires no collateral and no limit",
+    "severity": "Critical",
+    "file": "src/LendingPool.sol",
+    "lines": "87-96",
+    "function": "borrow",
+    "description": "borrow only checks the pool's ETH balance. Any address borrows all deposits and never repays; depositors cannot withdraw."
+  },
+  {
+    "title": "Depositors never earn interest; totalBorrows interest is unbacked accounting",
+    "severity": "Medium",
+    "file": "src/LendingPool.sol",
+    "lines": "57-85",
+    "function": "accrueInterest, withdraw",
+    "description": "Interest increases borrowIndex and totalBorrows but depositBalances never changes, so lenders get back exactly their principal and repaid interest is stuck in the contract. utilizationRate (totalBorrows/totalDeposits) is inflated by accrued interest."
+  },
+  {
+    "title": "totalBorrows -= owed can underflow for the last repayer",
+    "severity": "Low",
+    "file": "src/LendingPool.sol",
+    "lines": "98-105",
+    "function": "repay",
+    "description": "totalBorrows and borrowIndex accrue with separate truncations, and borrow adds the full amount while shares are truncated. owed and totalBorrows drift apart, so the final repay can revert on underflow, or totalBorrows keeps phantom debt."
+  },
+  {
+    "title": "getBorrowBalance divides by 1e18 twice and reports debt 1e18 times too small",
+    "severity": "Low",
+    "file": "src/LendingPool.sol",
+    "lines": "112-114",
+    "function": "getBorrowBalance",
+    "description": "repay charges borrowShares * borrowIndex, but the view returns borrowShares * borrowIndex / 1e18. Integrators and UIs see a debt of almost 0."
+  },
+  {
+    "title": "InterestRateModel is unused; getBorrowRate is non-view and supply rate double-truncates",
+    "severity": "Informational",
+    "file": "src/InterestRateModel.sol",
+    "lines": "13-38",
+    "function": "getBorrowRate, getSupplyRate",
+    "description": "LendingPool uses a fixed INTEREST_RATE_PER_BLOCK and never calls the model. getBorrowRate emits an event, so it cannot be called from views. getSupplyRate divides by SCALE twice in sequence, losing precision."
+  }
+]

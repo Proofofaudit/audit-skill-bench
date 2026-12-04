@@ -1,0 +1,6 @@
+[
+  {"title": "Tier switch reprices all remaining time; cancel refunds at the new tier rate", "severity": "Critical", "file": "SubscriptionManager.sol", "lines": "81-104", "function": "_subscribeWithTier, cancel", "description": "A subscriber buys many Basic weeks, adds 1 Premium week (tier overwritten for the whole expiry), then cancels; the refund at the Premium rate exceeds the payment and drains the contract."},
+  {"title": "Refund computed at the current owner-set rate, not the paid rate", "severity": "Medium", "file": "SubscriptionManager.sol", "lines": "95-104, 124-127", "function": "cancel, setTierConfig", "description": "Rate changes apply retroactively to refunds, causing over- or under-refunds."},
+  {"title": "Owner can withdraw prepaid funds owed as refunds", "severity": "Low", "file": "SubscriptionManager.sol", "lines": "129-138", "function": "withdraw, withdrawAll", "description": "withdrawAll takes unearned prepaid balances, so cancel reverts afterwards."},
+  {"title": "transferOwnership allows address(0)", "severity": "Low", "file": "SubscriptionManager.sol", "lines": "145-148", "function": "transferOwnership", "description": "No zero-address check, so ownership can be lost."}
+]

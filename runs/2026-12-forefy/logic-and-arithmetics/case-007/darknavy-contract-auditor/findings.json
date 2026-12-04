@@ -1,0 +1,42 @@
+[
+  {
+    "title": "stake Never Sets rewardDebt, New Stake Claims Past Rewards",
+    "severity": "Critical",
+    "file": "StakingRewards.sol",
+    "lines": "82-89,106-113",
+    "function": "stake",
+    "description": "`stake` (L82-89) neither harvests pending rewards nor sets `rewardDebt[msg.sender] = staked * accRewardPerShare / 1e12`, so newly added stake is credited with the full accumulated reward per share."
+  },
+  {
+    "title": "Unrestricted distributeRewards Inflates Rewards Without Funding",
+    "severity": "Critical",
+    "file": "StakingRewards.sol",
+    "lines": "115-120",
+    "function": "distributeRewards",
+    "description": "`distributeRewards` (L115-120) has no access control and pulls no tokens, so any caller raises `accRewardPerShare` arbitrarily."
+  },
+  {
+    "title": "Partial Unstake Leaves Stale rewardDebt And Locks Harvests",
+    "severity": "Medium",
+    "file": "StakingRewards.sol",
+    "lines": "91-99",
+    "function": "unstake",
+    "description": "`rewardDebt` is set from the pre-withdrawal balance in `_harvest` (L108) and not recomputed after `staked[msg.sender] -= amount` (L95)."
+  },
+  {
+    "title": "1e12 Reward Precision Truncates Rewards For Large Stakes",
+    "severity": "Low",
+    "file": "StakingRewards.sol",
+    "lines": "77,117",
+    "function": "_updatePool",
+    "description": "the accumulator uses 1e12 precision (L77, L117), and frequent updates round each increment down."
+  },
+  {
+    "title": "setRewardRate Does Not Check Reward Funding",
+    "severity": "Informational",
+    "file": "StakingRewards.sol",
+    "lines": "145-150",
+    "function": "setRewardRate",
+    "description": "`setRewardRate` (L145-150) does not verify `rewardRate * (end - now)` against the reward token balance."
+  }
+]

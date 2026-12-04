@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Approvals of removed owners stay in approvalCount, so pending transactions execute with fewer current-owner approvals than threshold",
+    "severity": "High",
+    "file": "src/MultiSigWallet.sol",
+    "lines": "90-121",
+    "function": "removeOwner, execute",
+    "description": "approve increments a stored approvalCount; removeOwner never clears the removed owner's approvals or decrements counts, and the removed owner can no longer revoke (onlyOwner). execute only compares approvalCount with threshold. A compromised owner approves a drain before being removed; afterwards one current owner approval executes it."
+  },
+  {
+    "title": "Approvals and thresholds are not versioned: raising threshold or changing owners does not invalidate old approvals",
+    "severity": "Low",
+    "file": "src/MultiSigWallet.sol",
+    "lines": "73-80, 123-127",
+    "function": "changeThreshold, approve",
+    "description": "nonce is incremented in execute but never used in approvals; pending transactions keep approvals from earlier owner sets."
+  },
+  {
+    "title": "SignatureValidator helpers are unused and recoverSigner hashes with the eth_sign prefix only (no domain)",
+    "severity": "Info",
+    "file": "src/SignatureValidator.sol",
+    "lines": "9-11",
+    "function": "recoverSigner",
+    "description": "Library imported but MultiSigWallet uses no signatures; if later used, digests carry no chain or contract binding."
+  }
+]

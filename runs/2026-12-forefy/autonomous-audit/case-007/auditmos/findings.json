@@ -1,0 +1,66 @@
+[
+  {
+    "title": "No minimum auction duration",
+    "severity": "Low",
+    "file": "AuctionFactory.sol",
+    "lines": "45",
+    "function": "createAuction()",
+    "description": "Only `duration > 0` is required. A 1-second auction drops to reservePrice immediately, removing price discovery. Only the seller's own sale is affected, so Low."
+  },
+  {
+    "title": "Factory accepts any token and seller address without validation of the auction parameters versus token supply",
+    "severity": "Low",
+    "file": "AuctionFactory.sol",
+    "lines": "36-59",
+    "function": "createAuction()",
+    "description": "isAuction marks every factory deployment as legitimate although the factory never checks the auction is funded. Integrators that trust isAuction to mean a real sale are misled."
+  },
+  {
+    "title": "buy refunds excess ETH before updating tokensSold, so re-entrant buys oversell the auction",
+    "severity": "High",
+    "file": "DutchAuction.sol",
+    "lines": "58-71",
+    "function": "buy()",
+    "description": "buy checks `tokensSold + tokenAmount <= tokensForSale`, then sends the excess ETH to msg.sender with a raw call, and only afterwards increments tokensSold. A buyer contract re-enters buy from its receive() and each nested call passes the cap check against the old tokensSold. Total sales exceed tokensForSale, which takes tokens the seller did not offer (any extra balance in the auction) and leaves tokensSold > tokensForSale, so remainingTokens and recoverUnsoldTokens revert on underflow."
+  },
+  {
+    "title": "Auction is never funded and token.transfer is unchecked, so buyers can pay and receive nothing",
+    "severity": "High",
+    "file": "DutchAuction.sol",
+    "lines": "58-71",
+    "function": "buy()",
+    "description": "AuctionFactory.createAuction deploys the auction without transferring tokensForSale into it, and buy does not check the contract's token balance or the boolean returned by token.transfer. If the seller never funds the auction (or funds less), buyers' ETH is kept and, with tokens that return false on failure, their purchase silently delivers no tokens. The seller can then withdrawProceeds."
+  },
+  {
+    "title": "Sales continue after the end and after recoverUnsoldTokens, which also records nothing",
+    "severity": "Medium",
+    "file": "DutchAuction.sol",
+    "lines": "58-59,81-89",
+    "function": "buy(), recoverUnsoldTokens()",
+    "description": "buy has no end-time check (isFinished and `settled` are never used), so it keeps selling at reservePrice forever. recoverUnsoldTokens sends `tokensForSale - tokensSold` to the seller without updating tokensSold or setting settled, so after recovery buy still accepts payment for tokens that are gone (see #2), and the seller can call recover again whenever the contract holds tokens."
+  },
+  {
+    "title": "AuctionFactory does not compile: DutchAuction is not imported",
+    "severity": "Low",
+    "file": "AuctionFactory.sol",
+    "lines": "1-8,47",
+    "function": "createAuction()",
+    "description": "AuctionFactory.sol uses `new DutchAuction(...)` but does not import DutchAuction.sol (only a DutchAuctionLike interface is declared), so solc fails with an undeclared identifier error and the factory cannot be deployed."
+  },
+  {
+    "title": "Purchase cost rounds down, so small buys are free",
+    "severity": "Medium",
+    "file": "DutchAuction.sol",
+    "lines": "61",
+    "function": "buy()",
+    "description": "`cost = tokenAmount * price / 1e18` rounds down. Any tokenAmount with tokenAmount * price < 1e18 costs 0 wei, and every purchase underpays by up to 1 wei. With low prices, repeated small buys obtain tokens for free."
+  },
+  {
+    "title": "Cost formula hardcodes 18 token decimals",
+    "severity": "Low",
+    "file": "DutchAuction.sol",
+    "lines": "61",
+    "function": "buy()",
+    "description": "Price is treated as wei per 1e18 token units. For tokens with 6 or 8 decimals, the same startPrice sells whole tokens 1e12 or 1e10 times cheaper than intended."
+  }
+]

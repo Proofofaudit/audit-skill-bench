@@ -1,0 +1,12 @@
+[
+  {
+    "title": "The factory never escrows the seller's tokens and buy ignores the transfer result, so buyers pay ETH for tokens the auction cannot deliver",
+    "severity": "medium",
+    "file": "src/DutchAuction.sol",
+    "lines": [
+      58,
+      71
+    ],
+    "description": "createAuction (src L36-59) deploys the auction without pulling tokensForSale, and buy calls token.transfer (L69) without checking the result or the auction's balance; withdrawProceeds (L73-79) lets the seller take the ETH at once. recoverUnsoldTokens (L81-89) leaves buy open afterwards.\n\nImpact: A seller creates an auction for any token it does not fund. With a token that returns false instead of reverting, every buy takes ETH, delivers nothing and the seller withdraws the proceeds. A token that reverts makes buys revert instead, so the harm needs the non-reverting token class."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Claims are not bounded by the window's totalAllocation, so one window can consume tokens of other windows and revokeWindow underflows",
+    "severity": "High",
+    "file": "VestedAirdrop.sol",
+    "lines": "90-102,119-128",
+    "function": "claim(), revokeWindow()",
+    "description": "claim checks only the Merkle leaf and the user's own vesting; it never checks `w.claimed + amount <= w.totalAllocation`. Acceleration bonuses (5% each) and any Merkle tree whose leaves sum above totalAllocation let a window pay out more than its budget, taking tokens that back other windows. Once w.claimed > w.totalAllocation, revokeWindow reverts on `w.totalAllocation - w.claimed`, so the admin cannot revoke that window."
+  },
+  {
+    "title": "revokeWindow takes already-vested but unclaimed tokens from users",
+    "severity": "Medium",
+    "file": "VestedAirdrop.sol",
+    "lines": "119-128,75-77",
+    "function": "revokeWindow(), claimable()",
+    "description": "Revocation sends `totalAllocation - claimed` to the admin and claimable returns 0 for revoked windows, so tokens that had vested (including after endTime, when everything is vested) are taken back. Users have no grace period to claim."
+  },
+  {
+    "title": "Windows are not funded on creation; later claimants may find the contract empty",
+    "severity": "Medium",
+    "file": "VestedAirdrop.sol",
+    "lines": "62-73",
+    "function": "addWindow()",
+    "description": "addWindow records totalAllocation without pulling tokens or checking the balance against the sum of all outstanding allocations. Early claimants are paid from whatever balance exists and later ones revert."
+  },
+  {
+    "title": "token.transfer return value ignored",
+    "severity": "Medium",
+    "file": "VestedAirdrop.sol",
+    "lines": "100,125",
+    "function": "claim(), revokeWindow()",
+    "description": "With tokens that return false, claim records the amount as claimed although nothing was transferred, so the user permanently loses that part of the allocation."
+  },
+  {
+    "title": "revokeWindow works on ids that do not exist yet",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "119-128",
+    "function": "revokeWindow()",
+    "description": "For an id >= windowCount the struct is zero, so revokeWindow marks it revoked and emits Revoked with 0. addWindow later overwrites the struct, so the effect is only misleading events."
+  },
+  {
+    "title": "Merkle leaf does not include windowId; the same tree can be reused across windows",
+    "severity": "Low",
+    "file": "MerkleLib.sol",
+    "lines": "33-35",
+    "function": "leafHash()",
+    "description": "claim uses leafHash(account, amount) rather than the available doubleLeafHash(account, windowId, amount). If the admin reuses a root (or trees share leaves), a proof for one window is valid for another, and leaves are single-hashed with abi.encodePacked."
+  }
+]

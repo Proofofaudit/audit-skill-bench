@@ -1,0 +1,42 @@
+[
+  {
+    "title": "swapWithPermitAndSig pays the user back the input token minus the fee instead of swapping along the path, and does not record the fee",
+    "severity": "high",
+    "file": "src/DEXRouter.sol",
+    "lines": [
+      104,
+      124
+    ],
+    "description": "The function pulls amountIn of tokenIn and transfers amountIn*(10000-feeBps)/10000 of the same tokenIn to `to`; path and tokenIn are never checked against each other, no pair is used, and the fee is not added to accumulatedFees.\n\nImpact: Every caller pays the fee (up to the owner cap of 10%) for a swap that never happens and the fee stays in the router with no way to collect it (accumulatedFees is 0)."
+  },
+  {
+    "title": "swapExactTokensForTokens moves no tokens yet books fees into one token-less accumulatedFees counter: anyone inflates it and collectFees reverts for good",
+    "severity": "medium",
+    "file": "src/DEXRouter.sol",
+    "lines": [
+      74,
+      143
+    ],
+    "description": "swapExactTokensForTokens only computes amountOut, adds the fee to accumulatedFees and emits an event; no transferFrom or transfer. accumulatedFees is one counter for all tokens, and collectFees(token) zeroes it and pays that amount in an owner-chosen token.\n\nImpact: Any caller sets accumulatedFees to an arbitrary size at no cost. collectFees then reverts on the transfer, the counter stays inflated, and the fees the router really holds can no longer be collected. Fees earned in one token are also paid out of another token balance."
+  },
+  {
+    "title": "swapWithPermit checks block.timestamp >= deadline: the deadline test is inverted, swaps only run after the deadline",
+    "severity": "medium",
+    "file": "src/DEXRouter.sol",
+    "lines": [
+      90,
+      102
+    ],
+    "description": "swapWithPermit requires block.timestamp >= deadline (reverts \"not ready\" otherwise), the opposite of a deadline check.\n\nImpact: A swap with a future deadline always reverts, and an order whose deadline has passed executes: users get no deadline protection and stale orders go through."
+  },
+  {
+    "title": "getPairReserves returns the pair reserves in the pair order for either query order",
+    "severity": "low",
+    "file": "src/DEXRouter.sol",
+    "lines": [
+      132,
+      136
+    ],
+    "description": "liquidityPairs is registered in both directions, but getPairReserves(tokenA, tokenB) returns the pair getReserves() tuple unchanged, so r0 is token0 of the pair, not tokenA.\n\nImpact: A caller who queries (tokenB, tokenA) receives the reserves in the opposite order of what the arguments suggest; no state changes."
+  }
+]

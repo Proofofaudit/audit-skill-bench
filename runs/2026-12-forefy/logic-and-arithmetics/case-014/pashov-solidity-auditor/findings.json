@@ -1,0 +1,42 @@
+[
+  {
+    "title": "castVote reads the current balance, so one token balance votes many times",
+    "severity": "FINDING, confidence 95",
+    "file": "src/Governance.sol",
+    "lines": "79-91",
+    "function": "Governance.castVote",
+    "description": "A holder votes, moves the tokens to a second address and votes again, because castVote ignores snapshotBlock, so the holder alone reaches QUORUM and passes a proposal."
+  },
+  {
+    "title": "execute runs a proposal that was never queued, so the timelock is skipped",
+    "severity": "FINDING, confidence 90",
+    "file": "src/Governance.sol",
+    "lines": "103-114",
+    "function": "Governance.execute",
+    "description": "Any caller calls execute right after votingEnd without queue, because the timelock check runs only when executionTime is set."
+  },
+  {
+    "title": "execute does not check canceled",
+    "severity": "FINDING, confidence 85",
+    "file": "src/Governance.sol",
+    "lines": "103-122",
+    "function": "Governance.execute",
+    "description": "Any caller executes a proposal that the proposer or owner canceled, because execute never reads p.canceled."
+  },
+  {
+    "title": "castVote accepts votes before votingStart",
+    "severity": "FINDING, confidence 70",
+    "file": "src/Governance.sol",
+    "lines": "74, 79-82",
+    "function": "Governance.castVote",
+    "description": "A voter votes in the same block as propose, because castVote never checks votingStart, so the voting delay has no effect."
+  },
+  {
+    "title": "queue can run many times and moves the execution time",
+    "severity": "LEAD (not scored)",
+    "file": "src/Governance.sol",
+    "lines": "93-101",
+    "function": "Governance.queue",
+    "description": "Any caller re-queues a passed proposal to push its execution time 2 days later each time. The griefing cost is unverified."
+  }
+]

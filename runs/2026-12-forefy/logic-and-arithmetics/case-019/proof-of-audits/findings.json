@@ -1,0 +1,32 @@
+[
+  {
+    "title": "A canceled proposal still executes: execute never checks p.canceled",
+    "severity": "high",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": [
+      97,
+      136
+    ],
+    "description": "queue rejects canceled proposals (L100) but execute (L107-117) checks only voting end, executed, quorum, majority and the timelock. cancel (L120-126) only sets p.canceled and can run after queue.\n\nImpact: A proposal queued and then canceled by its proposer still executes when the timelock ends. PoC: state() reports 5 (canceled) and execute succeeds. The proposer's cancel cannot stop a queued proposal. Rated high because cancel is the only brake on a queued proposal and the contract's own state() says it is canceled; the case has no on-chain action on execute."
+  },
+  {
+    "title": "queue can be called again by anyone and resets queuedAt, so a griefer keeps a queued proposal locked",
+    "severity": "medium",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": [
+      97,
+      105
+    ],
+    "description": "queue has no already-queued check and overwrites queuedAt with block.timestamp on every call (L103-104).\n\nImpact: Anyone re-queues before the delay ends and execute reverts TimelockPending again. PoC: two re-queues keep a proposal locked 3.8 days after the first queue with a 2 day delay. The griefer pays gas only."
+  },
+  {
+    "title": "The snapshot is the proposal's own block with no voting delay, and the proposal threshold reads live votes",
+    "severity": "low",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": [
+      66,
+      95
+    ],
+    "description": "propose stores snapshotBlock = block.number (L72) and gates on token.getVotes(msg.sender) (L67), the current balance. No voting delay separates proposal and snapshot.\n\nImpact: Votes acquired in the proposal's block (before or after the propose tx) count at the snapshot, holders cannot react, and tokens held only for the propose call pass the threshold (PoC: threshold met by tokens set only for that call, snapshot equals the proposal block, and a vote in that block reverts with future lookup on checkpoint tokens). Low because voting only happens in later blocks and end-of-block balances count, which raises the cost of flash tricks."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "withdrawTo pays before zeroing the deposit and has no reentrancy lock, so a receiver re-enters and is paid again from other depositors' ETH",
+    "severity": "critical",
+    "file": "src/EscrowVault.sol",
+    "lines": [
+      39,
+      51
+    ],
+    "description": "withdrawTo sends amount - fee to `to` (L43) and sets deposits[msg.sender] = 0 only afterwards (L45). Unlike deposit and cancel it does not use nonReentrant, so the lock is never taken.\n\nImpact: An attacker with a small deposit re-enters withdrawTo from its receive function and is paid its full balance on each call, taking other depositors' ETH. The PoC turns 1 ETH into more than 5 ETH out of a vault holding another user's 10 ETH."
+  },
+  {
+    "title": "withdrawTo ignores the stored recipient, so the recipient named at deposit has no claim on the escrow",
+    "severity": "medium",
+    "file": "src/EscrowVault.sol",
+    "lines": [
+      32,
+      67
+    ],
+    "description": "deposit and updateRecipient write recipients[msg.sender] (L35, L65) but nothing reads it. withdrawTo and cancel are callable only by the depositor, and withdrawTo pays any `to` the depositor chooses (L39-43).\n\nImpact: The recipient the depositor names gets nothing and cannot withdraw; the depositor can redirect or cancel at will. The escrow gives the named recipient no assurance, so anyone who relies on the Deposited event for the recipient is not protected."
+  },
+  {
+    "title": "cancel refunds the full deposit with no fee, so every user can skip the withdrawal fee",
+    "severity": "medium",
+    "file": "src/EscrowVault.sol",
+    "lines": [
+      53,
+      60
+    ],
+    "description": "cancel returns deposits[msg.sender] in full (L54-57) and never calls feeCollector, while withdrawTo charges the tier fee (L42).\n\nImpact: A depositor who wants the funds back, or who intends to pay the counterparty off-chain, always takes cancel at no cost, so the fee collector earns nothing from users who choose that route."
+  },
+  {
+    "title": "The fee is read at withdrawal and setFeeTier allows up to 100%, so a fee change applies to existing deposits and withdrawTo has no maximum-fee bound",
+    "severity": "medium",
+    "file": "src/EscrowVault.sol",
+    "lines": [
+      39,
+      51
+    ],
+    "description": "withdrawTo calls computeFee at execution (L42) with no maxFee argument, and setFeeTier accepts any bps up to 10000 (FeeCollector L40-45) with no delay.\n\nImpact: When the admin changes a tier in normal operation, a withdrawTo already submitted or pending is charged the new fee; at 10000 the user receives nothing. The user's only protection is cancel, which they must use before the change."
+  }
+]

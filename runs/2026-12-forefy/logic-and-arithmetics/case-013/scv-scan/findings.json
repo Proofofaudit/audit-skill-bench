@@ -1,0 +1,6 @@
+[
+  {"title": "Flash loan repayment check only requires the fee (balanceBefore - amount + fee)", "severity": "Critical", "file": "CapitalPool.sol", "lines": "77-95", "function": "flashLoan", "description": "The post-callback check subtracts the principal, so a borrower repays only the fee and keeps the loan, draining the pool."},
+  {"title": "Deposits record no claim; only the owner can withdraw", "severity": "High", "file": "CapitalPool.sol", "lines": "58-66", "function": "deposit, withdraw", "description": "Anyone can deposit but nothing is tracked; withdraw is onlyOwner to owner, so depositors lose funds."},
+  {"title": "Flash fee rounds to zero for small loans", "severity": "Low", "file": "CapitalPool.sol", "lines": "73-75, 82", "function": "flashFee, flashLoan", "description": "amount*30/10000 is 0 below 334 units, and the fee is rounded down."},
+  {"title": "Unchecked ERC20 transfer return values", "severity": "Low", "file": "CapitalPool.sol; LoanReceiver.sol", "lines": "CapitalPool 84; LoanReceiver 158, 166", "function": "flashLoan, onFlashLoan, rescue", "description": "Loan and repayment transfer results are ignored."}
+]

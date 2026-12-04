@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Refund Lacks Time Lock So Depositor Reclaims Released Escrow",
+    "severity": "High",
+    "file": "ConditionalEscrow.sol",
+    "lines": "63-70",
+    "function": "refund",
+    "description": "`refund` checks only depositor and `settled`, with no `block.number < e.releaseBlock` condition (the factory's minimal escrow has it at EscrowFactory.sol L75), so the depositor can refund at any block, including after maturity and by front-running `release`."
+  },
+  {
+    "title": "Release And Refund Ignore Dispute Flag, Bypassing Arbitration",
+    "severity": "High",
+    "file": "ConditionalEscrow.sol",
+    "lines": "54-70,72-91",
+    "function": "release",
+    "description": "`raiseDispute` sets `e.disputed` but `release` (L56-57) and `refund` (L65-66) never read it, so the counterparty settles the escrow in its favour while a dispute is pending and `resolveDispute` then reverts on `AlreadySettled`."
+  },
+  {
+    "title": "2300-Gas Transfer Permanently Locks Minimal Escrow For Contract Recipients",
+    "severity": "Medium",
+    "file": "EscrowFactory.sol",
+    "lines": "65-78",
+    "function": "release",
+    "description": "payouts use `.transfer` with a 2300-gas stipend (EscrowFactory.sol L69, L77; ConditionalEscrow.sol L59, L86, L88), and after `releaseBlock` the minimal escrow's only other exit `refundToDepositor` is closed by L75, so no path can move the ETH."
+  },
+  {
+    "title": "Zero-Address Recipient Accepted So Release Burns ETH",
+    "severity": "Low",
+    "file": "ConditionalEscrow.sol",
+    "lines": "46-52",
+    "function": "create",
+    "description": "neither `create` (L46-52) nor `deployEscrow` (L30-42) validates `recipient != address(0)`, and the permissionless `release` then sends the funds to the zero address."
+  },
+  {
+    "title": "setArbitrator Accepts Zero Address, Disabling Dispute Resolution",
+    "severity": "Low",
+    "file": "ConditionalEscrow.sol",
+    "lines": "41-44",
+    "function": "setArbitrator",
+    "description": "`setArbitrator` (L41-44) and the constructor (L37-39) do not reject `address(0)`, and `onlyArbitrator` gates both recovery paths."
+  }
+]

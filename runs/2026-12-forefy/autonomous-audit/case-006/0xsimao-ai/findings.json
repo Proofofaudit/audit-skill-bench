@@ -1,0 +1,42 @@
+[
+  {
+    "title": "`executeTransfer()` signatures have no nonce and are replayable, repeatedly draining the signer",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "84-94",
+    "function": "executeTransfer",
+    "description": "The digest keccak256(abi.encodePacked(from,to,amount,deadline)) has no nonce and no consumed flag, so any party can resubmit the same signed authorization repeatedly until deadline, pulling amount from `from` each time up to the standing approval. The digest also omits the domain separator/chainId/verifyingContract, enabling cross-contract and cross-chain replay."
+  },
+  {
+    "title": "`executeTokenTransfer()` signatures have no nonce and are replayable",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "96-111",
+    "function": "executeTokenTransfer",
+    "description": "The EIP-712 TRANSFER_TYPEHASH struct contains only from,to,amount,deadline with no nonce, so the authorization is replayable until deadline, pulling amount of tokenAddr from `from` on each submission up to the approval."
+  },
+  {
+    "title": "`relayerFee` is not part of the signed message and is admin-mutable",
+    "severity": "Medium",
+    "file": "MetaTransferGateway.sol",
+    "lines": "90-92",
+    "function": "executeTransfer",
+    "description": "executeTransfer splits amount into (amount-relayerFee) to `to` and relayerFee to relayerFeeRecipient, but relayerFee is read from storage and not covered by the signature. The admin can raise relayerFee after signing so most of the signer's funds route to relayerFeeRecipient; the signer never consented to the fee."
+  },
+  {
+    "title": "`amount - relayerFee` underflows for small transfers",
+    "severity": "Low",
+    "file": "MetaTransferGateway.sol",
+    "lines": "90",
+    "function": "executeTransfer",
+    "description": "amount - relayerFee reverts (Solidity >=0.8) when a validly-signed amount is less than relayerFee, blocking small authorized transfers. Contained impact."
+  },
+  {
+    "title": "`TokenRegistry` active-set loops grow unbounded and are never pruned",
+    "severity": "Info",
+    "file": "TokenRegistry.sol",
+    "lines": "40,60-78",
+    "function": "getTokenCount/getAllowedTokens",
+    "description": "registerToken pushes into _tokenList but deregisterToken only flips the boolean, so the view loops iterate over every token ever registered, becoming gas-heavy with churn. View-only."
+  }
+]

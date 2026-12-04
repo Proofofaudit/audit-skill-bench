@@ -1,0 +1,22 @@
+[
+  {
+    "title": "MintPass is sold for ETH but NFTMinter never reads, burns or requires it: buyers pay for passes that grant nothing",
+    "severity": "medium",
+    "file": "MintPass.sol",
+    "lines": [
+      31,
+      44
+    ],
+    "description": "MintPass.purchase (L31-36) sells ERC20 passes at 0.01 ETH each, and MintPass.mintTo/burnFrom are the hooks for a minter. NFTMinter (publicMint L80-84, whitelistMint L72-78, _mintChecked L86-97) never calls MintPass and charges the full PRICE regardless of any pass balance.\n\nImpact: A buyer who pays for passes cannot use them for a discount, a free mint or a reserved slot: nothing in NFTMinter consumes them. The ETH goes to the MintPass owner through withdraw. The pass has no function in the deployed system."
+  },
+  {
+    "title": "MintPass units disagree: purchase mints amount * 1e18 raw units while mintTo and burnFrom take raw units",
+    "severity": "low",
+    "file": "MintPass.sol",
+    "lines": [
+      31,
+      44
+    ],
+    "description": "purchase (L34) mints amount * 1e18, so one purchased pass is 1e18 raw units. mintTo (L38-40) and burnFrom (L42-44) mint and burn the raw amount they are given.\n\nImpact: A minter that consumes \"one pass\" with burnFrom(holder, 1) burns 1e-18 of a pass, and mintTo(to, 1) issues 1e-18 of a pass. Any integration written to the purchase unit mis-sizes passes by 1e18. No integration exists yet, so low."
+  }
+]

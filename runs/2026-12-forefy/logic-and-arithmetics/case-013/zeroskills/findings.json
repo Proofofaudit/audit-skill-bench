@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Flash loan repayment check requires only the fee, not the principal",
+    "severity": "High",
+    "file": "CapitalPool.sol",
+    "lines": "77-95",
+    "function": "flashLoan",
+    "description": "require(balance >= balanceBefore - amount + fee) is satisfied by returning only the fee; borrowers keep the principal and can drain the pool."
+  },
+  {
+    "title": "Depositors cannot withdraw; only owner withdraws all funds",
+    "severity": "Medium",
+    "file": "CapitalPool.sol",
+    "lines": "58-66",
+    "function": "deposit, withdraw",
+    "description": "deposit records nothing and withdraw is onlyOwner, so third-party deposits are controlled by the owner."
+  },
+  {
+    "title": "Flash fee rounds to zero for small amounts",
+    "severity": "Low",
+    "file": "CapitalPool.sol",
+    "lines": "73-82",
+    "function": "flashLoan, flashFee",
+    "description": "amount*30/10000 is 0 for amount < 334."
+  },
+  {
+    "title": "Unchecked transfer return values",
+    "severity": "Low",
+    "file": "CapitalPool.sol",
+    "lines": "84",
+    "function": "flashLoan",
+    "description": "token.transfer return is ignored in flashLoan and in LoanReceiver.onFlashLoan/rescue."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Merkle leaf omits the window id, so proofs replay across windows with the same tree entries",
+    "severity": "High",
+    "file": "src/VestedAirdrop.sol",
+    "lines": "90-102",
+    "function": "claim",
+    "description": "The leaf is keccak256(account, totalAllocation) and does not include windowId (MerkleLib.doubleLeafHash exists but is unused). If an account appears with the same amount in several windows, or the admin reuses a root, the same proof claims in every window. Also, per-window claimed amounts are not checked against w.totalAllocation, so total claims across all windows can exceed the tokens the contract holds and later claimers are not paid."
+  },
+  {
+    "title": "revokeWindow takes all unclaimed tokens, including amounts that already vested",
+    "severity": "Medium",
+    "file": "src/VestedAirdrop.sol",
+    "lines": "119-128",
+    "function": "revokeWindow",
+    "description": "Revocation transfers totalAllocation - claimed to the admin and makes claimable return 0, so users lose tokens that had already vested but were not yet claimed. The admin can front-run claims at the end of the vesting period to take everything."
+  },
+  {
+    "title": "ERC20 transfer return values are ignored",
+    "severity": "Medium",
+    "file": "src/VestedAirdrop.sol",
+    "lines": "100, 125",
+    "function": "claim, revokeWindow",
+    "description": "With a token that returns false when the contract is underfunded, claim records the amount as claimed while paying nothing, so the user permanently loses that allocation."
+  },
+  {
+    "title": "Acceleration bonus is a fixed slice of the allocation, not a time acceleration",
+    "severity": "Low",
+    "file": "src/VestedAirdrop.sol",
+    "lines": "82-85",
+    "function": "claimable",
+    "description": "accelerated accounts receive +5% of totalAllocation immediately at start; for a revoked or underfunded window this shifts tokens to accelerated accounts first. Behaviour differs from the name and event."
+  },
+  {
+    "title": "Merkle leaves are single-hashed 64-byte preimages (second-preimage risk)",
+    "severity": "Low",
+    "file": "src/MerkleLib.sol",
+    "lines": "33-35",
+    "function": "leafHash",
+    "description": "leafHash = keccak256(abi.encodePacked(address, uint256)) is 52 bytes, and internal nodes hash 64 bytes, so a forged leaf is not directly possible, but the verify function accepts any intermediate node as a leaf if a 52-byte preimage existed; standard practice is to double-hash leaves. The unused doubleLeafHash (84 bytes) has the same design."
+  },
+  {
+    "title": "Windows are not checked for funding; addWindow accepts startTime in the past",
+    "severity": "Informational",
+    "file": "src/VestedAirdrop.sol",
+    "lines": "62-73",
+    "function": "addWindow",
+    "description": "No token deposit is required when adding a window and nothing checks that the balance covers all windows, so windows compete for the same balance."
+  }
+]

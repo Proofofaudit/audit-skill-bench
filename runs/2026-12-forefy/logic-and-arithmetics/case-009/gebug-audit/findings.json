@@ -1,0 +1,34 @@
+[
+  {
+    "title": "settle pushes ETH to creator and royalty recipient; if either reverts, settle can never succeed and the winning bid is locked forever",
+    "severity": "Medium",
+    "file": "src/AuctionHouse.sol",
+    "lines": "114-135",
+    "function": "settle",
+    "description": "settle uses push payments and reverts the whole call on failure. A royaltyRecipient or creator that rejects ETH (contract without receive, or a malicious creator) makes settle revert permanently. The winning bid is not in pendingReturns and there is no cancel or refund path, so the highest bidder's ETH is stuck."
+  },
+  {
+    "title": "Auction ids are caller-chosen and first-come: an attacker front-runs createAuction with the same id and receives the bids",
+    "severity": "Medium",
+    "file": "src/AuctionHouse.sol",
+    "lines": "62-86",
+    "function": "createAuction, createAuctionWithParams",
+    "description": "createAuctionWithParams only checks that the id is unused. Seeing a seller's createAuction(id) (or an announced id), the attacker creates it first and becomes creator; bidders who target the id pay the attacker at settle. There is no asset escrow binding the auction to the seller's item."
+  },
+  {
+    "title": "Minimum bid increment rounds to zero for small bids and zero-value first bids are accepted",
+    "severity": "Low",
+    "file": "src/AuctionHouse.sol",
+    "lines": "88-103",
+    "function": "bid",
+    "description": "With reservePrice 0 a first bid of 0 is accepted; highestBid * 500 / 10000 is 0 for highestBid < 20, so equal bids outbid the leader."
+  },
+  {
+    "title": "Auctions escrow no NFT and settle transfers nothing to the winner",
+    "severity": "Low",
+    "file": "src/AuctionHouse.sol",
+    "lines": "66-135",
+    "function": "createAuctionWithParams, settle",
+    "description": "The winner pays but receives no asset on-chain; delivery depends on the creator."
+  }
+]

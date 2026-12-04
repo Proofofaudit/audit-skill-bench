@@ -1,0 +1,42 @@
+[
+  {
+    "title": "swapWithPermit and multiHopSwap take no protocol fee",
+    "severity": "FINDING, confidence 85",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "69-86, 105-122",
+    "function": "PermitSwapRouter.swapWithPermit",
+    "description": "Any user swaps through swapWithPermit or multiHopSwap instead of swapExact, because only swapExact deducts feeBps, so the protocol gets no fee."
+  },
+  {
+    "title": "A front-run permit call makes swapWithPermit revert",
+    "severity": "FINDING, confidence 75",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "81",
+    "function": "PermitSwapRouter.swapWithPermit",
+    "description": "An attacker copies the permit signature from the mempool and calls permit first, so the nonce is used and the user swap reverts."
+  },
+  {
+    "title": "swapWithPermit ignores the transferFrom result",
+    "severity": "FINDING, confidence 70",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "82-83",
+    "function": "PermitSwapRouter.swapWithPermit",
+    "description": "With a token that returns false, a caller swaps the router balance of tokenIn, for example accrued fees, without a transfer of its own."
+  },
+  {
+    "title": "One fee counter covers every token",
+    "severity": "LEAD (not scored)",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "97-98, 128-133",
+    "function": "PermitSwapRouter.collectFees",
+    "description": "Fees paid in a cheap token are withdrawn as the same number of an expensive token, or collectFees reverts. It needs an owner call."
+  },
+  {
+    "title": "The router never approves the dex",
+    "severity": "LEAD (not scored)",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "83, 100, 117",
+    "function": "PermitSwapRouter.swapExact",
+    "description": "If dex.swap pulls tokens with transferFrom, every swap reverts. The dex implementation is unverified."
+  }
+]

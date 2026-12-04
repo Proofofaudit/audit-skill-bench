@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`EscrowVault::withdrawTo()` sends ETH before zeroing the balance and is not `nonReentrant`, draining the vault",
+    "severity": "High",
+    "file": "EscrowVault.sol",
+    "lines": "41-52",
+    "function": "withdrawTo",
+    "description": "withdrawTo reads amount = deposits[msg.sender], then does to.call{value: amount-fee}() before setting deposits[msg.sender]=0, and lacks the nonReentrant modifier that deposit/cancel use. A malicious caller-supplied `to` re-enters withdrawTo while deposits is still the original amount, repeatedly withdrawing until the pooled ETH of all depositors is drained."
+  },
+  {
+    "title": "`withdrawTo()` ignores the stored recipient, so the escrow never binds funds to a recipient",
+    "severity": "Medium",
+    "file": "EscrowVault.sol",
+    "lines": "41-53,63-69",
+    "function": "withdrawTo/updateRecipient",
+    "description": "deposit records recipients[msg.sender] and updateRecipient maintains it, but withdrawTo sends to the caller-supplied `to` and never reads recipients. The recipient binding is never enforced and updateRecipient is dead code; if the recipient was meant to be the only valid payout target, that control is missing."
+  },
+  {
+    "title": "`FeeCollector.collectedFees` is never updated",
+    "severity": "Info",
+    "file": "FeeCollector.sol",
+    "lines": "61-67",
+    "function": "collectFee",
+    "description": "EscrowVault forwards fee ETH via a raw call to receive() and never calls collectFee, so collectedFees[vault] stays 0. withdrawFees sends the whole balance regardless (funds not stuck), but per-vault fee accounting is decorative."
+  },
+  {
+    "title": "Fee tier is read at withdrawal time from a mutable admin tier",
+    "severity": "Info",
+    "file": "FeeCollector.sol",
+    "lines": "69-72",
+    "function": "computeFee",
+    "description": "computeFee uses the depositor's current depositorTier, which the admin can change between deposit and withdrawal, so the fee is not fixed at deposit time. Within admin trust model."
+  }
+]

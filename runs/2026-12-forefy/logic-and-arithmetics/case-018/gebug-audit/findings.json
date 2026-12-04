@@ -1,0 +1,34 @@
+[
+  {
+    "title": "createSchedule creates schedules with token = address(0): no tokens are escrowed and claim transfers nothing while emitting Claimed",
+    "severity": "Low",
+    "file": "src/VestingFactory.sol",
+    "lines": "54-130",
+    "function": "createSchedule, claim, terminate",
+    "description": "The default createSchedule path stores token address(0); claim marks amounts claimed and emits events without paying, so beneficiaries of such schedules receive nothing on-chain."
+  },
+  {
+    "title": "totalClaimable ignores terminated schedules even though their vested part is still claimable",
+    "severity": "Low",
+    "file": "src/VestingFactory.sol",
+    "lines": "150-157",
+    "function": "totalClaimable",
+    "description": "After terminate, vested() returns terminatedVested and claim still works, but totalClaimable skips the schedule, so UIs under-report claimable tokens (500 hidden in PoC)."
+  },
+  {
+    "title": "start is not validated: past starts vest immediately and very large starts overflow start + cliff, bricking claim and terminate",
+    "severity": "Low",
+    "file": "src/VestingFactory.sol",
+    "lines": "75-113",
+    "function": "_createSchedule, vested",
+    "description": "A start in the past makes part or all of the grant claimable at creation; start near uint256 max makes s.start + s.cliff overflow so vested reverts and terminate cannot recover the tokens."
+  },
+  {
+    "title": "transferAdmin accepts address(0)",
+    "severity": "Info",
+    "file": "src/VestingFactory.sol",
+    "lines": "159-162",
+    "function": "transferAdmin",
+    "description": "Admin can be lost."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "title": "A tier change re-prices all remaining time, so cancel refunds more than was paid",
+    "severity": "FINDING, confidence 95",
+    "file": "src/SubscriptionManager.sol",
+    "lines": "81-104",
+    "function": "SubscriptionManager._subscribeWithTier",
+    "description": "A user buys 52 Basic weeks, adds 1 Premium week and calls cancel, because the new tier covers the old time, so the refund is 53 weeks at the Premium rate."
+  },
+  {
+    "title": "cancel refunds at the current rate, not the rate that was paid",
+    "severity": "FINDING, confidence 70",
+    "file": "src/SubscriptionManager.sol",
+    "lines": "95-104, 124-127",
+    "function": "SubscriptionManager.cancel",
+    "description": "When the owner raises a weekly rate, every subscriber of that tier calls cancel and gets a refund above the amount paid, from the tokens of other subscribers."
+  },
+  {
+    "title": "withdrawAll takes the tokens that back pending refunds",
+    "severity": "LEAD (not scored)",
+    "file": "src/SubscriptionManager.sol",
+    "lines": "129-138",
+    "function": "SubscriptionManager.withdrawAll",
+    "description": "After the owner withdraws, cancel reverts for active subscribers. It needs an owner action."
+  }
+]

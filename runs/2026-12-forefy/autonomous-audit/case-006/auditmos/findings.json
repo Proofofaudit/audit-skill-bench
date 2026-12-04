@@ -1,0 +1,66 @@
+[
+  {
+    "title": "executeTransfer signatures have no nonce and can be replayed until the deadline",
+    "severity": "Critical",
+    "file": "MetaTransferGateway.sol",
+    "lines": "75-91",
+    "function": "executeTransfer()",
+    "description": "The digest is keccak256(from, to, amount, deadline) with no nonce and nothing marks a signature as used. Anyone who sees one signed transfer can submit it again and again before the deadline, moving `amount` from the signer to `to` each time (plus the relayer fee each time) until the signer's allowance or balance is exhausted."
+  },
+  {
+    "title": "executeTokenTransfer signatures omit the token and a nonce, so they replay across every allowed token",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "93-109",
+    "function": "executeTokenTransfer()",
+    "description": "The EIP-712 struct Transfer(from,to,amount,deadline) does not include tokenAddr or a nonce. One signature authorises moving `amount` of any registry-allowed token the signer has approved, and can be repeated any number of times before the deadline."
+  },
+  {
+    "title": "executeTransfer digest has no chainId or contract address, so signatures replay across chains and gateway deployments",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "84-85",
+    "function": "executeTransfer()",
+    "description": "executeTransfer signs a plain eth_sign hash of (from, to, amount, deadline) and ignores DOMAIN_SEPARATOR. A signature for one chain or one gateway instance is valid on every other deployment where the signer has approved the gateway."
+  },
+  {
+    "title": "Relayer fee and fee recipient are not signed; admin can change the fee and take any part of a signed transfer",
+    "severity": "Medium",
+    "file": "MetaTransferGateway.sol",
+    "lines": "64-67,88-89",
+    "function": "executeTransfer(), setRelayerFee()",
+    "description": "The fee deducted from `amount` is read from storage at execution time. The signer agreed only to `amount`, so the admin can raise relayerFee (no cap) between signing and execution, sending up to the full amount to relayerFeeRecipient instead of `to`."
+  },
+  {
+    "title": "transferFrom return values ignored",
+    "severity": "Medium",
+    "file": "MetaTransferGateway.sol",
+    "lines": "88-89,107",
+    "function": "executeTransfer(), executeTokenTransfer()",
+    "description": "Allowed tokens that return false instead of reverting make the gateway emit TransferExecuted/TokenTransferExecuted for transfers that did not happen; with executeTransfer the first leg can fail while the fee leg succeeds. Tokens without a return value (USDT) revert due to the bool interface."
+  },
+  {
+    "title": "TokenRegistry dailyTransferLimit is never enforced",
+    "severity": "Low",
+    "file": "TokenRegistry.sol",
+    "lines": "8,35-54",
+    "function": "registerToken(), setDailyLimit()",
+    "description": "The registry stores a daily limit per token but MetaTransferGateway never reads it or tracks daily volume, so the limit has no effect."
+  },
+  {
+    "title": "Re-registering a token pushes a duplicate into _tokenList",
+    "severity": "Low",
+    "file": "TokenRegistry.sol",
+    "lines": "35-48,60-78",
+    "function": "registerToken(), getTokenCount(), getAllowedTokens()",
+    "description": "deregisterToken leaves the address in _tokenList; a later registerToken passes the AlreadyRegistered check and pushes it again, so getTokenCount double-counts and getAllowedTokens returns duplicates."
+  },
+  {
+    "title": "Flat 1e16 relayer fee underflows small transfers and ignores token decimals",
+    "severity": "Low",
+    "file": "MetaTransferGateway.sol",
+    "lines": "19,88-89",
+    "function": "executeTransfer()",
+    "description": "`amount - relayerFee` reverts for any amount below 1e16, and the fee is a fixed 1e16 base units, i.e. 0.01 of an 18-decimal token but 1e10 whole units of a 6-decimal token."
+  }
+]

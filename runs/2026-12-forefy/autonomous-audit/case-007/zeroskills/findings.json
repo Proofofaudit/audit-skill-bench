@@ -1,0 +1,42 @@
+[
+  {
+    "title": "recoverUnsoldTokens does not close the sale; buy remains open after end and buyers pay for missing tokens",
+    "severity": "High",
+    "file": "DutchAuction.sol",
+    "lines": "58-89",
+    "function": "recoverUnsoldTokens, buy",
+    "description": "recoverUnsoldTokens transfers unsold tokens without updating tokensSold/settled and can be called repeatedly; buy has no end-time/settled check and an unchecked transfer, so buyers can pay ETH and receive nothing."
+  },
+  {
+    "title": "buy refunds excess ETH before updating tokensSold (reentrancy oversell)",
+    "severity": "Medium",
+    "file": "DutchAuction.sol",
+    "lines": "58-71",
+    "function": "buy",
+    "description": "The excess refund call precedes tokensSold += tokenAmount; re-entering buy passes the sold-out check with stale state, overselling and making remainingTokens/recoverUnsoldTokens underflow."
+  },
+  {
+    "title": "Auctions are never funded and token.transfer return is unchecked",
+    "severity": "Medium",
+    "file": "AuctionFactory.sol",
+    "lines": "36-59",
+    "function": "createAuction",
+    "description": "createAuction does not pull tokensForSale from the seller; DutchAuction.buy ignores transfer's return value, so unfunded auctions take ETH and deliver nothing."
+  },
+  {
+    "title": "cost rounds down in buyer's favor",
+    "severity": "Low",
+    "file": "DutchAuction.sol",
+    "lines": "61",
+    "function": "buy",
+    "description": "cost = tokenAmount*price/1e18 rounds down to zero for small purchases."
+  },
+  {
+    "title": "AuctionFactory uses DutchAuction without importing it (does not compile)",
+    "severity": "Low",
+    "file": "AuctionFactory.sol",
+    "lines": "47",
+    "function": "createAuction",
+    "description": "new DutchAuction(...) references an undeclared identifier; the factory cannot be compiled or deployed as written."
+  }
+]

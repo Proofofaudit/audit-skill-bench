@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`revokeWindow` claws back vested-but-unclaimed tokens from users at any time",
+    "severity": "Medium",
+    "file": "VestedAirdrop.sol",
+    "lines": "142-152",
+    "function": "revokeWindow",
+    "description": "revokeWindow can be called by admin at any time with no restriction and transfers w.totalAllocation - w.claimed to the admin. Since w.claimed only counts tokens actually pulled, the swept amount includes every user's already-vested-but-unclaimed balance; after revoke, claim reverts. Passive claimers lose vested entitlements."
+  },
+  {
+    "title": "No solvency link between window allocations, claims, and token balance",
+    "severity": "Medium",
+    "file": "VestedAirdrop.sol",
+    "lines": "82-90,128-136",
+    "function": "addWindow/claim",
+    "description": "claim increments w.claimed and transfers without checking w.claimed <= totalAllocation or contract funding, and addWindow never verifies the contract is funded. Multiple windows share one balance, so underfunded/over-summed windows let early claimers drain and later claimers' transfer fails; with the unchecked return, a no-revert token marks claims paid while users receive nothing."
+  },
+  {
+    "title": "Claim leaves do not bind `windowId`",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "118-121,160-163",
+    "function": "claim/accelerateVesting",
+    "description": "Leaves use keccak256(account, amount) (leafHash) with no windowId, though doubleLeafHash(account, windowId, amount) exists unused. If the admin reuses the same merkle root across two windows, one proof is valid in both and an account can claim the allocation twice."
+  },
+  {
+    "title": "`token.transfer` return values are unchecked",
+    "severity": "Info",
+    "file": "VestedAirdrop.sol",
+    "lines": "135,149",
+    "function": "claim/revokeWindow",
+    "description": "claim and revokeWindow ignore the ERC20 boolean return; with a non-standard token, claimed accounting advances while tokens may not move. Use SafeERC20."
+  }
+]

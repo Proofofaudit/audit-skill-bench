@@ -1,0 +1,34 @@
+[
+  {
+    "title": "BondingCurve keeps only totalSupply: sell never checks or burns the caller's tokens, so anyone sells the whole supply and takes the reserve",
+    "severity": "Critical",
+    "file": "src/BondingCurve.sol",
+    "lines": "53-79",
+    "function": "sell, buy",
+    "description": "buy increments totalSupply but credits no balance to the buyer (no ERC20, no mapping). sell(tokenAmount) only checks tokenAmount <= totalSupply and pays reserveBalance * tokenAmount / totalSupply to msg.sender. Any address sells totalSupply and receives the entire reserve."
+  },
+  {
+    "title": "buy computes sqrt(ratio * 1e6) - 1e6, but sqrt of a 1e6-scaled ratio is ~1e3-scaled: every buy after the first underflows unless it grows the reserve 1e6x",
+    "severity": "High",
+    "file": "src/BondingCurve.sol",
+    "lines": "53-66",
+    "function": "buy, spotBuyPrice",
+    "description": "For a 50% reserve ratio, tokensOut = supply * (sqrt(newR/oldR) - 1). The code takes _sqrt(newR * SCALE / oldR), which is sqrt(ratio) * 1e3, then subtracts SCALE = 1e6. The difference is negative for any ratio below 1e6, so normal buys revert with underflow and the curve is unusable after the first purchase (only sell works). spotBuyPrice has the same error."
+  },
+  {
+    "title": "buy ignores the transferFrom return value, so falsy tokens mint supply without payment",
+    "severity": "Medium",
+    "file": "src/BondingCurve.sol",
+    "lines": "54-55",
+    "function": "buy",
+    "description": "reserve.transferFrom result is not checked (sell and collectFees do check transfer). With a reserve token that returns false, reserveBalance and totalSupply grow without tokens arriving; later sellers drain real reserve."
+  },
+  {
+    "title": "CurveConfig limits are never enforced by BondingCurve and checkAndRecordTrade is callable by anyone for any trader",
+    "severity": "Low",
+    "file": "src/CurveConfig.sol",
+    "lines": "33-41",
+    "function": "checkAndRecordTrade",
+    "description": "BondingCurve does not call CurveConfig, so max buy/sell and cooldown protect nothing; if wired, anyone could call checkAndRecordTrade(victim, 0, 0) to put a victim on cooldown."
+  }
+]

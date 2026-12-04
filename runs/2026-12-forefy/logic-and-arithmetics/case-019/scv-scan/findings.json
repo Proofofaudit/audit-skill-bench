@@ -1,0 +1,6 @@
+[
+  {"title": "Canceled proposals can still be executed", "severity": "High", "file": "GovernorWithSnapshot.sol", "lines": "107-126", "function": "execute, cancel", "description": "execute never checks p.canceled, so a proposal canceled during the timelock executes after the delay."},
+  {"title": "queue re-callable; anyone can reset the timelock indefinitely", "severity": "Medium", "file": "GovernorWithSnapshot.sol", "lines": "97-105", "function": "queue", "description": "queuedAt is overwritten on every permissionless call, delaying execution forever."},
+  {"title": "Snapshot at the current block with no voting delay", "severity": "Medium", "file": "GovernorWithSnapshot.sol", "lines": "66-95", "function": "propose, castVote", "description": "Tokens acquired in the proposal block count toward votes; with ERC20Votes, getPastVotes(block.number) reverts in that block."},
+  {"title": "Only the proposer can cancel, at any time", "severity": "Low", "file": "GovernorWithSnapshot.sol", "lines": "120-126", "function": "cancel", "description": "There is no threshold- or guardian-based cancel, and the proposer can cancel approved proposals."}
+]

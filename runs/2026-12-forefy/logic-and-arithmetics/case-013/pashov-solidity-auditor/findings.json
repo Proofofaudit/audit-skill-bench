@@ -1,0 +1,34 @@
+[
+  {
+    "title": "flashLoan requires only the fee back, so a borrower keeps the loan",
+    "severity": "FINDING, confidence 100",
+    "file": "src/CapitalPool.sol",
+    "lines": "77-95",
+    "function": "CapitalPool.flashLoan",
+    "description": "A borrower contract takes amount and returns only fee, because the check is balanceBefore - amount + fee, so it takes the pool balance up to maxLoanAmount each call."
+  },
+  {
+    "title": "flashLoan ignores the result of the loan transfer",
+    "severity": "FINDING, confidence 55",
+    "file": "src/CapitalPool.sol",
+    "lines": "84; src/LoanReceiver.sol:42, 50",
+    "function": "CapitalPool.flashLoan",
+    "description": "With a token that returns false, the pool calls onFlashLoan with no loan sent and counts the fee, and LoanReceiver ignores its repayment result."
+  },
+  {
+    "title": "Depositors get no claim on their deposit",
+    "severity": "LEAD (not scored)",
+    "file": "src/CapitalPool.sol",
+    "lines": "58-66",
+    "function": "CapitalPool.deposit",
+    "description": "A third-party depositor cannot withdraw and the owner takes the deposit and fees. It is unverified whether outside depositors are expected."
+  },
+  {
+    "title": "onFlashLoan does not check who started the loan",
+    "severity": "LEAD (not scored)",
+    "file": "src/LoanReceiver.sol",
+    "lines": "33-43",
+    "function": "LoanReceiver.onFlashLoan",
+    "description": "If a pool called a receiver for another initiator, that caller would make the receiver pay fees. In this pool the path is closed."
+  }
+]

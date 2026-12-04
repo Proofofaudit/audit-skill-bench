@@ -1,0 +1,34 @@
+[
+ {
+  "title": "execute does not check the canceled flag, so a queued proposal can still be executed after the proposer cancels it",
+  "severity": "HIGH",
+  "file": "src/GovernorWithSnapshot.sol",
+  "lines": "107-126",
+  "function": "execute, cancel",
+  "description": "queue rejects canceled proposals, but execute only checks voteEnd, executed, quorum, majority and the timelock. A proposal canceled after being queued (e.g. because a vulnerability in its payload was found) remains executable by anyone once the timelock elapses. Impact: Cancellation cannot stop a queued proposal."
+ },
+ {
+  "title": "queue can be called again by anyone and resets queuedAt, so execution can be delayed indefinitely",
+  "severity": "MEDIUM",
+  "file": "src/GovernorWithSnapshot.sol",
+  "lines": "97-105",
+  "function": "queue",
+  "description": "queue has no 'already queued' check and overwrites queuedAt[proposalId] = block.timestamp. An opponent re-queues just before the eta each time, so the proposal never passes the timelock check. Impact: Griefing DoS of every passed proposal."
+ },
+ {
+  "title": "Snapshot is the proposal block with no voting delay, so voting power bought or borrowed in the proposal block counts",
+  "severity": "MEDIUM",
+  "file": "src/GovernorWithSnapshot.sol",
+  "lines": "66-95",
+  "function": "propose, castVote",
+  "description": "snapshotBlock = block.number and voting starts immediately. A proposer (or allies) can acquire and delegate tokens in the same block right before proposing (only selling in a later block), and other holders cannot react before the snapshot is fixed. Standard governors snapshot after a voting delay. Impact: Vote-power manipulation around proposal creation."
+ },
+ {
+  "title": "state() never distinguishes Queued/executable and reports Canceled for executed proposals",
+  "severity": "LOW",
+  "file": "src/GovernorWithSnapshot.sol",
+  "lines": "128-136",
+  "function": "state",
+  "description": "Both branches after the defeat check return 2 (queuedAt is checked but ignored), and canceled is checked before executed, so a canceled-then-executed proposal (HS-001) reports 5. Impact: Off-chain tooling misreads proposal status."
+ }
+]

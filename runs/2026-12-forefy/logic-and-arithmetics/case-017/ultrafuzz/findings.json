@@ -1,0 +1,34 @@
+[
+  {
+    "title": "swapWithPermit and multiHopSwap charge no fee, so users bypass the router fee",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "69-86, 105-122",
+    "function": "swapWithPermit, multiHopSwap",
+    "description": "Only swapExact deducts `amountIn * feeBps / 10000`. swapWithPermit and multiHopSwap pass the full amount to the DEX, so any user can avoid the protocol fee by using them (a one-element hop or a permit)."
+  },
+  {
+    "title": "accumulatedFees is a single counter across tokens, so collectFees withdraws the wrong token amount",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "36, 97-98, 128-133",
+    "function": "swapExact, collectFees",
+    "description": "Fees from swaps of different tokenIn values are added into one accumulatedFees number. collectFees(token) transfers that total in the chosen token and resets the counter, so the owner either over-withdraws one token (mixing decimals) or the fees of other tokens become unrecoverable."
+  },
+  {
+    "title": "swapWithPermit reverts when the permit was front-run, blocking the user's swap",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "81",
+    "function": "swapWithPermit",
+    "description": "permit is called unconditionally. Anyone who copies the signature from the mempool and calls token.permit first consumes the nonce, and the router's permit call then reverts, so the swap fails."
+  },
+  {
+    "title": "swapWithPermit ignores the transferFrom return value",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "82-83",
+    "function": "swapWithPermit",
+    "description": "Unlike swapExact and multiHopSwap, swapWithPermit does not check transferFrom's result. With a false-returning token, the router swaps tokens it already holds (for example accumulated fees) on behalf of a user who paid nothing."
+  }
+]

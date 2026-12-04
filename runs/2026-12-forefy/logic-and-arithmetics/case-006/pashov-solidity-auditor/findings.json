@@ -1,0 +1,26 @@
+[
+  {
+    "title": "liquidate gives all collateral to the caller and takes no repayment",
+    "severity": "LEAD (not scored)",
+    "file": "src/StableLending.sol",
+    "lines": "82-93",
+    "function": "StableLending.liquidate",
+    "description": "A liquidator takes 150 collateral for a 100 debt and pays nothing. Today no price input moves a position past the limit, so the trigger is unverified."
+  },
+  {
+    "title": "StableLending never reads CollateralOracle",
+    "severity": "LEAD (not scored)",
+    "file": "src/StableLending.sol",
+    "lines": "54-63, 82-84; src/CollateralOracle.sol:36-39",
+    "function": "StableLending.borrow",
+    "description": "The health check ignores the collateral price, so a price fall never makes a position liquidatable. The intended asset pair is unverified."
+  },
+  {
+    "title": "The borrow limit and the liquidation limit are the same number",
+    "severity": "LEAD (not scored)",
+    "file": "src/StableLending.sol",
+    "lines": "55-56, 74-75, 83-84",
+    "function": "StableLending.withdrawCollateral",
+    "description": "A position at the borrow limit is one wei from liquidation once a price input exists. No current path crosses the limit."
+  }
+]

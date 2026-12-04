@@ -1,0 +1,22 @@
+[
+  {
+    "title": "MintPass sells passes for 0.01 ETH that NFTMinter never checks or burns, so buyers pay for no mint right",
+    "severity": "medium",
+    "file": "src/MintPass.sol",
+    "lines": [
+      31,
+      44
+    ],
+    "description": "NFTMinter has no reference to MintPass: _mintChecked (L86-97) checks supply, wallet count and ETH only. MintPass.purchase (L31-36) sells passes and the owner withdraws the ETH (L46-49).\n\nImpact: Buyers of passes pay ETH for a token that gives no benefit; minting needs no pass, and the owner withdraws the proceeds."
+  },
+  {
+    "title": "MintPass mints purchases in 1e18 units but mintTo and burnFrom use raw amounts, so a minter that consumes one pass burns one base unit",
+    "severity": "low",
+    "file": "src/MintPass.sol",
+    "lines": [
+      31,
+      44
+    ],
+    "description": "purchase mints amount * 1e18 (L34) while burnFrom and mintTo take the amount as given (L38-44).\n\nImpact: A minter that burns 1 for one pass removes 1 base unit and the holder keeps 1e18 - 1 of the pass, which can be spent again. The consumer is missing from the case, so the impact is latent."
+  }
+]

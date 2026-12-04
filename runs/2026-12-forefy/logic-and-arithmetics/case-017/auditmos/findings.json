@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Permit is called unconditionally, so a front-run permit makes the swap revert",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "81",
+    "function": "swapWithPermit()",
+    "description": "Anyone can submit the user's permit signature to the token first; the router's permit then reverts on the used nonce and the swap fails."
+  },
+  {
+    "title": "swapWithPermit and multiHopSwap charge no protocol fee",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "69-86,105-122",
+    "function": "swapWithPermit(), multiHopSwap()",
+    "description": "Only swapExact deducts feeBps. Users route the same swap through swapWithPermit or a two-element multiHopSwap path and pay no fee, so protocol fee revenue is optional."
+  },
+  {
+    "title": "Fee rounds down to zero for small swaps; constructor fee unbounded",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "63-67,97",
+    "function": "constructor(), swapExact()",
+    "description": "`amountIn * feeBps / 10000` is 0 for small amounts. The constructor does not apply the 300 bps cap that setFeeBps enforces; a value above 10000 makes swapExact underflow."
+  },
+  {
+    "title": "accumulatedFees is a single counter for all tokens; collectFees pays it in any token",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "97-98,128-133",
+    "function": "swapExact(), collectFees()",
+    "description": "Fees from different tokenIn values are summed into one number. collectFees(token) transfers that number of units of the chosen token and resets the counter, so the owner either sweeps the wrong token (including any user tokens stuck in the router) or the call reverts and fees in other tokens become unclaimable."
+  },
+  {
+    "title": "Router never approves the DEX to pull its tokens",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "82-83,96-100,113-117",
+    "function": "swapWithPermit(), swapExact(), multiHopSwap()",
+    "description": "The router receives tokenIn and then calls dex.swap, but never approves the DEX. If the DEX pulls input with transferFrom from the caller (the usual router pattern), every swap reverts; if it expects tokens to be pre-sent, nothing transfers them. Either way the integration as written does not move input to the DEX."
+  },
+  {
+    "title": "swapWithPermit ignores the transferFrom result",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "82",
+    "function": "swapWithPermit()",
+    "description": "Unlike the other swap functions, swapWithPermit does not check the boolean from transferFrom; with a false-returning token the router swaps using its own balance (e.g. accumulated fees) on the user's behalf."
+  }
+]

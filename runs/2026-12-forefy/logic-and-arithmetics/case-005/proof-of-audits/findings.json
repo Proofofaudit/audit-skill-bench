@@ -1,0 +1,42 @@
+[
+  {
+    "title": "YieldVault keeps no per-user share balance: anyone redeems the global shares and drains the vault",
+    "severity": "critical",
+    "file": "YieldVault.sol",
+    "lines": [
+      58,
+      78
+    ],
+    "description": "deposit only raises the global totalShares (L63) and returns the share count; redeem(shares) never checks that msg.sender owns them (L68-78) and burns from totalShares. No mapping of shares to holders exists.\n\nImpact: An account that never deposited calls redeem(totalShares) and receives the vault's assets minus the 0.1% fee. PoC: a depositor puts in 100 and an outsider redeems 99.9 of it; the depositor's own redeem then reverts."
+  },
+  {
+    "title": "Pending fees stay inside balanceOf and are priced into shares; collectFees then lowers the value of shares already sold",
+    "severity": "high",
+    "file": "YieldVault.sol",
+    "lines": [
+      58,
+      95
+    ],
+    "description": "redeem leaves the fee in the vault and records it in accumulatedFees (L72-73). deposit, redeem and the views price shares from asset.balanceOf(this) (L60, L70, L83-92) without subtracting accumulatedFees, so the pending fee is counted as backing. collectFees (L95-100) later removes it.\n\nImpact: While a fee is pending, every deposit is priced too high and every redeem too high; the owner then withdraws the fee from the assets that back those shares. PoC: after a redeem leaves a fee, a new depositor's claim falls when collectFees is called. The amount is bounded by the accrued fee (0.1% of redeemed value) but it hits every holder each cycle."
+  },
+  {
+    "title": "Share price comes from balanceOf with no offset: a donation makes later deposits revert or mint one share, and there is no min-out",
+    "severity": "medium",
+    "file": "YieldVault.sol",
+    "lines": [
+      58,
+      66
+    ],
+    "description": "deposit mints shares = assets * supply / balanceOf(this) (L60-61) with no virtual shares, dead shares or minimum-out. The first depositor mints 1 share for 1 wei and donates tokens, which raises the price per share without minting.\n\nImpact: PoC: after a 1 wei deposit and a 100 token donation, a 99 token deposit reverts ZeroShares and a 150 token deposit mints a single share worth 125. Depositors take a loss up to the size of the donation and deposits can be blocked; deposit and redeem accept no minShares or minAssets, so users cannot bound it. The attacker pays the donation, so profit needs victims who deposit more than they get."
+  },
+  {
+    "title": "VaultRegistry deactivation is one-way: isRegistered stays true, so a deactivated vault can never be reactivated or registered again",
+    "severity": "low",
+    "file": "VaultRegistry.sol",
+    "lines": [
+      36,
+      48
+    ],
+    "description": "deactivateVault sets active = false but never clears isRegistered (L44-48), registerVault reverts AlreadyRegistered (L37), and there is no reactivate function. registerVault also accepts address(0) and any asset (L36-42).\n\nImpact: A vault the owner deactivated can never return to getActiveVaults, even after a fix. Only the owner can trigger it and no funds are held, so impact is low and a new registry is the only way back."
+  }
+]

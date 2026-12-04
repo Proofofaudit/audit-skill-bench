@@ -1,0 +1,12 @@
+[
+  {
+    "title": "A grant keeps total != 0 for ever, so a beneficiary who has fully claimed or been revoked can never receive another grant",
+    "severity": "low",
+    "file": "VestingVault.sol",
+    "lines": [
+      51,
+      97
+    ],
+    "description": "createGrant reverts GrantExists while grants[beneficiary].total != 0 (L57). claim and revokeGrant never delete or reset the grant, so total stays non-zero after full vesting or revocation.\n\nImpact: A beneficiary address can hold only one grant over the vault's lifetime; a mistaken revoke cannot be redone for the same address and a completed grant blocks follow-up grants. Admin can use another address; no funds are lost."
+  }
+]

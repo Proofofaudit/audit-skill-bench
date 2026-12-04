@@ -1,0 +1,42 @@
+[
+ {
+  "title": "accelerate accepts any shorter duration, including values at or below the cliff, so vesting jumps from 0 to 100% at the cliff",
+  "severity": "LOW",
+  "file": "src/VestingVault.sol",
+  "lines": "99-106",
+  "function": "accelerate, vested",
+  "description": "createGrant enforces duration > cliff, but accelerate only requires newDuration < duration. With newDuration <= cliff, vested() returns 0 until the cliff and then the whole total, and newDuration = 0 makes the grant fully vested at the cliff. The linear schedule invariant is broken by an honest acceleration. Impact: Unexpected vesting cliffs; inconsistent with createGrant validation."
+ },
+ {
+  "title": "A beneficiary can never receive a second grant, even after full claim or revocation",
+  "severity": "LOW",
+  "file": "src/VestingVault.sol",
+  "lines": "51-63",
+  "function": "createGrant",
+  "description": "grants is keyed only by beneficiary and createGrant reverts GrantExists whenever total != 0; grants are never deleted. Impact: Admin must use new addresses for follow-up grants."
+ },
+ {
+  "title": "GrantScheduler is not connected to VestingVault; markExecuted does not create or fund a grant",
+  "severity": "LOW",
+  "file": "src/GrantScheduler.sol",
+  "lines": "33-49",
+  "function": "scheduleGrant, markExecuted",
+  "description": "Scheduled grants are bookkeeping only: markExecuted flips a flag without calling VestingVault.createGrant, and there is no check that the parameters satisfy duration > cliff or that a matching grant exists. Impact: Scheduled and real grants can diverge."
+ },
+ {
+  "title": "createGrant credits `total` without checking the received amount (fee-on-transfer tokens)",
+  "severity": "LOW",
+  "file": "src/VestingVault.sol",
+  "lines": "60-61",
+  "function": "createGrant",
+  "description": "With a fee-on-transfer token the vault receives less than total, and the last claimant cannot be paid. Impact: Shortfall for late claims with non-standard tokens."
+ },
+ {
+  "title": "transferAdmin has no zero-address check and is single-step in both contracts (GrantScheduler also emits no event)",
+  "severity": "LOW",
+  "file": "src/VestingVault.sol",
+  "lines": "127-130",
+  "function": "VestingVault.transferAdmin, GrantScheduler.transferAdmin",
+  "description": "A mistaken transfer permanently loses revoke/accelerate/createGrant control; with admin = address(0), revokeGrant would also send returned tokens to address(0) if ever callable. Impact: Loss of administration."
+ }
+]

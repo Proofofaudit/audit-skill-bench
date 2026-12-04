@@ -1,0 +1,42 @@
+[
+ {
+  "title": "BondingCurve tracks only totalSupply, so anyone can sell tokens they never bought and drain the reserve",
+  "severity": "CRITICAL",
+  "file": "src/BondingCurve.sol",
+  "lines": "53-79",
+  "function": "buy, sell",
+  "description": "buy increases totalSupply but credits no balance to the buyer (there is no token ledger or ERC20). sell only checks tokenAmount <= totalSupply and pays reserveBalance * tokenAmount / totalSupply to msg.sender. Any account can sell the entire supply and take all reserve tokens deposited by buyers. Impact: Theft of the whole reserve."
+ },
+ {
+  "title": "Buy formula subtracts SCALE (1e6) from a square root that is only 1e3-scaled, so every buy after the first underflows and reverts",
+  "severity": "HIGH",
+  "file": "src/BondingCurve.sol",
+  "lines": "56-90",
+  "function": "buy, spotBuyPrice",
+  "description": "tokensOut = totalSupply * (sqrt(reserveBalance * SCALE / oldReserve) - SCALE) / SCALE. sqrt(ratio * 1e6) is about 1e3 * sqrt(ratio), far below SCALE = 1e6 for any realistic ratio, so the subtraction underflows. After the first purchase the curve cannot sell tokens; spotBuyPrice also reverts. The correct form is sqrt(ratio * SCALE^2) - SCALE. Impact: Market permanently unusable for buyers after the first buy."
+ },
+ {
+  "title": "CurveConfig.checkAndRecordTrade is callable by anyone for any trader, and BondingCurve never calls it, so limits are unenforced and anyone can put a trader into cooldown",
+  "severity": "MEDIUM",
+  "file": "src/CurveConfig.sol",
+  "lines": "33-41",
+  "function": "checkAndRecordTrade, canTrade",
+  "description": "checkAndRecordTrade has no caller restriction and writes lastTradeTime for an arbitrary trader; BondingCurve ignores CurveConfig entirely. Max buy/sell and cooldown protections do not apply to curve trades, while any integration relying on canTrade can be griefed by resetting cooldowns. Impact: Trade limits absent; cooldown griefing."
+ },
+ {
+  "title": "Buy and sell use inconsistent pricing (sqrt curve vs linear pro-rata) and the first buyer gets tokens 1:1",
+  "severity": "MEDIUM",
+  "file": "src/BondingCurve.sol",
+  "lines": "53-79",
+  "function": "buy, sell, currentPrice",
+  "description": "sell pays reserveBalance * tokenAmount / totalSupply (average price), while buy follows a sqrt curve; for a 50% reserve ratio the marginal sell price should be 2x the average. Even with HS-002 fixed, buy-then-sell round trips do not match the curve, letting early buyers extract value from later ones; RESERVE_RATIO is declared but unused. Impact: Value transfer between traders; curve semantics broken."
+ },
+ {
+  "title": "buy ignores the return value of reserve.transferFrom",
+  "severity": "LOW",
+  "file": "src/BondingCurve.sol",
+  "lines": "54-55",
+  "function": "buy",
+  "description": "With a false-returning reserve token, buy credits reserveBalance and supply without receiving tokens; fee-on-transfer tokens over-credit reserveBalance. Impact: Accounting break with non-standard reserves."
+ }
+]

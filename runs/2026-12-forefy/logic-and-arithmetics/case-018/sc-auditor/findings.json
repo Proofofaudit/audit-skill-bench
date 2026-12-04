@@ -1,0 +1,34 @@
+[
+ {
+  "title": "createSchedule (the IVestingFactory entry point) creates schedules with token address(0): nothing is escrowed and claim marks tokens as claimed without transferring anything",
+  "severity": "MEDIUM",
+  "file": "src/VestingFactory.sol",
+  "lines": "54-130",
+  "function": "createSchedule, _createSchedule, claim",
+  "description": "createSchedule forwards token = address(0). _createSchedule skips the transferFrom for address(0) and claim skips the transfer, yet claimed increases and Claimed is emitted. Integrations using the interface create schedules that look valid but pay beneficiaries nothing. Impact: Beneficiaries receive no tokens for 'vested' schedules."
+ },
+ {
+  "title": "totalClaimable ignores terminated schedules even though their vested balance remains claimable",
+  "severity": "LOW",
+  "file": "src/VestingFactory.sol",
+  "lines": "150-157",
+  "function": "totalClaimable",
+  "description": "After terminate, terminatedVested - claimed is still claimable via claim, but totalClaimable skips terminated ids, under-reporting what the beneficiary is owed. Impact: Wrong view; beneficiaries may not claim."
+ },
+ {
+  "title": "Schedule start is not validated, so a past start vests immediately and a far-future start locks tokens",
+  "severity": "LOW",
+  "file": "src/VestingFactory.sol",
+  "lines": "75-103",
+  "function": "_createSchedule",
+  "description": "start is taken as given; start = 0 makes the schedule fully vested at creation, defeating the vesting purpose after an input error. Impact: Vesting bypass on mistaken input."
+ },
+ {
+  "title": "transferAdmin lacks zero-address check and two-step acceptance",
+  "severity": "LOW",
+  "file": "src/VestingFactory.sol",
+  "lines": "159-162",
+  "function": "transferAdmin",
+  "description": "A mistaken transfer loses schedule creation/termination forever; terminate would send returned tokens to the new admin address. Impact: Loss of admin."
+ }
+]

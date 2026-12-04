@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Collateral Is Never Priced, Oracle Is Ignored",
+    "severity": "High",
+    "file": "StableLending.sol",
+    "lines": "54-63,72-84",
+    "function": "borrow",
+    "description": "StableLending never references CollateralOracle; the collateral check (L55, L74, L83) compares ETH collateral to debt with no `getPrice()` conversion."
+  },
+  {
+    "title": "Loans Drain Other Users' Collateral Liquidity",
+    "severity": "Medium",
+    "file": "StableLending.sol",
+    "lines": "54-80",
+    "function": "borrow",
+    "description": "borrowed ETH is paid from the same balance that holds everyone's collateral (L60) and there is no separate lending liquidity, so collateral withdrawals (L77) depend on others' repayments."
+  },
+  {
+    "title": "Liquidation Seizes All Collateral Without Repayment",
+    "severity": "Low",
+    "file": "StableLending.sol",
+    "lines": "82-93",
+    "function": "liquidate",
+    "description": "`liquidate` (L82-93) is not payable, pulls no repayment, and seizes the full collateral rather than debt plus bonus."
+  },
+  {
+    "title": "Oracle Ownership Can Be Transferred To Zero Address",
+    "severity": "Low",
+    "file": "CollateralOracle.sol",
+    "lines": "41-44",
+    "function": "transferOwnership",
+    "description": "`transferOwnership` (L41-44) does not reject `address(0)`, and only the owner can refresh `updatedAt`."
+  },
+  {
+    "title": "Debt Ceiling Can Be Set Below Outstanding Debt",
+    "severity": "Informational",
+    "file": "StableLending.sol",
+    "lines": "106-109",
+    "function": "setDebtCeiling",
+    "description": "`setDebtCeiling` (L106-109) accepts any value without comparing to `totalDebt`."
+  }
+]

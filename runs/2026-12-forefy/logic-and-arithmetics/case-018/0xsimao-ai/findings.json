@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`createSchedule` creates an unfunded (`token == address(0)`) schedule that pays nothing",
+    "severity": "Medium",
+    "file": "VestingFactory.sol",
+    "lines": "? createSchedule, ? _createSchedule, ? claim",
+    "function": "createSchedule/claim",
+    "description": "The interface createSchedule routes to _createSchedule with token=address(0), which skips the funding transferFrom; claim then skips the payout transfer for such schedules while still advancing s.claimed. If an admin uses createSchedule intending a real grant, the beneficiary's claimable is consumed with no tokens received and terminate returns nothing. createScheduleForToken is the correct funded sibling."
+  },
+  {
+    "title": "`transferAdmin` has no zero-address check",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "? transferAdmin",
+    "function": "transferAdmin",
+    "description": "transferAdmin sets admin with no non-zero validation; a zero transfer permanently removes createSchedule* and terminate powers."
+  },
+  {
+    "title": "Unbounded per-beneficiary schedule loop",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "? totalClaimable",
+    "function": "totalClaimable",
+    "description": "totalClaimable iterates beneficiarySchedules[beneficiary], which grows one entry per schedule and is never pruned, so the view becomes gas-heavy for many schedules. View-only."
+  },
+  {
+    "title": "Vesting/claim/terminate accounting reconciles",
+    "severity": "Info",
+    "file": "VestingFactory.sol",
+    "lines": "? vested",
+    "function": "vested/claim/terminate",
+    "description": "For funded schedules the cliff gate, linear accrual total*elapsed/duration, claim, and terminate (returning total-vestedNow, freezing terminatedVested) conserve total across every ordering tested; no over-claim or insolvency path found."
+  }
+]

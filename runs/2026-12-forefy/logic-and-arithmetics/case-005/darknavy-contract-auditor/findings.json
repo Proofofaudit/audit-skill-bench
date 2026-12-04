@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Vault Tracks No Per-User Shares, Anyone Redeems Everything",
+    "severity": "Critical",
+    "file": "YieldVault.sol",
+    "lines": "58-78",
+    "function": "redeem",
+    "description": "`deposit` only increments `totalShares` (L63) and `redeem` only decrements it (L75); no `balanceOf`/share mapping exists, so `redeem` never checks that the caller owns the shares it burns."
+  },
+  {
+    "title": "First Depositor Can Inflate Share Price By Donation",
+    "severity": "Medium",
+    "file": "YieldVault.sol",
+    "lines": "58-66",
+    "function": "deposit",
+    "description": "share price uses `asset.balanceOf(address(this))` (L60) with no virtual shares or minimum initial deposit, so direct transfers set the price arbitrarily."
+  },
+  {
+    "title": "Uncollected Fees Are Counted In Share Price And Paid To Redeemers",
+    "severity": "Medium",
+    "file": "YieldVault.sol",
+    "lines": "68-78,95-100",
+    "function": "redeem",
+    "description": "`redeem` and `deposit` price shares on the raw balance (L60, L70) without subtracting `accumulatedFees`, so the fee is both owed to the owner and counted as share value."
+  },
+  {
+    "title": "Deactivated Vault Cannot Be Reactivated Or Re-Registered",
+    "severity": "Informational",
+    "file": "VaultRegistry.sol",
+    "lines": "36-48",
+    "function": "deactivateVault",
+    "description": "`deactivateVault` (L44-48) clears only `active`; no reactivate function exists and `registerVault` rejects the address (L37)."
+  }
+]

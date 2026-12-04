@@ -1,0 +1,42 @@
+[
+  {
+    "title": "sell burns curve tokens that the caller does not own",
+    "severity": "FINDING, confidence 100",
+    "file": "src/BondingCurve.sol",
+    "lines": "68-79",
+    "function": "BondingCurve.sell",
+    "description": "Any caller calls sell(totalSupply, 0) and gets the whole reserve, because the curve keeps no per-user token balance."
+  },
+  {
+    "title": "buy takes the square root of a value scaled by SCALE once, so it underflows",
+    "severity": "FINDING, confidence 90",
+    "file": "src/BondingCurve.sol",
+    "lines": "59-61, 89",
+    "function": "BondingCurve.buy",
+    "description": "After the first buy, a buy that doubles the reserve computes sqrt(2e6) - 1e6, which underflows, so every later buy reverts."
+  },
+  {
+    "title": "buy credits reserve without a check of the transferFrom result",
+    "severity": "FINDING, confidence 75",
+    "file": "src/BondingCurve.sol",
+    "lines": "54-55",
+    "function": "BondingCurve.buy",
+    "description": "With a reserve token that returns false, a buyer gets curve tokens for no payment and then sells them for the reserve of other users."
+  },
+  {
+    "title": "sell pays the average price while buy uses the curve",
+    "severity": "LEAD (not scored)",
+    "file": "src/BondingCurve.sol",
+    "lines": "56-62, 68-76",
+    "function": "BondingCurve.sell",
+    "description": "A buy then sell round trip can return more reserve than paid when the two formulas disagree. Exact profit values are unverified."
+  },
+  {
+    "title": "Any caller records a trade for any trader",
+    "severity": "LEAD (not scored)",
+    "file": "src/CurveConfig.sol",
+    "lines": "33-41",
+    "function": "CurveConfig.checkAndRecordTrade",
+    "description": "An attacker resets lastTradeTime of a victim each block, so the victim is in cooldown forever if the curve used this config. The link is unverified."
+  }
+]

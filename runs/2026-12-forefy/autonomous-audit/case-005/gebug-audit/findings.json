@@ -1,0 +1,50 @@
+[
+  {
+    "title": "setRewardPerBlock has no access control: anyone sets an arbitrary rate and claims the whole pool",
+    "severity": "Critical",
+    "file": "src/StakingPool.sol",
+    "lines": "129-132",
+    "function": "setRewardPerBlock",
+    "description": "setRewardPerBlock lacks onlyOwner. An attacker with any stake sets rewardPerBlock so that blocks * rate * share equals the pool balance, calls claimRewards, and receives every staker's principal (rewards and stake are the same token)."
+  },
+  {
+    "title": "Tier can be changed at any time: upgrade to tier 2 just before claim for a retroactive 1.5x boost, then downgrade to tier 0 to unstake with no lockup",
+    "severity": "High",
+    "file": "src/StakingPool.sol",
+    "lines": "75-119",
+    "function": "stakeWithTier, claimRewards, unstake",
+    "description": "stakeWithTier accepts amount 0 and overwrites lockupTier. claimRewards applies the CURRENT tier multiplier to all accrued rewards, and unstake checks only the current tier. A user stakes at tier 0, switches to tier 2 right before claiming (1.5x on all historical rewards), then switches back to tier 0 and unstakes immediately, never serving any lockup."
+  },
+  {
+    "title": "Rewards are paid from stakers' principal: no reward reserve and per-user accrual on current share lets total payouts exceed emissions",
+    "severity": "High",
+    "file": "src/StakingPool.sol",
+    "lines": "86-106",
+    "function": "_updateRewards, claimRewards",
+    "description": "_updateRewards uses the user's share of the CURRENT totalStaked for the whole elapsed period instead of a global reward-per-token accumulator, so the sum of users' rewards is not bounded by rewardPerBlock * blocks. Rewards are transferred from the same balance that holds stakes, with no separate funding, so every claim makes the pool insolvent towards later unstakers."
+  },
+  {
+    "title": "_updateRewards divides by totalStaked; when the pool is empty, returning users cannot stake or claim",
+    "severity": "Medium",
+    "file": "src/StakingPool.sol",
+    "lines": "86-96",
+    "function": "_updateRewards",
+    "description": "Once a user has lastUpdateBlock != 0, _updateRewards computes stakedBalance * 1e18 / totalStaked. If totalStaked is 0 (everyone unstaked, or slashed to zero) stake, stakeWithTier and claimRewards revert with division by zero for that user; pending rewards are frozen until someone else stakes."
+  },
+  {
+    "title": "Token transfer/transferFrom return values are ignored",
+    "severity": "Low",
+    "file": "src/StakingPool.sol",
+    "lines": "68, 78, 104, 117, 125",
+    "function": "stake, stakeWithTier, claimRewards, unstake, slash",
+    "description": "With a token that returns false, stake credits balances without receiving tokens (free stake that can later be unstaked against other users' tokens)."
+  },
+  {
+    "title": "RewardOracle limits (MAX_REWARD_PER_BLOCK, cooldown, tier multipliers) are never applied by StakingPool",
+    "severity": "Low",
+    "file": "src/RewardOracle.sol",
+    "lines": "42-58",
+    "function": "updateBaseRate, getRecommendedRate",
+    "description": "StakingPool keeps its own rewardPerBlock and lockupMultiplierBps; the oracle's cap and cooldown protect nothing."
+  }
+]

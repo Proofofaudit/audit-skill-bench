@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Tier change on renewal reprices all remaining time; cheap time refunded at premium rate",
+    "severity": "High",
+    "file": "SubscriptionManager.sol",
+    "lines": "81-104",
+    "function": "_subscribeWithTier, cancel",
+    "description": "Renewal extends from current expiry but overwrites the tier; cancel refunds all remaining time at the stored tier's rate. Buying many Basic weeks then one Premium week and cancelling refunds everything at the Premium rate, draining other subscribers' funds."
+  },
+  {
+    "title": "Refunds use current weeklyRate rather than the rate paid",
+    "severity": "Medium",
+    "file": "SubscriptionManager.sol",
+    "lines": "95-127",
+    "function": "cancel, setTierConfig",
+    "description": "A rate change after payment changes refunds: raised rates over-refund and drain the contract, lowered rates make users lose prepaid value."
+  },
+  {
+    "title": "Owner can withdraw prepaid funds owed as refunds",
+    "severity": "Medium",
+    "file": "SubscriptionManager.sol",
+    "lines": "129-138",
+    "function": "withdraw, withdrawAll",
+    "description": "withdrawAll takes unearned subscription prepayments; later cancel calls revert for lack of funds."
+  },
+  {
+    "title": "Refund rounding down and transferOwnership to zero address",
+    "severity": "Low",
+    "file": "SubscriptionManager.sol",
+    "lines": "100-148",
+    "function": "cancel, transferOwnership",
+    "description": "Refund truncates; ownership can be transferred to address(0)."
+  }
+]

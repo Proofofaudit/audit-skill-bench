@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Missing Nonce Allows Unlimited Signature Replay",
+    "severity": "Critical",
+    "file": "MetaTransferGateway.sol",
+    "lines": "75-109",
+    "function": "executeTransfer",
+    "description": "neither digest (L84, L103) includes a nonce and no used-signature mapping exists, so the same signature and calldata pass verification any number of times before `deadline`."
+  },
+  {
+    "title": "Token Address Not Signed, Signature Valid For Every Allowed Token",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "93-109",
+    "function": "executeTokenTransfer",
+    "description": "`tokenAddr` is caller-supplied and not part of the EIP-712 struct (L103), so a signature for one token authorizes the same `amount` on any registry-allowed token."
+  },
+  {
+    "title": "Legacy Digest Lacks Chain And Contract Binding",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "84-86",
+    "function": "executeTransfer",
+    "description": "the `executeTransfer` digest (L84) omits `DOMAIN_SEPARATOR`, chain id and `address(this)`, unlike `executeTokenTransfer`, so it is valid across chains and contracts."
+  },
+  {
+    "title": "Relayer Fee Is Not Part Of The Signed Message",
+    "severity": "Low",
+    "file": "MetaTransferGateway.sol",
+    "lines": "88-90",
+    "function": "executeTransfer",
+    "description": "`relayerFee` (L19) is read at execution (L88-89) rather than signed, and `amount - relayerFee` underflows for small amounts; the fee goes to `relayerFeeRecipient`, not the relayer who paid gas."
+  },
+  {
+    "title": "Daily Transfer Limit Is Never Enforced",
+    "severity": "Low",
+    "file": "TokenRegistry.sol",
+    "lines": "8,35-54",
+    "function": "setDailyLimit",
+    "description": "`dailyTransferLimit` is written (L39, L52) but no contract reads it or tracks daily volume."
+  },
+  {
+    "title": "Unchecked transferFrom Return Values",
+    "severity": "Low",
+    "file": "MetaTransferGateway.sol",
+    "lines": "88,89,107",
+    "function": "executeTokenTransfer",
+    "description": "return values at L88, L89 and L107 are discarded."
+  },
+  {
+    "title": "Re-Registering Token Duplicates Token List Entry",
+    "severity": "Low",
+    "file": "TokenRegistry.sol",
+    "lines": "35-48",
+    "function": "registerToken",
+    "description": "`deregisterToken` (L44-48) leaves the token in `_tokenList` and `registerToken` pushes it again (L40)."
+  }
+]

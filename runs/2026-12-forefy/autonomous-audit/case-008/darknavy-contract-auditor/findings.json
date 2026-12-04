@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Transferable LP With Absolute Snapshot Enables Repeated Fee Claims",
+    "severity": "Critical",
+    "file": "FeeDistributor.sol",
+    "lines": "52-62",
+    "function": "claimFees",
+    "description": "`claimFees` pays `lpBalance * accFeesPerLp / PRECISION - lastSnapshot[msg.sender]` (L54-55) using the caller's current LP balance, and snapshots are per address and never updated on LP transfer, so each new holder of the same shares is paid the full historical accrual again."
+  },
+  {
+    "title": "New LPs Claim Fees Accrued Before They Joined",
+    "severity": "High",
+    "file": "FeeDistributor.sol",
+    "lines": "52-58",
+    "function": "claimFees",
+    "description": "no snapshot is taken when LP tokens are minted (LiquidityPool L66) because FeeDistributor has no hook, so `lastSnapshot` starts at 0 and the whole `accFeesPerLp` history is claimable by any new position."
+  },
+  {
+    "title": "Distributed Fees Are Never Removed From Pool Reserves",
+    "severity": "High",
+    "file": "LiquidityPool.sol",
+    "lines": "86-123",
+    "function": "distributeFees",
+    "description": "swaps add the full `amountIn` (fee included) to `reserveA/B` (L94, L108) and also count the fee in `accumulatedFees` (L90-91, L104-105), and `distributeFees` transfers those fees out (L120-121) without subtracting them from the reserves, so the fee is double counted."
+  },
+  {
+    "title": "Swaps And Liquidity Operations Lack Slippage Protection",
+    "severity": "Medium",
+    "file": "LiquidityPool.sol",
+    "lines": "48,70,86,100",
+    "function": "swapAForB",
+    "description": "`swapAForB`, `swapBForA`, `addLiquidity` and `removeLiquidity` (L48, L70, L86, L100) take no `minOut` or deadline, so outputs depend on whatever reserves exist at execution."
+  },
+  {
+    "title": "Fee Claim Underflows After LP Balance Decreases",
+    "severity": "Low",
+    "file": "FeeDistributor.sol",
+    "lines": "54-58",
+    "function": "claimFees",
+    "description": "the snapshot is an absolute value (L57-58), so a smaller balance makes the subtraction at L54-55 underflow."
+  },
+  {
+    "title": "distributeFees Bypasses depositFees Accounting",
+    "severity": "Low",
+    "file": "LiquidityPool.sol",
+    "lines": "114-123",
+    "function": "distributeFees",
+    "description": "the pool sends tokens with a plain `transfer` (L120-121) instead of calling `FeeDistributor.depositFees`, which is the only function that increases `accFeesPerLp` (L41, L46)."
+  },
+  {
+    "title": "Unchecked ERC20 Return Values",
+    "severity": "Low",
+    "file": "LiquidityPool.sol",
+    "lines": "50-51,81-82,93,96,107,110,120-121",
+    "function": "swapAForB",
+    "description": "every token call in LiquidityPool (L50-51, L81-82, L93, L96, L107, L110, L120-121) and FeeDistributor (L40, L45, L59-60) ignores the return value."
+  },
+  {
+    "title": "Imbalanced addLiquidity Keeps Excess Tokens",
+    "severity": "Low",
+    "file": "LiquidityPool.sol",
+    "lines": "57-65",
+    "function": "addLiquidity",
+    "description": "LP tokens are minted on the smaller ratio (L57-60) but the full amounts are added to reserves (L64-65) with no refund or optimal-amount calculation."
+  },
+  {
+    "title": "getAmountIn Reverts When amountOut Reaches Reserve",
+    "severity": "Informational",
+    "file": "PriceLib.sol",
+    "lines": "21-32",
+    "function": "getAmountIn",
+    "description": "`getAmountIn` (L30) does not check `amountOut < reserveOut`."
+  }
+]

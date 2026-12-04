@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Tier multiplier can be obtained without lockup by switching tier before claiming",
+    "severity": "High",
+    "file": "StakingPool.sol",
+    "lines": "75-84,98-106",
+    "function": "stakeWithTier(), claimRewards(), unstake()",
+    "description": "The boost multiplier is read from the current lockupTier at claim time and applied to all accrued rewards, and claimRewards does not check the lockup. A user stakes at tier 0, later calls stakeWithTier(0, 2) and claims with a 1.5x boost, then calls stakeWithTier(0, 0) to drop the lockup and unstakes immediately."
+  },
+  {
+    "title": "Rewards are unfunded and paid from stakers' principal; per-user share formula over-issues",
+    "severity": "High",
+    "file": "StakingPool.sol",
+    "lines": "86-96,104",
+    "function": "_updateRewards(), claimRewards()",
+    "description": "Rewards are paid in the staking token from the same balance as principal, with no reward reserve. Each user's reward uses the current totalStaked at that user's update time instead of a global rewardPerToken index, so the sum over users is not bounded by rewardPerBlock * blocks (e.g. a user who updates while others have unstaked gets a share computed against a smaller totalStaked for the whole period). Claims eventually consume principal and the last stakers cannot unstake."
+  },
+  {
+    "title": "Reward rate changes apply retroactively to all unaccounted blocks",
+    "severity": "Medium",
+    "file": "StakingPool.sol",
+    "lines": "86-96,129-132",
+    "function": "setRewardPerBlock(), _updateRewards()",
+    "description": "Changing rewardPerBlock does not checkpoint users, so the new rate applies to every block since each user's last update. Rate increases overpay and decreases underpay past periods."
+  },
+  {
+    "title": "slash does not settle rewards before reducing the balance",
+    "severity": "Low",
+    "file": "StakingPool.sol",
+    "lines": "121-127",
+    "function": "slash()",
+    "description": "slash lowers stakedBalance without calling _updateRewards, so the user's reward for blocks before the slash is later computed on the reduced balance (and the reduced totalStaked inflates other users' shares)."
+  },
+  {
+    "title": "setRewardPerBlock has no access control: anyone can set an arbitrary rate and drain the pool",
+    "severity": "Critical",
+    "file": "StakingPool.sol",
+    "lines": "129-132",
+    "function": "setRewardPerBlock()",
+    "description": "setRewardPerBlock is external without onlyOwner. Because rewards are computed lazily as `blocks * rewardPerBlock * share`, an attacker who staked earlier sets the rate to a huge value, calls claimRewards, and receives the pool's whole token balance, which includes every staker's principal."
+  },
+  {
+    "title": "Division by zero when totalStaked is 0 blocks re-staking",
+    "severity": "Medium",
+    "file": "StakingPool.sol",
+    "lines": "91-93",
+    "function": "_updateRewards()",
+    "description": "After a user who has staked before fully exits and totalStaked returns to 0, any later stake/stakeWithTier/claimRewards by that user computes `stakedBalance * 1e18 / totalStaked` with totalStaked == 0 and panics. The user can never stake again."
+  },
+  {
+    "title": "ERC20 transfer/transferFrom return values ignored",
+    "severity": "Medium",
+    "file": "StakingPool.sol",
+    "lines": "68,78,104,117,125",
+    "function": "stake(), stakeWithTier(), claimRewards(), unstake(), slash()",
+    "description": "With tokens that return false, stake credits stakedBalance although no tokens arrived, letting a user later unstake other stakers' tokens. Fee-on-transfer tokens are also credited the full amount."
+  },
+  {
+    "title": "RewardOracle's rate cap and cooldown are never used by StakingPool",
+    "severity": "Low",
+    "file": "RewardOracle.sol",
+    "lines": "42-58",
+    "function": "updateBaseRate(), getRecommendedRate()",
+    "description": "RewardOracle enforces MAX_REWARD_PER_BLOCK and an update cooldown, but StakingPool keeps its own rewardPerBlock and hard-coded multipliers and never reads the oracle, so those protections do nothing."
+  },
+  {
+    "title": "userShare is truncated before multiplying by blocks and rate",
+    "severity": "Low",
+    "file": "StakingPool.sol",
+    "lines": "92-93",
+    "function": "_updateRewards()",
+    "description": "`userShare = staked * 1e18 / totalStaked` is truncated and then multiplied by `blocks * rewardPerBlock`. Tiny stakes in a large pool get share 0 and earn nothing."
+  }
+]

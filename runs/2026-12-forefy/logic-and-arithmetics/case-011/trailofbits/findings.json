@@ -1,0 +1,42 @@
+[
+  {
+    "title": "accelerate can set duration below the cliff, breaking the createGrant invariant",
+    "severity": "Low",
+    "file": "src/VestingVault.sol",
+    "lines": "99-106",
+    "function": "accelerate",
+    "description": "createGrant requires duration > cliff, but accelerate only requires newDuration < duration. With newDuration <= cliff, vested stays 0 until the cliff and then jumps to the full total, so the 'acceleration' delays nothing and releases everything at once; newDuration 0 also passes."
+  },
+  {
+    "title": "transferAdmin accepts the zero address in both contracts",
+    "severity": "Low",
+    "file": "src/VestingVault.sol",
+    "lines": "127-130",
+    "function": "transferAdmin",
+    "description": "VestingVault.transferAdmin and GrantScheduler.transferAdmin (GrantScheduler.sol:67-69) accept address(0) in one step; revoked tokens would then be sent to address(0) by nobody (revoke becomes impossible) and grants can no longer be created."
+  },
+  {
+    "title": "One grant per beneficiary forever",
+    "severity": "Low",
+    "file": "src/VestingVault.sol",
+    "lines": "51-63",
+    "function": "createGrant",
+    "description": "grants[beneficiary].total stays non-zero after a grant is revoked or fully claimed, so the same beneficiary can never receive another grant."
+  },
+  {
+    "title": "Fee-on-transfer tokens leave the vault short",
+    "severity": "Low",
+    "file": "src/VestingVault.sol",
+    "lines": "60-61",
+    "function": "createGrant",
+    "description": "total is recorded from the argument, not the balance change, so with a fee-on-transfer token the last claimants cannot be paid."
+  },
+  {
+    "title": "GrantScheduler is disconnected from VestingVault",
+    "severity": "Informational",
+    "file": "src/GrantScheduler.sol",
+    "lines": "33-49",
+    "function": "scheduleGrant, markExecuted",
+    "description": "Scheduled grants are not validated (zero beneficiary, cliff >= duration accepted) and markExecuted only flips a flag; nothing creates the grant in the vault."
+  }
+]

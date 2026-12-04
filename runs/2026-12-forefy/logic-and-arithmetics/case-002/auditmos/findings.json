@@ -1,0 +1,58 @@
+[
+  {
+    "title": "borrow requires no collateral, so anyone can take all deposited ETH",
+    "severity": "Critical",
+    "file": "LendingPool.sol",
+    "lines": "87-96",
+    "function": "borrow()",
+    "description": "borrow only checks pool liquidity. It never checks deposits, collateral or any LTV, and sends the ETH to the caller. Any address can drain every depositor's ETH and simply never repay."
+  },
+  {
+    "title": "totalBorrows and borrowShares diverge, inflating utilization and accrued interest",
+    "severity": "High",
+    "file": "LendingPool.sol",
+    "lines": "57-67,90-92",
+    "function": "accrueInterest(), borrow()",
+    "description": "totalBorrows increases by the full amount while shares are truncated (often to 0), so totalBorrows tracks debt that no borrower owes and interest accrues on it. utilizationRate and any rate derived from totalBorrows overstate the real debt, and the phantom debt can never be repaid."
+  },
+  {
+    "title": "Depositors never receive interest; deposits are fixed nominal balances",
+    "severity": "Medium",
+    "file": "LendingPool.sol",
+    "lines": "69-85",
+    "function": "deposit(), withdraw()",
+    "description": "depositBalances never grow with accrued interest and there is no share or index for suppliers, so interest paid by borrowers (if it could be paid) sits in the contract with no owner, and withdrawals are first-come-first-served against a balance drained by borrowers."
+  },
+  {
+    "title": "Borrow shares are amount / borrowIndex without 1e18 scaling, so borrows below 1 ETH record zero debt",
+    "severity": "Critical",
+    "file": "LendingPool.sol",
+    "lines": "90-92",
+    "function": "borrow()",
+    "description": "borrowIndex is 1e18-scaled, so shares should be amount * 1e18 / borrowIndex. `amount / borrowIndex` gives 0 for any amount < borrowIndex (about 1 ETH) and truncates up to ~1 ETH from larger loans. A borrower takes 0.999 ETH repeatedly with zero shares: nothing is owed and repay(borrower) is a no-op."
+  },
+  {
+    "title": "repay computes owed as shares * borrowIndex without dividing by 1e18, so repayment is impossible and totalBorrows underflows",
+    "severity": "High",
+    "file": "LendingPool.sol",
+    "lines": "98-110",
+    "function": "repay()",
+    "description": "getBorrowBalance divides by 1e18, but repay uses `borrowShares * borrowIndex`, which is 1e18 times the real debt. A borrower with 1 share must send ~1e18 ETH-wei per wei owed, so repay always fails; and even if it did, `totalBorrows -= owed` underflows. Debts can never be closed."
+  },
+  {
+    "title": "getSupplyRate divides by SCALE before multiplying by the reserve factor",
+    "severity": "Low",
+    "file": "InterestRateModel.sol",
+    "lines": "37",
+    "function": "getSupplyRate()",
+    "description": "`borrowRate * utilization / SCALE * (SCALE - reserveFactor) / SCALE` truncates in the middle. Precision loss is small with 1e18 values. reserveFactor > 1e18 underflows. The model is not used by LendingPool, which uses a fixed per-block rate."
+  },
+  {
+    "title": "InterestRateModel is not used and getBorrowRate is non-view",
+    "severity": "Low",
+    "file": "InterestRateModel.sol",
+    "lines": "13-25",
+    "function": "getBorrowRate()",
+    "description": "LendingPool hardcodes INTEREST_RATE_PER_BLOCK and never consults the kinked model, so rates never react to utilization. getBorrowRate emits an event and is therefore not view, so it cannot be called from view contexts."
+  }
+]

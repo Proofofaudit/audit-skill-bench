@@ -1,0 +1,6 @@
+[
+  {"title": "accelerate allows duration <= cliff or 0, enabling instant full vesting", "severity": "Medium", "file": "VestingVault.sol", "lines": "135-143, 169-176", "function": "accelerate, vested", "description": "Only newDuration < duration is checked; the duration > cliff invariant from createGrant is not enforced, so the full grant vests once the cliff passes."},
+  {"title": "Revoked or completed beneficiaries cannot get a new grant", "severity": "Low", "file": "VestingVault.sol", "lines": "121-133, 155-167", "function": "createGrant, revokeGrant", "description": "g.total stays nonzero after revocation, so createGrant reverts with GrantExists forever."},
+  {"title": "GrantScheduler not connected to VestingVault", "severity": "Low", "file": "GrantScheduler.sol", "lines": "33-49", "function": "scheduleGrant, markExecuted", "description": "Grants are marked executed without being created or funded, and parameters are not validated."},
+  {"title": "transferAdmin lacks zero-address check / two-step", "severity": "Low", "file": "VestingVault.sol; GrantScheduler.sol", "lines": "VestingVault 197-200; GrantScheduler 67-69", "function": "transferAdmin", "description": "The admin can be lost to address(0), disabling grant management."}
+]

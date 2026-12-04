@@ -1,0 +1,34 @@
+[
+  {
+    "title": "redeem lets any caller burn shares that it does not own",
+    "severity": "FINDING, confidence 100",
+    "file": "src/YieldVault.sol",
+    "lines": "58-78",
+    "function": "YieldVault.redeem",
+    "description": "Any caller calls redeem(totalShares) and gets every asset in the vault, because the vault keeps no per-user share balance."
+  },
+  {
+    "title": "The first depositor inflates the share price and takes later deposits",
+    "severity": "FINDING, confidence 90",
+    "file": "src/YieldVault.sol",
+    "lines": "58-66",
+    "function": "YieldVault.deposit",
+    "description": "The first depositor deposits 1 wei and sends 1e18 tokens to the vault, so a deposit of 2e18 - 1 gets 1 share and the attacker takes half of it."
+  },
+  {
+    "title": "Accrued fees stay inside the share price",
+    "severity": "FINDING, confidence 85",
+    "file": "src/YieldVault.sol",
+    "lines": "68-78, 95-100",
+    "function": "YieldVault.redeem",
+    "description": "Later redeemers get part of accumulatedFees, because redeem prices shares from balanceOf, so collectFees later reverts or takes assets of the remaining holders."
+  },
+  {
+    "title": "deposit mints shares for the requested amount, not the received amount",
+    "severity": "LEAD (not scored)",
+    "file": "src/YieldVault.sol",
+    "lines": "58-66",
+    "function": "YieldVault.deposit",
+    "description": "With a fee-on-transfer asset, a depositor gets shares for tokens the vault never got. It depends on the asset chosen."
+  }
+]

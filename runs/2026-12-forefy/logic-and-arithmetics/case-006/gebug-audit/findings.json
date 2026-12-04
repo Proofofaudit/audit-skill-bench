@@ -1,0 +1,26 @@
+[
+  {
+    "title": "StableLending never reads CollateralOracle: collateral is valued 1:1 with debt, so price drops never make positions liquidatable",
+    "severity": "Medium",
+    "file": "src/StableLending.sol",
+    "lines": "54-98",
+    "function": "borrow, withdrawCollateral, liquidate, healthFactor",
+    "description": "All LTV checks use collateral * 100 / COLLATERAL_FACTOR in raw wei with no price. CollateralOracle (price, staleness check) exists but is not referenced. If collateral and borrowed value diverge, the protocol cannot liquidate bad debt; since debt never accrues and price is never read, liquidate is unreachable."
+  },
+  {
+    "title": "liquidate gives the liquidator 100% of collateral and erases the debt with no repayment",
+    "severity": "Low",
+    "file": "src/StableLending.sol",
+    "lines": "82-93",
+    "function": "liquidate",
+    "description": "No repayment is pulled and seizure is not proportional to debt. Currently unreachable (see C1), but any fix that adds price-based LTV makes it a free-seizure path."
+  },
+  {
+    "title": "CollateralOracle.transferOwnership accepts address(0)",
+    "severity": "Info",
+    "file": "src/CollateralOracle.sol",
+    "lines": "41-44",
+    "function": "transferOwnership",
+    "description": "Owner can be set to zero, freezing price updates; getPrice then reverts after 1 hour."
+  }
+]

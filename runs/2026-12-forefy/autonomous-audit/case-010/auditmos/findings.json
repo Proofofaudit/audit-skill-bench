@@ -1,0 +1,42 @@
+[
+  {
+    "title": "_safeMint callback runs mid-loop without nonReentrant",
+    "severity": "Low",
+    "file": "NFTMinter.sol",
+    "lines": "94-96",
+    "function": "_mintChecked()",
+    "description": "Each _safeMint calls onERC721Received on contract recipients while the minting loop is in progress. Counters are updated before the loop, so caps and supply cannot be bypassed today, but the callback can re-enter publicMint/whitelistMint and observe ids not yet minted (totalMinted already advanced), and any later state added after the loop would be exposed."
+  },
+  {
+    "title": "Minter can mint unlimited passes and burn any holder's passes without allowance",
+    "severity": "Low",
+    "file": "MintPass.sol",
+    "lines": "38-44",
+    "function": "mintTo(), burnFrom()",
+    "description": "mintTo has no cap and burnFrom burns from any address without approval. A compromised or malicious minter inflates supply, devaluing bought passes, or burns users' paid passes. Privileged role, so Low per the skill's admin rule."
+  },
+  {
+    "title": "MAX_PER_WALLET is per address and shared across phases, so it is bypassed with extra wallets and limits whitelist users",
+    "severity": "Low",
+    "file": "NFTMinter.sol",
+    "lines": "86-91",
+    "function": "_mintChecked()",
+    "description": "Public mint caps mintedCount[msg.sender] only, so one actor mints the supply from many addresses. The same counter is shared with the whitelist phase, so whitelisted users who minted 5 in public cannot use their allocation, and NFTs transferred away do not free the cap."
+  },
+  {
+    "title": "Whitelist root and sale phases can change at any time; reveal accepts an empty URI",
+    "severity": "Low",
+    "file": "NFTMinter.sol",
+    "lines": "46-70",
+    "function": "setWhitelistRoot(), setPublicSaleOpen(), reveal()",
+    "description": "The owner can replace whitelistRoot during an open whitelist sale, run both phases at once with the same price, and reveal with an empty or wrong baseURI, which is one-shot and permanent (revealed cannot be undone). Owner-only, Low."
+  },
+  {
+    "title": "MintPass.purchase mints amount * 1e18 while mintTo and burnFrom use raw units",
+    "severity": "Medium",
+    "file": "MintPass.sol",
+    "lines": "31-44",
+    "function": "purchase(), mintTo(), burnFrom()",
+    "description": "purchase charges PASS_PRICE per whole pass and mints `amount * 1e18` base units, but mintTo and burnFrom take raw base units. A consumer that burns `1` per pass (or mints `1` per granted pass) is off by 1e18: burning 1 wei of PASS redeems a pass that cost 0.01 ETH, so one purchased pass covers 1e18 redemptions; or a granted pass is worth 1e-18 of a bought one."
+  }
+]

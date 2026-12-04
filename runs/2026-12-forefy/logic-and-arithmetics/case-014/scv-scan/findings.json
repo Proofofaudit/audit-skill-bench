@@ -1,0 +1,7 @@
+[
+  {"title": "Votes weighted by current balance instead of snapshot (double voting, flash-loan voting)", "severity": "Critical", "file": "Governance.sol", "lines": "79-91", "function": "castVote", "description": "Weight is balanceOf at vote time; tokens can be moved to new addresses to vote repeatedly, or flash-borrowed."},
+  {"title": "Timelock bypass: execute without queue", "severity": "High", "file": "Governance.sol", "lines": "103-114", "function": "execute", "description": "The timelock check is skipped when executionTime is 0, so unqueued proposals execute immediately after voting."},
+  {"title": "Canceled proposals can be executed", "severity": "High", "file": "Governance.sol", "lines": "103-122", "function": "execute, cancel", "description": "execute does not check p.canceled."},
+  {"title": "queue can be re-called to reset the timelock indefinitely", "severity": "Medium", "file": "Governance.sol", "lines": "93-101", "function": "queue", "description": "Each permissionless queue call resets executionTime to now + 2 days."},
+  {"title": "castVote ignores votingStart, cancellation and proposal existence", "severity": "Low", "file": "Governance.sol", "lines": "79-83", "function": "castVote", "description": "VOTING_DELAY is not enforced; votes on canceled proposals are accepted."}
+]

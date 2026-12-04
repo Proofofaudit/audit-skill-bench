@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Removed Owners' Approvals Still Count Toward Threshold",
+    "severity": "High",
+    "file": "MultiSigWallet.sol",
+    "lines": "90-99,109-121",
+    "function": "execute",
+    "description": "`removeOwner` (L109-121) clears `isOwner` but does not decrement `approvalCount` of pending transactions or clear `approved[txId][owner]`, and `execute` trusts the cached `approvalCount` (L93) instead of counting approvals from current owners."
+  },
+  {
+    "title": "Stale Approvals Cannot Be Revoked And Return On Re-Add",
+    "severity": "Low",
+    "file": "MultiSigWallet.sol",
+    "lines": "82-88,101-107",
+    "function": "revoke",
+    "description": "`revoke` requires current ownership (L82) and `addOwner` (L101-107) does not reset `approved` entries, so approvals outlive the ownership that made them."
+  },
+  {
+    "title": "Lowering Threshold Instantly Enables Stale Pending Transactions",
+    "severity": "Low",
+    "file": "MultiSigWallet.sol",
+    "lines": "123-127",
+    "function": "changeThreshold",
+    "description": "`execute` compares against the current `threshold` (L93) and transactions have no expiry or nonce binding (`nonce` L23 is incremented but never checked)."
+  },
+  {
+    "title": "Out-Of-Range txId Reverts With Panic In revoke And execute",
+    "severity": "Informational",
+    "file": "MultiSigWallet.sol",
+    "lines": "82-83,90-91",
+    "function": "revoke",
+    "description": "only `approve` has the `txId >= transactions.length` check (L74)."
+  },
+  {
+    "title": "SignatureValidator Library Is Unused And Unhardened",
+    "severity": "Informational",
+    "file": "SignatureValidator.sol",
+    "lines": "35-42",
+    "function": "splitSignature",
+    "description": "MultiSigWallet declares `using SignatureValidator for bytes32` (L7) but uses none of it, and `splitSignature` (L35-42) returns raw `v, r, s` without the checks OZ ECDSA applies."
+  }
+]

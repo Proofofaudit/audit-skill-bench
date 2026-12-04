@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Vote weight is read live at vote time, not at the snapshot block",
+    "severity": "High",
+    "file": "Governance.sol",
+    "lines": "83-93",
+    "function": "castVote",
+    "description": "castVote sets weight = token.balanceOf(msg.sender) at voting time and never uses the recorded snapshotBlock. Voting power is spot balance, so an attacker can flash-borrow or buy tokens, vote, and return them, or hop the same tokens through many addresses and vote once per address, multiplying effective weight at no lasting cost."
+  },
+  {
+    "title": "Timelock is bypassable because `queue` is optional",
+    "severity": "Medium",
+    "file": "Governance.sol",
+    "lines": "105-120",
+    "function": "execute",
+    "description": "execute enforces TIMELOCK_DELAY only inside if (executionTime[proposalId] > 0), and executionTime is set only by the optional queue(). Calling execute directly after votingEnd with quorum and majority met skips the timelock entirely."
+  },
+  {
+    "title": "`castVote` does not enforce `votingStart`, nullifying `VOTING_DELAY`",
+    "severity": "Low",
+    "file": "Governance.sol",
+    "lines": "84-85",
+    "function": "castVote",
+    "description": "castVote only checks block.number <= p.votingEnd, not block.number >= p.votingStart, so votes are accepted immediately at creation and VOTING_DELAY has no effect."
+  },
+  {
+    "title": "`cancel` is broad",
+    "severity": "Low",
+    "file": "Governance.sol",
+    "lines": "122-128",
+    "function": "cancel",
+    "description": "cancel lets the owner cancel any non-executed proposal and lets the proposer cancel even a succeeded/queued one, giving the owner a unilateral veto and the proposer a late abort."
+  },
+  {
+    "title": "`execute` performs no action",
+    "severity": "Info",
+    "file": "Governance.sol",
+    "lines": "105-120",
+    "function": "execute",
+    "description": "Proposals carry only a description; execute sets the executed flag and emits an event but makes no call, so governance has no on-chain effect, bounding the impact of the timelock bypass."
+  }
+]

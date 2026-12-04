@@ -1,0 +1,62 @@
+[
+  {
+    "title": "batchSend authorises on tx.origin: any contract an operator calls can drain the vault",
+    "severity": "high",
+    "file": "BatchTransfer.sol",
+    "lines": [
+      71,
+      84
+    ],
+    "description": "batchSend checks operators[tx.origin] (L72) instead of msg.sender. Any contract that an operator calls in the same transaction can call batchSend and pay itself the main token. batchSendToken (L92) uses msg.sender, so the two paths disagree.\n\nImpact: An unprivileged attacker drains the whole main-token balance of the vault when one operator interacts with the attacker contract (phishing, airdrop claim, any callback). The per-batch limit does not stop it when it is 0 or when the attacker repeats the call."
+  },
+  {
+    "title": "withdraw only returns the main token: other supported tokens in the vault can never be recovered by the owner and freeze when delisted",
+    "severity": "medium",
+    "file": "BatchTransfer.sol",
+    "lines": [
+      107,
+      115
+    ],
+    "description": "withdraw (L112-115) transfers only `token`, and deposit (L107-110) only accepts `token`. A second supported token can only enter by a direct transfer and can only leave through an operator calling batchSendToken, which requires supportedTokens[_token] (L91). The owner has no recovery path for it.\n\nImpact: After a normal admin operation (removeSupportedToken for a second token, or removing all operators) the balance of that token in the vault is frozen permanently. Before delisting it is reachable only through operators."
+  },
+  {
+    "title": "ERC20 transfer and transferFrom return values are ignored: a false-returning token records payments that never happened",
+    "severity": "low",
+    "file": "BatchTransfer.sol",
+    "lines": [
+      81,
+      113
+    ],
+    "description": "L81, L102, L108 and L113 call IERC20.transfer/transferFrom without checking the bool result and without SafeERC20. A token that returns false (instead of reverting) leaves the batch marked as sent. A token that returns no data (USDT style) makes the bool decode revert, so the vault cannot use such a token at all.\n\nImpact: BatchSent and Deposited events and any off-chain accounting built on them show payments that did not move funds; recipients stay unpaid while the operator believes they were paid. No loss of vault funds, so low."
+  },
+  {
+    "title": "deregister leaves the operator in _operatorList: re-registering duplicates it and operatorCount and getOperators double count",
+    "severity": "low",
+    "file": "OperatorRegistry.sol",
+    "lines": [
+      34,
+      71
+    ],
+    "description": "deregister (L43-47) only clears registeredOperators and never removes the entry from _operatorList. register (L34-41) allows the address again and pushes it a second time. operatorCount (L53-57) and getOperators (L59-71) count every list entry whose flag is true, so an address re-registered once is counted twice.\n\nImpact: The registry reports a wrong operator count and a duplicated operator list after a normal deregister then register by the admin. Any consumer that uses operatorCount or getOperators (quorum, payout split, off-chain sync) gets wrong values. Funds are not held in the registry."
+  },
+  {
+    "title": "batchSend pays the main token without reading supportedTokens: removing the main token from supportedTokens does not stop payouts",
+    "severity": "low",
+    "file": "BatchTransfer.sol",
+    "lines": [
+      61,
+      84
+    ],
+    "description": "removeSupportedToken(token) only clears supportedTokens[token] (L61-64). batchSend (L71-84) always pays the main token and never checks supportedTokens, while batchSendToken (L91) does. After delisting the main token batchSend keeps paying it.\n\nImpact: The owner cannot stop main-token payouts by delisting the token; he must remove each operator. Behaviour inconsistent between the two payout functions; no fund loss by itself."
+  },
+  {
+    "title": "OperatorRegistry.transferAdmin is one step: a wrong address permanently loses the registry admin",
+    "severity": "low",
+    "file": "OperatorRegistry.sol",
+    "lines": [
+      28,
+      32
+    ],
+    "description": "transferAdmin (L28-32) sets admin to any non-zero address with no pending or accept step and no recovery.\n\nImpact: A mistyped address leaves the registry without an admin, with no way back. Low: the registry holds no funds and BatchTransfer does not read it."
+  }
+]

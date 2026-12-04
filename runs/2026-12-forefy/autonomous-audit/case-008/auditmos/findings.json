@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Swaps have no minimum output or deadline, so every swap can be sandwiched",
+    "severity": "High",
+    "file": "LiquidityPool.sol",
+    "lines": "86-112",
+    "function": "swapAForB(), swapBForA()",
+    "description": "swapAForB and swapBForA compute amountOut from current reserves and accept any result. A searcher front-runs a victim's swap to move the price, lets the victim swap at the worse rate, and back-runs to take the difference. Pending transactions can also be executed much later because there is no deadline."
+  },
+  {
+    "title": "addLiquidity/removeLiquidity have no ratio or minimum checks; excess of one token is donated",
+    "severity": "Medium",
+    "file": "LiquidityPool.sol",
+    "lines": "48-84",
+    "function": "addLiquidity(), removeLiquidity()",
+    "description": "addLiquidity takes both amounts in full and mints min(amountA*supply/reserveA, amountB*supply/reserveB). If the reserve ratio moved (or is front-run), the surplus of one token is gifted to existing LPs. Neither function lets the user set minimum LP or minimum amounts."
+  },
+  {
+    "title": "FeeDistributor pays fees on current LP balance with no reward debt, so LP tokens can be moved between addresses to claim the same fees repeatedly",
+    "severity": "High",
+    "file": "FeeDistributor.sol",
+    "lines": "52-62",
+    "function": "claimFees()",
+    "description": "pending = lpBalance * accFeesPerLp / 1e18 - lastSnapshot[user]. A new address has snapshot 0, so it is credited the full historical accumulator for whatever LP it holds now. An attacker claims, transfers the LP tokens to a fresh address, claims again, and repeats, draining all deposited fees. A flash-borrowed or just-minted LP position also collects all historical fees."
+  },
+  {
+    "title": "Fees sent by LiquidityPool.distributeFees are never added to accFeesPerLp and stay stuck",
+    "severity": "Medium",
+    "file": "LiquidityPool.sol",
+    "lines": "114-123",
+    "function": "distributeFees()",
+    "description": "distributeFees transfers tokens straight to feeDistributor. Only FeeDistributor.depositFees (which pulls tokens with transferFrom) updates the accumulators, so pool fees arriving by plain transfer are never claimable. depositFees also silently ignores amounts when lpSupply == 0."
+  },
+  {
+    "title": "claimFees underflows and reverts after an LP's balance decreases",
+    "severity": "Medium",
+    "file": "FeeDistributor.sol",
+    "lines": "54-58,66-67",
+    "function": "claimFees(), pendingFees()",
+    "description": "lastSnapshot stores lpBalance * acc at the last claim. If the user later holds fewer LP tokens (partial removeLiquidity or transfer), lpBalance * acc can be below the snapshot and the subtraction reverts, so the user cannot claim fees earned afterwards until the accumulator grows past the old value."
+  },
+  {
+    "title": "accFeesPerLp truncation loses small fee deposits",
+    "severity": "Low",
+    "file": "FeeDistributor.sol",
+    "lines": "41,46",
+    "function": "depositFees()",
+    "description": "`amount * 1e18 / lpSupply` rounds down. When lpSupply exceeds amount * 1e18 the increment is 0 but the tokens are still pulled, so they are locked; the remainder of every deposit is also lost."
+  },
+  {
+    "title": "Swap fee accounting rounds down; fee can be zero for small swaps",
+    "severity": "Low",
+    "file": "LiquidityPool.sol",
+    "lines": "90,104",
+    "function": "swapAForB(), swapBForA()",
+    "description": "`amountIn * 30 / 10000` is 0 for amountIn < 334, so small swaps pay no tracked fee, and fees always round in the trader's favour."
+  },
+  {
+    "title": "Swap fees are counted in reserves and also paid out by distributeFees, making the pool insolvent",
+    "severity": "High",
+    "file": "LiquidityPool.sol",
+    "lines": "90-94,104-108,114-123",
+    "function": "swapAForB(), swapBForA(), distributeFees()",
+    "description": "The swap adds the whole amountIn (fee included) to reserveA, and separately adds the fee to accumulatedFeesA. distributeFees then transfers accumulatedFees out without reducing reserves. After a distribution the tracked reserves exceed the real balances, so pricing is wrong and the last LPs' removeLiquidity reverts because the pool cannot pay out the reserves it records."
+  },
+  {
+    "title": "ERC20 transfer/transferFrom return values ignored in pool and distributor",
+    "severity": "Medium",
+    "file": "LiquidityPool.sol",
+    "lines": "50-51,81-82,93,96,107,110,120-121",
+    "function": "addLiquidity(), removeLiquidity(), swapAForB(), swapBForA(), distributeFees()",
+    "description": "With tokens that return false, addLiquidity mints LP and updates reserves without receiving tokens, and swaps pay out without receiving input, so an attacker can drain the other side. FeeDistributor has the same issue in depositFees/claimFees."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "title": "removeOwner leaves the removed owner's approvals on pending transactions: they still count toward the threshold and survive a re-add",
+    "severity": "high",
+    "file": "MultiSigWallet.sol",
+    "lines": [
+      90,
+      121
+    ],
+    "description": "approve (L73-80) records approved[txId][owner] and transactions[txId].approvalCount. removeOwner (L109-121) only clears isOwner and edits owners[]: it does not clear approved[][] or decrement approvalCount. execute (L90-99) compares approvalCount, not current-owner approvals, with threshold.\n\nImpact: The removal of a compromised owner does not cancel what that owner already approved. With threshold 2 and owners A, B, C, a malicious transaction approved by A before A is removed needs only one more approval from a current owner, so one owner (not threshold owners) completes it. A removed and re-added owner cannot approve again (AlreadyApproved) while the old approval already counts, and nobody can revoke it."
+  }
+]

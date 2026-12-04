@@ -1,0 +1,52 @@
+[
+  {
+    "title": "castVote weighs votes by the voter's live token balance, not at snapshotBlock: the same tokens vote again from other addresses",
+    "severity": "high",
+    "file": "Governance.sol",
+    "lines": [
+      67,
+      91
+    ],
+    "description": "propose stores snapshotBlock (L73) but castVote uses token.balanceOf(msg.sender) at the time of the vote (L84), and hasVoted is per address (L82-83). Tokens can move to a fresh address after voting (or be flash-borrowed) and vote again.\n\nImpact: Any holder multiplies their weight by repeating the vote from fresh addresses, so one holder can pass or defeat any proposal. PoC: a 600 token holder votes for, sends the tokens to a second address, votes again (1200 for against 600 honest against) and the proposal executes. The case has no on-chain action on execute, so I rate high (governance outcome control) and not critical (no funds shown to move)."
+  },
+  {
+    "title": "execute skips the timelock for any proposal that was never queued",
+    "severity": "high",
+    "file": "Governance.sol",
+    "lines": [
+      103,
+      114
+    ],
+    "description": "execute (L103-114) checks the 2 day delay only inside `if (executionTime[proposalId] > 0)` (L109). A proposal that nobody queued has executionTime 0, so it executes right after voting ends.\n\nImpact: The timelock can be skipped by simply not calling queue. PoC: a passed proposal executes in the first block after voting with no delay."
+  },
+  {
+    "title": "A canceled proposal still executes: execute and castVote never read p.canceled",
+    "severity": "medium",
+    "file": "Governance.sol",
+    "lines": [
+      79,
+      122
+    ],
+    "description": "cancel sets p.canceled (L116-122) but only queue checks it (L96). execute checks executed, quorum and majority but not canceled (L104-112).\n\nImpact: A proposal the proposer or owner canceled can still be executed by anyone once it met quorum and majority. state() reports Canceled while execute succeeds. This makes cancel useless as a safety brake."
+  },
+  {
+    "title": "queue can be called again by anyone and resets executionTime, so a griefer keeps a queued proposal locked",
+    "severity": "medium",
+    "file": "Governance.sol",
+    "lines": [
+      93,
+      101
+    ],
+    "description": "queue has no already-queued check and overwrites executionTime with block.timestamp + 2 days on every call (L100).\n\nImpact: Anyone re-queues a queued proposal before its eta, so execute keeps reverting 'timelock active'. PoC: two re-queues keep it locked 3.8 days after the first queue. The griefer pays only gas every <2 days. A proposal that was never queued can still run through finding #1, so the proposal is not lost, but a queued one can be held back."
+  },
+  {
+    "title": "castVote never checks votingStart: votes are accepted in the proposal's own block and VOTING_DELAY is unused",
+    "severity": "low",
+    "file": "Governance.sol",
+    "lines": [
+      74,
+      91
+    ],
+    "description": "castVote only requires block.number <= votingEnd (L81); votingStart (L74) is set but never read, so the 1 block voting delay gives no window.\n\nImpact: Votes can be cast in the proposal's creation block, so holders get no time to react before voting starts. No funds move."
+  }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "title": "No end-of-auction state: buy keeps working after the auction ends and recoverUnsoldTokens can be called repeatedly, so buyers pay ETH for tokens that were already returned to the seller",
+  "severity": "HIGH",
+  "file": "src/DutchAuction.sol",
+  "lines": "58-89",
+  "function": "buy, recoverUnsoldTokens",
+  "description": "buy has no `block.timestamp < startTime + duration` check and `settled` is never set. recoverUnsoldTokens sends tokensForSale - tokensSold to the seller but does not update tokensSold or set a flag, so it can be called again whenever the contract holds tokens. After the seller recovers the unsold tokens, buy still accepts ETH at reservePrice because tokensSold has not changed; token.transfer then has no balance (reverting tokens) or returns false (unchecked, buyer pays and gets nothing). The seller can also repeat recoverUnsoldTokens to pull tokens that belong to pending buyers. Impact: Buyers lose ETH; seller can take both the proceeds and the tokens."
+ },
+ {
+  "title": "buy sends the ETH refund before updating tokensSold, so a re-entrant buyer bypasses the tokensForSale cap",
+  "severity": "MEDIUM",
+  "file": "src/DutchAuction.sol",
+  "lines": "58-71",
+  "function": "buy",
+  "description": "buy checks tokensSold + tokenAmount <= tokensForSale, then refunds excess via msg.sender.call (line 65) before tokensSold += tokenAmount (line 68). A buyer contract that overpays re-enters buy from receive(); each nested call passes the cap check against the stale tokensSold. Total sold exceeds tokensForSale and the contract's token balance beyond the allocation (or tokens owed to others) is taken; afterwards remainingTokens()/recoverUnsoldTokens underflow and revert, locking the seller's recovery. Impact: Overselling beyond the allocation; seller recovery bricked."
+ },
+ {
+  "title": "Purchase cost rounds down and assumes 18-decimal tokens, allowing free or underpriced purchases",
+  "severity": "MEDIUM",
+  "file": "src/DutchAuction.sol",
+  "lines": "58-63",
+  "function": "buy",
+  "description": "cost = tokenAmount * price / 1e18 truncates toward zero. Any tokenAmount with tokenAmount*price < 1e18 costs 0 wei, and buyers can split purchases into many free or underpriced chunks. For tokens with fewer than 18 decimals (e.g. 6), price per whole token is misinterpreted and most purchases cost (nearly) nothing. Impact: Tokens sold below price; for low-decimal tokens the whole sale can be taken nearly free."
+ },
+ {
+  "title": "Auctions are never funded by the factory and token.transfer return values are unchecked, so buyers can pay without receiving tokens",
+  "severity": "MEDIUM",
+  "file": "src/DutchAuction.sol",
+  "lines": "58-89",
+  "function": "AuctionFactory.createAuction, DutchAuction.buy, recoverUnsoldTokens",
+  "description": "createAuction deploys an auction but never transfers tokensForSale from the seller, and nothing checks the auction's balance before buy accepts ETH. token.transfer results (lines 69, 86) are ignored. With a false-returning token, or an unfunded/underfunded auction and such a token, buy takes ETH and delivers nothing; the seller withdraws the ETH. Impact: Buyer loss of funds."
+ },
+ {
+  "title": "AuctionFactory does not compile: DutchAuction is used without being imported",
+  "severity": "LOW",
+  "file": "src/AuctionFactory.sol",
+  "lines": "47-54",
+  "function": "createAuction",
+  "description": "AuctionFactory.sol references DutchAuction (line 47) but neither imports DutchAuction.sol nor declares it (only an unused DutchAuctionLike interface). solc fails with error 7920; the factory cannot be deployed. Impact: Factory undeployable."
+ }
+]

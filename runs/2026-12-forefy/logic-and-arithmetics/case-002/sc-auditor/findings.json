@@ -1,0 +1,42 @@
+[
+ {
+  "title": "borrow has no collateral requirement, so anyone can borrow all pool ETH and never repay",
+  "severity": "CRITICAL",
+  "file": "src/LendingPool.sol",
+  "lines": "87-96",
+  "function": "borrow",
+  "description": "borrow only checks address(this).balance >= amount, records shares and sends ETH. There is no collateral, credit limit or health check anywhere in the contract, so any account can drain the pool; depositors cannot withdraw. Impact: Theft of all deposited ETH."
+ },
+ {
+  "title": "Borrow shares are computed as amount / borrowIndex (index scaled by 1e18), rounding debt down by up to one index unit per borrow; borrows below ~1 ETH create no debt",
+  "severity": "HIGH",
+  "file": "src/LendingPool.sol",
+  "lines": "87-110",
+  "function": "borrow, repay",
+  "description": "borrowIndex starts at 1e18, so shares = amount / borrowIndex is amount in whole-ETH units, truncated. Borrowing 0.999 ETH mints 0 shares; 1.999 ETH mints 1 share. repay charges shares * borrowIndex. A borrower can split borrows into sub-1-ETH chunks and owe nothing, or keep up to ~1 ETH per borrow. totalBorrows is increased by the full amount, so it also diverges from the sum of debts. Impact: Free borrowing (theft) and broken total-borrow accounting."
+ },
+ {
+  "title": "getBorrowBalance divides by 1e18 while repay does not, so the reported debt is 1e18 times smaller than what repay charges",
+  "severity": "LOW",
+  "file": "src/LendingPool.sol",
+  "lines": "98-114",
+  "function": "getBorrowBalance, repay",
+  "description": "getBorrowBalance = shares * borrowIndex / 1e18 (5 for a 5 ETH loan) while repay requires shares * borrowIndex (5e18). Integrators relying on the view underpay and their repay reverts. Impact: Wrong debt views; failed repayments."
+ },
+ {
+  "title": "Accrued borrow interest is never credited to depositors",
+  "severity": "MEDIUM",
+  "file": "src/LendingPool.sol",
+  "lines": "57-85",
+  "function": "accrueInterest, withdraw",
+  "description": "accrueInterest grows borrowIndex and totalBorrows, but depositBalances is a fixed ETH amount; repaid interest stays in the contract with no owner, and depositors can only withdraw principal. Impact: Depositors earn nothing; interest stranded."
+ },
+ {
+  "title": "InterestRateModel is unused and its supply rate loses precision",
+  "severity": "LOW",
+  "file": "src/InterestRateModel.sol",
+  "lines": "13-38",
+  "function": "getBorrowRate, getSupplyRate",
+  "description": "LendingPool uses a constant INTEREST_RATE_PER_BLOCK and ignores the kinked model, so utilization never affects rates. getSupplyRate divides before multiplying (line 37). getBorrowRate is non-view because it emits an event. Impact: No utilization-based rate protection."
+ }
+]

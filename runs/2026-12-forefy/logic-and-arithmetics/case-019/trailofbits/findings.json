@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Canceled proposals can still be executed after being queued",
+    "severity": "High",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "107-126",
+    "function": "execute, cancel",
+    "description": "queue rejects canceled proposals, but execute never checks p.canceled. A proposal that is queued and then canceled (for example because it was found malicious) can still be executed by anyone once the timelock passes."
+  },
+  {
+    "title": "Anyone can re-queue a proposal and reset its timelock indefinitely",
+    "severity": "Medium",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "97-105",
+    "function": "queue",
+    "description": "queue does not check queuedAt[proposalId] == 0 and overwrites it with block.timestamp. A griefer calls queue before each timelock expiry, so the passed proposal can never be executed."
+  },
+  {
+    "title": "Snapshot at the proposal block with no voting delay lets votes be acquired after the proposal",
+    "severity": "Medium",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "66-95",
+    "function": "propose, castVote",
+    "description": "snapshotBlock = block.number at proposal time and getPastVotes returns the balance at the end of that block. Tokens bought or delegated later in the same block (after seeing the proposal) count. getPastVotes(snapshotBlock) also reverts in ERC20Votes for the current block, so voting in the proposal block fails."
+  },
+  {
+    "title": "Proposal threshold uses current votes (flash-loanable)",
+    "severity": "Low",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "67",
+    "function": "propose",
+    "description": "getVotes(msg.sender) at the current block can be satisfied with borrowed and self-delegated tokens."
+  },
+  {
+    "title": "state() returns Succeeded for queued proposals and castVote accepts canceled proposals",
+    "severity": "Informational",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "82-95, 128-136",
+    "function": "state, castVote",
+    "description": "Both branches return 2, so a queued state is never reported; votes on canceled proposals are still recorded."
+  }
+]

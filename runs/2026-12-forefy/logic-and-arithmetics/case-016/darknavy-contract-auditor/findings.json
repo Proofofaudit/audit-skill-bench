@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Tier Switch Then Cancel Refunds More Than Paid",
+    "severity": "Critical",
+    "file": "SubscriptionManager.sol",
+    "lines": "81-104",
+    "function": "cancel",
+    "description": "extending a subscription keeps the old expiry but overwrites `tier` (L87-91), and `cancel` prices all remaining time at the new tier's rate (L99-100), so cheaply bought weeks are refunded at the premium rate."
+  },
+  {
+    "title": "One Premium Week Upgrades All Remaining Basic Time",
+    "severity": "Medium",
+    "file": "SubscriptionManager.sol",
+    "lines": "87-91",
+    "function": "_subscribeWithTier",
+    "description": "the tier written at L91 applies to the entire extended period, including time paid at a lower rate."
+  },
+  {
+    "title": "Refund Uses Rate At Cancel Time, Not Rate Paid",
+    "severity": "Low",
+    "file": "SubscriptionManager.sol",
+    "lines": "95-104",
+    "function": "cancel",
+    "description": "the paid rate is not stored in `Subscription` (L25-28); `cancel` reads the live config (L99)."
+  },
+  {
+    "title": "transferOwnership Accepts Zero Address",
+    "severity": "Low",
+    "file": "SubscriptionManager.sol",
+    "lines": "145-148",
+    "function": "transferOwnership",
+    "description": "no zero-address check at L145-148."
+  },
+  {
+    "title": "withdrawAll Leaves Cancel Refunds Unbacked",
+    "severity": "Informational",
+    "file": "SubscriptionManager.sol",
+    "lines": "129-138",
+    "function": "withdrawAll",
+    "description": "`withdraw`/`withdrawAll` (L129-138) do not reserve the refundable amount of active subscriptions."
+  }
+]

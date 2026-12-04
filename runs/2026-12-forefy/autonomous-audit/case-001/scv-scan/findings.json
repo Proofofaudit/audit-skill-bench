@@ -1,0 +1,4 @@
+[
+  {"title": "Authorization through tx.origin in batchSend", "severity": "High", "file": "BatchTransfer.sol", "lines": "71-84", "function": "batchSend", "description": "batchSend checks operators[tx.origin] instead of msg.sender; a malicious contract called by an operator can invoke batchSend with attacker-chosen recipients and drain the primary token."},
+  {"title": "Unchecked ERC20 transfer/transferFrom return values (no SafeERC20)", "severity": "Medium", "file": "BatchTransfer.sol", "lines": "80-82, 101-103, 108, 113", "function": "batchSend, batchSendToken, deposit, withdraw", "description": "Raw IERC20 transfer/transferFrom calls ignore the bool result; false-returning tokens silently fail while events report success, and no-return tokens (USDT) revert. Fee-on-transfer not accounted for."}
+]

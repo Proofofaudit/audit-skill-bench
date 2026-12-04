@@ -1,0 +1,34 @@
+[
+  {
+    "title": "accelerate accepts any shorter duration, including one at or below the cliff or already elapsed, breaking the duration > cliff rule from createGrant",
+    "severity": "Low",
+    "file": "src/VestingVault.sol",
+    "lines": "99-106",
+    "function": "accelerate",
+    "description": "createGrant requires duration > cliff (L58) but accelerate only checks newDuration < g.duration. With newDuration <= cliff the schedule jumps from 0 to 100% at the cliff; with newDuration <= elapsed the whole grant vests instantly."
+  },
+  {
+    "title": "A beneficiary can never receive a second grant, even after the first is fully claimed or revoked",
+    "severity": "Low",
+    "file": "src/VestingVault.sol",
+    "lines": "51-63",
+    "function": "createGrant",
+    "description": "grants[beneficiary].total != 0 blocks every later grant; there is no way to close a grant."
+  },
+  {
+    "title": "transferAdmin in VestingVault and GrantScheduler accepts address(0)",
+    "severity": "Low",
+    "file": "src/VestingVault.sol",
+    "lines": "127-130",
+    "function": "transferAdmin",
+    "description": "Setting admin to zero permanently disables createGrant, revokeGrant and accelerate (and GrantScheduler.transferAdmin has the same issue at GrantScheduler.sol:L67-L69)."
+  },
+  {
+    "title": "GrantScheduler.markExecuted does not create a grant in VestingVault",
+    "severity": "Info",
+    "file": "src/GrantScheduler.sol",
+    "lines": "44-49",
+    "function": "markExecuted",
+    "description": "Scheduled grants are bookkeeping only; marking executed has no on-chain effect on vesting."
+  }
+]

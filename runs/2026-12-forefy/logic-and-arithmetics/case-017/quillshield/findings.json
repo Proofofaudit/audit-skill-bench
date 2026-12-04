@@ -1,0 +1,8 @@
+[
+  {"title": "swapWithPermit and multiHopSwap charge no protocol fee", "severity": "Medium", "file": "PermitSwapRouter.sol", "lines": "69-86, 105-122", "function": "swapWithPermit, multiHopSwap", "description": "Only swapExact deducts feeBps; the other paths forward the full amount, so fees are fully bypassable."},
+  {"title": "accumulatedFees single counter for all tokens", "severity": "Medium", "file": "PermitSwapRouter.sol", "lines": "97-98, 128-133", "function": "swapExact, collectFees", "description": "Fees of different tokens are summed and collectFees pays that number in any chosen token, stranding other tokens' fees or over/under-collecting."},
+  {"title": "Permit call can be front-run to make the swap revert", "severity": "Medium", "file": "PermitSwapRouter.sol", "lines": "81", "function": "swapWithPermit", "description": "permit without try/catch; submitting the mempool signature first consumes the nonce and reverts the user's swap."},
+  {"title": "swapWithPermit ignores transferFrom return value", "severity": "Low", "file": "PermitSwapRouter.sol", "lines": "82", "function": "swapWithPermit", "description": "Unchecked boolean unlike other paths; router may swap its own held tokens for the user."},
+  {"title": "Router never approves the DEX; intermediate hops have zero slippage limit", "severity": "Low", "file": "PermitSwapRouter.sol", "lines": "83, 100, 117", "function": "swapWithPermit, swapExact, multiHopSwap", "description": "If dex.swap pulls tokens, swaps revert without approval; hops pass minAmountOut 0."},
+  {"title": "Constructor feeBps not capped", "severity": "Low", "file": "PermitSwapRouter.sol", "lines": "63-67", "function": "constructor", "description": "setFeeBps caps at 300 but constructor does not."}
+]

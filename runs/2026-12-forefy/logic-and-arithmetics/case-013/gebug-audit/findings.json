@@ -1,0 +1,34 @@
+[
+  {
+    "title": "flashLoan repayment check requires only balanceBefore - amount + fee, so borrowers keep the principal and repay just the fee",
+    "severity": "Critical",
+    "file": "src/CapitalPool.sol",
+    "lines": "77-95",
+    "function": "flashLoan",
+    "description": "The post-callback check is balanceOf >= balanceBefore - amount + fee. The correct bound is balanceBefore + fee. A borrower contract repays only the fee in onFlashLoan and keeps the full loan, draining the pool in one call (up to maxLoanAmount)."
+  },
+  {
+    "title": "Depositors get no shares and cannot withdraw; only the owner can withdraw the whole pool to itself",
+    "severity": "Medium",
+    "file": "src/CapitalPool.sol",
+    "lines": "58-66",
+    "function": "deposit, withdraw",
+    "description": "deposit records nothing per depositor, and withdraw is onlyOwner and pays owner. Fees are not distributed. Third-party deposits are a donation to the owner."
+  },
+  {
+    "title": "LoanReceiver.onFlashLoan checks only msg.sender == pool, so anyone can make the receiver pay fees (not reachable with CapitalPool)",
+    "severity": "Low",
+    "file": "src/LoanReceiver.sol",
+    "lines": "33-43",
+    "function": "onFlashLoan",
+    "description": "onFlashLoan does not check who initiated the loan. With this pool the callback always goes to msg.sender, so a third party cannot target the receiver; with a standard ERC-3156 lender (receiver parameter) anyone could drain the receiver's balance as fees."
+  },
+  {
+    "title": "flashLoan ignores the return value of token.transfer to the borrower and LoanReceiver ignores its repayment transfer result",
+    "severity": "Low",
+    "file": "src/CapitalPool.sol",
+    "lines": "84",
+    "function": "flashLoan",
+    "description": "With a falsy token the loan transfer may silently fail while stats record the loan."
+  }
+]

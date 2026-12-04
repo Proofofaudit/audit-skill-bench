@@ -1,0 +1,8 @@
+[
+  {"title": "MintPass.burnFrom lets the minter burn any holder's passes without allowance", "severity": "Medium", "file": "MintPass.sol", "lines": "42-44", "function": "burnFrom", "description": "_burn(from, amount) is called without spending allowance; a malicious or compromised minter destroys passes users paid ETH for."},
+  {"title": "Per-wallet cap bypassed with multiple addresses", "severity": "Medium", "file": "NFTMinter.sol", "lines": "86-97", "function": "_mintChecked", "description": "MAX_PER_WALLET keys on msg.sender, so one actor using many addresses can mint the whole public supply."},
+  {"title": "MintPass unit mismatch and pass never used by NFTMinter", "severity": "Low", "file": "MintPass.sol", "lines": "31-40", "function": "purchase, mintTo", "description": "purchase mints amount * 1e18 while mintTo mints raw units; NFTMinter never checks or burns passes, so passes have no on-chain utility."},
+  {"title": "Royalty can be set to 100% at any time", "severity": "Low", "file": "NFTMinter.sol", "lines": "60-63", "function": "setRoyalty", "description": "Only ERC2981's feeBps <= 10000 bound applies."},
+  {"title": "Whitelist root replaceable during sale; one-shot reveal", "severity": "Low", "file": "NFTMinter.sol", "lines": "46-48, 65-70", "function": "setWhitelistRoot, reveal", "description": "Root can change while the whitelist sale is open; a wrong baseURI can never be corrected after reveal."},
+  {"title": "Zero-amount purchase accepted in MintPass", "severity": "Info", "file": "MintPass.sol", "lines": "31-36", "function": "purchase", "description": "amount == 0 passes and emits an event."}
+]

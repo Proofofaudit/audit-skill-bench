@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Votes weighted by current balance, not snapshot; tokens can vote repeatedly",
+    "severity": "High",
+    "file": "Governance.sol",
+    "lines": "67-91",
+    "function": "castVote",
+    "description": "snapshotBlock is recorded but castVote uses token.balanceOf at vote time; transferring tokens between addresses or flash-loaning them gives unlimited votes."
+  },
+  {
+    "title": "execute skips the timelock if the proposal was never queued",
+    "severity": "High",
+    "file": "Governance.sol",
+    "lines": "103-114",
+    "function": "execute",
+    "description": "Timelock is only enforced when executionTime > 0; unqueued proposals execute right after voting ends."
+  },
+  {
+    "title": "execute does not check canceled",
+    "severity": "High",
+    "file": "Governance.sol",
+    "lines": "103-122",
+    "function": "execute",
+    "description": "queue rejects canceled proposals but execute does not, so canceled proposals that met quorum can still be executed."
+  },
+  {
+    "title": "queue is permissionless and repeatable, allowing indefinite timelock extension",
+    "severity": "Medium",
+    "file": "Governance.sol",
+    "lines": "93-101",
+    "function": "queue",
+    "description": "Each call resets executionTime to now + 2 days; a griefer can keep re-queuing to block execution."
+  },
+  {
+    "title": "castVote does not enforce votingStart",
+    "severity": "Low",
+    "file": "Governance.sol",
+    "lines": "79-81",
+    "function": "castVote",
+    "description": "Votes are accepted before votingStart; VOTING_DELAY is not enforced."
+  }
+]

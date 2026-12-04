@@ -1,0 +1,26 @@
+[
+  {
+    "title": "withdrawTo sends ETH before zeroing deposits and has no nonReentrant, so a depositor re-enters and drains the vault",
+    "severity": "Critical",
+    "file": "src/EscrowVault.sol",
+    "lines": "39-51",
+    "function": "withdrawTo",
+    "description": "withdrawTo reads deposits[msg.sender], sends amount - fee with to.call (L43) and only sets deposits[msg.sender] = 0 afterwards (L45). Unlike deposit and cancel it has no nonReentrant modifier. The receiver re-enters withdrawTo with the same unchanged balance and is paid again on every level until the vault is empty."
+  },
+  {
+    "title": "FeeCollector.collectFee is callable by anyone and inflates collectedFees for arbitrary callers",
+    "severity": "Low",
+    "file": "src/FeeCollector.sol",
+    "lines": "54-59",
+    "function": "collectFee",
+    "description": "collectFee has no access control and never checks msg.value against the computed fee; any address can increase collectedFees[msg.sender] and emit FeeCollected events. The vault does not call it (it sends fees via a plain call to receive), so the bookkeeping is never accurate."
+  },
+  {
+    "title": "Stored recipient is never used: withdrawTo pays any address chosen by the depositor",
+    "severity": "Low",
+    "file": "src/EscrowVault.sol",
+    "lines": "35, 39-51, 62-67",
+    "function": "withdrawTo, updateRecipient",
+    "description": "deposit records recipients[msg.sender] but withdrawTo sends to the caller-supplied to, so the escrow gives the recipient no guarantee."
+  }
+]

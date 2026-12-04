@@ -1,0 +1,52 @@
+[
+  {
+    "title": "swapExactTokensForTokens moves no tokens but raises accumulatedFees: anyone inflates the counter and collectFees reverts for good",
+    "severity": "medium",
+    "file": "DEXRouter.sol",
+    "lines": [
+      74,
+      143
+    ],
+    "description": "swapExactTokensForTokens (L74-88) takes no tokens in, sends none out and still adds amountIn - amountOut to accumulatedFees (L86). accumulatedFees is one counter for every token, and collectFees(token) transfers that whole counter in the caller's chosen token (L138-143); the counter is zeroed before the transfer, so a transfer that fails reverts and leaves it unchanged.\n\nImpact: Any account calls swapExactTokensForTokens(1e30, ...) for free. The counter then exceeds any token balance the router holds, so collectFees reverts permanently and the real fees left by swapWithPermitAndSig (finding #1) stay locked in the router. PoC: after one honest fee of 0.3 tokens is left in the router, mallory's call makes collectFees revert and it stays blocked."
+  },
+  {
+    "title": "swapWithPermitAndSig never swaps: it pays tokenIn minus the fee to the recipient and leaves the fee unrecorded in the router",
+    "severity": "medium",
+    "file": "DEXRouter.sol",
+    "lines": [
+      104,
+      124
+    ],
+    "description": "The function uses path only for the event (L123), takes tokenIn from the caller and sends amountOut = amountIn * (10000 - feeBps) / 10000 of the same tokenIn to `to` (L119-122). It never uses liquidityPairs, never checks tokenIn == path[0], and does not add the retained fee to accumulatedFees.\n\nImpact: A user who wants path[last] receives their own token back minus the fee: they pay the fee and get no swap. PoC: 100 in, 99.7 of the same token to the recipient, 0.3 stays in the router with accumulatedFees at 0. Loss per call is the fee (up to 10%); the fees are stuck unless the counter is inflated (finding #0)."
+  },
+  {
+    "title": "Fees that swapWithPermitAndSig leaves in the router can no longer be collected once anyone inflates accumulatedFees",
+    "severity": "medium",
+    "file": "DEXRouter.sol",
+    "lines": [
+      74,
+      143
+    ],
+    "description": "swapWithPermitAndSig keeps the fee in the router without recording it (L119-122); swapExactTokensForTokens raises accumulatedFees for free (L86); collectFees pays the whole counter or reverts (L138-143), and a revert restores the counter.\n\nImpact: Fees retained by swapWithPermitAndSig sit in the router with no way out. Before the attack the owner can recover them by sizing the counter with a free swap and calling collectFees (control test). After anyone inflates the counter it exceeds every balance and no function lowers it, so the fees are frozen for good. The frozen amount is protocol fee income, not user funds, so medium, equal to the members."
+  },
+  {
+    "title": "swapWithPermit requires block.timestamp >= deadline: a swap succeeds only after its deadline",
+    "severity": "low",
+    "file": "DEXRouter.sol",
+    "lines": [
+      90,
+      102
+    ],
+    "description": "L97 `require(block.timestamp >= deadline, \"not ready\")` is the reverse of the deadline checks in the two other swap functions (L81 deadline >= block.timestamp, L116 timestamp <= swapDeadline).\n\nImpact: A caller who passes a future deadline always reverts, and an already expired deadline always passes, so the deadline protection is gone. The function moves no tokens, so no funds are lost; the revert only blocks callers."
+  },
+  {
+    "title": "getPairReserves returns the pair's own reserve order regardless of the (tokenA, tokenB) order asked for",
+    "severity": "low",
+    "file": "DEXRouter.sol",
+    "lines": [
+      132,
+      136
+    ],
+    "description": "registerPair stores the same pair for (A,B) and (B,A) (L125-130) and getPairReserves returns getReserves() unchanged (L135), so reserve0 is token0's reserve, not tokenA's, when A is not token0.\n\nImpact: Integrators reading r0 as tokenA's reserve get tokenB's. A view only; no funds move in this router."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "title": "distributeFees transfers the swap fees to FeeDistributor without crediting them: accFeesPerLp never grows and the fees are stuck for good",
+    "severity": "high",
+    "file": "LiquidityPool.sol",
+    "lines": [
+      114,
+      123
+    ],
+    "description": "distributeFees (L114-123) is callable by anyone, zeroes accumulatedFees and calls token.transfer(feeDistributor, fees). It never calls FeeDistributor.depositFees, the only function that updates accFeesPerLpA/B and totalFees. FeeDistributor has no sweep or sync function.\n\nImpact: All swap fees that leave the pool are lost to LPs: claimFees reverts with NothingToClaim and the tokens sit in the distributor forever. Anyone can trigger this at any time."
+  },
+  {
+    "title": "Swap fees stay counted in reserveA/reserveB after distributeFees sends them out: reserves exceed the pool balance and the last LPs cannot withdraw in full",
+    "severity": "high",
+    "file": "LiquidityPool.sol",
+    "lines": [
+      86,
+      112
+    ],
+    "description": "swapAForB and swapBForA add the whole amountIn, fee included, to the reserve (L94, L108) and also book the fee in accumulatedFees (L90-91, L104-105). distributeFees then moves the fee tokens out (L120-121) without reducing the reserves. removeLiquidity pays LPs by reserves (L73-74).\n\nImpact: After a distribution, reserveA/B are larger than the token balances by the distributed fees. The last LP to withdraw hits an insufficient balance and loses up to the total fees; swap prices use overstated reserves."
+  },
+  {
+    "title": "claimFees pays by the current LP balance against a snapshot that is only written on claim: an address that receives LP tokens claims fees accrued before it held them",
+    "severity": "high",
+    "file": "FeeDistributor.sol",
+    "lines": [
+      52,
+      62
+    ],
+    "description": "claimFees (L52-62) computes lpBalance * accFeesPerLp / 1e18 - lastSnapshot[msg.sender]. lastSnapshot is per address and starts at 0, and LP transfers do not update it. The LP token is a plain transferable ERC20.\n\nImpact: A holder claims, moves his LP to a fresh address and claims again, repeating until the distributor is empty: he takes fees owed to the other LPs. A just-in-time LP who buys in after a deposit also takes the whole past accrual."
+  },
+  {
+    "title": "claimFees and pendingFees underflow when an LP balance drops after the last claim: the holder cannot claim until fees per LP catch up",
+    "severity": "medium",
+    "file": "FeeDistributor.sol",
+    "lines": [
+      52,
+      68
+    ],
+    "description": "lastSnapshot stores the claimed value lpBalance * acc / 1e18. If lpBalance later falls (transfer or removeLiquidity), lpBalance * acc / 1e18 - lastSnapshot underflows (L54-55, L66-67) and reverts, in claimFees and in the view pendingFees.\n\nImpact: An LP who claimed and then moves or withdraws part of his LP cannot claim any new fee until accFeesPerLp has grown enough to cover the old snapshot; a full exit and a later re-entry hits the same lock. Fees are delayed, in a long case effectively frozen."
+  },
+  {
+    "title": "Swaps, addLiquidity and removeLiquidity have no minimum-out, minimum-LP or deadline: every call can be sandwiched",
+    "severity": "medium",
+    "file": "LiquidityPool.sol",
+    "lines": [
+      48,
+      112
+    ],
+    "description": "swapAForB and swapBForA (L86-112) take only the input amount; addLiquidity (L48-68) and removeLiquidity (L70-84) take no minimum amounts or LP and no deadline. Execution uses the reserves at inclusion time.\n\nImpact: A searcher moves the price before and after a victim's transaction and keeps the difference; an addLiquidity at a moved ratio mints less LP for the same tokens. Users cannot bound the loss on a value-moving call."
+  },
+  {
+    "title": "addLiquidity mints the smaller ratio but books both full amounts: the excess of the larger side is donated to existing LPs with no refund",
+    "severity": "medium",
+    "file": "LiquidityPool.sol",
+    "lines": [
+      48,
+      68
+    ],
+    "description": "addLiquidity pulls amountA and amountB (L50-51), mints min(amountA * supply / reserveA, amountB * supply / reserveB) (L57-60) and adds both full amounts to the reserves (L64-65). Nothing is refunded and there is no ratio check.\n\nImpact: A deposit that is not exactly at the pool ratio loses the excess side to the other LPs. The first LP turns this into theft: three addLiquidity calls (1/1, then 1/1e20, then 2e20/1e20+1) leave 4 LP units over a 1:1 pool of 2e20 + 2 of each token, so one LP unit is worth 5e19 of each token. A victim's balanced 1.4e20/1.4e20 deposit mints 2 units instead of 2.8 and loses 2.67e19 of each token (19%) to the first LP; deposits below one unit revert. There is no minimum-LP argument to stop it (see the slippage finding)."
+  },
+  {
+    "title": "The pool and the distributor ignore transfer results and credit requested amounts: a false-returning token mints LP without payment, a fee-on-transfer token desyncs reserves",
+    "severity": "medium",
+    "file": "LiquidityPool.sol",
+    "lines": [
+      40,
+      123
+    ],
+    "description": "addLiquidity (L50-51), swaps (L93, L96, L107, L110), removeLiquidity (L81-82), distributeFees and the distributor (L40-L66) call transfer/transferFrom without checking the bool and credit the requested amount, not the amount received.\n\nImpact: With a token that returns false on failure, an address with no tokens calls addLiquidity, receives LP and withdraws other LPs' real tokens (the PoC drains a 1000/1000 pool). With a fee-on-transfer token every credit exceeds what arrived and the pool becomes insolvent."
+  }
+]

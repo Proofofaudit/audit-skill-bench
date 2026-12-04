@@ -1,0 +1,34 @@
+[
+  {
+    "title": "A reverting creator or royalty recipient locks the winning bid",
+    "severity": "FINDING, confidence 75",
+    "file": "src/AuctionHouse.sol",
+    "lines": "114-135",
+    "function": "AuctionHouse.settle",
+    "description": "A creator sets a royaltyRecipient or creator contract that reverts, so settle always reverts and the highest bidder never gets the bid back."
+  },
+  {
+    "title": "The minimum increment rounds to zero for small bids, and zero bids replace each other",
+    "severity": "LEAD (not scored)",
+    "file": "src/AuctionHouse.sol",
+    "lines": "91-96",
+    "function": "AuctionHouse.bid",
+    "description": "A bidder takes the lead with a bid equal to the current one, or with 0 ETH when the reserve is 0. The value at risk is small."
+  },
+  {
+    "title": "settle pays the creator but transfers nothing to the winner",
+    "severity": "LEAD (not scored)",
+    "file": "src/AuctionHouse.sol",
+    "lines": "62-86, 114-135",
+    "function": "AuctionHouse.settle",
+    "description": "The winner pays the creator and gets no on-chain item. The off-chain delivery model is unverified."
+  },
+  {
+    "title": "Any caller takes an auctionId first",
+    "severity": "LEAD (not scored)",
+    "file": "src/AuctionHouse.sol",
+    "lines": "66-86",
+    "function": "AuctionHouse.createAuctionWithParams",
+    "description": "An attacker front-runs createAuction with the same auctionId and own parameters, so bidders bid into the attacker auction. The link of ids to items is unverified."
+  }
+]

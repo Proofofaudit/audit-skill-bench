@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Extending with a different tier re-prices all remaining time; cheap time can be refunded at the premium rate",
+    "severity": "High",
+    "file": "SubscriptionManager.sol",
+    "lines": "81-104",
+    "function": "_subscribeWithTier(), cancel()",
+    "description": "An extension keeps the old expiry as the start but overwrites the tier for the whole subscription. cancel refunds `remaining * tierConfigs[sub.tier].weeklyRate / 1 weeks`. A user buys many weeks at the Basic rate, adds one week of Premium, and cancels: every remaining week is refunded at the Premium rate, which drains other subscribers' prepaid funds. The same trick gives months of Premium access for the price of Basic."
+  },
+  {
+    "title": "Refunds use the current weekly rate, so owner rate changes alter refunds of prepaid time",
+    "severity": "Medium",
+    "file": "SubscriptionManager.sol",
+    "lines": "99-100,124-127",
+    "function": "cancel(), setTierConfig()",
+    "description": "cancel reads the tier rate at cancel time. If the owner raises a rate, existing subscribers can cancel for more than they paid (draining the contract); if it is lowered or set to 0, subscribers lose their refund. Admin action with direct user impact."
+  },
+  {
+    "title": "Owner can withdraw prepaid funds, making cancel refunds fail",
+    "severity": "Medium",
+    "file": "SubscriptionManager.sol",
+    "lines": "129-138",
+    "function": "withdraw(), withdrawAll()",
+    "description": "Prepaid, unearned subscription payments are not segregated, and withdrawAll sends the whole balance to the owner. Subscribers who then cancel get TransferFailed."
+  },
+  {
+    "title": "Single-step ownership transfer accepts address(0)",
+    "severity": "Low",
+    "file": "SubscriptionManager.sol",
+    "lines": "145-148",
+    "function": "transferOwnership()",
+    "description": "A mistaken transfer permanently loses tier configuration, pause and withdrawal control."
+  },
+  {
+    "title": "Tier rates can be zero, giving free subscriptions",
+    "severity": "Low",
+    "file": "SubscriptionManager.sol",
+    "lines": "65-71,124-127",
+    "function": "constructor(), setTierConfig()",
+    "description": "weeklyRate is not validated; a 0 rate makes subscriptions free and, combined with tier switching, lets users change tier for free. Owner-only, Low."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "title": "getPrice returns the running sum of spot prices divided by 10, not a time-weighted average",
+    "severity": "critical",
+    "file": "PriceAccumulator.sol",
+    "lines": [
+      48,
+      61
+    ],
+    "description": "update() adds one spot sample to _cumulativePrice per block (L51) and getPrice returns _cumulativePrice / TWAP_WINDOW (L60) with no timestamps, no window and no subtraction of old samples. After n updates the price is n/10 of spot, whatever the real price is. update() has no access control, so anyone moves the price by calling it once per block.\n\nImpact: With the pool at a constant price of 1.0, the first update() drops the price to 0.1 (90% below the market) and any user can liquidate every borrower, taking all collateral. After 30 blocks of updates the price is 3.0 and borrowers can open debt at 3x the 75% limit."
+  },
+  {
+    "title": "liquidate seizes the borrower's entire collateral and zeroes the debt while the liquidator pays nothing",
+    "severity": "critical",
+    "file": "LendingCore.sol",
+    "lines": [
+      100,
+      111
+    ],
+    "description": "liquidate (L100-111) sets seized = collateralBalances[borrower] (all of it), zeroes both balances and transfers the whole collateral to msg.sender. It pulls no repayment, caps nothing at debt covered plus a bonus, and treats a position one wei over the 85% threshold like a fully insolvent one.\n\nImpact: Any account takes 100% of the collateral of any borrower whose debt exceeds 85% of collateral value, however small the excess. PoC: a borrower with debt 75 on collateral worth 88 (threshold 74.8) loses 100 tokens to mallory, who paid nothing; the debt is erased, so the protocol recovers nothing either."
+  },
+  {
+    "title": "The first oracle update drops the price to a tenth and every healthy borrower can be liquidated for free",
+    "severity": "critical",
+    "file": "LendingCore.sol",
+    "lines": [
+      100,
+      111
+    ],
+    "description": "getPrice returns the cumulative sum / 10 (PriceAccumulator L48-61), so the first update() gives spot/10; liquidate seizes all collateral and takes no repayment (LendingCore L100-111).\n\nImpact: One permissionless update() call, then liquidate on each borrower: the attacker receives all collateral of every borrower at zero cost. Same severity as finding #0 (critical); It adds no impact class beyond finding #0 + finding #1."
+  },
+  {
+    "title": "The debt leg moves no tokens: borrow pays nothing out and repay pulls nothing in, so debt is cleared for free",
+    "severity": "high",
+    "file": "LendingCore.sol",
+    "lines": [
+      71,
+      86
+    ],
+    "description": "borrow (L71-79) only increments borrowedAmounts and repay (L81-86) only decrements it; neither calls any token.\n\nImpact: A borrower reduces debt to zero with repay at no cost (PoC: token balance unchanged, debt 70 -> 0). Debt is therefore never a real obligation: it blocks nothing for a borrower who can repay for free, and a borrower who borrowed receives nothing. If the protocol is meant to lend an asset, every borrower keeps the loan; the PoC shows the accounting side only because no loan token exists in the code. Rated high, not critical, because no token held by the contract leaves through this path."
+  },
+  {
+    "title": "The oracle price is read from the pool's own token balances, so a donation sets the sampled price",
+    "severity": "high",
+    "file": "PriceAccumulator.sol",
+    "lines": [
+      41,
+      56
+    ],
+    "description": "_spotPrice (L41-46) is wethBal * 1e18 / tokenBal from balanceOf(address(this)) of both tokens. Anyone can transfer tokens to the oracle and call update() in the same transaction; getPrice returns the raw spot before the first update (L59) and the samples afterwards.\n\nImpact: An attacker transfers tokens to the oracle pool, calls update() and liquidates healthy borrowers for their full collateral (PoC: spot pushed to 0.1, bob with debt 10 on 100 collateral is liquidated)."
+  },
+  {
+    "title": "A token donation to the oracle before its first update sets the price low enough to liquidate every borrower for free",
+    "severity": "high",
+    "file": "LendingCore.sol",
+    "lines": [
+      100,
+      111
+    ],
+    "description": "_spotPrice reads the oracle's own balances (PriceAccumulator L41-46) and getPrice returns the raw spot until the first update (L59); liquidate seizes all collateral with no repayment (LendingCore L100-111).\n\nImpact: Before any update() has run, a donation of tokens to the oracle lowers the price and the attacker liquidates every borrower. The attacker pays the donation (250 in the test, for 500 seized), so profit needs total collateral above about 22% of the oracle's token balance. Rated high: theft, but in the narrow window before the first update and at a cost."
+  },
+  {
+    "title": "healthFactor uses the 75% borrow factor, not the 85% liquidation threshold, so it reports unhealthy positions that liquidate() rejects",
+    "severity": "low",
+    "file": "LendingCore.sol",
+    "lines": [
+      113,
+      119
+    ],
+    "description": "healthFactor (L113-119) multiplies by COLLATERAL_FACTOR_BPS (7500) while liquidate (L104) uses LIQUIDATION_BPS (8500). For a position between 75% and 85% of collateral value the view returns below 1e18 but liquidate reverts NotLiquidatable.\n\nImpact: Integrators and keepers reading healthFactor see positions as liquidatable that are not. No funds move by this alone. PoC: debt 70 on collateral worth 90: healthFactor 0.96, liquidate reverts."
+  }
+]

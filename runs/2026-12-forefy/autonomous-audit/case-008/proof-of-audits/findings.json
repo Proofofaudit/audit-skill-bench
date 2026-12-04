@@ -1,0 +1,72 @@
+[
+  {
+    "title": "FeeDistributor pays by the current LP balance and records a snapshot only on claim, so LP moved to a fresh address, or newly bought, claims fees again",
+    "severity": "critical",
+    "file": "src/FeeDistributor.sol",
+    "lines": [
+      52,
+      62
+    ],
+    "description": "claimFees computes lpBalance * accFeesPerLp / 1e18 - lastSnapshot (L54-55), but lastSnapshot is set only for msg.sender at claim time (L57-58). LP tokens are transferable ERC20, so the entitlement follows the balance, not the holder's history.\n\nImpact: An LP claims, transfers its LP to a fresh address and that address claims the same fees again, taking other LPs' share. A new LP who buys LP after fees were deposited also claims fees earned before it joined. The pool of fees is drained by the holders who act first."
+  },
+  {
+    "title": "distributeFees sends tokens to FeeDistributor without accounting them there or removing them from the reserves",
+    "severity": "high",
+    "file": "src/LiquidityPool.sol",
+    "lines": [
+      114,
+      123
+    ],
+    "description": "distributeFees transfers accumulated fees to feeDistributor (L120-121) and does not call depositFees, so accFeesPerLp never changes. The fees were also added to reserveA and reserveB by every swap (L94, L108) and are not subtracted.\n\nImpact: The fees are stuck in the distributor and no LP can claim them. The pool's reserves then exceed its token balance by the distributed amount, so the last LP's removeLiquidity reverts for lack of tokens."
+  },
+  {
+    "title": "Swap fees that distributeFees strands in FeeDistributor are taken by one LP with a self-funded deposit and LP transfers",
+    "severity": "high",
+    "file": "src/FeeDistributor.sol",
+    "lines": [
+      37,
+      62
+    ],
+    "description": "distributeFees moves accumulated swap fees into FeeDistributor without calling depositFees (accFeesPerLp unchanged, LiquidityPool L114-123), and claimFees pays by current LP balance against a per-address snapshot (FeeDistributor L52-62), so a depositFees call by the attacker plus claims from k fresh addresses pays out the stranded fees as well.\n\nImpact: The attacker takes the whole swap-fee income the pool has sent to the distributor. Honest LPs cannot claim those fees at all (their claim reverts), and the attacker's k claims empty the distributor. The loss is accrued swap fees (30 bps of volume), not LP principal, so I rate it high; finding #0 alone is critical for funds in the distributor, but in this code nothing but the attacker's own deposit lands there unless distributeFees runs, so finding #1 is what supplies foreign funds."
+  },
+  {
+    "title": "claimFees and pendingFees underflow when an LP's balance drops after its last claim",
+    "severity": "medium",
+    "file": "src/FeeDistributor.sol",
+    "lines": [
+      52,
+      68
+    ],
+    "description": "The snapshot is an absolute amount (L57); after removeLiquidity or a transfer, lpBalance*acc/1e18 is below it and the subtraction at L54-55 and L66-67 reverts.\n\nImpact: An LP that claims and then reduces its position cannot claim or even view pending fees until accFeesPerLp grows enough to cover the old snapshot. Fees earned meanwhile are frozen for that time."
+  },
+  {
+    "title": "Token return values are ignored and requested amounts are credited instead of received amounts, so a false-returning or fee-on-transfer token desyncs accounting",
+    "severity": "medium",
+    "file": "src/FeeDistributor.sol",
+    "lines": [
+      37,
+      62
+    ],
+    "description": "transferFrom and transfer results are dropped in both contracts (FeeDistributor L40, L45, L59-60; LiquidityPool L50-51, L81-82, L93-96) and accounting uses the requested amount.\n\nImpact: With a token that returns false on failure, anyone can call depositFees without paying and inflate accFeesPerLp, then an LP claims the other depositors' real tokens. A fee-on-transfer token makes the reserves exceed the balance."
+  },
+  {
+    "title": "Swaps and liquidity changes have no minimum-out, minimum-LP or deadline, so users are sandwiched",
+    "severity": "medium",
+    "file": "src/LiquidityPool.sol",
+    "lines": [
+      48,
+      112
+    ],
+    "description": "swapAForB, swapBForA, addLiquidity and removeLiquidity take no minOut, minLP or deadline parameter (L48, L70, L86, L100).\n\nImpact: An attacker moves the price with a large swap before the victim's transaction and reverses it after, so the victim receives a fraction of the fair output. In the PoC the victim gets under a quarter of the unsandwiched output."
+  },
+  {
+    "title": "addLiquidity has no minimum liquidity and credits both full amounts while minting the smaller ratio, so a first LP inflates the LP value and later depositors lose the excess to existing LPs",
+    "severity": "medium",
+    "file": "src/LiquidityPool.sol",
+    "lines": [
+      48,
+      68
+    ],
+    "description": "The first mint is sqrt(a*b) with nothing locked (L55). Later mints are min(a*supply/reserveA, b*supply/reserveB) (L57-60) while both full amounts are added to the reserves (L64-65).\n\nImpact: An attacker mints 1 LP, then skews the reserves with an unbalanced deposit that also mints 1 LP, so the next depositor's 2000e18 of value mints a single LP out of three; the attacker redeems 2 LP and takes about two thirds of the victim's deposit."
+  }
+]

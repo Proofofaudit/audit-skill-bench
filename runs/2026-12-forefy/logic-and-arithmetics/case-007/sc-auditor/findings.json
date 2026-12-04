@@ -1,0 +1,42 @@
+[
+ {
+  "title": "stake does not settle pending rewards or update rewardDebt, so new stakers claim all rewards accrued before they joined",
+  "severity": "CRITICAL",
+  "file": "src/StakingRewards.sol",
+  "lines": "82-89",
+  "function": "stake",
+  "description": "stake increases staked[msg.sender] but leaves rewardDebt unchanged. _harvest pays staked * accRewardPerShare / 1e12 - rewardDebt, so a new staker (rewardDebt 0) is paid as if they had staked since accRewardPerShare was 0. An attacker stakes a large amount, harvests and unstakes in one transaction, taking the rewards of everyone else. Existing stakers topping up are also overpaid. Impact: Theft of the reward pool."
+ },
+ {
+  "title": "distributeRewards has no access control and transfers no tokens, letting anyone inflate accRewardPerShare and drain the reward balance",
+  "severity": "CRITICAL",
+  "file": "src/StakingRewards.sol",
+  "lines": "115-120",
+  "function": "distributeRewards",
+  "description": "Any caller can add an arbitrary rewardAmount to accRewardPerShare without sending reward tokens. A staker inflates the accumulator and harvests the whole rewardToken balance. Impact: Complete drain of reward tokens."
+ },
+ {
+  "title": "unstake computes rewardDebt with the pre-withdrawal stake, so users lose future rewards and harvest can revert on underflow",
+  "severity": "HIGH",
+  "file": "src/StakingRewards.sol",
+  "lines": "91-113",
+  "function": "unstake, _harvest",
+  "description": "unstake calls _harvest (which sets rewardDebt = staked * acc) and only then reduces staked. rewardDebt stays at the old, larger stake. Later rewards are reduced by the excess debt, and after a large partial unstake staked * acc < rewardDebt, so harvest, unstake and pendingReward revert with underflow until acc grows enough (stake is then only recoverable via emergencyWithdraw, forfeiting rewards). Impact: Loss of earned rewards; DoS of harvest/unstake."
+ },
+ {
+  "title": "accRewardPerShare uses 1e12 precision and truncates rewards when totalStaked is large",
+  "severity": "LOW",
+  "file": "src/StakingRewards.sol",
+  "lines": "73-78",
+  "function": "_updatePool, distributeRewards",
+  "description": "reward * 1e12 / totalStaked rounds to 0 when totalStaked > reward * 1e12 (e.g. 1e30 staked units vs 1e18 reward per block), and the lost remainder is never carried over. Impact: Rewards silently lost for large pools / low rates."
+ },
+ {
+  "title": "Reward emission is not bounded by the funded reward balance",
+  "severity": "LOW",
+  "file": "src/StakingRewards.sol",
+  "lines": "145-150",
+  "function": "setRewardRate",
+  "description": "setRewardRate sets rate and end block without checking rewardToken balance; late harvesters revert when the balance runs out. Impact: Late claimers unpaid."
+ }
+]

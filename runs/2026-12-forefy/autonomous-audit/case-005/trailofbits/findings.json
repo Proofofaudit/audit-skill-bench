@@ -1,0 +1,66 @@
+[
+  {
+    "title": "setRewardPerBlock has no access control; anyone can drain the pool",
+    "severity": "Critical",
+    "file": "src/StakingPool.sol",
+    "lines": "129-132",
+    "function": "setRewardPerBlock",
+    "description": "setRewardPerBlock is external with no onlyOwner. An attacker stakes a small amount, sets rewardPerBlock to a huge value, waits one block and calls claimRewards. The reward is paid in the same token that holds every user's stake, so the attacker withdraws the whole pool balance."
+  },
+  {
+    "title": "Lockup tier can be changed at any time: boost without lockup and early unstake",
+    "severity": "High",
+    "file": "src/StakingPool.sol",
+    "lines": "75-84, 98-119",
+    "function": "stakeWithTier, claimRewards, unstake",
+    "description": "stakeWithTier overwrites lockupTier for the whole balance and accepts amount 0. The boost is read at claim time. A user stays in tier 0 (no lockup), calls stakeWithTier(0, 2) just before claimRewards to receive 1.5x on all accrued rewards, then stakeWithTier(0, 0) and unstakes immediately. Conversely a tier-2 staker escapes the 28800-block lockup by switching to tier 0."
+  },
+  {
+    "title": "Reward accrual uses the current share over the whole elapsed interval",
+    "severity": "High",
+    "file": "src/StakingPool.sol",
+    "lines": "86-96",
+    "function": "_updateRewards",
+    "description": "Each user's reward is blocks * rewardPerBlock * (stakedBalance / totalStaked) with totalStaked read at update time, not integrated over the interval. A staker who has not updated for a long time can wait until others unstake (or until totalStaked is small) and then be paid as if it held that large share for the whole period. Total payouts are not bounded by rewardPerBlock per block. The share is also truncated to 1e18 precision before multiplying."
+  },
+  {
+    "title": "Rewards are paid from staked principal; the pool becomes insolvent",
+    "severity": "Medium",
+    "file": "src/StakingPool.sol",
+    "lines": "98-106",
+    "function": "claimRewards",
+    "description": "There is no separate reward funding. Rewards are transferred out of the same token balance that backs stakedBalance, so after enough claims the last unstakers cannot withdraw their principal."
+  },
+  {
+    "title": "Returning stakers are blocked by division by zero when totalStaked is 0",
+    "severity": "Medium",
+    "file": "src/StakingPool.sol",
+    "lines": "91-92",
+    "function": "_updateRewards",
+    "description": "When lastUpdateBlock[user] != 0 and totalStaked == 0 (everyone has unstaked or been slashed), `(stakedBalance * 1e18) / totalStaked` reverts. stake, stakeWithTier and claimRewards revert for every returning user until a new user stakes."
+  },
+  {
+    "title": "ERC20 return values are ignored",
+    "severity": "Medium",
+    "file": "src/StakingPool.sol",
+    "lines": "68, 78, 104, 117, 125",
+    "function": "stake, stakeWithTier, claimRewards, unstake, slash",
+    "description": "transferFrom/transfer results are discarded. With a token that returns false, stake credits stakedBalance without receiving tokens, and the attacker can then unstake real tokens of other users."
+  },
+  {
+    "title": "slash does not accrue rewards first",
+    "severity": "Low",
+    "file": "src/StakingPool.sol",
+    "lines": "121-127",
+    "function": "slash",
+    "description": "slash reduces stakedBalance and totalStaked without calling _updateRewards, so the user's rewards for the elapsed period are later computed on the reduced balance, and other users' shares shift retroactively."
+  },
+  {
+    "title": "RewardOracle is not used; its rate cap and cooldown protect nothing",
+    "severity": "Informational",
+    "file": "src/RewardOracle.sol",
+    "lines": "42-58",
+    "function": "updateBaseRate, setTierMultiplier",
+    "description": "StakingPool keeps its own rewardPerBlock and multipliers and never reads RewardOracle. The oracle's MAX_REWARD_PER_BLOCK and UPDATE_COOLDOWN do not apply. setTierMultiplier also has no upper bound."
+  }
+]

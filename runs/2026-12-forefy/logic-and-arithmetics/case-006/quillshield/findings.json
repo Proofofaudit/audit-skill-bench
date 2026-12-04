@@ -1,0 +1,7 @@
+[
+  {"title": "StableLending never uses the collateral oracle, collateral and debt compared 1:1", "severity": "High", "file": "StableLending.sol", "lines": "54-104", "function": "borrow, withdrawCollateral, liquidate, healthFactor", "description": "maxBorrow = collateral * 100 / 150 uses raw wei without CollateralOracle.getPrice; price drops never make positions liquidatable and the borrow limit does not reflect collateral value."},
+  {"title": "liquidate gives the liquidator all collateral without repaying debt", "severity": "Medium", "file": "StableLending.sol", "lines": "82-93", "function": "liquidate", "description": "liquidate is not payable and pulls no repayment; debt is wiped and 100% of collateral goes to the liquidator."},
+  {"title": "No interest accrual", "severity": "Low", "file": "StableLending.sol", "lines": "54-70", "function": "borrow, repay", "description": "Debt is constant; borrowers use other users' collateral ETH for free."},
+  {"title": "Oracle owner can be zero; price fully admin-controlled", "severity": "Low", "file": "CollateralOracle.sol", "lines": "29-44", "function": "setPrice, transferOwnership", "description": "No zero-address check and no deviation bounds."},
+  {"title": "Debt ceiling can be set below totalDebt", "severity": "Info", "file": "StableLending.sol", "lines": "106-109", "function": "setDebtCeiling", "description": "Blocks all new borrows without validation."}
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "First-depositor share inflation via direct token donation",
+    "severity": "High",
+    "file": "YieldVault.sol",
+    "lines": "58-62,70",
+    "function": "deposit(), redeem()",
+    "description": "Share price is asset.balanceOf(vault) / totalShares. The first depositor deposits 1 wei (1 share), then transfers a large amount directly. Later deposits get `assets * 1 / balance` shares, which rounds to 0 (reverts ZeroShares) or loses up to almost half of the deposit to the attacker's share."
+  },
+  {
+    "title": "Accumulated fees stay in balanceOf and are counted in the share price",
+    "severity": "Medium",
+    "file": "YieldVault.sol",
+    "lines": "70-76,95-100",
+    "function": "redeem(), collectFees()",
+    "description": "The fee is recorded in accumulatedFees but the tokens remain in the vault, and both deposit and redeem price shares with the full balanceOf. Remaining shareholders are credited with fees owed to the owner; when collectFees later removes them the share price drops. If the last holder redeems all shares first, they take the fees too and collectFees reverts on insufficient balance."
+  },
+  {
+    "title": "Redemption fee rounds down to zero for small redemptions",
+    "severity": "Low",
+    "file": "YieldVault.sol",
+    "lines": "72",
+    "function": "redeem()",
+    "description": "`assets * 10 / 10000` is 0 for assets < 1000, so splitting redemptions avoids the fee."
+  },
+  {
+    "title": "Vault does not track shares per user; anyone can redeem everyone's deposits",
+    "severity": "Critical",
+    "file": "YieldVault.sol",
+    "lines": "58-78",
+    "function": "deposit(), redeem()",
+    "description": "deposit adds to totalShares but never credits the depositor, and redeem burns from totalShares without checking that the caller owns any shares. Any address calls redeem(totalShares) and receives the whole vault balance minus the 0.1% fee."
+  },
+  {
+    "title": "Emergency pause blocks redemptions, trapping user funds",
+    "severity": "Medium",
+    "file": "YieldVault.sol",
+    "lines": "68,102-105",
+    "function": "redeem(), setEmergencyPause()",
+    "description": "redeem has whenNotPaused, so during an emergency users cannot exit, while the owner can still call collectFees. Owner-controlled but affects every user."
+  },
+  {
+    "title": "VaultRegistry accepts any vault/asset pair and deactivated vaults cannot be reactivated",
+    "severity": "Low",
+    "file": "VaultRegistry.sol",
+    "lines": "36-48",
+    "function": "registerVault(), deactivateVault()",
+    "description": "registerVault does not check that vault.asset() matches `asset` or that the address is non-zero, and isRegistered stays true after deactivation, so a vault can never be re-registered or reactivated. Owner-only, Low."
+  }
+]

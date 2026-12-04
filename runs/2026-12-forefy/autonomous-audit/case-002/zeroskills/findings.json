@@ -1,0 +1,18 @@
+[
+  {
+    "title": "ConditionalEscrow.refund has no releaseBlock bound; depositor can claw back funds after the release block",
+    "severity": "High",
+    "file": "ConditionalEscrow.sol",
+    "lines": "63-70",
+    "function": "refund",
+    "description": "refund only checks depositor and !settled. Unlike ConditionalEscrowMinimal.refundToDepositor it does not require block.number < releaseBlock, so the depositor can refund (or front-run release) at any time and the recipient is never paid."
+  },
+  {
+    "title": "release and refund ignore the disputed flag, bypassing arbitration",
+    "severity": "Medium",
+    "file": "ConditionalEscrow.sol",
+    "lines": "54-91",
+    "function": "release, refund",
+    "description": "raiseDispute sets disputed, but release and refund do not check it. Either side can settle a disputed escrow before the arbitrator, after which resolveDispute reverts with AlreadySettled."
+  }
+]

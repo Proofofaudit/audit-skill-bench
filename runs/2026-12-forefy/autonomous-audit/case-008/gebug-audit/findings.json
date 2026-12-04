@@ -1,0 +1,50 @@
+[
+  {
+    "title": "FeeDistributor pays fees on current LP balance with no checkpoint on LP mint/transfer: late joiners and fresh addresses claim fees accrued before they held LP",
+    "severity": "High",
+    "file": "src/FeeDistributor.sol",
+    "lines": "52-62",
+    "function": "claimFees",
+    "description": "pending = lpBalance * accFeesPerLp - lastSnapshot, where lastSnapshot is 0 for an address that never claimed and is not updated when LP is minted or transferred. An attacker adds liquidity after fees are deposited (or receives LP), claims the full historical per-LP amount, transfers the LP to a fresh address and claims again. The distributor becomes insolvent and earlier LPs cannot claim."
+  },
+  {
+    "title": "Swap fees stay in reserves but distributeFees also transfers them out, so reserves exceed balances and the last LPs cannot withdraw",
+    "severity": "High",
+    "file": "src/LiquidityPool.sol",
+    "lines": "86-123",
+    "function": "swapAForB, swapBForA, distributeFees",
+    "description": "The full amountIn (fee included) is added to reserveA/B, and the fee is also counted in accumulatedFees. distributeFees transfers accumulatedFees to the distributor without reducing reserves. Pricing then uses phantom reserves and removeLiquidity for the last LP reverts because the pool holds less than reserve."
+  },
+  {
+    "title": "swapAForB/swapBForA take no minimum output or deadline, so swaps are sandwichable",
+    "severity": "Medium",
+    "file": "src/LiquidityPool.sol",
+    "lines": "86-112",
+    "function": "swapAForB, swapBForA",
+    "description": "Swaps execute at whatever the reserves are when mined. An attacker front-runs a victim swap and back-runs it to extract value."
+  },
+  {
+    "title": "claimFees underflows after a holder's LP balance falls, freezing their future fees",
+    "severity": "Medium",
+    "file": "src/FeeDistributor.sol",
+    "lines": "52-68",
+    "function": "claimFees, pendingFees",
+    "description": "lastSnapshot stores lpBalance * acc at the last claim. If the holder later has fewer LP (transfer or removeLiquidity), lpBalance * accNew can be below lastSnapshot, so the subtraction reverts and new fees cannot be claimed until acc grows enough."
+  },
+  {
+    "title": "addLiquidity mints on the smaller ratio and keeps the excess token as a donation to existing LPs",
+    "severity": "Low",
+    "file": "src/LiquidityPool.sol",
+    "lines": "48-68",
+    "function": "addLiquidity",
+    "description": "lpTokens = min(amountA*supply/reserveA, amountB*supply/reserveB) but both full amounts are added to reserves; the excess of the larger side is transferred to existing LPs."
+  },
+  {
+    "title": "ERC20 transfer/transferFrom results ignored in pool and distributor",
+    "severity": "Low",
+    "file": "src/LiquidityPool.sol",
+    "lines": "50-121",
+    "function": "addLiquidity, removeLiquidity, swaps, distributeFees",
+    "description": "Falsy tokens can credit reserves without receiving tokens."
+  }
+]

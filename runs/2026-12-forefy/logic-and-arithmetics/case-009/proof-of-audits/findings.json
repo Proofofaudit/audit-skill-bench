@@ -1,0 +1,22 @@
+[
+  {
+    "title": "settle pushes ETH to the royalty recipient and creator and reverts if either rejects: the winning bid is locked forever",
+    "severity": "high",
+    "file": "AuctionHouse.sol",
+    "lines": [
+      114,
+      135
+    ],
+    "description": "settle (L114-135) sends royalty and proceeds with raw calls and reverts on failure (L126-132). The royalty recipient is whatever the creator passed to createAuctionWithParams (L66-86), and the winning bid is never put into pendingReturns, so no pull-payment path exists for it.\n\nImpact: A creator who sets a royalty recipient that rejects ETH (or whose own address rejects it) makes settle revert for ever. PoC: the winner's 2 ETH stays in the contract a year later; withdraw reverts for the winner while the outbid bidder can leave. The creator needs no gain to do harm."
+  },
+  {
+    "title": "Auctions escrow and deliver no item and ids are first-come: any account can auction an id it does not control and take the winning bid",
+    "severity": "medium",
+    "file": "AuctionHouse.sol",
+    "lines": [
+      62,
+      135
+    ],
+    "description": "createAuctionWithParams takes any unused auctionId from any caller and stores no item (L66-86). settle pays the creator and only emits an event for the winner (L114-135). No NFT or other asset is transferred in or out. An id used or burned (duration 0) can never be recreated.\n\nImpact: The contract implements INFTAuction yet nothing ties an id to an NFT, so a winner receives no on-chain right to the item while the creator is paid. An attacker squats the id of someone else's item before the real owner and collects the winning bids (PoC: 10 ETH paid to the squatter, the real creator then gets AuctionExists)."
+  }
+]

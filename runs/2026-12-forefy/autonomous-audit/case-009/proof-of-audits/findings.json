@@ -1,0 +1,12 @@
+[
+  {
+    "title": "Approvals of a removed owner keep counting toward the threshold, so fewer current owners than the threshold can execute",
+    "severity": "high",
+    "file": "src/MultiSigWallet.sol",
+    "lines": [
+      73,
+      121
+    ],
+    "description": "removeOwner clears isOwner and the owners entry (L109-121) but leaves approved[txId][owner] and each transaction's approvalCount untouched; execute compares approvalCount to the threshold (L93).\n\nImpact: A compromised owner pre-approves a malicious transaction and is then removed by the other owners. The transaction keeps that approval, so one remaining owner approving it reaches the threshold alone and executes, below the quorum of current owners. The wallet's ETH is lost."
+  }
+]

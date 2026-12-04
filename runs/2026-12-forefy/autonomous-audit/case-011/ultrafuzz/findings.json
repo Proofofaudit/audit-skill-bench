@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Window claims are not capped by totalAllocation, so one window can consume other windows' tokens and make revokeWindow revert",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "75-102, 119-128",
+    "function": "claim, claimable, revokeWindow",
+    "description": "claim adds to `w.claimed` but never checks `w.claimed <= w.totalAllocation`. The acceleration bonus (5% of each accelerated user's allocation, paid early) and any Merkle tree whose leaves sum above the window total let claims exceed the window's allocation. All windows share one token balance, so the excess is paid with tokens reserved for other windows, and `revokeWindow` then underflows at `w.totalAllocation - w.claimed` and can never revoke the window."
+  },
+  {
+    "title": "revokeWindow sends vested but unclaimed tokens to the admin and makes them unclaimable",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "75-77, 90-93, 119-128",
+    "function": "revokeWindow, claim",
+    "description": "On revoke, claimable returns 0 and claim reverts, and the admin receives `totalAllocation - claimed`, which includes tokens that had already vested for users but were not yet claimed. Users lose vested entitlements, not only future vesting."
+  },
+  {
+    "title": "Token transfer return values are ignored in claim and revokeWindow",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "100, 125",
+    "function": "claim, revokeWindow",
+    "description": "token.transfer results are not checked. With a token that returns false (for example when the contract is underfunded), claim records the amount as claimed without paying it, and the user's allocation is lost."
+  }
+]

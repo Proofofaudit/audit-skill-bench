@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Reentrancy In withdrawTo Drains Entire Vault",
+    "severity": "Critical",
+    "file": "EscrowVault.sol",
+    "lines": "39-51",
+    "function": "withdrawTo",
+    "description": "`withdrawTo` lacks the `nonReentrant` modifier used by `deposit` and `cancel`, and sends ETH (L43) before clearing `deposits[msg.sender]` (L45), so the receiver re-enters `withdrawTo` (or `cancel`, whose lock is not held) and is paid the same balance repeatedly."
+  },
+  {
+    "title": "Stored Recipient Is Ignored By Withdrawals",
+    "severity": "Low",
+    "file": "EscrowVault.sol",
+    "lines": "35,39-60",
+    "function": "withdrawTo",
+    "description": "`recipients` is written in `deposit` (L35) and `updateRecipient` (L65) but never read; `withdrawTo` pays caller-chosen `to` (L43) and `cancel` returns funds to the depositor (L57)."
+  },
+  {
+    "title": "Repeat Deposit Overwrites Recipient For Whole Balance",
+    "severity": "Low",
+    "file": "EscrowVault.sol",
+    "lines": "32-37",
+    "function": "deposit",
+    "description": "deposits are tracked as one balance per depositor (L34) with a single recipient slot (L35), so each deposit rewrites the recipient for the whole accumulated balance."
+  },
+  {
+    "title": "Fee Accounting In collectFee Is Never Used",
+    "severity": "Low",
+    "file": "FeeCollector.sol",
+    "lines": "54-59",
+    "function": "collectFee",
+    "description": "EscrowVault pays the fee with a plain value call to `receive` (L47) instead of `collectFee`, and `collectFee` (L54-59) is unrestricted and records a fee without checking `msg.value`."
+  },
+  {
+    "title": "FeeCollector Conversion From Address Does Not Compile",
+    "severity": "Informational",
+    "file": "EscrowVault.sol",
+    "lines": "28-30",
+    "function": "constructor",
+    "description": "FeeCollector has a payable `receive`, so converting a non-payable `address` to `FeeCollector` (L29) is rejected by solc; it needs `FeeCollector(payable(_feeCollector))`."
+  }
+]

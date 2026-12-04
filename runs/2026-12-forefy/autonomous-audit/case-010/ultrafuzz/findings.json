@@ -1,0 +1,26 @@
+[
+  {
+    "title": "MintPass is sold for ETH but NFTMinter never checks or consumes it",
+    "severity": "Medium",
+    "file": "MintPass.sol",
+    "lines": "31-36; NFTMinter.sol 72-97",
+    "function": "MintPass.purchase, NFTMinter.whitelistMint, publicMint",
+    "description": "MintPass.purchase sells PASS tokens at 0.01 ETH each, and the minter role can burn them, which implies passes are redeemed for mints. NFTMinter has no reference to MintPass: whitelistMint and publicMint never require or burn a pass and charge the full PRICE in ETH. Buyers of passes pay for a token that grants nothing."
+  },
+  {
+    "title": "MintPass minter can burn any holder's passes without allowance and mint unlimited passes",
+    "severity": "Low",
+    "file": "MintPass.sol",
+    "lines": "38-44",
+    "function": "mintTo, burnFrom",
+    "description": "burnFrom burns from any address without checking an allowance, and mintTo has no cap. Whoever the owner sets as minter can destroy paid-for passes of any user or dilute them by minting for free."
+  },
+  {
+    "title": "MAX_PER_WALLET is enforced per msg.sender only and is bypassed with extra addresses",
+    "severity": "Low",
+    "file": "NFTMinter.sol",
+    "lines": "86-97",
+    "function": "_mintChecked",
+    "description": "The per-wallet cap counts mints by msg.sender. During the public sale a buyer can mint from any number of fresh addresses (or contracts) and transfer the NFTs to one wallet, so the cap does not limit concentration."
+  }
+]

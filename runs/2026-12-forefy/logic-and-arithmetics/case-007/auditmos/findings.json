@@ -1,0 +1,58 @@
+[
+  {
+    "title": "stake does not update rewardDebt, so new stakers claim all historical rewards",
+    "severity": "Critical",
+    "file": "StakingRewards.sol",
+    "lines": "82-89,106-108",
+    "function": "stake(), _harvest()",
+    "description": "stake increases staked[msg.sender] but leaves rewardDebt unchanged (0 for a new user). The next harvest pays `staked * accRewardPerShare / 1e12 - rewardDebt`, i.e. rewards for the whole history of the pool on the freshly staked amount. An attacker stakes a large amount, harvests in the next block, and drains the reward token. Existing users who add to their stake are overpaid in the same way."
+  },
+  {
+    "title": "distributeRewards is permissionless and transfers no tokens, so anyone can inflate accRewardPerShare",
+    "severity": "Critical",
+    "file": "StakingRewards.sol",
+    "lines": "115-120",
+    "function": "distributeRewards()",
+    "description": "Anyone can call distributeRewards(hugeAmount): accRewardPerShare increases by hugeAmount * 1e12 / totalStaked but no reward tokens are deposited. Any staker then harvests up to the contract's reward balance."
+  },
+  {
+    "title": "unstake leaves rewardDebt at the pre-unstake balance, causing underflow DoS or lost rewards",
+    "severity": "High",
+    "file": "StakingRewards.sol",
+    "lines": "91-99",
+    "function": "unstake()",
+    "description": "_harvest sets rewardDebt from the old balance, then staked is reduced. The user's rewardDebt is now larger than staked * acc, so the next harvest/unstake reverts on underflow until enough new rewards accrue to cover the gap; those accrued rewards are effectively lost to the user. A partial unstake therefore locks the remaining stake in unstake (only emergencyWithdraw works, forfeiting rewards)."
+  },
+  {
+    "title": "Staking and reward token can be the same",
+    "severity": "Low",
+    "file": "StakingRewards.sol",
+    "lines": "60-65",
+    "function": "constructor()",
+    "description": "No check that rewardToken != stakingToken; combined with the reward bugs above, harvests would pay out other users' principal."
+  },
+  {
+    "title": "accRewardPerShare uses only 1e12 precision",
+    "severity": "Medium",
+    "file": "StakingRewards.sol",
+    "lines": "77,117",
+    "function": "_updatePool(), distributeRewards()",
+    "description": "`reward * 1e12 / totalStaked` truncates. With 18-decimal staking tokens and totalStaked above reward * 1e12 (e.g. 1e9 tokens staked and 1e-6 tokens of reward per block) the increment is 0 and the rewards are lost; updates every block make it worse."
+  },
+  {
+    "title": "Rewards are not funded or bounded by the contract balance",
+    "severity": "Medium",
+    "file": "StakingRewards.sol",
+    "lines": "145-150",
+    "function": "setRewardRate()",
+    "description": "setRewardRate sets a rate and end block without pulling or checking reward tokens, so accrued rewards can exceed the balance and harvest/unstake revert with TransferFailed for late users (unstake bundles harvest)."
+  },
+  {
+    "title": "setRewardRate does not validate the end block",
+    "severity": "Low",
+    "file": "StakingRewards.sol",
+    "lines": "145-150",
+    "function": "setRewardRate()",
+    "description": "rewardEndBlock can be in the past or arbitrarily far in the future. Owner-only, Low."
+  }
+]

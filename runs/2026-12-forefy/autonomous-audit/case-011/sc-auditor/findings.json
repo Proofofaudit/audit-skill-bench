@@ -1,0 +1,50 @@
+[
+ {
+  "title": "revokeWindow confiscates tokens that have already vested but are not yet claimed",
+  "severity": "MEDIUM",
+  "file": "src/VestedAirdrop.sol",
+  "lines": "119-128",
+  "function": "revokeWindow, claim",
+  "description": "revokeWindow sends totalAllocation - claimed to the admin and sets revoked, after which claim reverts and claimable returns 0. Vested-but-unclaimed amounts (up to 100% after endTime) are taken together with the unvested part; users have no way to claim what they already earned. Impact: Users lose vested airdrop tokens on revocation."
+ },
+ {
+  "title": "Claims are not capped by the window's totalAllocation, so one window can consume tokens of other windows and revokeWindow then underflows",
+  "severity": "MEDIUM",
+  "file": "src/VestedAirdrop.sol",
+  "lines": "90-128",
+  "function": "claim, revokeWindow",
+  "description": "claim only checks the Merkle proof and the vesting curve per account; w.claimed is never compared with w.totalAllocation. If the tree's leaves sum to more than totalAllocation (off-chain mistake, or the acceleration bonus), the excess is paid from the contract's shared balance that funds other windows. Once claimed > totalAllocation, revokeWindow reverts on underflow and cannot be executed. Impact: Cross-window insolvency; revocation bricked."
+ },
+ {
+  "title": "Merkle leaf is not bound to the window id (doubleLeafHash is unused), so a leaf is valid in every window that includes the same account/amount",
+  "severity": "LOW",
+  "file": "src/VestedAirdrop.sol",
+  "lines": "94-113",
+  "function": "claim, accelerateVesting",
+  "description": "claim and accelerateVesting use leafHash(account, amount) while MerkleLib provides doubleLeafHash(account, windowId, amount). Trees reused or partially overlapping across windows let an account claim the same allocation in each window. Impact: Double claims when roots/leaves are reused across windows."
+ },
+ {
+  "title": "addWindow does not require the window to be funded",
+  "severity": "LOW",
+  "file": "src/VestedAirdrop.sol",
+  "lines": "62-73",
+  "function": "addWindow",
+  "description": "Windows are created without transferring or checking totalAllocation tokens; all windows share one balance, so late claimants of an underfunded set of windows cannot claim. Impact: Claims fail for late users."
+ },
+ {
+  "title": "Unchecked token.transfer return values",
+  "severity": "LOW",
+  "file": "src/VestedAirdrop.sol",
+  "lines": "100-125",
+  "function": "claim, revokeWindow",
+  "description": "Return values ignored; a false-returning token marks claims as paid without transferring. Impact: Lost claims with non-standard tokens."
+ },
+ {
+  "title": "Acceleration bonus front-loads up to 5% of the allocation without any accounting against the window",
+  "severity": "LOW",
+  "file": "src/VestedAirdrop.sol",
+  "lines": "82-117",
+  "function": "claimable, accelerateVesting",
+  "description": "Accelerated accounts get vested + 5% of their allocation immediately (capped at their allocation). The bonus is an advance, not extra tokens, so totals stay within allocations; but accelerateVesting can be applied after the window ended (no effect) or before start (bonus claimable as soon as start passes). The naming 'BONUS' suggests extra tokens while the code only accelerates. Impact: Semantic mismatch; no over-distribution."
+ }
+]

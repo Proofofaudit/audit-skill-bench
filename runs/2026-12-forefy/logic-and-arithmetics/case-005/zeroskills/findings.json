@@ -1,0 +1,34 @@
+[
+  {
+    "title": "No per-user share accounting; anyone can redeem any shares",
+    "severity": "High",
+    "file": "YieldVault.sol",
+    "lines": "58-78",
+    "function": "deposit, redeem",
+    "description": "deposit only increases totalShares and redeem never checks caller ownership, so an attacker can redeem totalShares and take the whole vault."
+  },
+  {
+    "title": "Share price based on balanceOf enables first-depositor inflation and division by zero",
+    "severity": "High",
+    "file": "YieldVault.sol",
+    "lines": "58-93",
+    "function": "deposit, convertToShares",
+    "description": "Donations change totalAssets; with 1 wei initial deposit plus donation, later deposits round to few/zero shares and the attacker captures value. supply>0 with zero balance divides by zero."
+  },
+  {
+    "title": "Accumulated fees remain in share price base and are paid to redeemers",
+    "severity": "Medium",
+    "file": "YieldVault.sol",
+    "lines": "68-100",
+    "function": "redeem, collectFees",
+    "description": "accumulatedFees stays in balanceOf used for share price, so fees are redistributed to redeemers and collectFees later leaves the vault short or reverts."
+  },
+  {
+    "title": "VaultRegistry cannot reactivate vaults and does not verify asset",
+    "severity": "Low",
+    "file": "VaultRegistry.sol",
+    "lines": "36-48",
+    "function": "registerVault, deactivateVault",
+    "description": "Deactivation is one-way and registration trusts the asset argument."
+  }
+]

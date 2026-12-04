@@ -1,0 +1,42 @@
+[
+  {
+    "title": "A reverting royalty recipient or creator blocks settlement and locks the winning bid",
+    "severity": "Medium",
+    "file": "src/AuctionHouse.sol",
+    "lines": "114-135",
+    "function": "settle",
+    "description": "settle pushes ETH to royaltyRecipient and creator and reverts on failure. Both are chosen by the creator; if either is a contract that rejects ETH (deliberately or by mistake), settle always reverts. The highest bid is not in pendingReturns, so the winner's ETH is locked forever."
+  },
+  {
+    "title": "Auction ids are first-come and can be squatted or front-run",
+    "severity": "Low",
+    "file": "src/AuctionHouse.sol",
+    "lines": "62-86",
+    "function": "createAuction, createAuctionWithParams",
+    "description": "Anyone can create an auction for any auctionId. An attacker can front-run a creator's transaction with the same id (and their own royalty recipient), so bidders who target that id pay the attacker."
+  },
+  {
+    "title": "Minimum increment rounds to zero for small bids; zero-value bids allowed at reserve 0",
+    "severity": "Low",
+    "file": "src/AuctionHouse.sol",
+    "lines": "88-103",
+    "function": "bid",
+    "description": "highestBid * 500 / 10000 is 0 when highestBid < 20 wei, so equal bids replace the leader. With reservePrice 0 a 0-wei bid is accepted and leaves highestBid at 0, so the next bidder is again checked only against the reserve and can also bid 0."
+  },
+  {
+    "title": "No item is escrowed or delivered to the winner",
+    "severity": "Low",
+    "file": "src/AuctionHouse.sol",
+    "lines": "62-135",
+    "function": "createAuctionWithParams, settle",
+    "description": "Despite INFTAuction, the contract never takes custody of an NFT or transfers one at settlement; the winner pays the creator and receives nothing on-chain."
+  },
+  {
+    "title": "Unbounded bid history arrays and no anti-sniping extension",
+    "severity": "Informational",
+    "file": "src/AuctionHouse.sol",
+    "lines": "98-99, 137-140",
+    "function": "bid, getBidHistory",
+    "description": "Every bid is pushed to storage arrays (gas cost grows; getBidHistory can exceed RPC limits), and bids in the last block cannot be answered."
+  }
+]

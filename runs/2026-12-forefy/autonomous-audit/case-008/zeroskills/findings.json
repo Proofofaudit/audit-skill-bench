@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Swap fees are both added to reserves and distributed out, making reserves exceed balances",
+    "severity": "High",
+    "file": "LiquidityPool.sol",
+    "lines": "86-123",
+    "function": "swapAForB, swapBForA, distributeFees",
+    "description": "Full amountIn (including fee) goes into reserves while the fee is also tracked in accumulatedFees and transferred out by distributeFees without reducing reserves. The pool becomes insolvent and last LPs cannot withdraw."
+  },
+  {
+    "title": "FeeDistributor claims use current LP balance and per-address snapshots; transferring LP allows re-claiming",
+    "severity": "High",
+    "file": "FeeDistributor.sol",
+    "lines": "52-62",
+    "function": "claimFees",
+    "description": "pending = lpBalance*accFeesPerLp - lastSnapshot[user]; a fresh address has snapshot 0, so moving LP tokens to new addresses claims all historical fees repeatedly, and late LPs claim earlier fees."
+  },
+  {
+    "title": "claimFees/pendingFees underflow after LP balance decreases",
+    "severity": "Medium",
+    "file": "FeeDistributor.sol",
+    "lines": "52-68",
+    "function": "claimFees",
+    "description": "If lpBalance*accFeesPerLp/PRECISION drops below lastSnapshot, the subtraction reverts, locking the user's later fees."
+  },
+  {
+    "title": "distributeFees transfers fees without updating accFeesPerLp, so they are unclaimable",
+    "severity": "Medium",
+    "file": "LiquidityPool.sol",
+    "lines": "114-123",
+    "function": "distributeFees",
+    "description": "The pool pushes fees via transfer, but FeeDistributor only credits accFeesPerLp in depositFees (which pulls from msg.sender); pushed fees are stuck."
+  },
+  {
+    "title": "No slippage or deadline protection on swaps and liquidity",
+    "severity": "Medium",
+    "file": "LiquidityPool.sol",
+    "lines": "48-112",
+    "function": "swapAForB, swapBForA, addLiquidity, removeLiquidity",
+    "description": "No minimum output or deadline parameters; users can be sandwiched."
+  },
+  {
+    "title": "addLiquidity keeps unbalanced excess without refund",
+    "severity": "Low",
+    "file": "LiquidityPool.sol",
+    "lines": "48-68",
+    "function": "addLiquidity",
+    "description": "LP is minted on the smaller ratio but both full amounts are added to reserves; the excess is donated."
+  }
+]

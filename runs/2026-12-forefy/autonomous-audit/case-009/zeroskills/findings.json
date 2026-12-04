@@ -1,0 +1,34 @@
+[
+  {
+    "title": "removeOwner leaves removed owner's approvals counted in approvalCount",
+    "severity": "High",
+    "file": "MultiSigWallet.sol",
+    "lines": "73-121",
+    "function": "removeOwner, execute",
+    "description": "approvalCount is cached and not decremented when an owner is removed; the removed owner cannot revoke, so their stale approval still counts toward the threshold in execute."
+  },
+  {
+    "title": "Pending transactions have no expiry and use the current threshold at execution",
+    "severity": "Medium",
+    "file": "MultiSigWallet.sol",
+    "lines": "90-127",
+    "function": "execute, changeThreshold",
+    "description": "Old under-approved proposals become executable after the threshold is lowered; nonce is never used for invalidation."
+  },
+  {
+    "title": "revoke lacks txId bounds check",
+    "severity": "Low",
+    "file": "MultiSigWallet.sol",
+    "lines": "82-88",
+    "function": "revoke",
+    "description": "revoke indexes transactions[txId] without the InvalidTransaction check used in approve; reverts with a panic."
+  },
+  {
+    "title": "SignatureValidator unused; recoverSigner lacks domain separation",
+    "severity": "Low",
+    "file": "SignatureValidator.sol",
+    "lines": "9-33",
+    "function": "recoverSigner, isValidSignatureNow",
+    "description": "Library is attached but never called; its raw-digest recovery has no chain/contract binding if used."
+  }
+]

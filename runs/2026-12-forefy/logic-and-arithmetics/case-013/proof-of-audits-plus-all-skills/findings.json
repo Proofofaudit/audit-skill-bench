@@ -1,0 +1,22 @@
+[
+  {
+    "title": "flashLoan repayment check subtracts the loan: a borrower returns only the fee and keeps the whole principal",
+    "severity": "critical",
+    "file": "src/CapitalPool.sol",
+    "lines": [
+      77,
+      95
+    ],
+    "description": "The check requires balanceOf(pool) >= balanceBefore - amount + fee, where balanceBefore was read before the loan was sent, so the required end balance is the post-loan balance plus the fee; the principal is not required back.\n\nImpact: Anyone borrows up to min(balance, maxLoanAmount) and keeps it for the price of the 0.3% fee, emptying the pool."
+  },
+  {
+    "title": "deposit credits nothing and withdraw is owner-only: every non-owner depositor is stranded and the owner can withdraw all deposits",
+    "severity": "medium",
+    "file": "src/CapitalPool.sol",
+    "lines": [
+      58,
+      66
+    ],
+    "description": "deposit pulls tokens and emits an event with no per-depositor balance or share; withdraw is onlyOwner and sends to the owner.\n\nImpact: A user who deposits through the public deposit function cannot get the tokens back; the owner can withdraw them. Funds of ordinary depositors are lost to the owner by design of the accounting."
+  }
+]

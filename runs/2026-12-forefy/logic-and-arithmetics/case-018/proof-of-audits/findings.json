@@ -1,0 +1,22 @@
+[
+  {
+    "title": "createSchedule records token address(0): no tokens are pulled and claim marks the schedule paid without paying",
+    "severity": "medium",
+    "file": "VestingFactory.sol",
+    "lines": [
+      54,
+      130
+    ],
+    "description": "createSchedule, the IVestingFactory entry point, calls _createSchedule with token = address(0) (L61). _createSchedule skips transferFrom for token 0 (L86-88) and claim skips the transfer for token 0 (L126-128) but still increases claimed and emits Claimed (L129).\n\nImpact: A schedule made through the interface function holds no funds and pays nothing, yet claim() succeeds and records the full amount as claimed. PoC: 100 tokens marked claimed, beneficiary balance 0. The beneficiary is told it has been paid. Only createScheduleForToken makes a funded schedule."
+  },
+  {
+    "title": "totalClaimable skips terminated schedules although their vested-but-unclaimed amount is still claimable",
+    "severity": "low",
+    "file": "VestingFactory.sol",
+    "lines": [
+      150,
+      157
+    ],
+    "description": "totalClaimable adds claimable(id) only when !schedules[id].terminated (L153), but a terminated schedule still has terminatedVested - claimed to claim (L108, L123).\n\nImpact: The aggregate view returns 0 for a beneficiary who can still claim, so front-ends can hide claimable tokens. PoC: claimable = 50, totalClaimable = 0, claim pays 50. View only."
+  }
+]

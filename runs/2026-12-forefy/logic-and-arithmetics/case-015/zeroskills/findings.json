@@ -1,0 +1,42 @@
+[
+  {
+    "title": "No holder balances; anyone can sell tokens they never bought",
+    "severity": "High",
+    "file": "BondingCurve.sol",
+    "lines": "53-79",
+    "function": "buy, sell",
+    "description": "Only totalSupply is tracked; sell checks tokenAmount <= totalSupply and pays from reserveBalance, so an attacker can sell totalSupply and take the whole reserve."
+  },
+  {
+    "title": "buy uses sqrt of a 1e6-scaled ratio minus SCALE, underflowing for every buy after the first",
+    "severity": "High",
+    "file": "BondingCurve.sol",
+    "lines": "59-61",
+    "function": "buy, spotBuyPrice",
+    "description": "sqrt(reserveBalance*SCALE/oldReserve) is scaled by 1e3, but SCALE=1e6 is subtracted; unless the reserve grows 1e6-fold the subtraction underflows and buy reverts."
+  },
+  {
+    "title": "buy ignores transferFrom return value",
+    "severity": "Medium",
+    "file": "BondingCurve.sol",
+    "lines": "54",
+    "function": "buy",
+    "description": "With false-returning reserve tokens, reserveBalance and totalSupply grow without funds received; later sells pay out real reserves."
+  },
+  {
+    "title": "CurveConfig.checkAndRecordTrade is permissionless and never used by the curve",
+    "severity": "Medium",
+    "file": "CurveConfig.sol",
+    "lines": "33-41",
+    "function": "checkAndRecordTrade",
+    "description": "Anyone can put any trader into cooldown; BondingCurve never enforces the limits or cooldown."
+  },
+  {
+    "title": "Sell price uses average reserve per token instead of curve marginal price",
+    "severity": "Low",
+    "file": "BondingCurve.sol",
+    "lines": "68-95",
+    "function": "sell, currentPrice",
+    "description": "Buy follows the 50% reserve-ratio curve but sell pays reserve/supply; quotes describe different curves."
+  }
+]

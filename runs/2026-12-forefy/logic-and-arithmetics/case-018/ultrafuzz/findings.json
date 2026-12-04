@@ -1,0 +1,26 @@
+[
+  {
+    "title": "createSchedule records token = address(0), so its schedules are unfunded and claims transfer nothing",
+    "severity": "Medium",
+    "file": "VestingFactory.sol",
+    "lines": "54-62, 86-88, 119-130",
+    "function": "createSchedule, claim, terminate",
+    "description": "The interface function createSchedule calls _createSchedule with `token = address(0)`. No tokens are pulled at creation, and claim and terminate skip the transfer when token is address(0) while still increasing `claimed` and emitting Claimed. Beneficiaries of such schedules see vesting progress and successful claims but never receive any tokens."
+  },
+  {
+    "title": "start is not validated, so a schedule can begin in the past and vest instantly or bypass the cliff",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "75-103, 105-113",
+    "function": "_createSchedule, vested",
+    "description": "_createSchedule accepts any start. A start far in the past makes the cliff and duration already elapsed, so the full total is claimable immediately; a start far in the future locks tokens without bound. The cliff and duration checks therefore do not guarantee any vesting period."
+  },
+  {
+    "title": "totalClaimable skips terminated schedules although their vested amount is still claimable",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "150-157",
+    "function": "totalClaimable",
+    "description": "After terminate, the beneficiary can still claim `terminatedVested - claimed`, but totalClaimable excludes terminated schedules, so beneficiaries and front-ends are told nothing is left to claim."
+  }
+]

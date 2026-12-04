@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Unbounded discountBps Gives Free Bonds Or Bricks Market",
+    "severity": "Medium",
+    "file": "BondMarket.sol",
+    "lines": "55-72,78",
+    "function": "createMarket",
+    "description": "`createMarket` validates `price` and `capacity` (L61-62) but not `discountBps`, and `purchase` computes `10000 - m.discountBps` (L78), so an out-of-range discount produces a zero price or a permanent revert."
+  },
+  {
+    "title": "Bond Buyers Have No Redemption Path After Issuer Withdraws",
+    "severity": "Medium",
+    "file": "BondMarket.sol",
+    "lines": "86-103",
+    "function": "withdraw",
+    "description": "`settleMarket` and `withdraw` let the issuer take all proceeds at any time (L86-103) while BondMarket never calls `BondToken.burn` or `setRedeemable` and has no redeem function, so BondTokens carry no claim on any funds."
+  },
+  {
+    "title": "Per-Unit Price Rounding Lets Buyers Underpay",
+    "severity": "Low",
+    "file": "BondMarket.sol",
+    "lines": "78-79",
+    "function": "purchase",
+    "description": "the discounted price is rounded down per unit before multiplying by `amount` (L78-79) instead of computing `price * amount * (10000 - discountBps) / 10000` and rounding up."
+  },
+  {
+    "title": "Overpaid ETH Is Kept As Issuer Proceeds",
+    "severity": "Low",
+    "file": "BondMarket.sol",
+    "lines": "79-81",
+    "function": "purchase",
+    "description": "`purchase` accepts `msg.value >= ep * amount` (L79) and adds the full `msg.value` to `proceeds` (L81) without refunding the difference."
+  },
+  {
+    "title": "Removed Issuer Keeps Control Of Existing Markets",
+    "severity": "Low",
+    "file": "BondMarket.sol",
+    "lines": "50-53",
+    "function": "removeIssuer",
+    "description": "`removeIssuer` (L50-53) only blocks new markets; `purchase`, `settleMarket` and `withdraw` check `m.owner` and never `authorizedIssuers`."
+  },
+  {
+    "title": "BondToken Redeem Controls Are Unreachable",
+    "severity": "Informational",
+    "file": "BondToken.sol",
+    "lines": "27,36-43",
+    "function": "setRedeemable",
+    "description": "BondToken is deployed by BondMarket, so `Ownable(msg.sender)` (L27) makes BondMarket the owner, and BondMarket has no function that calls `setRedeemable` or `burn`."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "`swapWithPermit` has an inverted deadline check",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "103",
+    "function": "swapWithPermit",
+    "description": "swapWithPermit requires block.timestamp >= deadline, so the swap is only allowed after the deadline, the opposite of expiry (the sibling swapExactTokensForTokens uses deadline >= block.timestamp). Timely swaps revert and only stale ones pass; output is also hardcoded to amountIn*97/100, ignoring feeBps."
+  },
+  {
+    "title": "Swaps are not priced against reserves and move no tokens",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "78-96,98-108",
+    "function": "swapExactTokensForTokens/swapWithPermit",
+    "description": "Both compute amountOut as a flat percentage of amountIn and emit SwapExecuted without any transferFrom/transfer and without consulting liquidityPairs/getReserves. No real swap occurs, the output is unrelated to a constant-product price, and swapExactTokensForTokens accrues fee into accumulatedFees despite taking no tokens."
+  },
+  {
+    "title": "`collectFees` pays an owner-chosen token against token-less fee accounting",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "148-153",
+    "function": "collectFees",
+    "description": "accumulatedFees is incremented by the token-less swapExactTokensForTokens, yet collectFees(token) transfers accumulatedFees units of an arbitrary owner-chosen token, letting the owner withdraw unrelated router balances; the fee counter is disconnected from any specific token collected."
+  },
+  {
+    "title": "`swapWithPermitAndSig` is a same-token transfer, not a swap, and skips fee accounting",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "112-143",
+    "function": "swapWithPermitAndSig",
+    "description": "swapWithPermitAndSig pulls amountIn of tokenIn and sends amountIn*(10000-feeBps)/10000 of the same tokenIn to `to` (input and output token identical), and never adds the retained fee to accumulatedFees, diverging from the other paths."
+  },
+  {
+    "title": "`permit` can be front-run to grief `swapWithPermitAndSig`",
+    "severity": "Info",
+    "file": "DEXRouter.sol",
+    "lines": "130",
+    "function": "swapWithPermitAndSig",
+    "description": "An attacker can submit the user's permit signature first so the router's permit call reverts (nonce consumed) and the swap DoS's. Standard permit front-running; low impact, retriable."
+  }
+]

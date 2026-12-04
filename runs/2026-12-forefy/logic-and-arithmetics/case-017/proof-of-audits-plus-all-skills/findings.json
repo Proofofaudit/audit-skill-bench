@@ -1,0 +1,32 @@
+[
+  {
+    "title": "The router never approves the DEX and never sends it the input tokens: every swap reverts against a standard pull-based DEX",
+    "severity": "medium",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": [
+      69,
+      122
+    ],
+    "description": "swapExact, swapWithPermit and multiHopSwap pull tokenIn into the router and call dex.swap(...) with no approve call and no transfer to the DEX, so a DEX that pulls with transferFrom(router) reverts on allowance.\n\nImpact: With an allowance-based DEX every swap reverts after the user tokens are pulled (the transaction rolls back), so the router cannot be used at all;"
+  },
+  {
+    "title": "accumulatedFees is one counter over every input token and collectFees pays that number of one token: once fees exist in two tokens none can be collected",
+    "severity": "medium",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": [
+      88,
+      133
+    ],
+    "description": "swapExact adds fee (in tokenIn units) to a single accumulatedFees and collectFees(token) zeroes it and transfers that amount of the chosen token.\n\nImpact: After swaps in two tokens the counter exceeds the router balance of each, so collectFees reverts for both and the fees stay locked; any user can trigger this by swapping once in a second token. Decimals also differ across tokens."
+  },
+  {
+    "title": "Fee is charged only on swapExact: swapWithPermit and multiHopSwap take no fee, so users pick the fee-free route",
+    "severity": "medium",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": [
+      69,
+      122
+    ],
+    "description": "Only swapExact computes fee = amountIn * feeBps / 10000; swapWithPermit and multiHopSwap forward the full amount.\n\nImpact: protocol fee revenue is lost on those routes, up to 3% of volume."
+  }
+]

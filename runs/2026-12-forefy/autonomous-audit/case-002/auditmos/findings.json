@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Depositor can refund at any time, including after releaseBlock and during a dispute",
+    "severity": "High",
+    "file": "ConditionalEscrow.sol",
+    "lines": "63-70",
+    "function": "refund()",
+    "description": "refund only checks the caller and the settled flag. Unlike ConditionalEscrowMinimal.refundToDepositor (which requires block.number < releaseBlock), there is no time limit and no check of e.disputed. The depositor can take the funds back after the release condition is met, or front-run the arbitrator's resolveDispute(id, true)."
+  },
+  {
+    "title": "release ignores the disputed flag, so anyone can release a disputed escrow",
+    "severity": "High",
+    "file": "ConditionalEscrow.sol",
+    "lines": "54-61",
+    "function": "release()",
+    "description": "release is permissionless and checks only settled and releaseBlock. Once releaseBlock passes, any caller can pay out a disputed escrow to the recipient before the arbitrator rules, overriding the depositor's dispute."
+  },
+  {
+    "title": "Native transfer() with 2300 gas can permanently lock escrowed ETH for contract recipients",
+    "severity": "Medium",
+    "file": "ConditionalEscrow.sol",
+    "lines": "59,68,86,88",
+    "function": "release(), refund(), resolveDispute()",
+    "description": "All payouts use `address.transfer`, which forwards 2300 gas. Smart-wallet or multisig recipients whose receive logic needs more gas make release and resolveDispute(\u2026, true) always revert, and the escrow can then only be refunded (or stays locked if the depositor is also such a contract). The same applies to ConditionalEscrowMinimal."
+  },
+  {
+    "title": "release accepts non-existent ids",
+    "severity": "Low",
+    "file": "ConditionalEscrow.sol",
+    "lines": "54-61",
+    "function": "release()",
+    "description": "For an id >= nextId the struct is all zero: settled=false and releaseBlock=0, so release passes, transfers 0 wei to address(0), marks it settled and emits Released for an escrow that never existed. Funds are not at risk but events and isSettled() become misleading."
+  },
+  {
+    "title": "Arbitrator and recipient can be set to address(0)",
+    "severity": "Low",
+    "file": "ConditionalEscrow.sol",
+    "lines": "37-44,46-52",
+    "function": "constructor(), setArbitrator(), create()",
+    "description": "setArbitrator is single-step and has no zero check, and the constructor accepts any address. With arbitrator == address(0) disputes can never be resolved. create accepts recipient == address(0), so release burns the ETH."
+  }
+]

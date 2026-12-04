@@ -1,0 +1,6 @@
+[
+  {"title": "Window totalAllocation not enforced; claims can drain other windows and brick revokeWindow", "severity": "Medium", "file": "VestedAirdrop.sol", "lines": "130-142, 159-168", "function": "claim, revokeWindow", "description": "w.claimed is never capped by totalAllocation; with a shared balance, over-allocated windows take other windows' tokens, and claimed > totalAllocation underflows in revokeWindow."},
+  {"title": "revokeWindow confiscates already-vested unclaimed tokens", "severity": "Medium", "file": "VestedAirdrop.sol", "lines": "159-168", "function": "revokeWindow", "description": "All unclaimed tokens, vested or not, go to the admin and claim reverts afterwards; the admin can front-run claims."},
+  {"title": "Unchecked ERC20 transfer return values", "severity": "Medium", "file": "VestedAirdrop.sol", "lines": "140, 165", "function": "claim, revokeWindow", "description": "False-returning tokens let the claim be recorded without tokens being paid."},
+  {"title": "Merkle leaf not bound to windowId", "severity": "Low", "file": "MerkleLib.sol; VestedAirdrop.sol", "lines": "MerkleLib 33-39; VestedAirdrop 134, 153", "function": "claim, accelerateVesting", "description": "Leaves omit windowId (doubleLeafHash unused), so a proof can be reused across windows that share a tree."}
+]

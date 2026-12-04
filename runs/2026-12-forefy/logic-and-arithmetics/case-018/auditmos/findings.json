@@ -1,0 +1,42 @@
+[
+  {
+    "title": "createSchedule creates token-less schedules: claims and terminations move nothing",
+    "severity": "Medium",
+    "file": "VestingFactory.sol",
+    "lines": "54-62,126-128,140-142",
+    "function": "createSchedule(), claim(), terminate()",
+    "description": "createSchedule (the interface function) passes token = address(0), so no tokens are escrowed, and claim/terminate skip the transfer when token == address(0) while still marking amounts as claimed and emitting Claimed/Terminated. There is no native-ETH path either. Beneficiaries see vesting schedules and successful claims but never receive anything."
+  },
+  {
+    "title": "totalClaimable skips terminated schedules even though their vested amount is still claimable",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "150-157",
+    "function": "totalClaimable()",
+    "description": "After termination, vested returns terminatedVested and claim still pays `terminatedVested - claimed`, but totalClaimable excludes terminated schedules, so users and UIs are told they have nothing to claim."
+  },
+  {
+    "title": "start, beneficiary and cliff are unvalidated",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "75-101",
+    "function": "_createSchedule()",
+    "description": "start may be far in the past (fully vested at creation) or far in the future, beneficiary may be address(0) (tokens locked forever, only terminate recovers the unvested part), and cliff == duration is allowed. Admin-only, Low."
+  },
+  {
+    "title": "Single-step admin transfer accepts address(0)",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "159-162",
+    "function": "transferAdmin()",
+    "description": "A mistaken transfer loses schedule creation and termination permanently."
+  },
+  {
+    "title": "Schedule total recorded without checking the received amount",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "86-88",
+    "function": "_createSchedule()",
+    "description": "Fee-on-transfer tokens deliver less than `total`; schedules sharing the token become under-collateralised and the last claims or terminations revert."
+  }
+]

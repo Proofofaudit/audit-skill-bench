@@ -1,0 +1,34 @@
+[
+  {
+    "title": "castVote weighs votes by current balance instead of the snapshot, so the same tokens vote many times",
+    "severity": "Critical",
+    "file": "src/Governance.sol",
+    "lines": "79-91",
+    "function": "castVote",
+    "description": "snapshotBlock is stored but never used; weight = token.balanceOf(msg.sender) at vote time and hasVoted is per address. Voting, moving the tokens to a fresh address and voting again multiplies voting power; flash-borrowed tokens also vote. A 1,000-token holder outvoted a 5,000-token holder in the PoC."
+  },
+  {
+    "title": "execute bypasses the timelock when queue was never called and executes canceled proposals",
+    "severity": "High",
+    "file": "src/Governance.sol",
+    "lines": "103-122",
+    "function": "execute, cancel",
+    "description": "execute does not require the proposal to be queued: the timelock check runs only if executionTime > 0, so skipping queue skips the 2-day delay. execute also ignores p.canceled, so a proposal canceled by the proposer or owner still executes."
+  },
+  {
+    "title": "castVote has no votingStart check and accepts votes on proposals that do not exist",
+    "severity": "Low",
+    "file": "src/Governance.sol",
+    "lines": "79-82",
+    "function": "castVote",
+    "description": "VOTING_DELAY is not enforced; votes can be cast in the proposal block. For unknown ids votingEnd is 0, so votes revert only after block 0; state is meaningless."
+  },
+  {
+    "title": "Proposer can cancel after the vote passed, and owner can cancel any proposal",
+    "severity": "Info",
+    "file": "src/Governance.sol",
+    "lines": "116-122",
+    "function": "cancel",
+    "description": "Centralized veto by owner."
+  }
+]

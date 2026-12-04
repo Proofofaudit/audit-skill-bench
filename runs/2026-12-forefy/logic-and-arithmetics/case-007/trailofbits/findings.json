@@ -1,0 +1,50 @@
+[
+  {
+    "title": "distributeRewards has no access control and transfers no tokens: anyone can inflate rewards and drain the reward token",
+    "severity": "Critical",
+    "file": "src/StakingRewards.sol",
+    "lines": "115-120",
+    "function": "distributeRewards",
+    "description": "distributeRewards is external with no modifier and only increases accRewardPerShare by rewardAmount * 1e12 / totalStaked, without receiving any tokens. An attacker stakes, calls distributeRewards(huge), and harvests the whole reward-token balance."
+  },
+  {
+    "title": "stake does not update rewardDebt: new and topping-up stakers claim past rewards",
+    "severity": "High",
+    "file": "src/StakingRewards.sol",
+    "lines": "82-89",
+    "function": "stake",
+    "description": "stake updates the pool and increases staked but neither harvests nor sets rewardDebt. A new staker has rewardDebt 0, so its first harvest pays staked * accRewardPerShare, i.e. all rewards since launch on its fresh stake. An existing staker who adds stake is paid past rewards on the new amount. A flash-stake drains the reward pool."
+  },
+  {
+    "title": "unstake leaves rewardDebt based on the old stake; later harvests revert or underpay",
+    "severity": "Medium",
+    "file": "src/StakingRewards.sol",
+    "lines": "91-99, 106-113",
+    "function": "unstake, _harvest",
+    "description": "unstake harvests (setting rewardDebt for the old stake), then reduces staked without recomputing rewardDebt. After a partial unstake, staked * acc / 1e12 < rewardDebt until acc grows enough, so harvest, unstake and pendingReward revert on underflow; the user's rewards are locked (only emergencyWithdraw works, forfeiting them)."
+  },
+  {
+    "title": "Rewards are not checked against funding; harvests revert once the reward balance runs out",
+    "severity": "Low",
+    "file": "src/StakingRewards.sol",
+    "lines": "67-80, 145-150",
+    "function": "_updatePool, setRewardRate",
+    "description": "setRewardRate sets any rate and end block without requiring the contract to hold rate * duration reward tokens. Accrued rewards can exceed the balance; harvest then reverts and, because unstake calls _harvest, users cannot unstake except via emergencyWithdraw."
+  },
+  {
+    "title": "1e12 precision for accRewardPerShare loses rewards with large stakes",
+    "severity": "Low",
+    "file": "src/StakingRewards.sol",
+    "lines": "77, 117",
+    "function": "_updatePool, distributeRewards",
+    "description": "reward * 1e12 / totalStaked truncates to 0 when totalStaked (18 decimals) exceeds reward * 1e12, so blocks of rewards are lost while lastRewardBlock still advances."
+  },
+  {
+    "title": "Rewards for periods with zero stake are lost",
+    "severity": "Informational",
+    "file": "src/StakingRewards.sol",
+    "lines": "69-72",
+    "function": "_updatePool",
+    "description": "When totalStaked is 0, lastRewardBlock moves forward and the emissions for those blocks are never distributed or recoverable."
+  }
+]

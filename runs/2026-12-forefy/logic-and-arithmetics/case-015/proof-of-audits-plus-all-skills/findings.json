@@ -1,0 +1,52 @@
+[
+  {
+    "title": "BondingCurve keeps no holder balances: buy credits nothing to the buyer and sell checks only totalSupply, so anyone sells the supply and takes the reserve",
+    "severity": "critical",
+    "file": "src/BondingCurve.sol",
+    "lines": [
+      53,
+      79
+    ],
+    "description": "buy only increases totalSupply and reserveBalance; sell requires tokenAmount <= totalSupply and burns from the global supply, never reading or debiting a balance of msg.sender.\n\nImpact: A caller who never bought sells up to totalSupply and receives reserveBalance * amount / totalSupply (minus fee), emptying the reserve; real buyers hold no claim."
+  },
+  {
+    "title": "buy takes the square root of a SCALE-scaled ratio and subtracts SCALE: after the first buy every normal buy underflows and reverts",
+    "severity": "high",
+    "file": "src/BondingCurve.sol",
+    "lines": [
+      53,
+      66
+    ],
+    "description": "tokensOut = totalSupply * (_sqrt(reserveBalance * SCALE / (reserveBalance - reserveAmount)) - SCALE) / SCALE: the sqrt of a 1e6-scaled ratio is about 1e3-scaled, so it is smaller than SCALE and the subtraction underflows (0.8 checked arithmetic).\n\nImpact: Only the first buy (supply 0) works; every later buy reverts, so the curve cannot be used after one purchase."
+  },
+  {
+    "title": "sell checks minReserve before taking the fee, so sellers can receive up to 5% less than their stated minimum",
+    "severity": "medium",
+    "file": "src/BondingCurve.sol",
+    "lines": [
+      68,
+      79
+    ],
+    "description": "reserveOut is compared with minReserve and only afterwards reduced by fee = reserveOut * feeBps / 10000.\n\nImpact: A seller who sets minReserve = X receives X minus the fee (up to 5%), so the guard does not protect the amount that is paid."
+  },
+  {
+    "title": "sell pays the linear average price reserveBalance * amount / totalSupply while buy prices along a square-root curve with RESERVE_RATIO unused: buy and sell prices are inconsistent",
+    "severity": "low",
+    "file": "src/BondingCurve.sol",
+    "lines": [
+      68,
+      84
+    ],
+    "description": "sell uses a proportional share of the reserve and ignores RESERVE_RATIO, while buy uses a different (curve) formula.\n\nImpact: Sellers are paid on a different curve than buyers pay, so large sellers get less than the curve value and remaining holders gain; once buy works the gap can be arbitraged."
+  },
+  {
+    "title": "CurveConfig limits and cooldown are never enforced by BondingCurve, and its checkAndRecordTrade is open so anyone can put any trader on cooldown",
+    "severity": "low",
+    "file": "src/CurveConfig.sol",
+    "lines": [
+      33,
+      53
+    ],
+    "description": "BondingCurve never calls CurveConfig, and checkAndRecordTrade has no caller check: any address can write lastTradeTime for any trader.\n\nImpact: The configured max buy, max sell and cooldown have no effect today; if wired in, anyone could lock a victim out of trading by recording trades for them."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "title": "The router never approves or pays the DEX, so every swap reverts against a standard pull-based DEX",
+    "severity": "medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": [
+      69,
+      122
+    ],
+    "description": "All three swap paths pull the user's tokens into the router and call dex.swap(tokenIn, ...) (L83, L100, L117) without an approve to the DEX or a transfer to it. A Uniswap-style DEX that pulls amountIn from its caller with transferFrom cannot do so.\n\nImpact: With a pull-based DEX every swap reverts (PoC: swapExact, swapWithPermit and multiHopSwap all revert with allowance). No funds are lost because each call reverts as a whole, but the router cannot be used at all. The case ships no DEX, so this holds for the standard pull design and not for a DEX that spends the router's balance without an allowance."
+  },
+  {
+    "title": "Only swapExact charges the fee: swapWithPermit and multiHopSwap swap fee-free",
+    "severity": "medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": [
+      69,
+      122
+    ],
+    "description": "The fee is computed and added to accumulatedFees only in swapExact (L97-99). swapWithPermit and multiHopSwap (a two-token path is the same swap) pass the whole amount to the DEX.\n\nImpact: Anyone routes swaps through the fee-free functions and pays no router fee; the owner-set feeBps (up to 3%) never applies to them. PoC (with a working DEX integration set up from the router's address): swapExact leaves a 30 fee, two more 1000 swaps leave 0 additional fee."
+  },
+  {
+    "title": "accumulatedFees is a single counter across every token, so collectFees pays the sum in one token and the rest is lost or reverts",
+    "severity": "medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": [
+      97,
+      133
+    ],
+    "description": "swapExact adds amountIn * feeBps / 10000 of whichever tokenIn to one uint (L97-98). collectFees(token) transfers the whole counter in the token the owner names and zeroes it first (L129-133).\n\nImpact: With fees in two tokens the counter equals their sum, so collecting either token reverts for lack of balance, and after a collect in a token with enough balance the other token's fees are no longer recorded. PoC: 30 held in token a and 30 in b, counter 60, both collectFees calls revert. Different decimals make the sum meaningless. Loss of protocol fees, not user funds."
+  }
+]

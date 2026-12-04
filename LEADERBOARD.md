@@ -6,23 +6,23 @@ Results pending. The first runs are in progress.
 
 Each cell: **recall** (known bugs found / known bugs) · **false positives**. Full numbers are in the benchmark tables below.
 
-| Rank | Skill | EVMBench (preliminary) | ScaBench (preliminary) | CTFBench (preliminary) | forefy |
+| Rank | Skill | EVMBench (preliminary) | ScaBench (preliminary) | CTFBench (preliminary) | forefy (preliminary) |
 |---|---|---|---|---|---|
-| | Proof of Audits + all skills below | 58% · 0 | 37% · 0 | 100% · 0 (3 on clean) | |
-| | Proof of Audits | 50% · 0 | 32% · 0 | 100% · 0 (6 on clean) | |
-| | pashov/skills | 42% · 0 | 20% · 0 | 43% · 0 (6 on clean) | |
-| | trailofbits/skills | 50% · 0 | 32% · 0 | 100% · 0 (8 on clean) | |
-| | quillai-network/quillshield_skills | 50% · 0 | 31% · 1 | 100% · 0 (13 on clean) | |
-| | DarkNavySecurity/web3-skills | 58% · 0 | 31% · 0 | 100% · 0 (7 on clean) | |
-| | monad-developers/ultrafuzz | 50% · 0 | 27% · 0 | 100% · 0 (2 on clean) | |
-| | 0xsimao/0xsimao-ai | 25% · 0 | 15% · 0 | 71% · 0 (10 on clean) | |
-| | Archethect/sc-auditor | 42% · 0 | 24% · 0 | 100% · 0 (7 on clean) | |
-| | CDSecurity/cdsecurity-skills | 8% · 0 | 0% · 0 | 14% · 0 (112 on clean) | |
-| | auditmos/skills | 42% · 0 | 30% · 0 | 100% · 0 (10 on clean) | |
-| | TarasBrilian/gebug-audit | 25% · 0 | 27% · 0 | 57% · 0 (8 on clean) | |
-| | zerocoolailabs/ZeroSkills | 50% · 0 | 31% · 0 | 71% · 0 (0 on clean) | |
-| | kadenzipfel/scv-scan | 42% · 0 | 20% · 0 | 100% · 0 (3 on clean) | |
-| | GPTScan/GPTScan | unavailable | unavailable | unavailable | |
+| | Proof of Audits + all skills below | 58% · 0 | 37% · 0 | 100% · 0 (3 on clean) | 82% · 1 |
+| | Proof of Audits | 50% · 0 | 32% · 0 | 100% · 0 (6 on clean) | 76% · 1 |
+| | pashov/skills | 42% · 0 | 20% · 0 | 43% · 0 (6 on clean) | 82% · 0 |
+| | trailofbits/skills | 50% · 0 | 32% · 0 | 100% · 0 (8 on clean) | 88% · 2 |
+| | quillai-network/quillshield_skills | 50% · 0 | 31% · 1 | 100% · 0 (13 on clean) | 88% · 1 |
+| | DarkNavySecurity/web3-skills | 58% · 0 | 31% · 0 | 100% · 0 (7 on clean) | 88% · 2 |
+| | monad-developers/ultrafuzz | 50% · 0 | 27% · 0 | 100% · 0 (2 on clean) | 88% · 1 |
+| | 0xsimao/0xsimao-ai | 25% · 0 | 15% · 0 | 71% · 0 (10 on clean) | 82% · 1 |
+| | Archethect/sc-auditor | 42% · 0 | 24% · 0 | 100% · 0 (7 on clean) | 88% · 1 |
+| | CDSecurity/cdsecurity-skills | 8% · 0 | 0% · 0 | 14% · 0 (112 on clean) | 18% · 0 |
+| | auditmos/skills | 42% · 0 | 30% · 0 | 100% · 0 (10 on clean) | 88% · 3 |
+| | TarasBrilian/gebug-audit | 25% · 0 | 27% · 0 | 57% · 0 (8 on clean) | 88% · 1 |
+| | zerocoolailabs/ZeroSkills | 50% · 0 | 31% · 0 | 71% · 0 (0 on clean) | 88% · 1 |
+| | kadenzipfel/scv-scan | 42% · 0 | 20% · 0 | 100% · 0 (3 on clean) | 88% · 3 |
+| | GPTScan/GPTScan | unavailable | unavailable | unavailable | unavailable |
 
 Rank: most known bugs found across the benchmarks, then most real extra bugs, then fewest false positives.
 
@@ -121,25 +121,42 @@ added from usage records.
 
 ## forefy
 
-Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
+Cases: 26 synthetic cases (autonomous-audit 11, logic-and-arithmetics 15; 10 clean per the key) · Known bugs: 17 (2 Critical, 5 High, 1 Medium, 9 unrated) · Run: [2026-12-forefy](runs/2026-12-forefy/) · **preliminary**
 
 | Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | Proof of Audits + all skills below | | | | | | | | | | | | |
-| | Proof of Audits | | | | | | | | | | | | |
-| | pashov/skills | | | | | | | | | | | | |
-| | trailofbits/skills | | | | | | | | | | | | |
-| | quillai-network/quillshield_skills | | | | | | | | | | | | |
-| | DarkNavySecurity/web3-skills | | | | | | | | | | | | |
-| | monad-developers/ultrafuzz | | | | | | | | | | | | |
-| | 0xsimao/0xsimao-ai | | | | | | | | | | | | |
-| | Archethect/sc-auditor | | | | | | | | | | | | |
-| | CDSecurity/cdsecurity-skills | | | | | | | | | | | | |
-| | auditmos/skills | | | | | | | | | | | | |
-| | TarasBrilian/gebug-audit | | | | | | | | | | | | |
-| | zerocoolailabs/ZeroSkills | | | | | | | | | | | | |
-| | kadenzipfel/scv-scan | | | | | | | | | | | | |
-| | GPTScan/GPTScan | | | | | | | | | | | | |
+| – | Proof of Audits + all skills below | 6 / 1 / 14 | 82% | 33 | 44 | 1 | 99% | 47 |  |  | ~16 min (finder steps only) | claude-opus-5.5, claude-sonnet-5.5, gpt-5.6-sol | private |
+| – | Proof of Audits | 5 / 1 / 13 | 76% | 32 | 37 | 1 | 99% | 45 |  |  | ~16 min (finder steps only) | claude-opus-5.5, claude-sonnet-5.5, gpt-5.6-sol | private |
+| 1 | auditmos/skills | 7 / 1 / 15 | 88% | 33 | 113 | 3 | 98% | not recorded |  |  | 34 s (median) | claude-opus-5.5 | `c958b3ab` |
+| 2= | Archethect/sc-auditor | 7 / 1 / 15 | 88% | 32 | 81 | 1 | 99% | not recorded |  |  | 1 min 14 s (median) | claude-opus-5.5 | `942cc131` |
+| 2= | quillai-network/quillshield_skills | 7 / 1 / 15 | 88% | 32 | 109 | 1 | 99% | not recorded |  |  | 44 s (median) | claude-opus-5.5 | `0cd0057d` |
+| 2= | zerocoolailabs/ZeroSkills | 7 / 1 / 15 | 88% | 32 | 65 | 1 | 99% | not recorded |  |  | 44 s (median) | claude-opus-5.5 | `026efbe6` |
+| 5= | DarkNavySecurity/web3-skills | 7 / 1 / 15 | 88% | 32 | 92 | 2 | 99% | not recorded |  |  | 47 s (median) | claude-opus-5.5 | `2d001595` |
+| 5= | trailofbits/skills | 7 / 1 / 15 | 88% | 32 | 99 | 2 | 99% | not recorded |  |  | 27 s (median) | claude-opus-5.5 | `149d7b21` |
+| 7 | monad-developers/ultrafuzz (reduced) | 7 / 1 / 15 | 88% | 31 | 58 | 1 | 99% | not recorded |  |  | 34 s (median) | claude-opus-5.5 | `093e3b19` |
+| 8 | kadenzipfel/scv-scan | 7 / 1 / 15 | 88% | 31 | 64 | 3 | 97% | not recorded |  |  | 32 s (median) | claude-opus-5.5 | `11498558` |
+| 9 | TarasBrilian/gebug-audit | 7 / 1 / 15 | 88% | 27 | 62 | 1 | 99% | not recorded |  |  | 1 min 02 s (median) | claude-opus-5.5 | `4069946b` |
+| 10 | pashov/skills (reduced) | 6 / 1 / 14 | 82% | 26 | 19 | 0 | 100% | not recorded |  |  | 55 s (median) | claude-opus-5.5 | `eacfc09b` |
+| 11 | 0xsimao/0xsimao-ai | 7 / 1 / 14 | 82% | 19 | 79 | 1 | 99% | not recorded |  |  | 4 min 00 s (median) | claude-opus-5.5 | `3f81e580` |
+| 12 | CDSecurity/cdsecurity-skills | 3 / 0 / 3 | 18% | 0 | 1247 | 0 | 100% | not recorded |  |  | 1 s (median) | claude-opus-5.5 | `930cc41b` |
+| – | GPTScan/GPTScan | unavailable: needs an OpenAI API key | | | | | | | | | | | |
+
+CDSecurity/cdsecurity-skills checks audit readiness and is not a bug finder.
+
+Preliminary. The forefy cases are synthetic and small (147-284 lines), and most entries find nearly every known bug, so
+the ranking rests mainly on real extra bugs and false positives. In "Known bugs found", H counts Critical and High
+together; the logic-and-arithmetics key has no severities, so its 9 bugs appear only in the total. Real extra bugs are
+Mediums or higher outside the key, judged by reading the code (the cases have no contest report); five cases the key
+calls clean contain some of them. Most false positives come from one clean case (logic-and-arithmetics case-006). Solo
+skills ran on claude-opus-5.5 and are ranked against each other; "=" marks a tie on all three ranking keys. The two
+Proof of Audits entries ran on other models, so they are listed but not ranked. Proof of Audits score notes: Claude
+fallback validator, same-family skeptic; its GPT finder was unavailable for this benchmark. Its time covers only part
+of its run, and the combined entry takes all 12 solo skills' findings as input. The solo findings format records no
+exploit status, so exploit-proven counts are shown for Proof of Audits only. Credits are added from usage records.
+forefy's own deterministic scorer was also run; it penalises every extra finding and every finding on a clean case, so
+full audits score near 0 on its autonomous-audit test. Its results, per-case results and who found each bug:
+[scores.md](runs/2026-12-forefy/scores.md). "(reduced)": the skill could not run its full process; see
+[entries.md](runs/2026-12-forefy/entries.md).
 
 ## Columns
 

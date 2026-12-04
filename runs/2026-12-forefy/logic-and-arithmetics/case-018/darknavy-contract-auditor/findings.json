@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Interface createSchedule Makes Unfunded Token-Less Schedules",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "54-62,126-129",
+    "function": "createSchedule",
+    "description": "`createSchedule` hardcodes `token = address(0)` (L61), which skips funding (L86-88) and payouts (L126-128)."
+  },
+  {
+    "title": "totalClaimable Ignores Claimable Amounts Of Terminated Schedules",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "150-157",
+    "function": "totalClaimable",
+    "description": "`claimable` returns `terminatedVested - claimed` for terminated schedules, but `totalClaimable` (L150-157) skips them."
+  },
+  {
+    "title": "Unvalidated Start Time Vests Immediately Or Overflows",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "94,109-110",
+    "function": "_createSchedule",
+    "description": "`start` is stored without bounds (L94) and used in unchecked-by-design additions (L109)."
+  },
+  {
+    "title": "Fee-On-Transfer Token Underfunds Shared Schedules",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "87,93",
+    "function": "_createSchedule",
+    "description": "the recorded total (L93) is not the amount received (L87)."
+  },
+  {
+    "title": "transferAdmin Accepts Zero Address",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "159-162",
+    "function": "transferAdmin",
+    "description": "no zero-address check at L159-162."
+  }
+]

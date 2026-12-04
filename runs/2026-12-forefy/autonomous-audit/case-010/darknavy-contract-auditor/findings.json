@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Sequential Ids And safeMint Callback Allow Rarity Sniping",
+    "severity": "Medium",
+    "file": "NFTMinter.sol",
+    "lines": "65-70,86-96",
+    "function": "_mintChecked",
+    "description": "ids are assigned sequentially from `totalMinted` (L92-95) and `_safeMint` calls the receiver's `onERC721Received`, so a contract can inspect the id it is about to get (metadata already public after `reveal`, L65-70) and revert the whole mint when it is not rare, paying only gas."
+  },
+  {
+    "title": "Per-Wallet Cap Bypassed With Multiple Addresses",
+    "severity": "Low",
+    "file": "NFTMinter.sol",
+    "lines": "89-91",
+    "function": "_mintChecked",
+    "description": "`mintedCount` (L89-91) is keyed by `msg.sender`, so the 5-per-wallet limit does not bound per-person minting in the public phase."
+  },
+  {
+    "title": "MintPass Minter Burns Holders' Passes Without Allowance",
+    "severity": "Low",
+    "file": "MintPass.sol",
+    "lines": "38-44",
+    "function": "burnFrom",
+    "description": "`burnFrom` (L42-44) skips `_spendAllowance`, so the minter can burn any balance."
+  },
+  {
+    "title": "Whitelist Has No Reserved Supply Or Separate Cap",
+    "severity": "Informational",
+    "file": "NFTMinter.sol",
+    "lines": "72-84",
+    "function": "whitelistMint",
+    "description": "`whitelistMint` and `publicMint` both use `_mintChecked` (L76, L82) with no whitelist-specific limit or price."
+  },
+  {
+    "title": "MintPass Is Never Used By NFTMinter",
+    "severity": "Informational",
+    "file": "MintPass.sol",
+    "lines": "31-36",
+    "function": "purchase",
+    "description": "NFTMinter never references MintPass, and MintPass's `minter` is never set to NFTMinter."
+  }
+]

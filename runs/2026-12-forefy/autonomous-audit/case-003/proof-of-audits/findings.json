@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Bond holders have no redemption path: BondMarket owns BondToken but cannot call setRedeemable or burn, and the issuer withdraws all proceeds at any time",
+    "severity": "high",
+    "file": "src/BondMarket.sol",
+    "lines": [
+      86,
+      103
+    ],
+    "description": "BondToken(Ownable(msg.sender), L27) makes BondMarket its owner, and BondMarket has no function that calls setRedeemable or burn. settleMarket and withdraw (L86-103) let the issuer settle at once and take all ETH; nothing reads redeemable.\n\nImpact: Buyers pay ETH for bond tokens that can never be redeemed or exited, while the issuer takes the whole proceeds. The funds paid in are lost to the buyers."
+  },
+  {
+    "title": "purchase rounds the unit price down before multiplying by amount, so buyers underpay, down to zero",
+    "severity": "medium",
+    "file": "src/BondMarket.sol",
+    "lines": [
+      74,
+      84
+    ],
+    "description": "ep = price * (10000 - discountBps) / 10000 (L78) truncates per unit, then ep * amount (L79) multiplies the error by the amount.\n\nImpact: The buyer pays up to (amount) wei less than the exact price, and nothing when price*(10000-discountBps) < 10000. The issuer's revenue is lost on every such purchase."
+  },
+  {
+    "title": "removeIssuer does not affect that issuer's open markets: purchase, settleMarket and withdraw never read authorizedIssuers",
+    "severity": "medium",
+    "file": "src/BondMarket.sol",
+    "lines": [
+      50,
+      103
+    ],
+    "description": "authorizedIssuers is read only in createMarket (L60); the market keeps its owner and stays open after removeIssuer (L50-53).\n\nImpact: When the admin removes a bad issuer in normal operation, its existing markets keep selling to new buyers and the issuer can settle and withdraw their payments."
+  },
+  {
+    "title": "purchase credits the whole msg.value as proceeds and does not refund an overpayment",
+    "severity": "low",
+    "file": "src/BondMarket.sol",
+    "lines": [
+      79,
+      81
+    ],
+    "description": "require(msg.value >= ep*amount) (L79) accepts more, and m.proceeds += msg.value (L81) books the excess to the issuer.\n\nImpact: A buyer who sends more than ep*amount loses the excess to the issuer, with no bonds for it."
+  }
+]

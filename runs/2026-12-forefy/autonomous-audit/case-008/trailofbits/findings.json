@@ -1,0 +1,66 @@
+[
+  {
+    "title": "Swap fees are paid out while still counted in reserves, making the pool insolvent",
+    "severity": "High",
+    "file": "src/LiquidityPool.sol",
+    "lines": "86-123",
+    "function": "swapAForB, swapBForA, distributeFees",
+    "description": "Each swap adds the full amountIn to reserveA (fee included, as in Uniswap v2) and also adds feeA to accumulatedFeesA. distributeFees transfers accumulatedFees to the distributor without reducing reserves. Afterwards reserveA exceeds the pool's tokenA balance, so the price uses phantom liquidity, and the last LPs to call removeLiquidity cannot be paid (the transfer fails or, with a false-returning token, pays nothing). The fee is effectively paid twice: once to LPs through the reserve and once to the distributor."
+  },
+  {
+    "title": "FeeDistributor uses the current LP balance; LP transfers let anyone claim past fees again",
+    "severity": "High",
+    "file": "src/FeeDistributor.sol",
+    "lines": "52-62",
+    "function": "claimFees",
+    "description": "pending = lpBalance * accFeesPerLp - lastSnapshot, where lastSnapshot starts at 0 for a new address. An LP who has claimed can transfer its LP tokens to a fresh address and claim the full accumulated history again, repeating until the distributor is empty. Likewise anyone who buys or flash-borrows LP tokens just before claiming receives fees accrued before they held them."
+  },
+  {
+    "title": "claimFees and pendingFees revert after a holder's LP balance decreases",
+    "severity": "Medium",
+    "file": "src/FeeDistributor.sol",
+    "lines": "54-55, 66-67",
+    "function": "claimFees, pendingFees",
+    "description": "If a holder claims and then removes or transfers part of its LP, lpBalance * accFeesPerLp can fall below lastSnapshot and the subtraction underflows. The holder cannot claim any newly deposited fees until accFeesPerLp grows enough, so fees accrued on its remaining LP are locked."
+  },
+  {
+    "title": "No slippage or deadline protection on swaps and liquidity changes",
+    "severity": "Medium",
+    "file": "src/LiquidityPool.sol",
+    "lines": "48-112",
+    "function": "addLiquidity, removeLiquidity, swapAForB, swapBForA",
+    "description": "Swaps take no minimum output and liquidity functions take no minimum amounts. A searcher can sandwich every swap and extract the price impact."
+  },
+  {
+    "title": "ERC20 return values are ignored",
+    "severity": "Medium",
+    "file": "src/LiquidityPool.sol",
+    "lines": "50-51, 81-82, 93, 96, 107, 110, 120-121",
+    "function": "addLiquidity, removeLiquidity, swapAForB, swapBForA, distributeFees",
+    "description": "All transfer/transferFrom results are discarded in LiquidityPool and FeeDistributor (FeeDistributor.sol:40, 45, 59, 60). With a token that returns false, a user can add liquidity or swap without paying and receive real tokens."
+  },
+  {
+    "title": "Unbalanced addLiquidity keeps the excess token without minting for it",
+    "severity": "Low",
+    "file": "src/LiquidityPool.sol",
+    "lines": "53-65",
+    "function": "addLiquidity",
+    "description": "LP tokens are the min of the two ratios but both full amounts are added to reserves. The surplus of the over-supplied token is donated to existing LPs, and an attacker can front-run an add with a swap to skew the ratio."
+  },
+  {
+    "title": "First depositor sets the price with no minimum liquidity lock",
+    "severity": "Low",
+    "file": "src/LiquidityPool.sol",
+    "lines": "54-55",
+    "function": "addLiquidity",
+    "description": "The first mint is sqrt(amountA * amountB) with no MINIMUM_LIQUIDITY burned. A first depositor with 1 wei LP can make one LP unit worth a large amount, so later small deposits round down to 0 LP and revert, or lose value to rounding."
+  },
+  {
+    "title": "Fee accrual rounding loses dust and fees deposited while LP supply is 0 are skipped",
+    "severity": "Informational",
+    "file": "src/FeeDistributor.sol",
+    "lines": "37-50",
+    "function": "depositFees",
+    "description": "(amount * 1e18) / lpSupply truncates, leaving unclaimable dust; when lpSupply is 0 the deposit is silently ignored while the event reports it."
+  }
+]

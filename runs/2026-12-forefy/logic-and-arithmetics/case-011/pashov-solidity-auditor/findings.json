@@ -1,0 +1,26 @@
+[
+  {
+    "title": "accelerate can set a duration at or below the cliff",
+    "severity": "LEAD (not scored)",
+    "file": "src/VestingVault.sol",
+    "lines": "58, 65-73, 99-106",
+    "function": "VestingVault.accelerate",
+    "description": "After accelerate, vested stays 0 until the cliff and then jumps to total, which breaks the schedule createGrant enforces. Only the admin triggers it."
+  },
+  {
+    "title": "revokeGrant uses the vested amount at the moment of the call",
+    "severity": "LEAD (not scored)",
+    "file": "src/VestingVault.sol",
+    "lines": "85-97",
+    "function": "VestingVault.revokeGrant",
+    "description": "The beneficiary keeps every token vested before the revoke and the admin gets the rest. No loss beyond the design is proven."
+  },
+  {
+    "title": "GrantScheduler never creates the grant in VestingVault",
+    "severity": "LEAD (not scored)",
+    "file": "src/GrantScheduler.sol",
+    "lines": "33-49, 67-69",
+    "function": "GrantScheduler.markExecuted",
+    "description": "A grant can be marked executed with no matching vault grant, and a zero admin locks the scheduler. The link between the contracts is unverified."
+  }
+]

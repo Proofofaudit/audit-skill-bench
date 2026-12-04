@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Extending with a new tier re-labels all remaining time at the new tier; cancel then refunds the whole period at the higher rate",
+    "severity": "High",
+    "file": "src/SubscriptionManager.sol",
+    "lines": "81-104",
+    "function": "_subscribeWithTier, cancel",
+    "description": "_subscribeWithTier adds the new weeks on top of the existing expiry but overwrites tier. cancel refunds remaining * weeklyRate of the current tier. Buying 1000 weeks of Basic (1/week) then 1 week of Premium (20/week) and cancelling refunds 1001 * 20, paid out of other subscribers' funds. Downgrading has the reverse effect (users lose value)."
+  },
+  {
+    "title": "cancel refunds at the current tier rate, so owner rate changes alter refunds of already-paid time",
+    "severity": "Medium",
+    "file": "src/SubscriptionManager.sol",
+    "lines": "95-127",
+    "function": "cancel, setTierConfig",
+    "description": "Refund uses tierConfigs[tier].weeklyRate at cancel time. Raising a rate lets existing subscribers cancel for more than they paid; lowering it (or setting 0) refunds them less or nothing."
+  },
+  {
+    "title": "withdrawAll lets the owner take prepaid funds, after which cancel refunds revert",
+    "severity": "Low",
+    "file": "src/SubscriptionManager.sol",
+    "lines": "129-138",
+    "function": "withdraw, withdrawAll",
+    "description": "No reserve is kept for refundable unused time."
+  },
+  {
+    "title": "transferOwnership accepts address(0)",
+    "severity": "Info",
+    "file": "src/SubscriptionManager.sol",
+    "lines": "145-148",
+    "function": "transferOwnership",
+    "description": "Admin functions lost on mistake."
+  }
+]

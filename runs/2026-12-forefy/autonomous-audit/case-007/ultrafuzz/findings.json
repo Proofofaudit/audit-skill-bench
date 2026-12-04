@@ -1,0 +1,50 @@
+[
+  {
+    "title": "recoverUnsoldTokens can be called repeatedly and buy stays open after the auction ends, so the seller can take tokens buyers paid for",
+    "severity": "High",
+    "file": "DutchAuction.sol",
+    "lines": "58-71, 81-89",
+    "function": "recoverUnsoldTokens, buy",
+    "description": "recoverUnsoldTokens has no settled flag and does not reduce `tokensForSale - tokensSold`, so the seller can call it again and again, each time sending `unsold` tokens out of the contract. buy has no end-time check, so after the duration buyers can still buy at reservePrice from the same pool. A seller who recovers unsold tokens (once or repeatedly) leaves the auction without the tokens that later buyers pay for; with the unchecked transfer those buyers pay ETH and receive nothing, and the seller withdraws their ETH with withdrawProceeds. The `settled` variable and AlreadySettled error are declared but never used."
+  },
+  {
+    "title": "AuctionFactory creates auctions without transferring the tokens for sale",
+    "severity": "High",
+    "file": "AuctionFactory.sol",
+    "lines": "36-59",
+    "function": "createAuction",
+    "description": "createAuction deploys a DutchAuction with tokensForSale but never pulls tokens from the seller, and DutchAuction never checks its balance. Auctions registered as genuine in `isAuction` can be completely unfunded, so buyers pay ETH and, with the unchecked transfer, receive nothing, while the seller withdraws the ETH."
+  },
+  {
+    "title": "buy refunds excess ETH before updating tokensSold, allowing reentrancy that oversells the auction",
+    "severity": "Medium",
+    "file": "DutchAuction.sol",
+    "lines": "58-70",
+    "function": "buy",
+    "description": "buy checks `tokensSold + tokenAmount <= tokensForSale`, then sends the excess ETH to msg.sender with a raw call, and only afterwards increases tokensSold. A buyer contract that overpays re-enters buy from its receive function while tokensSold is unchanged, so both purchases pass the cap check and tokensSold ends above tokensForSale. remainingTokens and recoverUnsoldTokens then underflow and revert, and the auction sells more tokens than offered when the contract holds extra tokens."
+  },
+  {
+    "title": "Token transfer return values are ignored",
+    "severity": "Medium",
+    "file": "DutchAuction.sol",
+    "lines": "69, 86",
+    "function": "buy, recoverUnsoldTokens",
+    "description": "token.transfer results are not checked. With a token that returns false, buy takes the buyer's ETH and records the sale without delivering tokens."
+  },
+  {
+    "title": "Purchase cost rounds down, so small purchases pay less than the price or nothing",
+    "severity": "Low",
+    "file": "DutchAuction.sol",
+    "lines": "61",
+    "function": "buy",
+    "description": "`cost = tokenAmount * price / 1e18` truncates. When `tokenAmount * price < 1e18` the cost is zero, so a buyer can take small amounts for free and repeat; in general each buy underpays by up to 1 wei."
+  },
+  {
+    "title": "AuctionFactory does not compile: DutchAuction is not imported",
+    "severity": "Low",
+    "file": "AuctionFactory.sol",
+    "lines": "47",
+    "function": "createAuction",
+    "description": "AuctionFactory.sol references `DutchAuction` but does not import DutchAuction.sol (solc error 7920, undeclared identifier). The factory cannot be built or deployed as written."
+  }
+]

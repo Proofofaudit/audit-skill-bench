@@ -1,0 +1,42 @@
+[
+  {
+    "title": "ConditionalEscrow.refund has no release-block and no dispute check: the depositor can take back funds owed to the recipient at any time",
+    "severity": "high",
+    "file": "ConditionalEscrow.sol",
+    "lines": [
+      63,
+      70
+    ],
+    "description": "refund (L63-70) only requires msg.sender == depositor and !settled. Unlike ConditionalEscrowMinimal.refundToDepositor (block.number < releaseBlock), it never checks releaseBlock or e.disputed.\n\nImpact: The depositor (an untrusted party) front-runs release() or the arbitrator and takes the ETH back after the release block, or while a dispute is open. The recipient loses the amount he is owed and the arbitrator cannot rule."
+  },
+  {
+    "title": "ConditionalEscrow.release ignores an open dispute: anyone pays the recipient after the release block before the arbitrator rules",
+    "severity": "medium",
+    "file": "ConditionalEscrow.sol",
+    "lines": [
+      54,
+      61
+    ],
+    "description": "release (L54-61) is permissionless and checks only settled and block.number >= releaseBlock. It never reads e.disputed, which raiseDispute (L72-78) sets, so a disputed escrow is paid out as soon as the release block arrives.\n\nImpact: A dispute raised by the depositor does not freeze the escrow: after releaseBlock any caller releases the ETH to the recipient and resolveDispute reverts AlreadySettled. The arbitration the contract offers has no effect on release. The depositor can still win the race with refund (see the refund finding), so the loss depends on who acts first."
+  },
+  {
+    "title": "ETH payouts use transfer (2300 gas): a contract recipient or depositor cannot be paid, which locks minimal escrows permanently after the release block",
+    "severity": "medium",
+    "file": "EscrowFactory.sol",
+    "lines": [
+      65,
+      78
+    ],
+    "description": "ConditionalEscrow (L59, L68, L86, L88) and ConditionalEscrowMinimal (EscrowFactory.sol L69, L77) pay with address.transfer, which forwards 2300 gas. A recipient or depositor that is a contract wallet with a non-trivial receive (storage write, proxy delegatecall) reverts the payment.\n\nImpact: In ConditionalEscrowMinimal, release() reverts for such a recipient and refundToDepositor() is closed after releaseBlock, so the ETH is locked for good. In ConditionalEscrow a contract recipient only blocks release (the depositor can still refund); a contract depositor blocks refund and the arbitrator refund path."
+  },
+  {
+    "title": "setArbitrator accepts address(0) or a wrong address and has no recovery: open disputes become unresolvable for good",
+    "severity": "low",
+    "file": "ConditionalEscrow.sol",
+    "lines": [
+      41,
+      44
+    ],
+    "description": "setArbitrator (L41-44) lets the current arbitrator set any address, including zero, in one step. resolveDispute is onlyArbitrator, so once the arbitrator is zero or a wrong address, nobody can rule on disputes.\n\nImpact: One-way brick of the dispute path after an arbitrator mistake. Low at most because the arbitrator is a trusted role and only a mistake triggers it."
+  }
+]

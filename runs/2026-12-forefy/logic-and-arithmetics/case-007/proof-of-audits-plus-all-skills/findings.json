@@ -1,0 +1,32 @@
+[
+  {
+    "title": "stake does not checkpoint rewardDebt: a new staker immediately harvests staked * accRewardPerShare of all past rewards",
+    "severity": "critical",
+    "file": "src/StakingRewards.sol",
+    "lines": [
+      82,
+      104
+    ],
+    "description": "stake increases staked[msg.sender] without setting rewardDebt[msg.sender] = staked * accRewardPerShare / 1e12, so _harvest pays staked * acc minus a zero debt.\n\nImpact: A late staker takes the rewards earned by earlier stakers before it joined; repeated stake and harvest by fresh addresses drains the reward balance."
+  },
+  {
+    "title": "distributeRewards is permissionless and moves no tokens: anyone inflates accRewardPerShare and harvests the whole reward balance",
+    "severity": "critical",
+    "file": "src/StakingRewards.sol",
+    "lines": [
+      101,
+      120
+    ],
+    "description": "distributeRewards has no onlyOwner modifier and no transferFrom; it adds rewardAmount * 1e12 / totalStaked to accRewardPerShare for any caller-chosen amount.\n\nImpact: An attacker stakes 1 wei, calls distributeRewards with an arbitrary amount and harvests the full reward token balance."
+  },
+  {
+    "title": "unstake sets rewardDebt from the pre-withdrawal stake: after a partial unstake harvest and unstake underflow and revert until the pool accrues enough",
+    "severity": "medium",
+    "file": "src/StakingRewards.sol",
+    "lines": [
+      91,
+      104
+    ],
+    "description": "unstake calls _harvest which sets rewardDebt = staked * acc / 1e12 for the old stake and then reduces staked; the next staked*acc/1e12 - rewardDebt subtracts a larger number from a smaller one and reverts.\n\nImpact: A partial unstaker cannot harvest or unstake the rest until accRewardPerShare grows by the ratio old stake / remaining stake; accrued rewards in between are frozen. The principal can still be recovered with emergencyWithdraw, which forfeits unclaimed rewards."
+  }
+]

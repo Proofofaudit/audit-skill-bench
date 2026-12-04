@@ -1,0 +1,42 @@
+[
+  {
+    "title": "`StakingPool::setRewardPerBlock()` has no access control",
+    "severity": "High",
+    "file": "StakingPool.sol",
+    "lines": "147-150",
+    "function": "setRewardPerBlock",
+    "description": "setRewardPerBlock is external with no onlyOwner and no bound, so anyone can set rewardPerBlock arbitrarily high, accrue via _updateRewards, then claimRewards to transfer the pool's entire token balance (every staker's principal) out."
+  },
+  {
+    "title": "Rewards are paid from staked principal, leaving the pool insolvent",
+    "severity": "High",
+    "file": "StakingPool.sol",
+    "lines": "120-127",
+    "function": "claimRewards",
+    "description": "There is no separate reward reservoir or funding function; claimed rewards and the tier boost are transferred out of the same token balance that backs stakedBalance, and totalStaked is not decremented by reward payouts. The solvency invariant Sum(stakedBalance) <= balanceOf(pool) breaks on first claim, so the last user to unstake reverts (short by total rewards paid)."
+  },
+  {
+    "title": "`_updateRewards` divides by `totalStaked`, reverting when it is zero",
+    "severity": "Medium",
+    "file": "StakingPool.sol",
+    "lines": "104-112",
+    "function": "_updateRewards",
+    "description": "userShare = (stakedBalance[user]*1e18)/totalStaked reverts with division-by-zero when totalStaked==0 (reachable after all unstake/slash). Any claim/stake path reaching the division then reverts, temporarily bricking staking and claiming until someone stakes."
+  },
+  {
+    "title": "Tier boost is applied retroactively to all accrued rewards using the tier at claim time",
+    "severity": "Medium",
+    "file": "StakingPool.sol",
+    "lines": "120-126",
+    "function": "claimRewards",
+    "description": "claimRewards boosts the entire pendingRewards by lockupMultiplierBps[current tier]. A user accrues at tier 0, then calls stakeWithTier(dust, 2) to raise their tier and claim the whole backlog at 1.5x without having committed to the tier-2 lockup for that period."
+  },
+  {
+    "title": "`RewardOracle` is not consumed by `StakingPool`",
+    "severity": "Info",
+    "file": "StakingPool.sol",
+    "lines": "19-21",
+    "function": "setRewardPerBlock",
+    "description": "StakingPool uses its own rewardPerBlock and lockupMultiplierBps and never reads RewardOracle.getRecommendedRate/currentRate, so the oracle's MAX_REWARD_PER_BLOCK cap and cooldown protect nothing."
+  }
+]

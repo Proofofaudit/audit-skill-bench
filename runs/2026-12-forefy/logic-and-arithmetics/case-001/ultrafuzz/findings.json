@@ -1,0 +1,42 @@
+[
+  {
+    "title": "getPrice divides an ever-growing cumulative sum by a fixed 10, so the price rises with every update",
+    "severity": "High",
+    "file": "PriceAccumulator.sol",
+    "lines": "48-61",
+    "function": "update, getPrice",
+    "description": "update adds the spot price to `_cumulativePrice` once per block and never subtracts old observations or stores timestamps. getPrice returns `_cumulativePrice / TWAP_WINDOW` with TWAP_WINDOW = 10, which is the sum of all observations ever divided by 10, not an average over a window. After 10 updates the price equals the spot price; after N updates it is about N/10 times the spot price. update is permissionless, so anyone can call it in successive blocks to inflate the collateral price and borrow far above the real collateral value. Before 10 updates the price is understated, making healthy positions liquidatable."
+  },
+  {
+    "title": "Spot price comes from the oracle contract's own token balances and can be set by donations",
+    "severity": "High",
+    "file": "PriceAccumulator.sol",
+    "lines": "41-46, 48-59",
+    "function": "_spotPrice, update, getPrice",
+    "description": "_spotPrice is `wethBal * 1e18 / tokenBal` of balances held by the PriceAccumulator itself. Anyone can transfer WETH or tokens to it to move the price. Before the first update, getPrice returns this spot price directly, and every update records the manipulated spot into the cumulative sum, so a donation followed by update moves LendingCore's price permanently."
+  },
+  {
+    "title": "Liquidation seizes all collateral and clears all debt without the liquidator repaying anything",
+    "severity": "High",
+    "file": "LendingCore.sol",
+    "lines": "100-111",
+    "function": "liquidate",
+    "description": "liquidate transfers the borrower's entire collateral to msg.sender and sets the debt to zero, but takes no repayment from the liquidator and has no close factor or bonus calculation. Any account can take a slightly unhealthy borrower's whole collateral for free; the protocol's debt is written off instead of repaid."
+  },
+  {
+    "title": "borrow and repay move no tokens, so repay erases debt for free",
+    "severity": "Medium",
+    "file": "LendingCore.sol",
+    "lines": "71-86",
+    "function": "borrow, repay",
+    "description": "borrow only increases borrowedAmounts and repay only decreases it; neither transfers any asset. A borrower can call repay(owed) without paying and then withdraw all collateral. The debt record therefore protects nothing, and if borrowed assets are delivered by an integrating contract based on borrowedAmounts, it can be repaid for free."
+  },
+  {
+    "title": "Pausing also blocks liquidations, letting bad debt grow",
+    "severity": "Low",
+    "file": "LendingCore.sol",
+    "lines": "100",
+    "function": "liquidate",
+    "description": "liquidate has whenNotPaused while repay does not. During a pause, unhealthy positions cannot be liquidated while prices move, so bad debt accumulates and is realised when the pause ends."
+  }
+]

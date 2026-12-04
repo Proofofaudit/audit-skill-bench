@@ -1,0 +1,34 @@
+[
+  {
+    "title": "settle pushes ETH to the creator and royalty recipient, so a reverting recipient locks the winning bid forever",
+    "severity": "High",
+    "file": "AuctionHouse.sol",
+    "lines": "114-135",
+    "function": "settle",
+    "description": "settle sends the royalty and proceeds with calls that must succeed, otherwise the whole settle reverts (and a.settled rolls back). The creator chooses royaltyRecipient freely and can be a contract; if either recipient reverts (deliberately or because it cannot receive ETH), settle can never succeed. The winning bid is not in pendingReturns, so the highest bidder's ETH is locked in the contract with no refund path."
+  },
+  {
+    "title": "Auctions escrow no item, so the winner pays and receives nothing on-chain",
+    "severity": "High",
+    "file": "AuctionHouse.sol",
+    "lines": "62-86, 114-135",
+    "function": "createAuctionWithParams, settle",
+    "description": "createAuctionWithParams records only an arbitrary auctionId and duration; no NFT or asset is transferred into the contract, and settle only pays the creator. Any account can create an auction and collect the highest bid without delivering anything."
+  },
+  {
+    "title": "Minimum bid increment rounds to zero for small bids, allowing equal re-bids",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "91-96",
+    "function": "bid",
+    "description": "minBid is `highestBid + highestBid * 500 / 10000`. For highestBid below 20 wei the increment is 0, so a new bidder can take the lead with an equal bid. With reservePrice 0 a first bid of 0 also leaves highestBid at 0, so the reserve branch is used again and later bidders can displace it with 0."
+  },
+  {
+    "title": "Anyone can claim any auctionId first, front-running a creator's intended auction",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "62-86",
+    "function": "createAuction, createAuctionWithParams",
+    "description": "auctionId is supplied by the caller and auctions are open to anyone. An attacker who sees a pending createAuction can create the same id first with its own parameters (creator, royalty recipient, duration), so bidders who target that id pay the attacker."
+  }
+]

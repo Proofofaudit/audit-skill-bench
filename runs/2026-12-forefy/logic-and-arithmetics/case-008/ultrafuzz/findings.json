@@ -1,0 +1,50 @@
+[
+  {
+    "title": "swapWithPermit checks the deadline backwards and only executes after it has expired",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "97",
+    "function": "swapWithPermit",
+    "description": "swapWithPermit requires `block.timestamp >= deadline`, the opposite of the deadline check in the other swap functions. A swap can never run before its deadline and can run at any time after it, so the deadline gives users no protection against delayed execution at stale prices."
+  },
+  {
+    "title": "swapExactTokensForTokens and swapWithPermit transfer no tokens but report swaps and accrue fees",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "74-102",
+    "function": "swapExactTokensForTokens, swapWithPermit",
+    "description": "Both functions compute amountOut, emit SwapExecuted and return amountOut, but never pull tokenIn or send tokenOut and never touch a liquidity pair. swapExactTokensForTokens still increases accumulatedFees by `amountIn - amountOut` for tokens that were never received. Integrators that trust the return value or event credit users for swaps that did not happen, and anyone can inflate accumulatedFees without limit."
+  },
+  {
+    "title": "swapWithPermitAndSig ignores path and returns tokenIn minus a fee instead of the output token",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "104-124",
+    "function": "swapWithPermitAndSig",
+    "description": "After pulling amountIn of tokenIn, the function transfers `amountIn * (10000 - feeBps) / 10000` of the same tokenIn to `to`. path, and path[path.length - 1] reported as tokenOut, are never used, and the retained fee is not added to accumulatedFees. Users pay a fee and get their own token back while SwapExecuted claims a swap into another token; tokenIn need not equal path[0]."
+  },
+  {
+    "title": "accumulatedFees is one counter for all tokens, so collectFees can withdraw the wrong token or phantom fees",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "34, 86, 138-143",
+    "function": "collectFees",
+    "description": "Fees from every swap path are summed into a single accumulatedFees value with no token dimension, and swapExactTokensForTokens adds fees for tokens never received. collectFees(token) transfers that sum in whatever token is passed, so it either fails or pays out tokens that belong to users in transit or to other fee tokens, mixing decimals."
+  },
+  {
+    "title": "swapWithPermitAndSig reverts if the permit was already used, so a front-run permit blocks the swap",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "118-119",
+    "function": "swapWithPermitAndSig",
+    "description": "The router calls permit unconditionally. Anyone who sees the transaction in the mempool can submit the same permit signature directly to the token first; the nonce is consumed and the router's permit call reverts, so the user's swap fails."
+  },
+  {
+    "title": "swapWithPermit applies a hardcoded 3% fee instead of feeBps",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "99",
+    "function": "swapWithPermit",
+    "description": "swapWithPermit computes `amountOut = amountIn * 97 / 100`, ignoring the configured feeBps (capped at 10%, default set by the owner). Users of this path are quoted a different fee than the protocol setting, and the fee is not recorded."
+  }
+]

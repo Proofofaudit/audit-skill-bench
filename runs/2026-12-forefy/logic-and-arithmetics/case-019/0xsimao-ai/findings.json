@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`execute` ignores the `canceled` flag, so a canceled proposal can still execute",
+    "severity": "Medium",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "? execute",
+    "function": "execute",
+    "description": "queue blocks canceled proposals but execute checks only p.executed, not p.canceled. The sequence queue -> cancel -> execute succeeds: queue sets queuedAt, cancel sets canceled=true, and execute passes all checks (quorum, majority, queuedAt!=0, timelock) with no canceled test, so cancellation after queuing is ineffective."
+  },
+  {
+    "title": "No voting delay; snapshot is the proposal block",
+    "severity": "Low",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "? propose, ? castVote",
+    "function": "propose/castVote",
+    "description": "propose sets snapshotBlock = block.number with no voting delay, so there is no gap for holders to react and a same-block vote calls getPastVotes(snapshotBlock) for the current block, reverting as a future lookup; a capitalized actor can also time acquisition around the proposal block."
+  },
+  {
+    "title": "`state` cannot distinguish queued from succeeded",
+    "severity": "Low",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "? state",
+    "function": "state",
+    "description": "state returns 2 in both final branches regardless of queuedAt==0, so callers cannot tell a succeeded-but-unqueued proposal from a queued one."
+  },
+  {
+    "title": "`execute` performs no on-chain action",
+    "severity": "Info",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "? execute",
+    "function": "execute",
+    "description": "Proposals store only a descriptionHash; execute sets the executed flag with no call/targets, so governance has no direct on-chain effect, bounding the impact of the canceled-execute defect."
+  }
+]

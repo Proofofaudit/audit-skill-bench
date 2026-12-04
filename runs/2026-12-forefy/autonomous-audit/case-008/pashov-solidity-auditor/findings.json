@@ -1,0 +1,58 @@
+[
+  {
+    "title": "claimFees pays fees that were earned before the caller held LP tokens",
+    "severity": "FINDING, confidence 95",
+    "file": "src/FeeDistributor.sol",
+    "lines": "52-68",
+    "function": "FeeDistributor.claimFees",
+    "description": "An attacker buys or borrows LP tokens, claims all past fees, moves the tokens to a new address and claims again, because the snapshot ignores LP balance changes."
+  },
+  {
+    "title": "distributeFees sends swap fees out but leaves them in the reserves",
+    "severity": "FINDING, confidence 90",
+    "file": "src/LiquidityPool.sol",
+    "lines": "90-94, 104-108, 114-123",
+    "function": "LiquidityPool.distributeFees",
+    "description": "Any caller runs distributeFees after swaps, so reserveA is above the real balance and the last LP cannot remove liquidity because the transfer fails."
+  },
+  {
+    "title": "Fees sent to FeeDistributor are never added to accFeesPerLp",
+    "severity": "FINDING, confidence 85",
+    "file": "src/LiquidityPool.sol",
+    "lines": "114-123; src/FeeDistributor.sol:37-50",
+    "function": "LiquidityPool.distributeFees",
+    "description": "distributeFees transfers tokens straight to FeeDistributor and never calls depositFees, so no LP can claim them and the fees stay locked."
+  },
+  {
+    "title": "Swaps have no minimum output, so a searcher sandwiches them",
+    "severity": "FINDING, confidence 80",
+    "file": "src/LiquidityPool.sol",
+    "lines": "86-112",
+    "function": "LiquidityPool.swapAForB",
+    "description": "A searcher trades before and after a user swap, because swapAForB and swapBForA take no minimum output, so the user gets fewer tokens and the searcher keeps the difference."
+  },
+  {
+    "title": "addLiquidity keeps the excess token of an unbalanced deposit",
+    "severity": "FINDING, confidence 75",
+    "file": "src/LiquidityPool.sol",
+    "lines": "48-68",
+    "function": "LiquidityPool.addLiquidity",
+    "description": "A first depositor sets an extreme ratio, then a victim adds liquidity at another ratio, gets the minimum LP amount, and the extra tokens go to the first depositor."
+  },
+  {
+    "title": "The pool and the distributor ignore token transfer results",
+    "severity": "FINDING, confidence 60",
+    "file": "src/LiquidityPool.sol",
+    "lines": "50-51, 81-82, 93, 96, 107, 110, 120-121; src/FeeDistributor.sol:40, 45, 59-60",
+    "function": "LiquidityPool.swapAForB",
+    "description": "With a token that returns false, a caller swaps or adds liquidity without a transfer and the pool still credits the reserves."
+  },
+  {
+    "title": "claimFees reverts after the caller's LP balance goes down",
+    "severity": "LEAD (not scored)",
+    "file": "src/FeeDistributor.sol",
+    "lines": "54-55, 66-67",
+    "function": "FeeDistributor.claimFees",
+    "description": "A holder who claims and then removes part of the LP position cannot claim again. The loss amount depends on later fee deposits."
+  }
+]

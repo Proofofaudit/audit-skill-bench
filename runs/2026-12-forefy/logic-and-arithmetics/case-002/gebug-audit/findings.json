@@ -1,0 +1,34 @@
+[
+  {
+    "title": "borrow has no collateral or credit check: anyone borrows the entire pool",
+    "severity": "Critical",
+    "file": "src/LendingPool.sol",
+    "lines": "87-96",
+    "function": "borrow",
+    "description": "borrow only checks pool liquidity, then books shares and sends ETH. No collateral is posted or required and nothing forces repayment, so any address takes all deposits; depositors' withdraw then reverts on InsufficientLiquidity."
+  },
+  {
+    "title": "borrow computes shares = amount / borrowIndex without 1e18 scaling: borrows below one ETH (times index) create zero debt",
+    "severity": "High",
+    "file": "src/LendingPool.sol",
+    "lines": "87-114",
+    "function": "borrow, repay, getBorrowBalance",
+    "description": "borrowIndex is 1e18-scaled, so shares = amount / borrowIndex truncates to whole-ETH units and is 0 for amount < borrowIndex. The attacker loops borrow(0.999 ether) and owes nothing. repay uses shares * borrowIndex (no /1e18) while getBorrowBalance uses shares * borrowIndex / 1e18, so the three formulas disagree; up to 1 ETH of every borrow is debt-free."
+  },
+  {
+    "title": "Accrued interest is never credited to depositors and totalBorrows diverges from shares",
+    "severity": "Medium",
+    "file": "src/LendingPool.sol",
+    "lines": "57-110",
+    "function": "accrueInterest, withdraw, repay",
+    "description": "accrueInterest grows borrowIndex and totalBorrows, but depositBalances is a fixed principal, so repaid interest stays in the contract unowned. repay subtracts the truncated owed from totalBorrows, so totalBorrows and utilizationRate drift from real debt."
+  },
+  {
+    "title": "InterestRateModel is unused; LendingPool charges a fixed 1e12 per block and getBorrowRate is a state-changing function",
+    "severity": "Low",
+    "file": "src/InterestRateModel.sol",
+    "lines": "13-25",
+    "function": "getBorrowRate",
+    "description": "Utilization-based rates never apply; getBorrowRate emits an event so it cannot be called from view contexts."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "title": "stake neither harvests nor updates rewardDebt: a new staker claims all rewards accrued before it staked",
+    "severity": "Critical",
+    "file": "src/StakingRewards.sol",
+    "lines": "82-89",
+    "function": "stake",
+    "description": "stake calls _updatePool and adds to staked without setting rewardDebt = staked * accRewardPerShare. The next harvest pays staked * acc / 1e12 - 0, i.e. the historical per-share reward on the whole new stake. Existing stakers also earn retroactive rewards on top-ups."
+  },
+  {
+    "title": "distributeRewards is permissionless and pulls no tokens: anyone inflates accRewardPerShare and drains the reward balance",
+    "severity": "Critical",
+    "file": "src/StakingRewards.sol",
+    "lines": "115-120",
+    "function": "distributeRewards",
+    "description": "distributeRewards(amount) adds amount * 1e12 / totalStaked to accRewardPerShare without access control or transferFrom. An attacker with any stake calls it with the contract's reward balance and harvests everything."
+  },
+  {
+    "title": "unstake sets rewardDebt on the pre-withdrawal stake, so partial unstakers lose future rewards (or harvest reverts)",
+    "severity": "High",
+    "file": "src/StakingRewards.sol",
+    "lines": "91-99",
+    "function": "unstake",
+    "description": "_harvest sets rewardDebt = staked * acc before staked is reduced. After a partial unstake rewardDebt is too large for the new balance, so later rewards are offset (90% lost in PoC) and can underflow, making harvest and unstake revert until acc catches up."
+  },
+  {
+    "title": "Rewards for blocks with totalStaked == 0 are skipped and stay unallocated",
+    "severity": "Low",
+    "file": "src/StakingRewards.sol",
+    "lines": "67-80",
+    "function": "_updatePool",
+    "description": "When nobody stakes, lastRewardBlock advances and emissions for those blocks are never distributed or recoverable."
+  }
+]

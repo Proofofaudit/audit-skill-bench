@@ -1,0 +1,34 @@
+[
+ {
+  "title": "Re-entrancy through _safeMint's onERC721Received makes mint events report wrong start token ids",
+  "severity": "LOW",
+  "file": "src/NFTMinter.sol",
+  "lines": "72-97",
+  "function": "whitelistMint, publicMint, _mintChecked",
+  "description": "_mintChecked calls _safeMint in a loop, which calls onERC721Received on contract recipients; there is no nonReentrant. The state (mintedCount, totalMinted) is updated before the loop, so caps hold, but whitelistMint/publicMint emit startId = totalMinted - amount after the nested mint changed totalMinted. Off-chain indexers and reveal/allocation logic reading events get the wrong ids. Impact: Incorrect event data; no direct fund loss."
+ },
+ {
+  "title": "MintPass uses inconsistent units: purchase mints amount*1e18 per pass while mintTo and burnFrom operate on raw units",
+  "severity": "LOW",
+  "file": "src/MintPass.sol",
+  "lines": "31-44",
+  "function": "purchase, mintTo, burnFrom",
+  "description": "purchase(amount) mints amount * 1e18 tokens (one pass = 1e18 units) but mintTo(to, amount) and burnFrom(from, amount) mint/burn `amount` raw units. A minter integration that mints or burns 'one pass' with amount = 1 handles 1 wei, so passes are mis-credited or a burn of one pass barely changes the balance (a holder can redeem many times). Impact: Pass accounting off by 1e18 depending on caller convention."
+ },
+ {
+  "title": "MintPass is not wired into NFTMinter, and its minter can burn any holder's passes without allowance",
+  "severity": "LOW",
+  "file": "src/MintPass.sol",
+  "lines": "38-44",
+  "function": "mintTo, burnFrom",
+  "description": "NFTMinter never checks or burns MintPass; buying passes grants nothing on-chain. burnFrom lets the minter burn from any address without approval, so a compromised or misconfigured minter destroys user passes they paid for. Pass ETH goes only to the owner. Impact: Users pay for passes with no enforced utility; passes can be burned unilaterally."
+ },
+ {
+  "title": "Per-wallet mint cap is per address and trivially bypassed with multiple addresses",
+  "severity": "LOW",
+  "file": "src/NFTMinter.sol",
+  "lines": "86-91",
+  "function": "_mintChecked",
+  "description": "mintedCount is keyed by msg.sender; one actor with N addresses mints 5N tokens in the public phase. Whitelist mints share the same counter, so whitelisted users have no reserved quota. Impact: Fair-distribution cap is not enforced."
+ }
+]

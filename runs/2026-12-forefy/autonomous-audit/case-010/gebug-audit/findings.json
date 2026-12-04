@@ -1,0 +1,26 @@
+[
+  {
+    "title": "MAX_PER_WALLET is per address only; one buyer mints the supply from many addresses",
+    "severity": "Low",
+    "file": "src/NFTMinter.sol",
+    "lines": "80-97",
+    "function": "_mintChecked, publicMint",
+    "description": "The cap is mintedCount[msg.sender]; fresh EOAs or contracts bypass it, so the public sale gives no fairness guarantee."
+  },
+  {
+    "title": "MintPass mints 1e18 units per purchased pass but mintTo/burnFrom use raw units, and NFTMinter never consumes passes",
+    "severity": "Low",
+    "file": "src/MintPass.sol",
+    "lines": "31-44",
+    "function": "purchase, mintTo, burnFrom",
+    "description": "purchase mints amount * 1e18 while mintTo mints amount; a minter integrating one pass = 1 unit would undercount by 1e18. NFTMinter has no reference to MintPass, so purchased passes have no on-chain use."
+  },
+  {
+    "title": "reveal can run once only; a wrong baseURI can never be corrected",
+    "severity": "Info",
+    "file": "src/NFTMinter.sol",
+    "lines": "65-70",
+    "function": "reveal",
+    "description": "AlreadyRevealed blocks any later fix of baseURI."
+  }
+]

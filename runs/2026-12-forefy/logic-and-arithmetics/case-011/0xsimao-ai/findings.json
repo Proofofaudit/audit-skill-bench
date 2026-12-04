@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`GrantScheduler` is disconnected from `VestingVault`",
+    "severity": "Low",
+    "file": "GrantScheduler.sol",
+    "lines": "33-50",
+    "function": "scheduleGrant/markExecuted",
+    "description": "scheduleGrant/markExecuted only append to and flag an internal array and never call VestingVault.createGrant or move funds, so scheduling has no on-chain effect on vesting and markExecuted is a manual flag independent of actual grant creation."
+  },
+  {
+    "title": "`transferAdmin` has no zero-address check in either contract",
+    "severity": "Low",
+    "file": "VestingVault.sol",
+    "lines": "150-153",
+    "function": "transferAdmin",
+    "description": "VestingVault.transferAdmin and GrantScheduler.transferAdmin set admin with no non-zero validation; transferring to address(0) permanently removes createGrant/revokeGrant/accelerate (and scheduling) controls. GrantScheduler.transferAdmin also emits no event."
+  },
+  {
+    "title": "One grant per beneficiary",
+    "severity": "Info",
+    "file": "VestingVault.sol",
+    "lines": "? createGrant",
+    "function": "createGrant",
+    "description": "createGrant reverts with GrantExists if grants[beneficiary].total != 0 and the struct is never cleared, so a beneficiary can never receive a second grant even after the first fully vests or is revoked."
+  },
+  {
+    "title": "`accelerate` does not re-validate against `cliff`",
+    "severity": "Info",
+    "file": "VestingVault.sol",
+    "lines": "131",
+    "function": "accelerate",
+    "description": "accelerate only requires newDuration < g.duration, not newDuration > g.cliff; setting newDuration <= cliff fully vests the grant the instant the cliff passes. Admin-initiated and favorable to the beneficiary."
+  }
+]

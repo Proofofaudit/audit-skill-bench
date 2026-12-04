@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Reentrancy in buy: refund sent before tokensSold is updated lets a buyer exceed tokensForSale",
+    "severity": "High",
+    "file": "src/DutchAuction.sol",
+    "lines": "58-71",
+    "function": "buy",
+    "description": "buy checks tokensSold + tokenAmount <= tokensForSale, then sends the excess ETH to msg.sender with a full-gas call, and only afterwards increments tokensSold. A contract buyer overpays by 1 wei and re-enters buy from its receive function; each nested call passes the cap check against the stale tokensSold. The attacker can buy more than tokensForSale, taking tokens beyond the sale (any extra balance held by the auction) and leaving tokensSold > tokensForSale so remainingTokens/recoverUnsoldTokens underflow and revert."
+  },
+  {
+    "title": "Auctions are never funded; buyers pay ETH for tokens the auction does not hold",
+    "severity": "Medium",
+    "file": "src/AuctionFactory.sol",
+    "lines": "36-59",
+    "function": "createAuction",
+    "description": "createAuction deploys a DutchAuction but never transfers tokensForSale from the seller, and DutchAuction has no deposit function. Unless the seller sends tokens separately, buy's token.transfer fails; with a token that returns false the buyer's ETH is kept while no tokens are delivered (see M-02)."
+  },
+  {
+    "title": "ERC20 transfer return values are ignored",
+    "severity": "Medium",
+    "file": "src/DutchAuction.sol",
+    "lines": "69, 86",
+    "function": "buy, recoverUnsoldTokens",
+    "description": "A token that returns false makes buy succeed and keep the buyer's ETH without delivering tokens. Tokens that return no data revert at the ABI decode."
+  },
+  {
+    "title": "buy has no end check; sales continue at reserve price after the seller recovers unsold tokens",
+    "severity": "Medium",
+    "file": "src/DutchAuction.sol",
+    "lines": "58-89",
+    "function": "buy, recoverUnsoldTokens",
+    "description": "buy never checks isFinished or the deadline. recoverUnsoldTokens does not update tokensSold or any flag, so after the seller recovers the unsold tokens the auction still accepts purchases of tokensForSale - tokensSold at reservePrice; those buys fail or (with false-returning tokens) take ETH for nothing. The seller can also call recoverUnsoldTokens again whenever the auction gets more tokens."
+  },
+  {
+    "title": "Cost rounds down, so small purchases are free or underpaid",
+    "severity": "Low",
+    "file": "src/DutchAuction.sol",
+    "lines": "61",
+    "function": "buy",
+    "description": "cost = tokenAmount * price / 1e18 truncates. When tokenAmount * price < 1e18 the cost is 0, and a buyer can repeatedly buy dust amounts for free (gas permitting); every purchase underpays by up to 1 wei."
+  },
+  {
+    "title": "Unused state and interfaces: settled never written, DutchAuctionLike unused",
+    "severity": "Informational",
+    "file": "src/DutchAuction.sol",
+    "lines": "20",
+    "function": "-",
+    "description": "`settled` is declared but never set, and the AlreadySettled/Underpaid/SoldOut errors are unused, which suggests missing settlement logic."
+  },
+  {
+    "title": "AuctionFactory does not compile: DutchAuction is not imported",
+    "severity": "Informational",
+    "file": "src/AuctionFactory.sol",
+    "lines": "47",
+    "function": "createAuction",
+    "description": "AuctionFactory references DutchAuction without importing DutchAuction.sol (error 7920), so the factory cannot be deployed as written."
+  }
+]

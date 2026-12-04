@@ -1,0 +1,34 @@
+[
+ {
+  "title": "YieldVault keeps no per-user share balances, so any address can redeem all shares and drain the vault",
+  "severity": "CRITICAL",
+  "file": "src/YieldVault.sol",
+  "lines": "58-78",
+  "function": "deposit, redeem",
+  "description": "deposit only increases totalShares; there is no balanceOf/shares mapping or ERC20 share token. redeem(shares) checks shares > 0 and subtracts from totalShares without checking that msg.sender owns them. Any account can redeem totalShares and receive the entire vault balance minus the fee. Impact: Theft of all deposits."
+ },
+ {
+  "title": "First depositor can inflate the share price by donation, making later deposits round to zero or few shares",
+  "severity": "HIGH",
+  "file": "src/YieldVault.sol",
+  "lines": "58-66",
+  "function": "deposit, convertToShares",
+  "description": "Shares are minted 1:1 for the first deposit and afterwards as assets * supply / balanceOf(this), rounded down, with no virtual shares or minimum liquidity. An attacker deposits 1 wei, donates a large amount, and subsequent deposits below the donation revert (ZeroShares) or receive 1 share for value far above, the surplus accruing to the attacker's share. Impact: Depositor loss of up to ~50% per deposit; griefing."
+ },
+ {
+  "title": "Redemption fees stay in the asset balance that prices shares, so fees are paid out again to remaining holders and collectFees can fail",
+  "severity": "MEDIUM",
+  "file": "src/YieldVault.sol",
+  "lines": "68-100",
+  "function": "redeem, collectFees, convertToAssets",
+  "description": "redeem increments accumulatedFees but leaves the tokens in the vault, and the share price uses asset.balanceOf(this) including those fees. Remaining shareholders redeem the owner's fees; after the last redemption accumulatedFees exceeds the balance and collectFees reverts. Deposit pricing is likewise distorted. Impact: Fees misallocated; owner fee collection fails."
+ },
+ {
+  "title": "VaultRegistry does not validate the vault/asset pair and deactivated vaults can never be reactivated or re-registered",
+  "severity": "LOW",
+  "file": "src/VaultRegistry.sol",
+  "lines": "36-48",
+  "function": "registerVault, deactivateVault",
+  "description": "registerVault accepts any vault and asset (including zero addresses) without checking IVault(vault).asset() or code existence; isRegistered stays true after deactivation, so a vault cannot be reactivated. Impact: Misleading registry data."
+ }
+]

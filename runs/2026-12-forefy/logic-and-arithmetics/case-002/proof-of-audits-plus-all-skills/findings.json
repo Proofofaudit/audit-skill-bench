@@ -1,0 +1,42 @@
+[
+  {
+    "title": "borrow has no collateral, credit or repayment enforcement: anyone borrows the whole pool and never repays; there is no liquidation or bad-debt path",
+    "severity": "critical",
+    "file": "src/LendingPool.sol",
+    "lines": [
+      87,
+      96
+    ],
+    "description": "borrow only checks address(this).balance >= amount and then sends ETH; no collateral, credit limit, whitelist or liquidation exists anywhere in the contract, so debt recorded in borrowShares has no recourse.\n\nImpact: An attacker with no deposit borrows the entire pool balance; depositors cannot withdraw (InsufficientLiquidity) and lose their funds."
+  },
+  {
+    "title": "borrow computes shares = amount / borrowIndex without the 1e18 scale: a borrow below the index records zero debt and the remainder above whole units is never owed",
+    "severity": "high",
+    "file": "src/LendingPool.sol",
+    "lines": [
+      87,
+      110
+    ],
+    "description": "shares = amount / borrowIndex divides a wei amount by a 1e18-scaled index, so shares are whole-ETH units at index 1e18 and borrows below 1 ETH round to 0; totalBorrows still grows by the full amount, so totalBorrows and borrowShares diverge.\n\nImpact: Any borrow under 1 ETH (repeatable) creates no debt: the borrower keeps the ETH and repay owes 0; ghost debt stays in totalBorrows and accrues interest nobody pays. A 1.99 ETH borrow owes 1 ETH."
+  },
+  {
+    "title": "Interest paid by borrowers is never credited to depositors: depositBalances stay fixed and repaid interest sits in the pool with no owner",
+    "severity": "medium",
+    "file": "src/LendingPool.sol",
+    "lines": [
+      57,
+      110
+    ],
+    "description": "accrueInterest grows borrowIndex and totalBorrows only; depositBalances are never scaled or credited, and withdraw pays back the nominal deposit.\n\nImpact: Depositors earn no yield on lent funds; interest collected on repay accumulates in the contract balance and is unclaimable."
+  },
+  {
+    "title": "Debt units disagree: getBorrowBalance returns shares*index/1e18 while repay demands shares*index",
+    "severity": "low",
+    "file": "src/LendingPool.sol",
+    "lines": [
+      98,
+      114
+    ],
+    "description": "repay computes owed = shares * borrowIndex (, scaled by 1e18) and requires msg.value >= owed, while getBorrowBalance divides by 1e18.\n\nImpact: The view under-reports the amount repay requires by 1e18 (2 wei vs 2 ether), so a borrower or front end that follows the view sends too little and repay reverts. Repay is not impossible: it needs the whole-unit amount. No funds are lost."
+  }
+]

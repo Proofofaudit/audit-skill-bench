@@ -1,0 +1,6 @@
+[
+  {"title": "Minter can burn any holder's passes without allowance and mint unlimited passes", "severity": "Medium", "file": "MintPass.sol", "lines": "38-44", "function": "burnFrom, mintTo", "description": "burnFrom burns from any address with no allowance check; the owner can set any minter, so paid passes can be wiped or diluted."},
+  {"title": "Unit mismatch: purchase mints amount*1e18, mintTo/burnFrom use raw units", "severity": "Low", "file": "MintPass.sol", "lines": "31-44", "function": "purchase, mintTo, burnFrom", "description": "Paid and granted pass accounting use different units, so integrations burn or grant 1e-18 of a pass."},
+  {"title": "Per-wallet cap bypassable with multiple addresses; whitelist has no advantage", "severity": "Low", "file": "NFTMinter.sol", "lines": "138-149", "function": "_mintChecked, whitelistMint", "description": "mintedCount is tracked per msg.sender, so sybil addresses bypass MAX_PER_WALLET; the whitelist phase has the same cap and price."},
+  {"title": "MintPass not integrated with NFTMinter", "severity": "Informational", "file": "MintPass.sol; NFTMinter.sol", "lines": "NFTMinter 124-149", "function": "purchase, whitelistMint, publicMint", "description": "Passes bought for ETH grant no minting right in NFTMinter."}
+]

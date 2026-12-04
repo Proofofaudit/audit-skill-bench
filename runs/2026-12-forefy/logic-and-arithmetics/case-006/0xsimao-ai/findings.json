@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`CollateralOracle` is never used; collateral is never revalued, so liquidation cannot fire",
+    "severity": "High",
+    "file": "StableLending.sol",
+    "lines": "62,88,109-123",
+    "function": "borrow/withdrawCollateral/liquidate",
+    "description": "StableLending computes maxBorrow from the raw collateral amount and never calls CollateralOracle.getPrice(), and there is no interest accrual. borrow and withdrawCollateral enforce debt <= 2/3*collateral at mutation time, so liquidate's trigger debt>maxBorrow can never become true. If collateral is a volatile oracle-priced asset, undercollateralized positions are never detected and bad debt accrues; otherwise the oracle and liquidation are dead code."
+  },
+  {
+    "title": "`liquidate` clears debt and seizes all collateral without the liquidator repaying",
+    "severity": "Medium",
+    "file": "StableLending.sol",
+    "lines": "109-123",
+    "function": "liquidate",
+    "description": "liquidate zeroes the borrower's debt and sends their entire collateral to the liquidator and decrements totalDebt, but the liquidator sends no ETH to cover the cleared debt. The borrowed ETH is never returned, so the pool eats the cleared debt while the liquidator keeps all seized collateral."
+  },
+  {
+    "title": "`CollateralOracle.transferOwnership` has no zero-address check",
+    "severity": "Low",
+    "file": "CollateralOracle.sol",
+    "lines": "40-43",
+    "function": "transferOwnership",
+    "description": "transferOwnership sets owner with no non-zero validation; a mistaken zero transfer permanently bricks setPrice, and with the 1-hour staleness guard getPrice would revert forever after an hour."
+  },
+  {
+    "title": "No interest accrual on debt",
+    "severity": "Info",
+    "file": "StableLending.sol",
+    "lines": "57-58",
+    "function": "borrow",
+    "description": "debt never grows after borrow, so borrowers hold positions indefinitely at no cost; combined with the oracle omission this is why positions never become liquidatable. Likely an intentional simplification."
+  }
+]

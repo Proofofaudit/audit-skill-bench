@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Signed transfers have no nonce and can be replayed until deadline",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "75-109",
+    "function": "executeTransfer, executeTokenTransfer",
+    "description": "No nonce or used-digest tracking; the same signature can be resubmitted repeatedly, moving amount from the signer each time up to their allowance."
+  },
+  {
+    "title": "executeTokenTransfer signature does not bind the token address",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "93-109",
+    "function": "executeTokenTransfer",
+    "description": "TRANSFER_TYPEHASH/structHash omit tokenAddr, so a signature for one token can be used to transfer the same amount of any other allowed token the signer approved."
+  },
+  {
+    "title": "executeTransfer uses a raw packed hash without domain separation (cross-chain/cross-contract replay)",
+    "severity": "Medium",
+    "file": "MetaTransferGateway.sol",
+    "lines": "82-86",
+    "function": "executeTransfer",
+    "description": "Digest is keccak256(abi.encodePacked(from,to,amount,deadline)) with eth-signed prefix, no chainId or verifying contract, so signatures replay across chains and deployments."
+  },
+  {
+    "title": "dailyTransferLimit is never enforced",
+    "severity": "Medium",
+    "file": "TokenRegistry.sol",
+    "lines": "35-54",
+    "function": "registerToken, setDailyLimit",
+    "description": "The registry stores per-token daily limits, but the gateway only checks isAllowed and never tracks or caps volume."
+  },
+  {
+    "title": "relayerFee unbounded and not signed; amount < relayerFee reverts",
+    "severity": "Low",
+    "file": "MetaTransferGateway.sol",
+    "lines": "64-89",
+    "function": "setRelayerFee, executeTransfer",
+    "description": "Admin can change the fee between signing and relaying, diverting part of the signed amount to the fee recipient; amount - relayerFee underflows for small amounts."
+  },
+  {
+    "title": "deregisterToken leaves token in _tokenList; re-register duplicates it",
+    "severity": "Low",
+    "file": "TokenRegistry.sol",
+    "lines": "35-48",
+    "function": "deregisterToken",
+    "description": "Re-registering a deregistered token pushes it again, so getTokenCount/getAllowedTokens double count it."
+  }
+]

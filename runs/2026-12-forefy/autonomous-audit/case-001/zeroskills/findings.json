@@ -1,0 +1,18 @@
+[
+  {
+    "title": "batchSend authorizes operators via tx.origin while batchSendToken uses msg.sender",
+    "severity": "High",
+    "file": "BatchTransfer.sol",
+    "lines": "71-84",
+    "function": "batchSend",
+    "description": "batchSend checks operators[tx.origin] instead of operators[msg.sender] (as batchSendToken does). Any contract an operator interacts with can call batchSend and send the vault's whole default-token balance to the attacker."
+  },
+  {
+    "title": "deregister leaves operator in _operatorList; re-register pushes duplicate",
+    "severity": "Low",
+    "file": "OperatorRegistry.sol",
+    "lines": "34-47",
+    "function": "deregister",
+    "description": "deregister clears registeredOperators but not _operatorList or operatorSince. Re-registering pushes the address again, so operatorCount() and getOperators() double count it and the list grows without bound."
+  }
+]

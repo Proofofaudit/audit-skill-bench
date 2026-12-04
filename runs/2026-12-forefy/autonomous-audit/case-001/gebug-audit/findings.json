@@ -1,0 +1,26 @@
+[
+  {
+    "title": "batchSend authorizes by tx.origin, so any contract an operator calls can drain the vault",
+    "severity": "High",
+    "file": "src/BatchTransfer.sol",
+    "lines": "71-84",
+    "function": "batchSend",
+    "description": "batchSend authorizes with operators[tx.origin]; a malicious contract called by an operator can invoke batchSend and transfer the vault's tokens to the attacker (PoC drained 1,000,000 tokens)."
+  },
+  {
+    "title": "ERC20 transfer/transferFrom return values ignored; failed transfers counted as sent and deposits credited",
+    "severity": "Low",
+    "file": "src/BatchTransfer.sol",
+    "lines": "81, 102, 108, 113",
+    "function": "batchSend, batchSendToken, deposit, withdraw",
+    "description": "transfer/transferFrom results are discarded. With tokens that return false instead of reverting, batches emit BatchSent and deposits emit Deposited while nothing moved; recipients are silently unpaid."
+  },
+  {
+    "title": "deregister does not remove from _operatorList, so re-registering duplicates the operator and inflates operatorCount/getOperators",
+    "severity": "Low",
+    "file": "src/OperatorRegistry.sol",
+    "lines": "34-71",
+    "function": "register, deregister, operatorCount, getOperators",
+    "description": "register pushes to _operatorList every time registeredOperators is false; deregister only flips the flag. After deregister+register the address appears twice, so operatorCount double counts and getOperators returns duplicates. The list also grows without bound, making the view loops ever more expensive."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "batchSend checks tx.origin, so a phishing contract spends the vault tokens",
+    "severity": "FINDING, confidence 90",
+    "file": "src/BatchTransfer.sol",
+    "lines": "71-84",
+    "function": "BatchTransfer.batchSend",
+    "description": "Any contract that an operator calls can call batchSend, because the check reads tx.origin, so the attacker sends all vault tokens to himself."
+  },
+  {
+    "title": "Batch transfers ignore the token return value",
+    "severity": "FINDING, confidence 70",
+    "file": "src/BatchTransfer.sol",
+    "lines": "81, 102, 108, 113",
+    "function": "BatchTransfer.batchSendToken",
+    "description": "batchSend, batchSendToken, deposit and withdraw ignore the bool from transfer, so a token that returns false lets the batch emit BatchSent and pay no recipient."
+  },
+  {
+    "title": "An operator avoids the spending limit with many small batches",
+    "severity": "LEAD (not scored)",
+    "file": "src/BatchTransfer.sol",
+    "lines": "78-79, 98-99",
+    "function": "BatchTransfer.batchSendToken",
+    "description": "An operator splits one large payout into many batches under the limit. The trail is unverified because operators are a trusted role."
+  },
+  {
+    "title": "Re-registration pushes a duplicate operator into the list",
+    "severity": "LEAD (not scored)",
+    "file": "src/OperatorRegistry.sol",
+    "lines": "34-41, 53-71",
+    "function": "OperatorRegistry.register",
+    "description": "The admin registers, deregisters and registers one operator, so operatorCount and getOperators count it twice. No fund loss is proven."
+  },
+  {
+    "title": "BatchTransfer never reads OperatorRegistry",
+    "severity": "LEAD (not scored)",
+    "file": "src/OperatorRegistry.sol",
+    "lines": "43-51",
+    "function": "OperatorRegistry.deregister",
+    "description": "A deregistered operator keeps BatchTransfer access, because the two lists are separate. The intended link between the contracts is unverified."
+  }
+]

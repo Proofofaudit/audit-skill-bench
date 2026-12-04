@@ -1,0 +1,42 @@
+[
+  {
+    "title": "withdrawTo sends ETH before zeroing the deposit and takes no reentrancy lock: a contract depositor re-enters and drains other depositors",
+    "severity": "critical",
+    "file": "EscrowVault.sol",
+    "lines": [
+      39,
+      51
+    ],
+    "description": "withdrawTo (L39-51) pays `to` with a call (L43) and only then sets deposits[msg.sender] = 0 (L45). It does not use the nonReentrant modifier (the _locked flag is never taken), so `to` can re-enter withdrawTo with the same deposit still recorded, or call cancel() (L53-60), whose guard passes because _locked is false.\n\nImpact: An attacker contract deposits 1 ETH, calls withdrawTo(itself) and re-enters from receive(): each round pays amount - fee out of the pooled ETH. The vault stops covering the other depositors' recorded deposits. The cancel() variant pays the deposit twice (cancel plus withdrawTo)."
+  },
+  {
+    "title": "cancel refunds the full deposit with no fee: any depositor skips the withdrawal fee",
+    "severity": "medium",
+    "file": "EscrowVault.sol",
+    "lines": [
+      53,
+      60
+    ],
+    "description": "withdrawTo takes a fee from FeeCollector.computeFee, but cancel (L53-60) returns the whole deposit to msg.sender without any fee. A depositor who wants his ETH out calls cancel and forwards it himself, so the fee is optional.\n\nImpact: The protocol's fee revenue (admin withdraws it with withdrawFees) can be avoided by every user at no cost. Loss of yield for the fee collector, no loss to other depositors."
+  },
+  {
+    "title": "The recipient named at deposit is never used: withdrawTo pays any address the depositor names, and a second deposit overwrites the recipient",
+    "severity": "low",
+    "file": "EscrowVault.sol",
+    "lines": [
+      32,
+      67
+    ],
+    "description": "deposit (L32-37) and updateRecipient (L62-67) write recipients[msg.sender], but no function reads it. withdrawTo (L39-51) pays the address passed by the depositor, and cancel returns funds to the depositor, so the named recipient has no claim. A later deposit also replaces the recipient of earlier deposits.\n\nImpact: The escrow does not bind funds to the recipient: the depositor can redirect or take the funds back at any time. No third party loses funds the contract owed on-chain, so low."
+  },
+  {
+    "title": "FeeCollector.collectedFees is meaningless: collectFee is open to anyone and credits any amount, while real fees arrive by plain transfer and are never recorded",
+    "severity": "low",
+    "file": "FeeCollector.sol",
+    "lines": [
+      54,
+      59
+    ],
+    "description": "collectFee (L54-59) is payable but needs no payment: it adds a computed fee to collectedFees[msg.sender] for any caller and any amount. EscrowVault pays fees with a plain call to receive() (EscrowVault L47), so collectedFees is never updated by real fees. withdrawFees uses address(this).balance and ignores the ledger.\n\nImpact: The ledger and the FeeCollected event can be forged and never match the ETH held, so any off-chain or on-chain consumer of collectedFees is wrong. No ETH is lost: withdrawFees pays the real balance to the admin."
+  }
+]

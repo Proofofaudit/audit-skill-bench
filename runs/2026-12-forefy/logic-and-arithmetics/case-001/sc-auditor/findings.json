@@ -1,0 +1,50 @@
+[
+ {
+  "title": "PriceAccumulator.getPrice returns the sum of every spot sample ever recorded divided by 10, so the reported price grows without bound with each update",
+  "severity": "CRITICAL",
+  "file": "src/PriceAccumulator.sol",
+  "lines": "48-61",
+  "function": "update, getPrice",
+  "description": "update adds the current spot to _cumulativePrice once per block and never subtracts old samples or weights by time; getPrice returns _cumulativePrice / TWAP_WINDOW (10). After N updates the price is about N/10 times spot. update is permissionless, so anyone can call it each block. LendingCore uses getPrice for borrow, withdraw and liquidation, so collateral value inflates and borrowers can borrow far beyond their collateral (or, before 10 updates, the price is below spot and healthy users are liquidated). Impact: Over-borrowing and wrongful liquidations; protocol insolvency."
+ },
+ {
+  "title": "repay reduces debt without collecting any tokens, so any borrower can erase their debt for free and withdraw collateral",
+  "severity": "CRITICAL",
+  "file": "src/LendingCore.sol",
+  "lines": "81-86",
+  "function": "repay",
+  "description": "repay only decrements borrowedAmounts[msg.sender]; there is no transferFrom of the borrowed asset. A borrower can repay(type(uint256).max) at no cost and then withdraw all collateral. Debt bookkeeping is meaningless. Impact: All loans can be cancelled without payment."
+ },
+ {
+  "title": "Spot price is derived from the oracle contract's own token balances, so a donation (or flash-loaned transfer) sets any price",
+  "severity": "HIGH",
+  "file": "src/PriceAccumulator.sol",
+  "lines": "41-61",
+  "function": "_spotPrice, getPrice, update",
+  "description": "_spotPrice = wethBal * 1e18 / tokenBal using IERC20.balanceOf(address(this)). Anyone can transfer WETH (raise price) or collateral token (lower price) to the oracle. Before the first update getPrice returns this spot directly; after updates, the manipulated spot is accumulated permanently into _cumulativePrice. Combined with LendingCore this allows over-borrowing or forced liquidations. Impact: Arbitrary price manipulation of the lending market."
+ },
+ {
+  "title": "liquidate transfers the borrower's entire collateral to the caller without requiring any debt repayment",
+  "severity": "HIGH",
+  "file": "src/LendingCore.sol",
+  "lines": "100-111",
+  "function": "liquidate",
+  "description": "When debt exceeds 85% of collateral value, liquidate zeroes the debt and sends all collateral to msg.sender. The liquidator pays nothing, and the borrower loses collateral far exceeding the debt (e.g. 100 collateral for 75 debt). Combined with HS-001/HS-002 price manipulation, an attacker can make healthy positions liquidatable and seize them. Impact: Borrowers lose all collateral; liquidators profit for free."
+ },
+ {
+  "title": "borrow records debt but never transfers any loan asset",
+  "severity": "MEDIUM",
+  "file": "src/LendingCore.sol",
+  "lines": "71-79",
+  "function": "borrow",
+  "description": "borrow increases borrowedAmounts and emits Borrowed but does not send tokens; there is no borrowable asset or liquidity in the contract. The lending market cannot deliver loans, while the debt can still trigger liquidation of the user's collateral. Impact: Broken core function; users can be liquidated for debt they never received."
+ },
+ {
+  "title": "healthFactor uses the 75% collateral factor instead of the 85% liquidation threshold",
+  "severity": "LOW",
+  "file": "src/LendingCore.sol",
+  "lines": "113-119",
+  "function": "healthFactor",
+  "description": "healthFactor < 1e18 does not mean liquidatable (liquidation uses LIQUIDATION_BPS 8500), misleading users and bots. Impact: Wrong off-chain risk signals."
+ }
+]

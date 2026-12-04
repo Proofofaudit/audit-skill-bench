@@ -1,0 +1,50 @@
+[
+  {
+    "title": "batchSend authorises by tx.origin, so any contract an operator calls can drain the vault",
+    "severity": "High",
+    "file": "src/BatchTransfer.sol",
+    "lines": "71-84",
+    "function": "batchSend",
+    "description": "batchSend checks operators[tx.origin] instead of msg.sender. If an operator EOA sends any transaction to a malicious or compromised contract (an airdrop claim, an NFT mint), that contract can call batchSend with recipients and amounts of its choosing and send the vault's primary token to itself, up to the per-batch limit, repeatedly (or without limit when spendingLimit is 0). batchSendToken correctly uses msg.sender, which shows the inconsistency."
+  },
+  {
+    "title": "ERC20 transfer/transferFrom return values are ignored",
+    "severity": "Medium",
+    "file": "src/BatchTransfer.sol",
+    "lines": "81, 102, 108, 113",
+    "function": "batchSend, batchSendToken, deposit, withdraw",
+    "description": "The bool returned by transfer and transferFrom is discarded. With a token that returns false on failure, batch payouts silently skip recipients while BatchSent reports the full total, and deposit emits Deposited without receiving tokens. Tokens that return no data (USDT-style) make every call revert because the interface expects a bool."
+  },
+  {
+    "title": "Re-registering a deregistered operator duplicates it in _operatorList",
+    "severity": "Low",
+    "file": "src/OperatorRegistry.sol",
+    "lines": "34-71",
+    "function": "register, deregister, operatorCount, getOperators",
+    "description": "deregister sets registeredOperators to false but leaves the address in _operatorList. A later register passes the AlreadyRegistered check and pushes the address again, so operatorCount counts it twice and getOperators returns it twice. The list also only grows, so the view loops grow without bound."
+  },
+  {
+    "title": "withdraw can only recover the primary token; other supported tokens are stuck for the owner",
+    "severity": "Low",
+    "file": "src/BatchTransfer.sol",
+    "lines": "112-115",
+    "function": "withdraw",
+    "description": "addSupportedToken lets the vault hold and batch-send other tokens, but withdraw and deposit are hard-wired to the constructor token. The owner has no way to withdraw a secondary token except by making itself an operator and batch-sending to itself."
+  },
+  {
+    "title": "Spending limit is per batch, not cumulative, and 0 means unlimited",
+    "severity": "Low",
+    "file": "src/BatchTransfer.sol",
+    "lines": "78-79, 98-99",
+    "function": "batchSend, batchSendToken",
+    "description": "The limit only caps a single call. An operator (or, through H-01, any contract an operator touches) can call repeatedly and move the whole balance. Tokens without a configured limit have no cap at all."
+  },
+  {
+    "title": "batchSend ignores supportedTokens and removing the primary token has no effect",
+    "severity": "Informational",
+    "file": "src/BatchTransfer.sol",
+    "lines": "61-64, 71-84",
+    "function": "removeSupportedToken, batchSend",
+    "description": "batchSend never checks supportedTokens, so removeSupportedToken(token) does not stop payouts of the primary token, unlike batchSendToken."
+  }
+]

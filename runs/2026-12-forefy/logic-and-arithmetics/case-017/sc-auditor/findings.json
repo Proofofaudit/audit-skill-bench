@@ -1,0 +1,42 @@
+[
+ {
+  "title": "swapWithPermit reverts if anyone submits the permit first, letting mempool observers grief permit-based swaps",
+  "severity": "MEDIUM",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "79-82",
+  "function": "swapWithPermit",
+  "description": "permit is called unconditionally. Copying v,r,s from the pending transaction and calling token.permit first consumes the nonce, so the swap reverts even though the allowance exists. Impact: DoS of permit swaps; time-sensitive trades fail."
+ },
+ {
+  "title": "Protocol fee is only charged in swapExact; swapWithPermit and multiHopSwap swap the full amount, so users bypass the fee",
+  "severity": "MEDIUM",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "69-122",
+  "function": "swapWithPermit, multiHopSwap",
+  "description": "swapExact deducts feeBps and adds it to accumulatedFees; swapWithPermit and multiHopSwap pass the entire amountIn to the dex and record no fee. Any user routes through these paths (a 2-element path in multiHopSwap is identical to swapExact) and pays no fee. Impact: Protocol fee revenue lost entirely."
+ },
+ {
+  "title": "accumulatedFees is a single counter across tokens while collectFees takes any token",
+  "severity": "LOW",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "97-133",
+  "function": "swapExact, collectFees",
+  "description": "Fees in different tokenIn assets are summed into one number; collectFees(token) pays the sum in the chosen token, mixing decimals/values; it can drain or revert. Impact: Wrong fee withdrawals."
+ },
+ {
+  "title": "swapWithPermit ignores the transferFrom return value",
+  "severity": "LOW",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "82-83",
+  "function": "swapWithPermit",
+  "description": "Unlike swapExact/multiHopSwap, the result of transferFrom is not checked; with a false-returning token the router swaps its own balance (e.g. accumulated fees) on the user's behalf. Impact: Router-held tokens spent for free with non-standard tokens."
+ },
+ {
+  "title": "Router never approves the dex for tokenIn",
+  "severity": "LOW",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "83-117",
+  "function": "swapWithPermit, swapExact, multiHopSwap",
+  "description": "If IDex.swap pulls tokens with transferFrom, all swaps revert because the router never approves the dex. Impact: Swaps may be non-functional depending on the dex."
+ }
+]

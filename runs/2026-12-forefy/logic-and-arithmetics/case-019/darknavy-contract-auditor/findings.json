@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Canceled Queued Proposals Can Still Be Executed",
+    "severity": "Medium",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "107-126",
+    "function": "execute",
+    "description": "`queue` checks `p.canceled` (L100) but `execute` (L107-118) checks only `executed`, quorum, majority and the timelock."
+  },
+  {
+    "title": "Re-Queuing Resets Timelock And Postpones Execution Forever",
+    "severity": "Medium",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "97-105",
+    "function": "queue",
+    "description": "`queue` (L97-105) does not check whether `queuedAt[proposalId]` is already set and overwrites it."
+  },
+  {
+    "title": "Snapshot At Proposal Block Without Voting Delay",
+    "severity": "Medium",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "72-73,87",
+    "function": "propose",
+    "description": "the snapshot is the creation block (L72) and voting opens immediately, so there is no voting delay between announcement and snapshot."
+  },
+  {
+    "title": "Proposal Threshold Uses Live, Flash-Loanable Votes",
+    "severity": "Low",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "67",
+    "function": "propose",
+    "description": "the threshold check (L67) uses current votes instead of `getPastVotes(msg.sender, block.number - 1)`."
+  },
+  {
+    "title": "state Does Not Distinguish Queued Proposals",
+    "severity": "Informational",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "128-136",
+    "function": "state",
+    "description": "both branches at L134-135 return 2."
+  }
+]

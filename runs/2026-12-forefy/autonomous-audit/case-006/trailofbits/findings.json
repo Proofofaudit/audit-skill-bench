@@ -1,0 +1,66 @@
+[
+  {
+    "title": "executeTransfer signatures have no nonce and can be replayed until the deadline",
+    "severity": "High",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "75-91",
+    "function": "executeTransfer",
+    "description": "The digest is keccak256(from, to, amount, deadline) and nothing records that it was used. Anyone who sees one signed transfer can submit it again and again before the deadline, moving `amount` from the signer each time until the allowance or balance is exhausted."
+  },
+  {
+    "title": "executeTokenTransfer signatures are replayable and not bound to the token",
+    "severity": "High",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "93-109",
+    "function": "executeTokenTransfer",
+    "description": "The EIP-712 struct Transfer(from,to,amount,deadline) has no nonce and does not include tokenAddr. One signature can be replayed any number of times and used with every registry-allowed token the signer has approved, for example a signature meant for 100 USDC can move 100 units of WETH."
+  },
+  {
+    "title": "executeTransfer digest has no domain separation (chain, contract)",
+    "severity": "Medium",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "84-86",
+    "function": "executeTransfer",
+    "description": "The digest uses abi.encodePacked(from, to, amount, deadline) with only the eth_sign prefix; DOMAIN_SEPARATOR is not used. The same signature is valid on every chain and every gateway deployment where the signer has approvals."
+  },
+  {
+    "title": "ERC20 transferFrom return values are ignored",
+    "severity": "Medium",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "88-89, 107",
+    "function": "executeTransfer, executeTokenTransfer",
+    "description": "With tokens that return false instead of reverting, a failed transfer is reported as executed (and the relayer fee may be taken while the main transfer fails). Tokens returning no data revert at the ABI decode."
+  },
+  {
+    "title": "Relayer fee is not part of the signed data; admin can change it after signing",
+    "severity": "Medium",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "64-67, 88-89",
+    "function": "setRelayerFee, executeTransfer",
+    "description": "The fee is read from storage at execution and taken out of the signed amount, with no upper bound. The admin can raise relayerFee to `amount` before (or by front-running) execution, so the recipient receives 0 and the fee recipient takes everything. If amount < relayerFee the transfer reverts."
+  },
+  {
+    "title": "dailyTransferLimit is never enforced",
+    "severity": "Low",
+    "file": "src/TokenRegistry.sol",
+    "lines": "8, 35-54",
+    "function": "registerToken, setDailyLimit",
+    "description": "The registry stores a per-token daily limit, but neither the registry nor the gateway reads it, so transfers are unlimited."
+  },
+  {
+    "title": "executeTransfer does not check the token registry",
+    "severity": "Informational",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "75-91",
+    "function": "executeTransfer",
+    "description": "Deregistering the primary token in TokenRegistry has no effect on executeTransfer."
+  },
+  {
+    "title": "Deregistered tokens stay in _tokenList; re-registering duplicates them",
+    "severity": "Informational",
+    "file": "src/TokenRegistry.sol",
+    "lines": "35-78",
+    "function": "registerToken, deregisterToken, getTokenCount, getAllowedTokens",
+    "description": "deregisterToken leaves the address in the list. registerToken then pushes it again, so getTokenCount and getAllowedTokens count it twice."
+  }
+]

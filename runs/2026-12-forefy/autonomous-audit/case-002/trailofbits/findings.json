@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Depositor can refund at any time, even after releaseBlock or while a dispute is pending",
+    "severity": "High",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "63-70",
+    "function": "refund",
+    "description": "refund only checks msg.sender == depositor and !settled. It has no `block.number < releaseBlock` check (the factory's ConditionalEscrowMinimal has one) and no dispute check. Once the work is delivered and releaseBlock passes, the depositor can take the funds back before anyone calls release, or front-run release/resolveDispute. The escrow gives the recipient no guarantee."
+  },
+  {
+    "title": "release ignores the dispute flag, so anyone can bypass the arbitrator",
+    "severity": "High",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "54-61",
+    "function": "release",
+    "description": "raiseDispute sets disputed, but release never checks it. After releaseBlock anyone can call release on a disputed escrow and pay the recipient, making the arbitrator's resolveDispute meaningless (it then reverts with AlreadySettled)."
+  },
+  {
+    "title": "ETH sent with transfer (2300 gas) can lock funds for contract recipients",
+    "severity": "Medium",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "59, 68, 86, 88",
+    "function": "release, refund, resolveDispute",
+    "description": "All payouts use address.transfer. A recipient or depositor that is a smart wallet or multisig whose receive needs more than 2300 gas makes every payout path to it revert, so the escrow can never pay that party. The same applies to ConditionalEscrowMinimal (EscrowFactory.sol:69, 77)."
+  },
+  {
+    "title": "Arbitrator can be set to the zero address, bricking dispute resolution",
+    "severity": "Low",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "37-44",
+    "function": "constructor, setArbitrator",
+    "description": "Neither the constructor nor setArbitrator rejects address(0). Once set to zero, no dispute can ever be resolved and the arbitrator role cannot be recovered."
+  },
+  {
+    "title": "Escrows can be created with recipient address(0) and release burns the funds",
+    "severity": "Low",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "46-61",
+    "function": "create, release",
+    "description": "create does not validate the recipient. release (callable by anyone) then sends the ETH to address(0). release on an id that was never created also passes (releaseBlock 0) and marks it settled, which is harmless but misleading."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "title": "YieldVault tracks only totalShares: redeem never checks or burns the caller's shares, so anyone redeems all deposits",
+    "severity": "Critical",
+    "file": "src/YieldVault.sol",
+    "lines": "58-78",
+    "function": "redeem, deposit",
+    "description": "deposit increments totalShares but records no per-user balance (no mapping, no ERC20). redeem(shares) pays shares * balance / totalShares to msg.sender after only decreasing totalShares. Any address redeems every share in the vault."
+  },
+  {
+    "title": "Share price uses asset.balanceOf, so the first depositor inflates it by donation and later deposits round down to near-zero shares",
+    "severity": "High",
+    "file": "src/YieldVault.sol",
+    "lines": "58-93",
+    "function": "deposit, redeem, convertToShares",
+    "description": "shares = assets * supply / balanceOf(this). An attacker deposits 1 wei, donates a large amount, and the next deposit of 999,999 tokens mints 1 share; the attacker redeems half of the pooled assets."
+  },
+  {
+    "title": "Redemption fees stay in balanceOf and count as vault assets, so later redeemers take them and collectFees reverts",
+    "severity": "Medium",
+    "file": "src/YieldVault.sol",
+    "lines": "68-99",
+    "function": "redeem, collectFees, totalAssets",
+    "description": "accumulatedFees is not subtracted from balanceOf in share pricing. Uncollected fees inflate the share price; the last redeemer receives them and accumulatedFees exceeds the balance, so collectFees reverts and the owner loses fees."
+  },
+  {
+    "title": "VaultRegistry can deactivate but never reactivate or re-register a vault",
+    "severity": "Info",
+    "file": "src/VaultRegistry.sol",
+    "lines": "36-48",
+    "function": "deactivateVault, registerVault",
+    "description": "isRegistered stays true after deactivation, so registerVault reverts AlreadyRegistered for that vault."
+  }
+]

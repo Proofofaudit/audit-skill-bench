@@ -1,0 +1,42 @@
+[
+  {
+    "title": "`FeeDistributor::claimFees()` lets a newly-acquired LP position claim the entire historical fee accrual",
+    "severity": "High",
+    "file": "FeeDistributor.sol",
+    "lines": "54-66",
+    "function": "claimFees",
+    "description": "pendingA = (lpBalance*accFeesPerLpA)/PRECISION - lastSnapshotA[msg.sender] uses the caller's current lpToken.balanceOf and a per-user snapshot only written at claim time. A user who acquires LP after fees accrued has lastSnapshot==0 and claims the full historical per-LP accrual, stealing fees from existing LPs and draining the fee pool. Entitlement is never checkpointed on LP mint/transfer."
+  },
+  {
+    "title": "Swap fees are added to reserves and then distributed out, making the pool insolvent",
+    "severity": "High",
+    "file": "LiquidityPool.sol",
+    "lines": "97-106,117-124",
+    "function": "swapAForB/swapBForA/distributeFees",
+    "description": "Swaps add the full amountIn (fee included) to reserveA/reserveB while also tracking the fee in accumulatedFeesA/B. distributeFees transfers the accumulated fees out without decrementing reserves, so reserves overstate real balances. removeLiquidity pays lpTokens*reserveA/supply off the inflated reserve, so early removers over-withdraw and the last LP out cannot be paid."
+  },
+  {
+    "title": "`claimFees`/`pendingFees` underflow when a holder's LP balance decreases",
+    "severity": "Medium",
+    "file": "FeeDistributor.sol",
+    "lines": "60-61,69-72",
+    "function": "claimFees/pendingFees",
+    "description": "lastSnapshot is stored as lpBalance*acc/PRECISION at claim time. If the holder later transfers LP away, lpBalance drops and (lpBalance*acc)/PRECISION - lastSnapshot underflows and reverts, bricking claims and the pendingFees view for that account until the accumulator rises enough."
+  },
+  {
+    "title": "First liquidity provision has no minimum-liquidity lock",
+    "severity": "Low",
+    "file": "LiquidityPool.sol",
+    "lines": "58-62",
+    "function": "addLiquidity",
+    "description": "The first provider mints sqrt(amountA*amountB) with no MINIMUM_LIQUIDITY burn. Internal-accounting reserves blunt the classic donation-inflation attack, but the absence still allows a dust initial supply and skews later proportional mints via min() truncation."
+  },
+  {
+    "title": "ERC20 transfer return values are unchecked throughout",
+    "severity": "Info",
+    "file": "LiquidityPool.sol",
+    "lines": "53-55,84-86,103-105",
+    "function": "addLiquidity/removeLiquidity/swapAForB/swapBForA/distributeFees/claimFees",
+    "description": "LiquidityPool and FeeDistributor call transfer/transferFrom without checking the boolean or SafeERC20; for no-revert or fee-on-transfer tokens the internal reserve/fee accounting diverges from real balances."
+  }
+]

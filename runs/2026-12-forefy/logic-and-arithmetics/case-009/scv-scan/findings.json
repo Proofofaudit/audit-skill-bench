@@ -1,0 +1,7 @@
+[
+  {"title": "Push payments in settle; reverting recipient locks the winning bid", "severity": "Medium", "file": "AuctionHouse.sol", "lines": "114-135", "function": "settle", "description": "A royalty recipient or creator that rejects ETH makes settle revert forever, so the highest bid is stuck."},
+  {"title": "Min bid increment rounds to zero; zero-value bids allowed", "severity": "Low", "file": "AuctionHouse.sol", "lines": "91-96", "function": "bid", "description": "highestBid*500/10000 is 0 for bids under 20 wei; with reserve 0, 0-wei bids reset the reserve branch."},
+  {"title": "Auction IDs can be squatted; no NFT custody; zero duration", "severity": "Medium", "file": "AuctionHouse.sol", "lines": "62-86, 114-135", "function": "createAuction, createAuctionWithParams, settle", "description": "Anyone can create any auctionId; no asset is escrowed or delivered to the winner; duration 0 is allowed."},
+  {"title": "No anti-sniping extension near endTime", "severity": "Low", "file": "AuctionHouse.sol", "lines": "88-90", "function": "bid", "description": "Last-second bids and block stuffing near endTime are not countered."},
+  {"title": "Unbounded bid history arrays", "severity": "Informational", "file": "AuctionHouse.sol", "lines": "97-99, 137-140", "function": "bid, getBidHistory", "description": "Bid arrays grow without limit; only the view reads them."}
+]

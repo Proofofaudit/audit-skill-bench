@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Neither signed transfer has a nonce, so any relayer replays a signature until its deadline",
+    "severity": "critical",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": [
+      75,
+      91
+    ],
+    "description": "executeTransfer hashes (from,to,amount,deadline) with no nonce, domain or contract address (L84), and executeTokenTransfer's EIP-712 struct has no nonce either (L103). Nothing is marked used.\n\nImpact: The signer's allowance is drained: one signature pays out again on every call until the deadline, limited only by the signer's balance and approval."
+  },
+  {
+    "title": "One signed token transfer is replayed on every allowed token until each balance is empty",
+    "severity": "critical",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": [
+      93,
+      109
+    ],
+    "description": "executeTokenTransfer's signed struct has no nonce and no token address (L103) and no cap is read (dailyTransferLimit unused), so the caller picks any registry-allowed token and repeats the call.\n\nImpact: A payee who relays one signature drains every allowed token the signer has approved to the gateway, not only the one the signer meant. finding #0 is already critical for one token; Severity stays critical, equal to finding #0. The attacker must be the recipient 'to' or collude with it, since 'to' is fixed by the signature."
+  },
+  {
+    "title": "executeTokenTransfer does not sign the token address, so a signature for one token moves the same amount of any other allowed token",
+    "severity": "high",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": [
+      93,
+      109
+    ],
+    "description": "The struct hash covers from, to, amount and deadline (L103) but not tokenAddr, which the caller chooses (L101, L107).\n\nImpact: A relayer takes a signature meant for token A and uses it on any other registry-allowed token the signer has approved to the gateway, moving the same amount of the wrong asset."
+  },
+  {
+    "title": "transferFrom return values are ignored in both execute paths, so transfers report success that never happened",
+    "severity": "medium",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": [
+      88,
+      108
+    ],
+    "description": "token.transferFrom (L88, L89, L107) results are dropped.\n\nImpact: With a token that returns false on failure, a signed transfer 'succeeds', emits TransferExecuted and gives the recipient nothing; the signer's signature is consumed in apps that treat the event as settlement."
+  },
+  {
+    "title": "dailyTransferLimit is stored in TokenRegistry but never read by the gateway, so transfers are not capped",
+    "severity": "medium",
+    "file": "src/TokenRegistry.sol",
+    "lines": [
+      35,
+      54
+    ],
+    "description": "registerToken and setDailyLimit write dailyTransferLimit (L39, L52); MetaTransferGateway only calls isAllowed and never reads the limit or counts daily volume.\n\nImpact: The cap the admin sets for each token does nothing: any single signed transfer, and any number of them, moves more than the limit."
+  },
+  {
+    "title": "The relayer fee is not signed and is read at execution, so a fee change after signing charges the signer a different fee",
+    "severity": "medium",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": [
+      64,
+      91
+    ],
+    "description": "relayerFee is read at L88-89 and is not part of the digest (L84); setRelayerFee has no upper bound (L64-67).\n\nImpact: After the admin changes the fee in normal operation, an already-signed transfer is charged the new fee: up to the whole amount goes to the fee recipient, and an amount below the fee reverts (underflow)."
+  },
+  {
+    "title": "Re-registering a deregistered token pushes a duplicate list entry, so getTokenCount and getAllowedTokens double count",
+    "severity": "low",
+    "file": "src/TokenRegistry.sol",
+    "lines": [
+      35,
+      78
+    ],
+    "description": "deregisterToken clears only the mapping (L46) and registerToken pushes to _tokenList again (L40).\n\nImpact: After deregister then register, the token appears twice in both views. No funds depend on it."
+  }
+]

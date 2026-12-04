@@ -1,0 +1,32 @@
+[
+  {
+    "title": "createSchedule (the interface entry point) creates a schedule with token address(0): nothing is pulled or paid, yet claims succeed and record the amount as claimed",
+    "severity": "medium",
+    "file": "src/VestingFactory.sol",
+    "lines": [
+      54,
+      130
+    ],
+    "description": "createSchedule calls _createSchedule(beneficiary, address(0), ...): the transferFrom is skipped for token == address(0) and claim skips the transfer for the same case, but still adds to s.claimed and emits Claimed.\n\nImpact: A schedule created through the standard interface function is unfunded: the beneficiary claims and receives nothing while events and state say the amount was paid."
+  },
+  {
+    "title": "totalClaimable skips terminated schedules even though a terminated schedule still has terminatedVested - claimed claimable",
+    "severity": "low",
+    "file": "src/VestingFactory.sol",
+    "lines": [
+      119,
+      157
+    ],
+    "description": "totalClaimable adds claimable(id) only for schedules where !terminated, while claim still pays terminatedVested - claimed.\n\nImpact: The aggregate view reports 0 for a beneficiary with a terminated schedule that has vested, unclaimed tokens; a front end or integrator relying on it hides the balance. Funds are still claimable per schedule."
+  },
+  {
+    "title": "An unvalidated start near max uint overflows start + cliff in vested(): claim, terminate and totalClaimable then revert for good",
+    "severity": "low",
+    "file": "src/VestingFactory.sol",
+    "lines": [
+      105,
+      144
+    ],
+    "description": "vested() computes block.timestamp < s.start + s.cliff with checked arithmetic and createSchedule never bounds start.\n\nImpact: A schedule created with a huge start can never be claimed or terminated and its funds stay locked in the factory; only an admin input can create it, so low."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Bond buyers have no redemption path: the issuer settles at any time and withdraws all proceeds, and BondToken.setRedeemable and burn are unreachable",
+    "severity": "high",
+    "file": "BondMarket.sol",
+    "lines": [
+      86,
+      103
+    ],
+    "description": "createMarket deploys BondToken from the market, so Ownable(msg.sender) (BondToken L27) makes BondMarket the owner. BondMarket has no function that calls setRedeemable or burn, so redeemable can never be true and no bond is ever burned. No function in either contract pays a bond holder. settleMarket (L86-92) has no maturity or condition, and withdraw (L94-103) sends all proceeds to the market owner.\n\nImpact: Buyers pay ETH for tokens that have no claim on anything. The issuer (an actor the admin authorised, untrusted towards buyers) settles right after the sale and withdraws every wei; there is no on-chain way to return it. Loss of all buyer funds."
+  },
+  {
+    "title": "removeIssuer does not affect the issuer's existing markets: a removed issuer keeps selling, settling and withdrawing",
+    "severity": "medium",
+    "file": "BondMarket.sol",
+    "lines": [
+      50,
+      53
+    ],
+    "description": "removeIssuer (L50-53) only clears authorizedIssuers[issuer]. purchase, settleMarket and withdraw (L74-103) never read authorizedIssuers; settle and withdraw only check m.owner.\n\nImpact: After the admin removes a bad issuer (a normal operation), buyers can still buy from the issuer's open markets and the issuer settles and withdraws their payments. The removal blocks only new markets."
+  },
+  {
+    "title": "purchase truncates the discounted unit price before multiplying by the amount: buyers underpay, down to zero for cheap bonds",
+    "severity": "medium",
+    "file": "BondMarket.sol",
+    "lines": [
+      78,
+      79
+    ],
+    "description": "ep = m.price * (10000 - discountBps) / 10000 (L78) rounds down once per raw bond unit, then ep * amount (L79) multiplies the error by the amount. Bond amounts are raw 18-decimal units, so prices are small integers and the truncation is large relative to the price.\n\nImpact: A buyer pays up to 1 wei less per raw unit than the configured discounted price: price 2 with a 1 bp discount charges 1 instead of 1.9998 (about 50% off), and price 1 with any discount makes bonds free. The issuer loses the difference."
+  },
+  {
+    "title": "purchase keeps ETH above the price: the excess msg.value is credited to the issuer without refund",
+    "severity": "low",
+    "file": "BondMarket.sol",
+    "lines": [
+      79,
+      81
+    ],
+    "description": "purchase requires msg.value >= ep * amount (L79) and then adds the whole msg.value to proceeds (L81). The difference is neither refunded nor rejected.\n\nImpact: A buyer who sends more than the price loses the excess to the issuer. Price cannot change after market creation, so only an overpaying caller is hurt; loss is the buyer's own surplus."
+  }
+]

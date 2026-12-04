@@ -1,0 +1,32 @@
+[
+  {
+    "title": "stake does not checkpoint rewardDebt: a new or larger staker harvests rewards accrued before joining",
+    "severity": "critical",
+    "file": "StakingRewards.sol",
+    "lines": [
+      82,
+      113
+    ],
+    "description": "stake (L82-89) adds to staked and totalStaked but never sets rewardDebt to staked * accRewardPerShare / 1e12 and never harvests first. _harvest computes staked * acc / 1e12 - rewardDebt (L106), so a fresh staker with rewardDebt 0 is credited the whole accumulator history. emergencyWithdraw resets rewardDebt to 0 (L128), so a re-stake repeats it.\n\nImpact: Anyone with stake tokens takes all rewards accrued before they joined and more than the pool holds. PoC: alice stakes for 10 blocks (10 reward tokens accrued); mallory stakes the same amount and harvests the full 10 tokens in the next call, leaving alice's rewards unbacked. stake(0..) then exitAll) are this same bug."
+  },
+  {
+    "title": "distributeRewards is open to anyone and moves no tokens: any staker inflates accRewardPerShare and harvests the whole reward balance",
+    "severity": "critical",
+    "file": "StakingRewards.sol",
+    "lines": [
+      115,
+      120
+    ],
+    "description": "distributeRewards(rewardAmount) has no modifier (L115) and adds rewardAmount * 1e12 / totalStaked to accRewardPerShare without a transferFrom or any balance check.\n\nImpact: A staker calls distributeRewards with an amount sized so that staked * acc covers the reward token balance, then harvest(). PoC: a staker holding 1 of 101 tokens takes about 999 of 1000 reward tokens from the contract."
+  },
+  {
+    "title": "unstake records rewardDebt on the old stake and then lowers staked: harvest and unstake of the remaining stake revert",
+    "severity": "medium",
+    "file": "StakingRewards.sol",
+    "lines": [
+      91,
+      113
+    ],
+    "description": "_harvest sets rewardDebt = staked * acc / 1e12 using the stake before the reduction (L108), then unstake lowers staked (L95) without resetting rewardDebt. On the next call reward = staked * acc / 1e12 - rewardDebt underflows (0.8 checked math) until acc has grown by more than the removed share.\n\nImpact: After a partial unstake, harvest() and unstake() for the rest revert. When emissions have ended acc never grows and the stake stays locked; the only exit is emergencyWithdraw, which forfeits pending rewards. PoC: alice unstakes half, harvest and the second unstake revert, even 1000 blocks after emissions stop; emergencyWithdraw returns the principal."
+  }
+]

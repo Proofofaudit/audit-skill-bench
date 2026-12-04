@@ -1,0 +1,42 @@
+[
+  {
+    "title": "No nonce or used-digest tracking: any signed transfer can be replayed until the deadline",
+    "severity": "Critical",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "75-109",
+    "function": "executeTransfer, executeTokenTransfer",
+    "description": "Neither digest includes a nonce and no signature is marked used. Anyone can resubmit one signed transfer repeatedly before the deadline, each time pulling amount from the signer up to allowance and balance."
+  },
+  {
+    "title": "EIP-712 Transfer struct omits the token, so a signature for one token is valid for every allowed token",
+    "severity": "High",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "93-109",
+    "function": "executeTokenTransfer",
+    "description": "TRANSFER_TYPEHASH covers from, to, amount, deadline but not tokenAddr. The relayer chooses tokenAddr freely, so a signature meant for a cheap token moves the same amount of any other allowed token the signer approved."
+  },
+  {
+    "title": "executeTransfer signs a raw hash without chainId or contract address: valid on other gateway deployments and chains",
+    "severity": "Medium",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "75-91",
+    "function": "executeTransfer",
+    "description": "digest = keccak256(abi.encodePacked(from, to, amount, deadline)) with eth_sign prefix; DOMAIN_SEPARATOR is not used, so the signature replays on any other MetaTransferGateway (other chain or redeploy) where the signer has an allowance."
+  },
+  {
+    "title": "TokenRegistry.dailyTransferLimit is never checked by the gateway",
+    "severity": "Low",
+    "file": "src/TokenRegistry.sol",
+    "lines": "35-54",
+    "function": "registerToken, setDailyLimit",
+    "description": "The gateway only calls isAllowed; daily limits are stored but unused, so replayed or large transfers are not capped."
+  },
+  {
+    "title": "executeTransfer reverts when amount < relayerFee and ignores transferFrom return values",
+    "severity": "Low",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "88-89",
+    "function": "executeTransfer",
+    "description": "amount - relayerFee underflows for small amounts; admin can change relayerFee after users sign; transferFrom results are ignored (falsy tokens report success)."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Bond holders can never redeem; issuer withdraws all proceeds and BondToken.setRedeemable is unreachable",
+    "severity": "High",
+    "file": "BondMarket.sol",
+    "lines": "86-103",
+    "function": "settleMarket(), withdraw()",
+    "description": "The market owner can settle at any time and withdraw 100% of the buyers' ETH. There is no redemption or repayment function: BondToken.burn is only callable by BondMarket and BondMarket never calls it, and BondToken's owner is BondMarket (Ownable(msg.sender) in the constructor), which has no function that calls setRedeemable. Buyers hold tokens with no claim on anything."
+  },
+  {
+    "title": "discountBps is unbounded: 10000 gives free bonds, above 10000 bricks the market",
+    "severity": "Medium",
+    "file": "BondMarket.sol",
+    "lines": "55-63,78",
+    "function": "createMarket(), purchase(), effectivePrice()",
+    "description": "createMarket does not require discountBps < 10000. At 10000 the effective price is 0 and capacity can be bought for free; above 10000 `10000 - discountBps` underflows and purchase/effectivePrice always revert."
+  },
+  {
+    "title": "Effective price is divided before multiplying by amount, so cheap markets sell bonds for less or for free",
+    "severity": "Medium",
+    "file": "BondMarket.sol",
+    "lines": "78-79",
+    "function": "purchase()",
+    "description": "`ep = price * (10000 - discountBps) / 10000` truncates per unit, then is multiplied by amount. With price < 10000/(10000-discountBps) wei, ep is 0 and any amount is free; otherwise the per-unit truncation is multiplied by amount, so buyers underpay by up to `amount` wei times the truncation."
+  },
+  {
+    "title": "Overpayment is not refunded and is credited to the issuer",
+    "severity": "Low",
+    "file": "BondMarket.sol",
+    "lines": "79-81",
+    "function": "purchase()",
+    "description": "purchase accepts msg.value >= cost and adds the full msg.value to proceeds. Any excess sent by the buyer (e.g. a stale effectivePrice quote) goes to the issuer."
+  },
+  {
+    "title": "amount is in 18-decimal bond-token units but price is charged per unit",
+    "severity": "Low",
+    "file": "BondMarket.sol",
+    "lines": "77-82",
+    "function": "purchase()",
+    "description": "amount is both the cost multiplier (`ep * amount`) and the number of 18-decimal BondToken base units minted. If price is meant per whole bond, buying 1 bond (1e18 units) costs 1e18 times the intended price; if it is per base unit, prices must be set in sub-wei terms, which hits the rounding-to-zero issue above."
+  }
+]

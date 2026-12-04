@@ -1,0 +1,42 @@
+[
+  {
+    "title": "execute never checks the canceled flag: a proposal canceled by its proposer, even after queue, still executes",
+    "severity": "medium",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": [
+      107,
+      126
+    ],
+    "description": "cancel sets p.canceled and queue reverts for canceled proposals, but execute checks only executed, quorum, majority, queued and the timelock.\n\nImpact: The proposer cancel control does not stop a proposal that was queued first; anyone executes it after the timelock and it ends up both executed and canceled."
+  },
+  {
+    "title": "queue can be called again by anyone and resets queuedAt, so a griefer keeps pushing the execution time back",
+    "severity": "medium",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": [
+      97,
+      105
+    ],
+    "description": "queue overwrites queuedAt[proposalId] = block.timestamp with no check that the proposal is already queued.\n\nImpact: Anyone re-queues before the timelock ends and execution is delayed again; repeated calls keep a passed proposal from executing while the grief continues."
+  },
+  {
+    "title": "Snapshot is the proposal block with no voting delay and the threshold uses live votes: votes and tokens acquired in the proposal block count",
+    "severity": "low",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": [
+      66,
+      95
+    ],
+    "description": "propose stores snapshotBlock = block.number and castVote reads getPastVotes at that block; there is no voting delay, and propose checks getVotes (current) against the threshold.\n\nImpact: Voting power bought or delegated in the proposal block, before or after propose, is counted, and a proposer meets the threshold with a same-transaction flash loan. Real impact is limited to cheaper proposal spam and block-level vote buying."
+  },
+  {
+    "title": "state() returns the same value for a succeeded and a queued proposal",
+    "severity": "low",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": [
+      128,
+      136
+    ],
+    "description": "state ends with if (queuedAt[proposalId] == 0) return 2; return 2; so both branches return 2.\n\nImpact: Integrators cannot tell queued from merely succeeded proposals through state; no fund loss."
+  }
+]

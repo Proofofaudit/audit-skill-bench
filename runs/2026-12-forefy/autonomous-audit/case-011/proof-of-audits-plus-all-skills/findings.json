@@ -1,0 +1,22 @@
+[
+  {
+    "title": "revokeWindow sends every unclaimed token to the admin, including tokens that already vested to claimants, and blocks their claims",
+    "severity": "medium",
+    "file": "VestedAirdrop.sol",
+    "lines": [
+      119,
+      128
+    ],
+    "description": "revokeWindow (L119-128) sets revoked and transfers totalAllocation - claimed to the admin. It does not subtract what has vested, and claim reverts WindowRevoked for a revoked window (L92) while claimable returns 0 (L77).\n\nImpact: Revoking a window in mid-vesting (a normal operation) takes the part claimants had already earned: at 80% elapsed a claimant with a 600-token allocation loses 480 tokens that were claimable and has no way to claim them."
+  },
+  {
+    "title": "claim records the claim before an unchecked token.transfer: a false-returning token burns the claimant's vested amount",
+    "severity": "low",
+    "file": "VestedAirdrop.sol",
+    "lines": [
+      98,
+      125
+    ],
+    "description": "claim (L98-100) adds the amount to windowClaimed and w.claimed and then calls token.transfer without checking the bool. revokeWindow (L125) ignores the result too. A token that returns false instead of reverting leaves the claim marked as paid.\n\nImpact: If the contract is underfunded or the token refuses the transfer by returning false, a claimant loses that part of his allocation: the claim is recorded and claimable returns 0 afterwards. Needs a token with that behaviour and an unpaid transfer, so low."
+  }
+]

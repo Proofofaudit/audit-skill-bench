@@ -1,0 +1,34 @@
+[
+  {
+    "title": "swapWithPermit checks block.timestamp >= deadline: valid swaps revert and expired ones execute",
+    "severity": "Medium",
+    "file": "src/DEXRouter.sol",
+    "lines": "90-102",
+    "function": "swapWithPermit",
+    "description": "The deadline comparison is inverted relative to swapExactTokensForTokens (L81) and swapWithPermitAndSig (L116). Users with a future deadline always get 'not ready'; stale transactions with past deadlines are accepted, removing deadline protection. It also ignores feeBps and uses a hardcoded 3%."
+  },
+  {
+    "title": "swapWithPermitAndSig calls permit unconditionally, so anyone front-running the signature makes the swap revert",
+    "severity": "Medium",
+    "file": "src/DEXRouter.sol",
+    "lines": "104-124",
+    "function": "swapWithPermitAndSig",
+    "description": "The permit signature is visible in the mempool. An attacker submits token.permit with it first; the nonce is consumed and the router's permit call reverts, so the user's swap fails every time (cheap, repeatable griefing)."
+  },
+  {
+    "title": "swapExactTokensForTokens moves no tokens but books fees; real fees from swapWithPermitAndSig are not booked, so collectFees is wrong or reverts",
+    "severity": "Medium",
+    "file": "src/DEXRouter.sol",
+    "lines": "74-143",
+    "function": "swapExactTokensForTokens, swapWithPermitAndSig, collectFees",
+    "description": "swapExactTokensForTokens never transfers tokens, so anyone inflates accumulatedFees for free. swapWithPermitAndSig keeps amountIn - amountOut in the router without incrementing accumulatedFees and returns tokenIn (not path[last]) to the user, so no swap happens. collectFees transfers the single global counter in an arbitrary token: after inflation it reverts and real fees are stuck."
+  },
+  {
+    "title": "Constructor accepts any feeBps; values above 10000 make every swap underflow",
+    "severity": "Low",
+    "file": "src/DEXRouter.sol",
+    "lines": "69-72",
+    "function": "constructor",
+    "description": "setFeeBps caps at 1000 but the constructor does not."
+  }
+]

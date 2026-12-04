@@ -1,0 +1,42 @@
+[
+  {
+    "title": "swapWithPermit runs only after the deadline has passed",
+    "severity": "FINDING, confidence 85",
+    "file": "src/DEXRouter.sol",
+    "lines": "90-102",
+    "function": "DEXRouter.swapWithPermit",
+    "description": "A swap with a valid future deadline reverts and a swap with an expired deadline runs, because the check is block.timestamp >= deadline."
+  },
+  {
+    "title": "swapWithPermitAndSig pays back tokenIn and ignores the path",
+    "severity": "FINDING, confidence 80",
+    "file": "src/DEXRouter.sol",
+    "lines": "104-124",
+    "function": "DEXRouter.swapWithPermitAndSig",
+    "description": "A user who swaps tokenIn for path[last] gets tokenIn back minus the fee, because the function never calls a pair and pays out with IERC20Permit(tokenIn).transfer."
+  },
+  {
+    "title": "Any caller raises accumulatedFees with no tokens, and one counter covers all tokens",
+    "severity": "FINDING, confidence 75",
+    "file": "src/DEXRouter.sol",
+    "lines": "74-88, 138-143",
+    "function": "DEXRouter.swapExactTokensForTokens",
+    "description": "Any caller calls swapExactTokensForTokens with a huge amountIn and pays nothing, so accumulatedFees exceeds every balance and collectFees reverts for the owner."
+  },
+  {
+    "title": "A front-run permit call makes swapWithPermitAndSig revert",
+    "severity": "FINDING, confidence 70",
+    "file": "src/DEXRouter.sol",
+    "lines": "118",
+    "function": "DEXRouter.swapWithPermitAndSig",
+    "description": "An attacker copies the permit signature from the mempool and calls permit first, so the nonce is used and the user swap reverts."
+  },
+  {
+    "title": "Fees kept by swapWithPermitAndSig are never counted",
+    "severity": "LEAD (not scored)",
+    "file": "src/DEXRouter.sol",
+    "lines": "120-122, 138-143",
+    "function": "DEXRouter.collectFees",
+    "description": "Real fees stay in the router with no counter, while the counter holds fees that were never paid. The owner loss is unverified."
+  }
+]

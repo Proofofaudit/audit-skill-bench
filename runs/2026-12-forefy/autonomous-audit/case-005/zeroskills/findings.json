@@ -1,0 +1,42 @@
+[
+  {
+    "title": "setRewardPerBlock has no access control",
+    "severity": "High",
+    "file": "StakingPool.sol",
+    "lines": "129-132",
+    "function": "setRewardPerBlock",
+    "description": "Anyone can set rewardPerBlock to a huge value and claimRewards, draining the token balance that holds all stakers' principal. Other setters are onlyOwner and the oracle equivalent is capped with a cooldown."
+  },
+  {
+    "title": "stakeWithTier lets users lower their tier to bypass lockup or raise it to boost past rewards",
+    "severity": "High",
+    "file": "StakingPool.sol",
+    "lines": "75-119",
+    "function": "stakeWithTier",
+    "description": "stakeWithTier(0,0) overwrites a tier-2 lock with tier 0 so unstake skips the lockup check. stakeWithTier(0,2) then claimRewards applies the 1.5x multiplier to rewards accrued while unlocked."
+  },
+  {
+    "title": "Per-user reward formula uses current totalStaked and over-issues rewards",
+    "severity": "Medium",
+    "file": "StakingPool.sol",
+    "lines": "86-96",
+    "function": "_updateRewards",
+    "description": "Rewards for an elapsed interval are computed with totalStaked at update time, so after others unstake a remaining user gets the full rate for the whole interval. Total emission exceeds rewardPerBlock and is paid from principal."
+  },
+  {
+    "title": "Division by zero in _updateRewards when totalStaked is 0 blocks returning stakers",
+    "severity": "Medium",
+    "file": "StakingPool.sol",
+    "lines": "86-96",
+    "function": "_updateRewards",
+    "description": "lastUpdateBlock is not reset on full exit; when totalStaked==0 a previous staker's stake/claim divides by zero and reverts."
+  },
+  {
+    "title": "RewardOracle is never used by StakingPool",
+    "severity": "Low",
+    "file": "StakingPool.sol",
+    "lines": "20-25",
+    "function": "",
+    "description": "StakingPool hardcodes rewardPerBlock and multipliers instead of reading the capped, cooldown-protected RewardOracle; oracle updates have no effect."
+  }
+]

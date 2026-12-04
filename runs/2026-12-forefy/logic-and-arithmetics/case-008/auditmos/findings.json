@@ -1,0 +1,50 @@
+[
+  {
+    "title": "swapWithPermit deadline check is inverted: swaps only execute after the deadline",
+    "severity": "High",
+    "file": "DEXRouter.sol",
+    "lines": "97",
+    "function": "swapWithPermit()",
+    "description": "swapWithPermit requires `block.timestamp >= deadline` instead of `<=`. Transactions submitted before their deadline revert, and any transaction held past its deadline (by a validator or after mempool delay) executes, which is the opposite of the protection a deadline gives."
+  },
+  {
+    "title": "Swap functions do not swap: amountOut is a fixed fraction of amountIn and the path and pairs are ignored",
+    "severity": "High",
+    "file": "DEXRouter.sol",
+    "lines": "74-88,90-102,104-124",
+    "function": "swapExactTokensForTokens(), swapWithPermit(), swapWithPermitAndSig()",
+    "description": "amountOut is computed as amountIn * (1 - fee) (or * 97/100) without reserves, and no pair is called. swapExactTokensForTokens and swapWithPermit move no tokens at all yet emit SwapExecuted; swapWithPermitAndSig sends amountOut of tokenIn back to `to`, so the user pays a fee and receives the same token. amountOutMin is checked against this synthetic number, so slippage protection protects nothing."
+  },
+  {
+    "title": "Permit is called unconditionally, so a front-run permit makes the swap revert",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "118",
+    "function": "swapWithPermitAndSig()",
+    "description": "Anyone who sees the transaction can submit the same permit signature to the token first; the router's permit call then reverts (nonce used) and the user's swap fails."
+  },
+  {
+    "title": "Fee rounds down to zero for small amounts",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "83,120",
+    "function": "swapExactTokensForTokens(), swapWithPermitAndSig()",
+    "description": "`amountIn * (10000 - feeBps) / 10000` rounds the output up in the user's favour; amounts below 10000/feeBps pay no fee."
+  },
+  {
+    "title": "accumulatedFees can be inflated by anyone and is shared across all tokens",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "85-86,138-143",
+    "function": "swapExactTokensForTokens(), collectFees()",
+    "description": "swapExactTokensForTokens moves no tokens but adds `amountIn - amountOut` to accumulatedFees, so anyone inflates the counter for free. collectFees then transfers that number of units of whatever token the owner chooses, so the counter has no relation to any token's real fees; swapWithPermitAndSig's real fees are never added."
+  },
+  {
+    "title": "Constructor fee is unbounded; feeBps > 10000 bricks swaps",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "69-72",
+    "function": "constructor()",
+    "description": "setFeeBps caps at 1000 but the constructor accepts any value; above 10000 every swap underflows. Deployer-only, Low."
+  }
+]

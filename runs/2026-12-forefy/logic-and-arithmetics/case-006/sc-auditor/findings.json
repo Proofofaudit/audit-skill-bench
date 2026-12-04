@@ -1,0 +1,34 @@
+[
+ {
+  "title": "StableLending ignores CollateralOracle: collateral is valued 1:1 against debt, so price moves never affect borrow limits or liquidations",
+  "severity": "HIGH",
+  "file": "src/StableLending.sol",
+  "lines": "54-104",
+  "function": "borrow, withdrawCollateral, liquidate, healthFactor, maxBorrowable",
+  "description": "All collateral math uses collateral[user] * 100 / COLLATERAL_FACTOR in raw wei; CollateralOracle.getPrice (with its staleness check) is never called. For a stable-denominated debt this means a fall in the collateral price leaves positions 'healthy' forever, and bad debt cannot be liquidated; a rise does not let users borrow more. Impact: Protocol accumulates bad debt with no liquidation; oracle safety checks are dead code."
+ },
+ {
+  "title": "Liquidation can never trigger: the liquidation threshold equals the borrow limit and debt never grows",
+  "severity": "MEDIUM",
+  "file": "src/StableLending.sol",
+  "lines": "54-93",
+  "function": "borrow, withdrawCollateral, liquidate",
+  "description": "borrow and withdrawCollateral enforce debt <= collateral*100/150, and liquidate requires debt > collateral*100/150. With no price input and no interest accrual, no state transition can make debt exceed the limit, so liquidate is dead code. Impact: No liquidation mechanism."
+ },
+ {
+  "title": "liquidate gives the caller the borrower's entire collateral while clearing the debt, with no repayment from the liquidator",
+  "severity": "HIGH",
+  "file": "src/StableLending.sol",
+  "lines": "82-93",
+  "function": "liquidate",
+  "description": "liquidate is not payable and takes no repayment: it zeroes debt, subtracts it from totalDebt and sends all collateral to msg.sender. The borrowed ETH is never returned to the pool, so the pool loses the debt amount and the borrower loses collateral exceeding the debt. Once HS-001 is fixed (or interest added), any liquidatable position becomes a free payout to the first caller. Impact: Pool loses principal on every liquidation; borrowers lose all collateral."
+ },
+ {
+  "title": "CollateralOracle.transferOwnership accepts address(0) and is single-step",
+  "severity": "LOW",
+  "file": "src/CollateralOracle.sol",
+  "lines": "41-44",
+  "function": "transferOwnership",
+  "description": "Transferring to zero or a mistyped address permanently disables setPrice; after one hour getPrice reverts StalePrice for every consumer. Impact: Permanent oracle outage after a mistake."
+ }
+]

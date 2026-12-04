@@ -1,0 +1,26 @@
+[
+  {
+    "title": "distributeRewards is permissionless and moves no tokens, so anyone can inflate accRewardPerShare and drain the reward token",
+    "severity": "High",
+    "file": "StakingRewards.sol",
+    "lines": "115-120",
+    "function": "distributeRewards",
+    "description": "distributeRewards has no access control and does not transfer rewardAmount into the contract, yet it increases accRewardPerShare by `rewardAmount * 1e12 / totalStaked`. An attacker stakes, calls distributeRewards with a huge amount and harvests the contract's entire reward token balance."
+  },
+  {
+    "title": "stake does not harvest or update rewardDebt, so new and topping-up stakers claim rewards accrued before they staked",
+    "severity": "High",
+    "file": "StakingRewards.sol",
+    "lines": "82-89, 106-113",
+    "function": "stake, _harvest",
+    "description": "stake increases staked[msg.sender] without settling pending rewards or setting `rewardDebt = staked * accRewardPerShare / 1e12`. A new staker's rewardDebt is 0, so its first harvest pays `staked * accRewardPerShare` for the whole history of the pool. An existing staker who adds stake is likewise paid the full historical accumulator on the added amount. An attacker can stake a large amount right after rewards accumulate and harvest immediately, draining rewards owed to others."
+  },
+  {
+    "title": "unstake does not reset rewardDebt after reducing the stake, so later harvests underflow and lock rewards",
+    "severity": "Medium",
+    "file": "StakingRewards.sol",
+    "lines": "91-99, 106-113, 132-143",
+    "function": "unstake, _harvest, pendingReward",
+    "description": "unstake calls _harvest, which sets rewardDebt from the old staked balance, and then reduces staked. rewardDebt stays at the old, larger value, so `staked * accRewardPerShare / 1e12 - rewardDebt` underflows on the next harvest, unstake or pendingReward until the accumulator grows enough. The user's remaining stake can then only leave through emergencyWithdraw, which forfeits rewards."
+  }
+]

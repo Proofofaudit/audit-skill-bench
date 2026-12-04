@@ -1,0 +1,42 @@
+[
+  {
+    "title": "swapWithPermit and multiHopSwap skip the router fee charged by swapExact",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "69-122",
+    "function": "swapWithPermit, multiHopSwap",
+    "description": "Only swapExact takes feeBps; users avoid the fee via swapWithPermit or a two-element multiHopSwap path."
+  },
+  {
+    "title": "accumulatedFees is a single counter across tokens; collectFees pays it in any token",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "97-133",
+    "function": "swapExact, collectFees",
+    "description": "Fees in different tokens are summed into one number and paid out in whichever token is passed, mis-collecting fees across tokens/decimals."
+  },
+  {
+    "title": "permit not wrapped in try/catch; front-run permit blocks swapWithPermit",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "81",
+    "function": "swapWithPermit",
+    "description": "Anyone can submit the permit first, consuming the nonce so the router's permit call reverts."
+  },
+  {
+    "title": "swapWithPermit ignores transferFrom result; router never approves the DEX",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "82-117",
+    "function": "swapWithPermit",
+    "description": "A false-returning transferFrom lets the swap spend the router's own (fee) balance; no path approves dex, so swaps revert or spend router balances depending on DEX behaviour."
+  },
+  {
+    "title": "No per-hop minimum in multiHopSwap",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "117",
+    "function": "multiHopSwap",
+    "description": "Intermediate hops use minAmountOut 0; only final output is checked."
+  }
+]

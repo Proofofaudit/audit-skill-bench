@@ -1,0 +1,32 @@
+[
+  {
+    "title": "ConditionalEscrow.refund lets the depositor take the funds at any time, after the release block and during a dispute",
+    "severity": "high",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": [
+      63,
+      70
+    ],
+    "description": "refund checks only msg.sender == depositor and !settled (L65-66). It has no block.number < releaseBlock check (the sibling refundToDepositor has one) and ignores e.disputed.\n\nImpact: The depositor takes back the funds whenever they like, so the recipient never gets paid even after the release block, and the arbitrator's dispute process is bypassed. The recipient loses the escrowed ETH."
+  },
+  {
+    "title": "ConditionalEscrow.release ignores the dispute flag, so a disputed escrow is paid to the recipient once the release block passes",
+    "severity": "high",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": [
+      54,
+      61
+    ],
+    "description": "release (L54-61) never reads e.disputed, so after releaseBlock anyone settles to the recipient while resolveDispute is pending; resolveDispute then reverts as settled.\n\nImpact: A depositor who raised a dispute before the release block loses the funds to the recipient before the arbitrator rules, so the dispute guarantee does not hold."
+  },
+  {
+    "title": "A contract recipient that needs more than 2300 gas locks a factory escrow permanently after its release block",
+    "severity": "medium",
+    "file": "src/EscrowFactory.sol",
+    "lines": [
+      65,
+      78
+    ],
+    "description": "Payouts use transfer (L69, L77), which forwards 2300 gas. refundToDepositor also requires block.number < releaseBlock (L75), so after releaseBlock the only exit is release().\n\nImpact: If the recipient is a contract whose receive needs more than 2300 gas (a Safe proxy, any storage write), release() reverts for good and the refund window is closed, so the ETH is locked permanently."
+  }
+]

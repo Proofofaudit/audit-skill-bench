@@ -1,0 +1,42 @@
+[
+  {
+    "title": "accumulatedFees mixes all tokens; collectFees pays the total in any token",
+    "severity": "Medium",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "97-98, 128-133",
+    "function": "swapExact, collectFees",
+    "description": "Fees from every tokenIn (with different decimals) are added to one number. collectFees(token) transfers that number of `token`: 1e18 fee units from an 18-decimal token would be paid as 1e18 units of a 6-decimal token, or the call fails and the other fees are stuck. Fee accounting per token is lost."
+  },
+  {
+    "title": "swapWithPermit ignores the transferFrom result and charges no fee",
+    "severity": "Medium",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "81-85",
+    "function": "swapWithPermit",
+    "description": "The return value of transferFrom is not checked, unlike swapExact. With a token that returns false, the router swaps tokens it holds (for example accumulated fees) on behalf of the caller. The function also skips the feeBps charge, so users avoid fees by using it (multiHopSwap also charges none)."
+  },
+  {
+    "title": "Router never approves the DEX before swapping",
+    "severity": "Medium",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "83, 100, 117",
+    "function": "swapWithPermit, swapExact, multiHopSwap",
+    "description": "Tokens are pulled into the router, but there is no approve to `dex`. If IDex.swap pulls tokenIn with transferFrom (the usual pattern), every swap reverts; if it expects a push, nothing sends it. Either way the router does not work as written."
+  },
+  {
+    "title": "Permit can be front-run to block swapWithPermit",
+    "severity": "Low",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "81",
+    "function": "swapWithPermit",
+    "description": "Anyone can submit the user's permit signature to the token first; the router's permit call then reverts and the swap fails."
+  },
+  {
+    "title": "Constructor does not cap feeBps",
+    "severity": "Low",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "63-67",
+    "function": "constructor",
+    "description": "setFeeBps caps at 300 but the constructor accepts any value; above 10000 swapExact underflows."
+  }
+]

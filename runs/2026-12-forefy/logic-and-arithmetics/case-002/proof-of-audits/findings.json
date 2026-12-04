@@ -1,0 +1,32 @@
+[
+  {
+    "title": "borrow, repay and getBorrowBalance disagree on units: borrows below 1 ETH record no debt and larger borrows round debt down by up to 1 ETH",
+    "severity": "critical",
+    "file": "LendingPool.sol",
+    "lines": [
+      87,
+      119
+    ],
+    "description": "borrow computes shares = amount / borrowIndex (L90) with a 1e18-scaled index, so shares are whole units of index and any amount below borrowIndex records 0 shares. repay charges shares * borrowIndex (L100) with no division by 1e18, and getBorrowBalance divides by 1e18 (L113). totalBorrows adds the full amount (L92) but repay subtracts only owed, so it also drifts from the real debt.\n\nImpact: An attacker calls borrow(0.99 ether) repeatedly: each call pays out ETH and records 0 shares and no debt. PoC: 50 calls take 49.5 ETH of depositors' money, borrowShares and getBorrowBalance read 0 and repay{value:0} clears the position. Larger borrows lose up to one index unit: borrowing 1.999 ETH records 1 share, repay demands 1 ETH while the view reports 1 wei, so integrations sending the displayed debt revert. totalBorrows keeps phantom debt, which distorts utilizationRate."
+  },
+  {
+    "title": "borrow needs no collateral and there is no liquidation or write-off: anyone borrows the whole pool and keeps it",
+    "severity": "critical",
+    "file": "LendingPool.sol",
+    "lines": [
+      76,
+      124
+    ],
+    "description": "borrow (L87-96) checks only address(this).balance >= amount before sending ETH. There is no collateral, credit limit or deposit requirement, and the contract has no liquidate or write-off path, so unpaid debt can never be recovered.\n\nImpact: An account with zero deposits borrows the entire ETH balance and never repays. PoC: attacker borrows 100 ETH from a 100 ETH pool; the depositor's withdraw then reverts with InsufficientLiquidity."
+  },
+  {
+    "title": "Interest paid by borrowers is never credited to depositors and stays unowned in the pool",
+    "severity": "medium",
+    "file": "LendingPool.sol",
+    "lines": [
+      57,
+      85
+    ],
+    "description": "accrueInterest grows borrowIndex and totalBorrows (L57-67), and repay collects owed including interest, but depositBalances and totalDeposits never grow, and withdraw pays only depositBalances (L69-85).\n\nImpact: Lenders earn nothing on lent funds. PoC: after 100000 blocks a 10 ETH borrower repays about 11 ETH, the depositor withdraws exactly the 100 ETH principal and the interest stays in the contract with no owner and no way out."
+  }
+]

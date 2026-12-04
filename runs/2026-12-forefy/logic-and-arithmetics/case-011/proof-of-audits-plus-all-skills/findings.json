@@ -1,0 +1,12 @@
+[
+  {
+    "title": "A beneficiary whose grant was revoked or fully claimed can never receive another grant: grants[beneficiary].total stays non-zero",
+    "severity": "low",
+    "file": "src/VestingVault.sol",
+    "lines": [
+      51,
+      97
+    ],
+    "description": "createGrant reverts GrantExists when grants[beneficiary].total != 0 and nothing resets or deletes the struct after revokeGrant or a full claim.\n\nImpact: An address that already had a grant is permanently blocked from a new one; the admin must use a new address. No funds are lost, so the impact is limited to one-way delisting of the address."
+  }
+]

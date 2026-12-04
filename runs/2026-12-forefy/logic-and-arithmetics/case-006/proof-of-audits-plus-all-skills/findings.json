@@ -1,0 +1,12 @@
+[
+  {
+    "title": "StableLending never reads CollateralOracle: positions that are undercollateralized at the oracle price cannot be liquidated, and liquidate itself pays all collateral for no repayment",
+    "severity": "medium",
+    "file": "src/StableLending.sol",
+    "lines": [
+      54,
+      93
+    ],
+    "description": "Collateral and debt are compared as raw wei (collateral*100/150) and CollateralOracle is never called; liquidate seizes all collateral and clears all debt without taking any repayment.\n\nImpact: Borrow and withdraw keep debt <= collateral*100/150 for every state reachable by public calls (fuzzed), so bad debt priced by the oracle is never cleared. The liquidate body is also defective: if reached it hands the liquidator 100% of the collateral for free."
+  }
+]

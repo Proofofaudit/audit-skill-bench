@@ -1,0 +1,346 @@
+[
+ {
+  "title": "[Phase 1 Test Coverage] below_threshold: Branch coverage 0% \u2014 audit requires minimum 90%",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Branch coverage 0% \u2014 audit requires minimum 90%. Recommendation: Add tests to reach 90%+ branch coverage before scheduling audit"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] contract_coverage: InterestRateModel.sol \u2014 0% line, 0% branch (0/9 branches)",
+  "severity": "Informational",
+  "file": "src/InterestRateModel.sol",
+  "lines": "",
+  "function": "",
+  "description": "InterestRateModel.sol \u2014 0% line, 0% branch (0/9 branches). Recommendation: Write a Foundry test suite for InterestRateModel.sol covering every external function and branch"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] contract_coverage: LendingPool.sol \u2014 0% line, 0% branch (0/15 branches)",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "",
+  "function": "",
+  "description": "LendingPool.sol \u2014 0% line, 0% branch (0/15 branches). Recommendation: Write a Foundry test suite for LendingPool.sol covering every external function and branch"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] no_coverage: No test file imports or references InterestRateModel.sol (no test/ directory exists)",
+  "severity": "Informational",
+  "file": "src/InterestRateModel.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file imports or references InterestRateModel.sol (no test/ directory exists). Recommendation: Create test/InterestRateModel.t.sol with unit tests"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] no_coverage: No test file imports or references LendingPool.sol (no test/ directory exists)",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file imports or references LendingPool.sol (no test/ directory exists). Recommendation: Create test/LendingPool.t.sol with unit tests"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [divide-before-multiply]: division before multiplication may lose precision \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/InterestRateModel.sol",
+  "lines": "37",
+  "function": "getSupplyRate",
+  "description": "forge build warning [divide-before-multiply]: division before multiplication may lose precision \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-eth]: uncapped ETH transfer can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "82",
+  "function": "withdraw",
+  "description": "forge build warning [reentrancy-eth]: uncapped ETH transfer can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 mus",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "84",
+  "function": "withdraw",
+  "description": "forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-eth]: uncapped ETH transfer can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "93",
+  "function": "borrow",
+  "description": "forge build warning [reentrancy-eth]: uncapped ETH transfer can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 mus",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "95",
+  "function": "borrow",
+  "description": "forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-eth]: uncapped ETH transfer can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "107",
+  "function": "repay",
+  "description": "forge build warning [reentrancy-eth]: uncapped ETH transfer can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 2 Test Quality] no_tests: No test files found (0 tests, 0 assertions)",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No test files found (0 tests, 0 assertions). Recommendation: Create a test/ suite before the audit"
+ },
+ {
+  "title": "[Phase 2 Test Quality] edge_cases: No edge-case tests (address(0), max values) found",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No edge-case tests (address(0), max values) found. Recommendation: Add tests for zero address, zero amount and type(uint256).max inputs"
+ },
+ {
+  "title": "[Phase 2 Test Quality] assertion_density: 0 assertions/test (0/0) \u2014 below 1.0 threshold",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "0 assertions/test (0/0) \u2014 below 1.0 threshold. Recommendation: Add assertions to every test (assertEq, vm.expectRevert, vm.expectEmit)"
+ },
+ {
+  "title": "[Phase 2 Test Quality] negative_tests: 0% revert checks (0/0 tests) \u2014 below 20%",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "0% revert checks (0/0 tests) \u2014 below 20%. Recommendation: Add vm.expectRevert tests for every custom error and require"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: getBorrowRate() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/InterestRateModel.sol",
+  "lines": "13",
+  "function": "getBorrowRate",
+  "description": "getBorrowRate() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: getSupplyRate() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/InterestRateModel.sol",
+  "lines": "27",
+  "function": "getSupplyRate",
+  "description": "getSupplyRate() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: utilizationRate() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/InterestRateModel.sol",
+  "lines": "40",
+  "function": "utilizationRate",
+  "description": "utilizationRate() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: accrueInterest() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "57",
+  "function": "accrueInterest",
+  "description": "accrueInterest() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: deposit() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "69",
+  "function": "deposit",
+  "description": "deposit() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: withdraw() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "76",
+  "function": "withdraw",
+  "description": "withdraw() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: borrow() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "87",
+  "function": "borrow",
+  "description": "borrow() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: repay() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "98",
+  "function": "repay",
+  "description": "repay() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: getBorrowBalance() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "112",
+  "function": "getBorrowBalance",
+  "description": "getBorrowBalance() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: utilizationRate() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "116",
+  "function": "utilizationRate",
+  "description": "utilizationRate() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: 1 more public/external functions without NatSpec (first 10 listed)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "1 more public/external functions without NatSpec (first 10 listed). Recommendation: Add NatSpec to every public/external function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: contract InterestRateModel has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/InterestRateModel.sol",
+  "lines": "4",
+  "function": "",
+  "description": "contract InterestRateModel has no @title/@notice. Recommendation: Add /// @title InterestRateModel and /// @notice above the contract"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: contract LendingPool has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/LendingPool.sol",
+  "lines": "6",
+  "function": "",
+  "description": "contract LendingPool has no @title/@notice. Recommendation: Add /// @title LendingPool and /// @notice above the contract"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] console_import: console.sol import or console.log in production code",
+  "severity": "Informational",
+  "file": "=== P4 c3 commented code ===",
+  "lines": "",
+  "function": "",
+  "description": "console.sol import or console.log in production code. Recommendation: Remove import and all console.log calls"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] floating_pragma: Floating pragma ^0.8.0 in 2/2 files allows untested compiler versions",
+  "severity": "Informational",
+  "file": "src/InterestRateModel.sol",
+  "lines": "2",
+  "function": "",
+  "description": "Floating pragma ^0.8.0 in 2/2 files allows untested compiler versions. Recommendation: Change to pragma solidity 0.8.0 (or the exact tested version) in all source files"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] test_import: Test imports (forge-std/Test) in source",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Test imports (forge-std/Test) in source. Recommendation: Move test helpers out of src/"
+ },
+ {
+  "title": "[Phase 5 Dependencies] no_dependency_manifest: Project is not a git repository and has no foundry.toml, lib/, package.json or lock file",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Project is not a git repository and has no foundry.toml, lib/, package.json or lock file. Recommendation: Initialise git, add foundry.toml and pin dependencies"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_tests_run: forge test found no tests (0/0 passed)",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "forge test found no tests (0/0 passed). Recommendation: Add a test suite that passes on a clean checkout"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_deploy_scripts: No deploy scripts (script/Deploy*, scripts/deploy*, deploy/, ignition/)",
+  "severity": "Informational",
+  "file": "script/",
+  "lines": "",
+  "function": "",
+  "description": "No deploy scripts (script/Deploy*, scripts/deploy*, deploy/, ignition/). Recommendation: Create script/Deploy.s.sol with the deployment and wiring steps"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_verification: No contract verification setup (--verify/etherscan/blockscout/sourcify)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No contract verification setup (--verify/etherscan/blockscout/sourcify). Recommendation: Add an [etherscan] section to foundry.toml and use --verify in deploy scripts"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_readme_setup: No README.md with install/build/test instructions",
+  "severity": "Informational",
+  "file": "README.md",
+  "lines": "",
+  "function": "",
+  "description": "No README.md with install/build/test instructions. Recommendation: Create README.md with forge install / build / test commands"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_deploy_docs: No deployment documentation (networks, parameters, multisig setup)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No deployment documentation (networks, parameters, multisig setup). Recommendation: Document deployment procedure and constructor parameters in README or docs/"
+ },
+ {
+  "title": "[Phase 7 Deployment] not_git_repo: Working tree is not a git repository, so cleanliness and the audited commit cannot be checked",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Working tree is not a git repository, so cleanliness and the audited commit cannot be checked. Recommendation: Commit the code and give auditors a commit hash"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_architecture: No README or docs/ describing the system and contract relationships",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No README or docs/ describing the system and contract relationships. Recommendation: Write a README architecture section (contracts, roles, flows, diagram)"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_trust_model: No trust assumptions or threat model documented (no SECURITY.md)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No trust assumptions or threat model documented (no SECURITY.md). Recommendation: Create SECURITY.md with admin roles, trust boundaries, known risks"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_invariants: No documented system invariants (no docs/invariants.md, no @custom:invariant)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No documented system invariants (no docs/invariants.md, no @custom:invariant). Recommendation: Write down the invariants the system must keep (e.g. balances vs accounting)"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_known_issues: No KNOWN_ISSUES.md or known-limitations section",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No KNOWN_ISSUES.md or known-limitations section. Recommendation: Create KNOWN_ISSUES.md listing accepted risks"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_scope_definition: No audit scope file defining in-scope contracts and target chains",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No audit scope file defining in-scope contracts and target chains. Recommendation: Create scope.md listing contracts in scope, target chains, and entry points"
+ }
+]

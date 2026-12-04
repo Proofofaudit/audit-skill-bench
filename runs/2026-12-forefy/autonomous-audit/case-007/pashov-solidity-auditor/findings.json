@@ -1,0 +1,42 @@
+[
+  {
+    "title": "buy refunds ETH before it updates tokensSold",
+    "severity": "FINDING, confidence 80",
+    "file": "src/DutchAuction.sol",
+    "lines": "58-71",
+    "function": "DutchAuction.buy",
+    "description": "A buyer contract re-enters buy from the refund call, because tokensSold is updated after the call, so the buyer passes the sold-out check with stale tokensSold and buys more than tokensForSale."
+  },
+  {
+    "title": "buy rounds the cost down, so small buys are free",
+    "severity": "FINDING, confidence 70",
+    "file": "src/DutchAuction.sol",
+    "lines": "61",
+    "function": "DutchAuction.buy",
+    "description": "A buyer asks for tokenAmount with tokenAmount * price below 1e18, so cost is 0 and the buyer gets the tokens for no ETH."
+  },
+  {
+    "title": "buy takes ETH even when the token transfer returns false",
+    "severity": "FINDING, confidence 65",
+    "file": "src/DutchAuction.sol",
+    "lines": "69, 86",
+    "function": "DutchAuction.buy",
+    "description": "With a token that returns false, for example an unfunded auction, the buyer pays ETH and gets no tokens, because buy ignores the result."
+  },
+  {
+    "title": "createAuction never moves the tokens for sale into the auction",
+    "severity": "LEAD (not scored)",
+    "file": "src/AuctionFactory.sol",
+    "lines": "36-59",
+    "function": "AuctionFactory.createAuction",
+    "description": "Buyers can buy from an auction that holds no tokens. The loss depends on the token and on the unchecked transfer result."
+  },
+  {
+    "title": "The auction never ends, and recovery can run more than once",
+    "severity": "LEAD (not scored)",
+    "file": "src/DutchAuction.sol",
+    "lines": "58-59, 81-89",
+    "function": "DutchAuction.recoverUnsoldTokens",
+    "description": "After the seller recovers unsold tokens, buy stays open at reservePrice and recovery can repeat. The harm to a buyer or seller is unverified."
+  }
+]

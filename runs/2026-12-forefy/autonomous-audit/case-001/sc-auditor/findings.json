@@ -1,0 +1,42 @@
+[
+ {
+  "title": "batchSend uses tx.origin for operator authorisation, letting any contract an operator interacts with drain the vault",
+  "severity": "HIGH",
+  "file": "src/BatchTransfer.sol",
+  "lines": "71-84",
+  "function": "batchSend",
+  "description": "batchSend checks `operators[tx.origin]` (line 72) instead of msg.sender, unlike batchSendToken (line 92). Any contract that an operator EOA calls for any reason (phishing dApp, airdrop claim, malicious token hook) can call batchSend with arbitrary recipients and amounts, and the check passes because tx.origin is the operator. Impact: Full drain of the default token held by the vault (up to the per-batch spending limit per call, repeatable)."
+ },
+ {
+  "title": "Unchecked return values of token transfer/transferFrom allow silent failed payouts",
+  "severity": "MEDIUM",
+  "file": "src/BatchTransfer.sol",
+  "lines": "80-113",
+  "function": "batchSend, batchSendToken, deposit, withdraw",
+  "description": "transfer/transferFrom return values are ignored at lines 81, 102, 108 and 113. With tokens that return false instead of reverting (e.g. ZRX/older tokens), a batch payout does nothing yet emits BatchSent, deposits are recorded by event without funds arriving, and withdraw silently fails. supportedTokens lets the owner add any such token. Impact: Recipients are not paid while off-chain systems believe they were; accounting via events is wrong."
+ },
+ {
+  "title": "batchSend bypasses the supportedTokens whitelist for the default token",
+  "severity": "MEDIUM",
+  "file": "src/BatchTransfer.sol",
+  "lines": "71-84",
+  "function": "batchSend",
+  "description": "batchSendToken requires supportedTokens[_token] (line 91), but batchSend sends the constructor `token` without checking supportedTokens. After the owner calls removeSupportedToken(token) to stop payouts of that token (e.g. compromised or deprecated token), operators can still pay it out through batchSend. Impact: Owner's token de-listing is ineffective for the main token; payouts continue against the owner's intent."
+ },
+ {
+  "title": "OperatorRegistry deregister does not remove from _operatorList; re-registration duplicates entries in getOperators and operatorCount",
+  "severity": "LOW",
+  "file": "src/OperatorRegistry.sol",
+  "lines": "34-71",
+  "function": "register, deregister, getOperators, operatorCount",
+  "description": "deregister only clears registeredOperators; the address stays in _operatorList. register pushes it again, so after deregister+register the operator appears twice: operatorCount() returns 2 and getOperators() returns the address twice. The list also grows without bound, making the view loops more expensive over time. Impact: Wrong operator counts/lists for any consumer (quorum or UI); unbounded list growth."
+ },
+ {
+  "title": "Spending limit only applies per batch and can be bypassed by splitting payouts",
+  "severity": "LOW",
+  "file": "src/BatchTransfer.sol",
+  "lines": "78-99",
+  "function": "batchSend, batchSendToken",
+  "description": "spendingLimit is checked against the total of one call only; there is no cumulative or time-window accounting, so an operator (or a tx.origin phisher, HS-001) can call batchSend repeatedly and move any amount. The parameter name `limitPerBatch` documents per-batch semantics, so this is a design tradeoff that gives no real outflow cap. Impact: Limit does not bound total loss from a compromised or phished operator."
+ }
+]

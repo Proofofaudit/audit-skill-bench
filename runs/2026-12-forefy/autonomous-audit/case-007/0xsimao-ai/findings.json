@@ -1,0 +1,42 @@
+[
+  {
+    "title": "`DutchAuction::buy()` refunds before updating `tokensSold`, enabling reentrancy past the cap",
+    "severity": "High",
+    "file": "DutchAuction.sol",
+    "lines": "65-78",
+    "function": "buy",
+    "description": "buy sends the overpayment via msg.sender.call{value: excess}() before incrementing tokensSold and before token.transfer, with no reentrancy guard. The cap check require(tokensSold + tokenAmount <= tokensForSale) reads stale tokensSold, so a re-entering buyer passes the check repeatedly and acquires more tokens than tokensForSale, draining the auction token balance and desyncing tokensSold."
+  },
+  {
+    "title": "Token transfer return values are unchecked, and no funding escrows the sale tokens",
+    "severity": "Medium",
+    "file": "DutchAuction.sol",
+    "lines": "76,93",
+    "function": "buy/recoverUnsoldTokens",
+    "description": "token.transfer is called without checking the boolean or using SafeERC20, and nothing pulls tokensForSale into the auction at creation. If underfunded or using a no-revert/FOT token, buy takes the buyer's ETH and increments tokensSold while the buyer receives fewer or no tokens."
+  },
+  {
+    "title": "`withdrawProceeds()` can be called mid-auction and ignores the unused `settled` gate",
+    "severity": "Medium",
+    "file": "DutchAuction.sol",
+    "lines": "82-88",
+    "function": "withdrawProceeds",
+    "description": "withdrawProceeds lets the seller pull address(this).balance at any time including mid-auction; the settled flag is never set or checked, so there is no completion gate, removing the margin that the buy refund path relies on and decoupling proceeds from auction completion."
+  },
+  {
+    "title": "`buy()` cost truncates in the buyer's favor and can reach zero",
+    "severity": "Low",
+    "file": "DutchAuction.sol",
+    "lines": "68",
+    "function": "buy",
+    "description": "cost = (tokenAmount*price)/1e18 rounds down; for small tokenAmount where tokenAmount*price < 1e18 the cost is 0 (free tokens), and in general the buyer underpays the truncated remainder each call."
+  },
+  {
+    "title": "`settled` is declared but never used",
+    "severity": "Info",
+    "file": "DutchAuction.sol",
+    "lines": "18",
+    "function": "n/a",
+    "description": "DutchAuction.settled is never written or read, so the already-settled concept is unenforced; it should gate withdrawProceeds/recoverUnsoldTokens or be removed."
+  }
+]

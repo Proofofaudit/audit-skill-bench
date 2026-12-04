@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Votes use the current balance, so tokens can vote many times",
+    "severity": "High",
+    "file": "src/Governance.sol",
+    "lines": "79-91",
+    "function": "castVote",
+    "description": "Weight is token.balanceOf(msg.sender) at vote time; snapshotBlock is stored but unused. A holder votes, transfers the tokens to a second address, votes again, and so on; flash-loaned tokens also count. Any proposal can reach quorum and pass with a small holding."
+  },
+  {
+    "title": "execute skips the timelock when the proposal was never queued",
+    "severity": "High",
+    "file": "src/Governance.sol",
+    "lines": "103-114",
+    "function": "execute",
+    "description": "The timelock is only enforced if executionTime[proposalId] > 0. Calling execute directly after voting ends, without queue, executes immediately and bypasses TIMELOCK_DELAY."
+  },
+  {
+    "title": "Canceled proposals can still be executed",
+    "severity": "High",
+    "file": "src/Governance.sol",
+    "lines": "103-122",
+    "function": "execute, cancel",
+    "description": "cancel sets p.canceled, but execute never checks it. A proposal canceled by the owner or proposer (for example after a malicious proposal passed) can still be executed by anyone."
+  },
+  {
+    "title": "Anyone can re-queue a passed proposal and postpone execution indefinitely",
+    "severity": "Medium",
+    "file": "src/Governance.sol",
+    "lines": "93-101",
+    "function": "queue",
+    "description": "queue has no check that the proposal is already queued and overwrites executionTime with now + 2 days. A griefer calls queue again just before the timelock expires, delaying execution forever (unless execute is used without queue, see H-02)."
+  },
+  {
+    "title": "Voting is open from the proposal block; VOTING_DELAY is not enforced",
+    "severity": "Low",
+    "file": "src/Governance.sol",
+    "lines": "79-82",
+    "function": "castVote",
+    "description": "castVote only checks block.number <= votingEnd, not >= votingStart, and does not check canceled or that the proposal exists."
+  },
+  {
+    "title": "Proposal threshold is checked with the current balance",
+    "severity": "Informational",
+    "file": "src/Governance.sol",
+    "lines": "67-77",
+    "function": "propose",
+    "description": "Flash-borrowed tokens satisfy proposalThreshold for one transaction."
+  }
+]

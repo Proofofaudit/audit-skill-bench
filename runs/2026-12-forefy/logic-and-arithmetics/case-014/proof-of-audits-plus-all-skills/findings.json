@@ -1,0 +1,52 @@
+[
+  {
+    "title": "castVote weighs votes by the voter's current token balance, not the stored snapshotBlock: the same tokens vote again from another address, and flash-loaned tokens vote",
+    "severity": "high",
+    "file": "src/Governance.sol",
+    "lines": [
+      79,
+      91
+    ],
+    "description": "castVote reads token.balanceOf(msg.sender) at vote time and the snapshotBlock stored by propose is never used.\n\nImpact: A holder votes, transfers the tokens to a second address and votes again, so the tally exceeds the real supply of voters; a flash loan gives a one-block majority."
+  },
+  {
+    "title": "execute and queue ignore the canceled flag: a canceled proposal that met quorum still executes",
+    "severity": "medium",
+    "file": "src/Governance.sol",
+    "lines": [
+      103,
+      122
+    ],
+    "description": "cancel sets p.canceled but execute checks only executed, quorum and majority; castVote does not read canceled either.\n\nImpact: The only stop for a malicious or mistaken proposal (owner or proposer cancel) does not work: anyone calls execute after voting and the proposal is marked executed."
+  },
+  {
+    "title": "execute enforces the timelock only when queue was called: a passed proposal executes immediately without any delay",
+    "severity": "medium",
+    "file": "src/Governance.sol",
+    "lines": [
+      93,
+      114
+    ],
+    "description": "execute applies the 2-day timelock only if executionTime[proposalId] > 0; nothing requires queue before execute.\n\nImpact: The timelock is optional: after voting any caller executes at once, so users get no delay to react."
+  },
+  {
+    "title": "queue can be called again by anyone, resetting executionTime and pushing execution back by up to 2 days each time",
+    "severity": "medium",
+    "file": "src/Governance.sol",
+    "lines": [
+      93,
+      101
+    ],
+    "description": "queue has no check that the proposal is already queued; each call sets executionTime = block.timestamp + TIMELOCK_DELAY.\n\nImpact: A griefer re-queues a queued proposal every day or so and execution never becomes possible while the calls continue."
+  },
+  {
+    "title": "castVote never checks votingStart: votes are accepted in the proposal block and the voting delay has no effect",
+    "severity": "low",
+    "file": "src/Governance.sol",
+    "lines": [
+      79,
+      91
+    ],
+    "description": "castVote requires only block.number <= votingEnd; votingStart is stored but not read.\n\nImpact: Votes can be cast before the intended 1-block delay; combined with the live-balance weight this removes the only separation between proposal and vote."
+  }
+]

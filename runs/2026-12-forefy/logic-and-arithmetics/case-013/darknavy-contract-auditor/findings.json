@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Flash Loan Repayment Check Ignores Principal",
+    "severity": "Critical",
+    "file": "CapitalPool.sol",
+    "lines": "77-95",
+    "function": "flashLoan",
+    "description": "the post-callback check (L87-90) requires the balance to be at least `balanceBefore - amount + fee` instead of `balanceBefore + fee`, so returning just the fee satisfies it."
+  },
+  {
+    "title": "Deposits Are Not Recorded And Cannot Be Withdrawn By Depositors",
+    "severity": "Medium",
+    "file": "CapitalPool.sol",
+    "lines": "58-66",
+    "function": "deposit",
+    "description": "`deposit` (L58-61) records nothing per depositor, and `withdraw` (L63-66) is owner-only and sends to the owner."
+  },
+  {
+    "title": "Flash Fee Rounds To Zero For Small Loans",
+    "severity": "Low",
+    "file": "CapitalPool.sol",
+    "lines": "82",
+    "function": "flashLoan",
+    "description": "the fee rounds down (L82) with no minimum."
+  },
+  {
+    "title": "Unchecked Token Transfer Return Values",
+    "severity": "Low",
+    "file": "CapitalPool.sol",
+    "lines": "84",
+    "function": "flashLoan",
+    "description": "return values at CapitalPool L84 and LoanReceiver L42, L50 are ignored."
+  }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "title": "flashLoan repayment check is balanceBefore - amount + fee, so a borrower keeps the principal and only pays the fee",
+  "severity": "CRITICAL",
+  "file": "src/CapitalPool.sol",
+  "lines": "77-95",
+  "function": "flashLoan",
+  "description": "After the callback the pool requires balanceOf(this) >= balanceBefore - amount + fee (line 88). Since the loan already removed `amount`, this only demands that the fee be returned. A borrower contract keeps the borrowed principal; one call drains up to maxLoanAmount and it can be repeated until the pool is empty. Impact: Complete drain of pool liquidity."
+ },
+ {
+  "title": "Depositors receive no shares and cannot withdraw; only the owner can withdraw any amount, including others' deposits and fees",
+  "severity": "MEDIUM",
+  "file": "src/CapitalPool.sol",
+  "lines": "58-66",
+  "function": "deposit, withdraw",
+  "description": "deposit is open to anyone but records nothing per depositor; withdraw is onlyOwner and sends to owner. Third-party liquidity providers have no on-chain claim to principal or fees. Impact: Depositor funds fully custodial to the owner."
+ },
+ {
+  "title": "Flash-loan fee rounds down to zero for amounts below 334 units",
+  "severity": "LOW",
+  "file": "src/CapitalPool.sol",
+  "lines": "73-82",
+  "function": "flashFee, flashLoan",
+  "description": "fee = amount * 30 / 10000 truncates; loans of < 334 units are free, and fees are rounded down for every amount. Impact: Fee leakage on dust loans."
+ },
+ {
+  "title": "Unchecked ERC20 transfer return values in flashLoan and LoanReceiver",
+  "severity": "LOW",
+  "file": "src/CapitalPool.sol",
+  "lines": "84-84",
+  "function": "CapitalPool.flashLoan, LoanReceiver.onFlashLoan, LoanReceiver.rescue",
+  "description": "token.transfer results are ignored; with false-returning tokens the receiver's repayment can silently fail (pool check still catches it) and rescue can silently fail. Impact: Minor with balance checks in place."
+ }
+]

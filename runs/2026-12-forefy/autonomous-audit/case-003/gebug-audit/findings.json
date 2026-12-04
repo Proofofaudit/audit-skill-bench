@@ -1,0 +1,34 @@
+[
+  {
+    "title": "purchase rounds the per-unit effective price down before multiplying by amount, so buyers underpay (free bonds at low unit prices)",
+    "severity": "Medium",
+    "file": "src/BondMarket.sol",
+    "lines": "74-84",
+    "function": "purchase",
+    "description": "ep = price * (10000 - discountBps) / 10000 truncates per unit, then msg.value >= ep * amount. The truncation loss is multiplied by amount. With price=3 and 50% discount buyers pay 1 wei/unit instead of 1.5 (33% less); with price*(10000-d) < 10000 ep is 0 and any amount is minted for free (fuzz counterexample price=1, d=1)."
+  },
+  {
+    "title": "discountBps is not bounded: 10000 gives free bonds, >10000 makes every purchase revert",
+    "severity": "Medium",
+    "file": "src/BondMarket.sol",
+    "lines": "55-84",
+    "function": "createMarket, purchase",
+    "description": "createMarket validates price and capacity but not discountBps. discountBps = 10000 makes ep = 0 so anyone mints the full capacity for free; discountBps > 10000 underflows 10000 - discountBps and purchase/effectivePrice always revert."
+  },
+  {
+    "title": "Bonds have no redemption: BondToken.setRedeemable is owned by BondMarket, which never calls it, while the issuer can settle and withdraw all proceeds at any time",
+    "severity": "Medium",
+    "file": "src/BondMarket.sol",
+    "lines": "86-103",
+    "function": "settleMarket, withdraw; BondToken.setRedeemable",
+    "description": "BondToken is deployed by BondMarket so Ownable owner = BondMarket (BondToken.sol:L27); BondMarket has no function to call setRedeemable or burn, and no redeem path. The market owner can settle immediately and withdraw 100% of proceeds; bond holders hold tokens with no claim on the ETH. A removed issuer (removeIssuer) also keeps settle/withdraw rights."
+  },
+  {
+    "title": "purchase keeps any excess msg.value; overpayments go to the issuer",
+    "severity": "Low",
+    "file": "src/BondMarket.sol",
+    "lines": "79-81",
+    "function": "purchase",
+    "description": "purchase requires msg.value >= ep * amount but credits all of msg.value to proceeds and never refunds the excess."
+  }
+]

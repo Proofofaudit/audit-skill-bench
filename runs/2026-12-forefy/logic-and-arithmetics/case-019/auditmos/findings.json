@@ -1,0 +1,42 @@
+[
+  {
+    "title": "execute ignores the canceled flag, so a queued proposal executes after cancel",
+    "severity": "High",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "107-126",
+    "function": "execute(), cancel()",
+    "description": "queue rejects canceled proposals, but execute does not check p.canceled. A proposal queued before the proposer cancels it can still be executed once the timelock passes, so cancellation has no effect after queueing."
+  },
+  {
+    "title": "queue can be called again to reset the timelock and delay execution forever",
+    "severity": "Medium",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "97-105",
+    "function": "queue()",
+    "description": "queue has no 'already queued' check and overwrites queuedAt with block.timestamp. Anyone calls queue just before the eta to push it back by timelockDelay, indefinitely."
+  },
+  {
+    "title": "Snapshot is the proposal block and there is no voting delay",
+    "severity": "Medium",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "66-95",
+    "function": "propose(), castVote()",
+    "description": "snapshotBlock = block.number. ERC20Votes.getPastVotes reverts for the current block, so votes in the proposal block revert, and a proposer can accumulate or receive delegations earlier in the same block (with no delay for others to react) to fix voting power at the moment of proposing. Holders also get no time to delegate before the snapshot."
+  },
+  {
+    "title": "Proposal threshold uses current votes, not past votes",
+    "severity": "Low",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "67",
+    "function": "propose()",
+    "description": "getVotes(msg.sender) is the live balance, so voting power borrowed or delegated for one block is enough to create proposals and spam the queue."
+  },
+  {
+    "title": "Only the proposer can cancel; no guardian or community cancellation",
+    "severity": "Low",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "120-126",
+    "function": "cancel()",
+    "description": "A malicious proposal that passes cannot be stopped by anyone except its own proposer, and proposers whose voting power falls below the threshold are not cancellable. execute also performs no calls, so effects rely on off-chain reading of the flag."
+  }
+]

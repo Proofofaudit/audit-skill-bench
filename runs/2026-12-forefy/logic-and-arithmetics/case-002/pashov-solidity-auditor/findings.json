@@ -1,0 +1,34 @@
+[
+  {
+    "title": "borrow divides by borrowIndex without the 1e18 scale, so small loans get zero shares",
+    "severity": "FINDING, confidence 95",
+    "file": "src/LendingPool.sol",
+    "lines": "87-96",
+    "function": "LendingPool.borrow",
+    "description": "A borrower takes 0.99 ETH again and again, because amount / borrowIndex is 0 below 1e18, so the borrower owes nothing and drains the pool."
+  },
+  {
+    "title": "repay prices shares without the 1e18 scale",
+    "severity": "FINDING, confidence 85",
+    "file": "src/LendingPool.sol",
+    "lines": "98-110",
+    "function": "LendingPool.repay",
+    "description": "A borrower of 1.99 ETH gets 1 share and repays only 1 ETH, because owed is shares * borrowIndex and borrow truncated the shares."
+  },
+  {
+    "title": "getBorrowBalance and repay use different units for the debt",
+    "severity": "LEAD (not scored)",
+    "file": "src/LendingPool.sol",
+    "lines": "100, 112-114",
+    "function": "LendingPool.getBorrowBalance",
+    "description": "getBorrowBalance shows 5 wei for a debt that repay prices at 5 ETH, so an integrator reads the wrong debt. No direct loss is proven."
+  },
+  {
+    "title": "Depositors never receive the borrow interest",
+    "severity": "LEAD (not scored)",
+    "file": "src/LendingPool.sol",
+    "lines": "57-85",
+    "function": "LendingPool.accrueInterest",
+    "description": "Interest that borrowers pay stays in the pool with no owner and no withdraw path. The intended yield model is unverified."
+  }
+]

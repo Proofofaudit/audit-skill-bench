@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Reentrancy in withdrawTo drains the vault",
+    "severity": "Critical",
+    "file": "src/EscrowVault.sol",
+    "lines": "39-51",
+    "function": "withdrawTo",
+    "description": "withdrawTo has no nonReentrant modifier and sends `amount - fee` to an attacker-chosen `to` with a full-gas call before setting deposits[msg.sender] = 0. A contract that deposited X can re-enter withdrawTo from its receive function and be paid X again on every re-entry until the vault is empty, stealing all other depositors' ETH."
+  },
+  {
+    "title": "withdrawTo ignores the registered recipient; the escrow gives the recipient no claim",
+    "severity": "Medium",
+    "file": "src/EscrowVault.sol",
+    "lines": "32-51, 62-67",
+    "function": "withdrawTo, deposit, updateRecipient",
+    "description": "deposit and updateRecipient record recipients[msg.sender], but no function reads it. The depositor can withdraw to any address, or cancel, at any time; the recipient can never pull funds. The escrow semantics advertised by the events do not exist."
+  },
+  {
+    "title": "cancel returns the full deposit with no fee, so fees are trivially avoided",
+    "severity": "Medium",
+    "file": "src/EscrowVault.sol",
+    "lines": "53-60",
+    "function": "cancel",
+    "description": "withdrawTo charges the tier fee, but cancel returns 100% of the deposit to the depositor with no fee and no time or recipient restriction. Any user cancels and forwards the ETH themselves, so the FeeCollector collects nothing."
+  },
+  {
+    "title": "Admin fee changes apply retroactively and can reach 100%",
+    "severity": "Low",
+    "file": "src/FeeCollector.sol",
+    "lines": "40-52",
+    "function": "setFeeTier, setDepositorTier",
+    "description": "The fee is computed at withdrawal from the current tier settings, with bps up to 10000. The admin can raise a tier to 100% just before a user's withdrawTo (or front-run it) and take the whole deposit."
+  },
+  {
+    "title": "collectFee is unused and callable by anyone; collectedFees accounting is meaningless",
+    "severity": "Informational",
+    "file": "src/FeeCollector.sol",
+    "lines": "54-59",
+    "function": "collectFee",
+    "description": "EscrowVault sends fees with a plain call, so collectFee is never invoked. Anyone can call it with arbitrary values to inflate collectedFees[msg.sender] and emit FeeCollected events, which misleads off-chain accounting."
+  },
+  {
+    "title": "EscrowVault does not compile: FeeCollector(address) conversion needs payable",
+    "severity": "Informational",
+    "file": "src/EscrowVault.sol",
+    "lines": "29",
+    "function": "constructor",
+    "description": "FeeCollector has a receive function, so converting a non-payable address to it is a compile error (7398). The contract cannot be deployed as written."
+  }
+]

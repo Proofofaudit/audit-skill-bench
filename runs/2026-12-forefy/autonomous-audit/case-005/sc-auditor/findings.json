@@ -1,0 +1,66 @@
+[
+ {
+  "title": "Anyone can call setRewardPerBlock and set an arbitrary rate, draining all staked tokens through claimRewards",
+  "severity": "CRITICAL",
+  "file": "src/StakingPool.sol",
+  "lines": "129-132",
+  "function": "setRewardPerBlock",
+  "description": "setRewardPerBlock has no onlyOwner modifier and no bound (RewardOracle's MAX_REWARD_PER_BLOCK and cooldown are not used). Any account can set a huge rate, wait one block and claimRewards; rewards are paid in the staking token from the pool balance, which is the stakers' principal. Impact: Complete theft of all tokens in the pool."
+ },
+ {
+  "title": "Lockup tier can be changed at any time via stakeWithTier(0, tier): users claim past rewards with the 1.5x tier-2 boost and then downgrade to tier 0 to unstake without lockup",
+  "severity": "HIGH",
+  "file": "src/StakingPool.sol",
+  "lines": "75-113",
+  "function": "stakeWithTier, claimRewards, unstake",
+  "description": "stakeWithTier accepts amount 0 and overwrites lockupTier. claimRewards applies the multiplier of the current tier to all pending rewards, including those earned while in tier 0. unstake only enforces lockup for tier > 0, so after claiming the boost the user calls stakeWithTier(0, 0) and unstakes immediately. Impact: Users get the maximum 1.5x boost without any lockup, over-distributing rewards at the expense of other stakers."
+ },
+ {
+  "title": "Reward accrual uses the user's current share of totalStaked for all elapsed blocks, so total rewards can exceed the emission rate",
+  "severity": "HIGH",
+  "file": "src/StakingPool.sol",
+  "lines": "86-96",
+  "function": "_updateRewards",
+  "description": "_updateRewards computes userShare = stakedBalance/totalStaked at update time and multiplies by all blocks since the user's last update. There is no global reward-per-token accumulator, so when others unstake, the remaining user is credited as if they held 100% for the whole period. Sum of accrued rewards is not bounded by rewardPerBlock * blocks; with rewards paid from the pool, later users cannot withdraw (insolvency). Division before multiplication (line 92-93) adds precision loss. Impact: Over-distribution of rewards; pool becomes insolvent and principal is paid out as rewards."
+ },
+ {
+  "title": "_updateRewards reverts on division by zero when totalStaked is 0, blocking returning stakers",
+  "severity": "MEDIUM",
+  "file": "src/StakingPool.sol",
+  "lines": "86-96",
+  "function": "_updateRewards, stake, stakeWithTier, claimRewards",
+  "description": "For a user with lastUpdateBlock != 0, _updateRewards divides by totalStaked. If the pool is empty (all users unstaked) a returning user cannot stake (or claim) because the division reverts; the pool is stuck until a brand-new user stakes. Impact: DoS of staking/claiming for previous stakers when the pool is empty."
+ },
+ {
+  "title": "Rewards are paid from the same token balance that holds staker principal, with no separate reward reserve",
+  "severity": "MEDIUM",
+  "file": "src/StakingPool.sol",
+  "lines": "98-106",
+  "function": "claimRewards",
+  "description": "claimRewards transfers boosted rewards in the staking token with no accounting of a reward budget. Without enough separately funded rewards, every claim consumes other stakers' principal, and the last stakers to unstake cannot withdraw. Impact: Insolvency for late withdrawers."
+ },
+ {
+  "title": "RewardOracle is not wired into StakingPool; its rate cap, cooldown and tier multipliers are never enforced",
+  "severity": "LOW",
+  "file": "src/RewardOracle.sol",
+  "lines": "42-58",
+  "function": "updateBaseRate, getRecommendedRate",
+  "description": "StakingPool keeps its own rewardPerBlock and lockupMultiplierBps; nothing reads RewardOracle. Rate changes on the oracle have no effect, and the MAX_REWARD_PER_BLOCK/UPDATE_COOLDOWN safety limits do not protect the pool (which makes HS-001 unbounded). setTierMultiplier also has no upper bound. Impact: Configuration drift; intended safety bounds absent."
+ },
+ {
+  "title": "Unchecked return values of token transfer/transferFrom",
+  "severity": "LOW",
+  "file": "src/StakingPool.sol",
+  "lines": "66-127",
+  "function": "stake, stakeWithTier, claimRewards, unstake, slash",
+  "description": "Return values of transfer/transferFrom are ignored (lines 68, 78, 104, 117, 125). With a token that returns false instead of reverting, stake credits balances without receiving tokens, letting a user mint stake for free and withdraw real tokens. Impact: Free stake with non-reverting tokens."
+ },
+ {
+  "title": "Any additional stake resets lockupStart, extending the lockup of the whole existing balance",
+  "severity": "LOW",
+  "file": "src/StakingPool.sol",
+  "lines": "66-84",
+  "function": "stake, stakeWithTier",
+  "description": "stake and stakeWithTier set lockupStart = block.number for the entire balance, so topping up restarts the lockup of previously locked tokens. Impact: Users' existing funds locked longer than expected."
+ }
+]

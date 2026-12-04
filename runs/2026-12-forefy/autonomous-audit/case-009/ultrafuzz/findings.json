@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Approvals of removed owners still count toward the threshold",
+    "severity": "High",
+    "file": "MultiSigWallet.sol",
+    "lines": "73-99, 109-121",
+    "function": "removeOwner, execute",
+    "description": "removeOwner clears isOwner but does not clear `approved[txId][owner]` or decrement `approvalCount` on pending transactions. execute compares the stored approvalCount with threshold, so approvals from owners who were removed (for example because their key was compromised) still authorize execution, and the removed owner can no longer revoke them. If the address is re-added later its old approvals are also still set, so it cannot approve again but its stale approval counts."
+  },
+  {
+    "title": "Any single owner can execute once threshold is met, at a time of its choosing, with no expiry",
+    "severity": "Low",
+    "file": "MultiSigWallet.sol",
+    "lines": "90-99",
+    "function": "execute",
+    "description": "Approved transactions never expire and are not bound to the nonce. A transaction approved long ago (for example a payment whose context changed) can be executed by any one owner at any later time, as long as the approvals were not revoked. The `nonce` counter is incremented but never used."
+  }
+]

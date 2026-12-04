@@ -1,0 +1,42 @@
+[
+  {
+    "title": "BondingCurve keeps no per-holder balances, so anyone can sell tokens they never bought and drain the reserve",
+    "severity": "High",
+    "file": "BondingCurve.sol",
+    "lines": "53-79",
+    "function": "buy, sell",
+    "description": "buy only increases the global totalSupply and sell only checks `tokenAmount <= totalSupply`. No balance is credited to the buyer or debited from the seller and no token is minted or burned. Any account can call sell(totalSupply, 0) and receive the whole reserve, minus the fee."
+  },
+  {
+    "title": "buy takes the square root of a ratio scaled by 1e6 instead of 1e12, so every buy after the first reverts",
+    "severity": "Medium",
+    "file": "BondingCurve.sol",
+    "lines": "59-61, 86-90",
+    "function": "buy, spotBuyPrice",
+    "description": "`_sqrt(reserveBalance * SCALE / oldReserve)` returns a value scaled by sqrt(1e6) = 1e3, but the code subtracts SCALE = 1e6. The subtraction underflows unless the reserve grows by a factor of 1e6 in one buy, so after the first purchase buy reverts for any normal amount and spotBuyPrice reverts as well. The curve is unusable for new buyers, and an attacker can drain the reserve deposited by the first buyer only."
+  },
+  {
+    "title": "buy ignores the transferFrom return value",
+    "severity": "Medium",
+    "file": "BondingCurve.sol",
+    "lines": "54-55",
+    "function": "buy",
+    "description": "buy does not check the bool returned by `reserve.transferFrom`. With a reserve token that returns false, reserveBalance and totalSupply grow without any tokens being paid, and sell then pays real reserve for them."
+  },
+  {
+    "title": "sell pays out pro rata to the reserve instead of along the curve, so buy and sell prices are inconsistent",
+    "severity": "Medium",
+    "file": "BondingCurve.sol",
+    "lines": "68-79, 92-95",
+    "function": "sell, spotSellPrice",
+    "description": "sell returns `reserveBalance * tokenAmount / totalSupply`, a linear redemption, while buy uses a square-root (reserve ratio 50%) curve. The two directions are not inverses, so a round trip does not return to the starting point and early buyers can be diluted or gain at others' expense depending on order."
+  },
+  {
+    "title": "CurveConfig trade limits are never enforced and checkAndRecordTrade is callable by anyone",
+    "severity": "Low",
+    "file": "CurveConfig.sol",
+    "lines": "33-41",
+    "function": "checkAndRecordTrade",
+    "description": "BondingCurve never calls CurveConfig, so maxBuyAmount, maxSellAmount and the cooldown have no effect. checkAndRecordTrade itself has no access control, so if it were integrated any account could set lastTradeTime for any trader and keep them in cooldown."
+  }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "title": "Signed transfers have no nonce, so any observer can replay a signature repeatedly until the deadline and drain the signer's approved balance",
+  "severity": "CRITICAL",
+  "file": "src/MetaTransferGateway.sol",
+  "lines": "75-109",
+  "function": "executeTransfer, executeTokenTransfer",
+  "description": "Neither the legacy digest (line 84) nor the EIP-712 struct (line 103) includes a nonce, and no mapping records used signatures. Once a signature is published (it is visible in the mempool or on-chain), anyone can resubmit it any number of times before the deadline; each call moves `amount` again from the signer (bounded only by balance and allowance, commonly unlimited). Impact: Loss of the signer's entire approved token balance."
+ },
+ {
+  "title": "EIP-712 Transfer struct does not include the token address, so a signature for one allowed token can move any other allowed token",
+  "severity": "HIGH",
+  "file": "src/MetaTransferGateway.sol",
+  "lines": "93-109",
+  "function": "executeTokenTransfer",
+  "description": "tokenAddr is chosen by the submitter and is not part of TRANSFER_TYPEHASH/structHash (line 103). A signature authorising 5 units of a cheap token can be executed against any other registry-allowed token the signer has approved (e.g. WBTC), and also against the default token path parameters. Impact: Signer loses a different, possibly far more valuable token."
+ },
+ {
+  "title": "Relayer fee is not part of the signed message and is read at execution time; it can exceed what the signer agreed to, and amounts below the fee revert",
+  "severity": "MEDIUM",
+  "file": "src/MetaTransferGateway.sol",
+  "lines": "88-90",
+  "function": "executeTransfer",
+  "description": "executeTransfer splits the signed amount into amount - relayerFee to the recipient and relayerFee to relayerFeeRecipient using the current storage value. The admin may change relayerFee after the user signed (setRelayerFee has no bound), changing the recipient's share; and for amount < relayerFee the subtraction underflows so small transfers can never be relayed. Impact: Recipient receives less than the signer intended; small transfers unusable."
+ },
+ {
+  "title": "TokenRegistry dailyTransferLimit is never enforced by the gateway",
+  "severity": "MEDIUM",
+  "file": "src/TokenRegistry.sol",
+  "lines": "35-54",
+  "function": "registerToken, setDailyLimit, MetaTransferGateway.executeTokenTransfer",
+  "description": "The registry stores a per-token daily transfer limit, but executeTokenTransfer only calls isAllowed and never tracks or checks daily volume. Any amount can be moved per day. Impact: The intended rate limit, which would bound replay/compromise damage, does not exist."
+ },
+ {
+  "title": "Legacy executeTransfer digest has no chainId, contract address or domain, so signatures replay across chains and gateway deployments",
+  "severity": "MEDIUM",
+  "file": "src/MetaTransferGateway.sol",
+  "lines": "84-86",
+  "function": "executeTransfer",
+  "description": "keccak256(abi.encodePacked(from, to, amount, deadline)) wrapped in an eth_sign prefix is not bound to block.chainid or address(this), unlike the EIP-712 path that uses DOMAIN_SEPARATOR. The same signature is valid on every chain and every deployment where the signer approved a gateway. Impact: Unintended transfers on other chains/deployments."
+ },
+ {
+  "title": "Deregistered then re-registered tokens appear twice in getAllowedTokens/getTokenCount",
+  "severity": "LOW",
+  "file": "src/TokenRegistry.sol",
+  "lines": "35-78",
+  "function": "registerToken, deregisterToken, getAllowedTokens",
+  "description": "deregisterToken leaves the token in _tokenList; registerToken pushes it again, so views double-count it and the list grows unbounded. Impact: Wrong views; view gas growth."
+ },
+ {
+  "title": "Unchecked return values of transferFrom",
+  "severity": "LOW",
+  "file": "src/MetaTransferGateway.sol",
+  "lines": "88-107",
+  "function": "executeTransfer, executeTokenTransfer",
+  "description": "transferFrom results are ignored; for false-returning tokens the gateway emits success events for failed transfers and may collect the fee while the main transfer failed. Impact: Inconsistent outcomes with non-standard tokens."
+ }
+]

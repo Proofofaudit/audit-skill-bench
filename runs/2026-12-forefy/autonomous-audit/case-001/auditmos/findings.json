@@ -1,0 +1,66 @@
+[
+  {
+    "title": "batchSend authorises operators by tx.origin, so any contract an operator calls can drain the vault",
+    "severity": "High",
+    "file": "BatchTransfer.sol",
+    "lines": "71-84",
+    "function": "batchSend()",
+    "description": "batchSend checks `operators[tx.origin]` instead of `msg.sender`. Any contract that an operator EOA interacts with (a phishing dApp, a malicious token callback, an airdrop claim) can call batchSend in the same transaction and send the whole primary-token balance to attacker addresses. batchSendToken uses msg.sender correctly, so the check is inconsistent."
+  },
+  {
+    "title": "ERC20 transfer/transferFrom return values ignored",
+    "severity": "Medium",
+    "file": "BatchTransfer.sol",
+    "lines": "81,102,108",
+    "function": "batchSend(), batchSendToken(), deposit(), withdraw()",
+    "description": "Every token call ignores the boolean return value. With tokens that return false instead of reverting, a batch emits BatchSent with the full total although recipients got nothing, and deposit emits Deposited although nothing was pulled. Tokens that return no value (USDT) make these calls revert because the interface expects a bool."
+  },
+  {
+    "title": "Re-registering a deregistered operator pushes a duplicate into _operatorList",
+    "severity": "Medium",
+    "file": "OperatorRegistry.sol",
+    "lines": "34-41,53-71",
+    "function": "register(), operatorCount(), getOperators()",
+    "description": "deregister only sets registeredOperators[op]=false and leaves the address in _operatorList. register only checks the mapping, so a deregister/register cycle pushes the same address again. operatorCount then counts it twice and getOperators returns duplicates; the list also grows without bound, making both views more expensive."
+  },
+  {
+    "title": "batchSend ignores supportedTokens, so removing the primary token has no effect",
+    "severity": "Low",
+    "file": "BatchTransfer.sol",
+    "lines": "61-64,71-84",
+    "function": "batchSend()",
+    "description": "removeSupportedToken(token) is meant to stop sends of a token, but batchSend never checks supportedTokens[address(token)], so operators can keep sending the primary token after the owner removed it."
+  },
+  {
+    "title": "Spending limit is per call only, operators can bypass it with repeated batches",
+    "severity": "Low",
+    "file": "BatchTransfer.sol",
+    "lines": "78-79,98-99",
+    "function": "batchSend(), batchSendToken()",
+    "description": "spendingLimit caps the total of one batch, but there is no per-period or cumulative cap, so an operator (or the tx.origin phisher of finding #1) can split any amount into several calls. A limit of 0 also means unlimited."
+  },
+  {
+    "title": "Single-step admin transfer in OperatorRegistry",
+    "severity": "Low",
+    "file": "OperatorRegistry.sol",
+    "lines": "28-32",
+    "function": "transferAdmin()",
+    "description": "transferAdmin sets the new admin in one step. A mistyped non-zero address loses admin control permanently. The zero address is rejected, so this is Low per the skill's admin rule."
+  },
+  {
+    "title": "OperatorRegistry is not used by BatchTransfer, so deregistration does not revoke batch rights",
+    "severity": "Low",
+    "file": "BatchTransfer.sol",
+    "lines": "13,44-53",
+    "function": "addOperator(), batchSend()",
+    "description": "BatchTransfer keeps its own operators mapping and never queries OperatorRegistry.isAuthorized. Deregistering an operator in the registry leaves it able to call batchSend/batchSendToken."
+  },
+  {
+    "title": "Owner can only withdraw the primary token; other supported tokens have no withdraw path",
+    "severity": "Low",
+    "file": "BatchTransfer.sol",
+    "lines": "107-115",
+    "function": "withdraw()",
+    "description": "deposit and withdraw work only for `token`. Balances of other supported tokens can leave the contract only through operator batches, so the owner cannot recover them directly."
+  }
+]

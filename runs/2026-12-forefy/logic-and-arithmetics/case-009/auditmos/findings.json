@@ -1,0 +1,50 @@
+[
+  {
+    "title": "No bid-time extension, so auctions can be sniped in the last block",
+    "severity": "Medium",
+    "file": "AuctionHouse.sol",
+    "lines": "88-103",
+    "function": "bid()",
+    "description": "endTime is fixed at creation; a bid in the final second cannot be answered, which favours bots and depresses prices for sellers."
+  },
+  {
+    "title": "No minimum duration; duration 0 creates an already-ended auction",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "73-79",
+    "function": "createAuctionWithParams()",
+    "description": "duration is unvalidated. A 0 or 1-second auction gives no time for competitive bidding; ids are also first-come, so anyone can squat on an id."
+  },
+  {
+    "title": "Minimum bid increment rounds to zero and zero-value bids are accepted when reserve is 0",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "91-96",
+    "function": "bid()",
+    "description": "For highestBid < 20 wei the 5% increment is 0, so equal bids outbid the leader. With reservePrice 0, a 0-wei bid keeps highestBid at 0 and every later 0-wei bid replaces the highest bidder."
+  },
+  {
+    "title": "Auctions escrow no NFT; winners pay and receive nothing",
+    "severity": "High",
+    "file": "AuctionHouse.sol",
+    "lines": "62-86,114-135",
+    "function": "createAuctionWithParams(), settle()",
+    "description": "createAuction takes only an id and duration; no NFT (or any asset) is transferred to the contract, and settle only pays the creator. Anyone can create an auction under any unused id, collect the winning bid, and the winner gets no asset. Nothing on-chain binds the auction to a token."
+  },
+  {
+    "title": "settle pushes ETH to creator and royalty recipient; a reverting receiver locks the winning bid forever",
+    "severity": "Medium",
+    "file": "AuctionHouse.sol",
+    "lines": "123-133",
+    "function": "settle()",
+    "description": "If the creator or royaltyRecipient is a contract that rejects ETH, settle always reverts. The highest bidder's funds stay in the contract with no refund path, since only outbid amounts go to pendingReturns."
+  },
+  {
+    "title": "Bid history arrays grow without bound",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "98-99,137-140",
+    "function": "bid(), getBidHistory()",
+    "description": "Every bid pushes to _bidders/_bidAmounts; getBidHistory returns them all and can run out of gas for heavily bid auctions. View only."
+  }
+]

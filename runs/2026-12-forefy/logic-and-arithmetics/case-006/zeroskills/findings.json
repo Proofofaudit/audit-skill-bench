@@ -1,0 +1,34 @@
+[
+  {
+    "title": "StableLending ignores CollateralOracle; collateral valued 1:1 with debt",
+    "severity": "Medium",
+    "file": "StableLending.sol",
+    "lines": "54-104",
+    "function": "borrow, withdrawCollateral, liquidate, healthFactor",
+    "description": "All solvency checks use collateral*100/150 without price; the oracle and its staleness check are never used, so price moves never affect borrowing or liquidation."
+  },
+  {
+    "title": "liquidate gives all collateral to caller without repaying debt",
+    "severity": "Medium",
+    "file": "StableLending.sol",
+    "lines": "82-93",
+    "function": "liquidate",
+    "description": "Liquidator pays nothing; debt is cleared and the entire collateral is sent to msg.sender."
+  },
+  {
+    "title": "repay reverts on overpayment and cannot repay for others",
+    "severity": "Low",
+    "file": "StableLending.sol",
+    "lines": "65-70",
+    "function": "repay",
+    "description": "Overpayment reverts instead of being capped/refunded."
+  },
+  {
+    "title": "CollateralOracle.transferOwnership accepts zero address",
+    "severity": "Low",
+    "file": "CollateralOracle.sol",
+    "lines": "41-44",
+    "function": "transferOwnership",
+    "description": "Ownership to address(0) freezes the price; getPrice then reverts as stale after one hour."
+  }
+]

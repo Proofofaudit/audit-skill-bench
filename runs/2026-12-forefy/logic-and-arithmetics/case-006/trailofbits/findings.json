@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Collateral is valued without the oracle price (unit mismatch between collateral and debt)",
+    "severity": "High",
+    "file": "src/StableLending.sol",
+    "lines": "54-63, 72-84, 95-104",
+    "function": "borrow, withdrawCollateral, liquidate, healthFactor, maxBorrowable",
+    "description": "All solvency checks compare debt with collateral * 100 / 150 in raw wei. CollateralOracle (with staleness checks) is never used. If debt is denominated in a stable unit, borrowing capacity ignores the ETH price: when ETH falls, positions are never liquidatable and bad debt accrues; when it rises, users can borrow far less than intended. Since borrow pays out ETH from the pool, the pool effectively lends other users' collateral at a fixed 1:1 rate."
+  },
+  {
+    "title": "Liquidation seizes all collateral and the liquidator repays nothing",
+    "severity": "High",
+    "file": "src/StableLending.sol",
+    "lines": "82-93",
+    "function": "liquidate",
+    "description": "liquidate clears the borrower's debt and sends all its collateral to msg.sender with no payment. The protocol absorbs the whole debt as a loss, and the borrower loses 100% of collateral for any shortfall. Once a price is wired in (H-01) this lets anyone take collateral of slightly unhealthy positions for free."
+  },
+  {
+    "title": "CollateralOracle.transferOwnership accepts the zero address",
+    "severity": "Informational",
+    "file": "src/CollateralOracle.sol",
+    "lines": "41-44",
+    "function": "transferOwnership",
+    "description": "Ownership can be transferred to address(0), after which the price can never be updated and getPrice reverts as stale after one hour."
+  },
+  {
+    "title": "Oracle owner can set any price with no bounds",
+    "severity": "Informational",
+    "file": "src/CollateralOracle.sol",
+    "lines": "29-34",
+    "function": "setPrice",
+    "description": "A single key sets the price with no deviation limit; once integrated, a compromised key can make any position liquidatable."
+  }
+]

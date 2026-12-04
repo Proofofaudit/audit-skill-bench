@@ -1,0 +1,62 @@
+[
+  {
+    "title": "executeTransfer signatures have no nonce and no chain or contract binding: anyone replays a signed transfer until the deadline, and on other chains or gateways",
+    "severity": "critical",
+    "file": "MetaTransferGateway.sol",
+    "lines": [
+      75,
+      91
+    ],
+    "description": "executeTransfer (L75-91) verifies a signature over keccak256(abi.encodePacked(from, to, amount, deadline)) (L84). Nothing is marked as used, and the digest has neither chain id nor the gateway address.\n\nImpact: Any relayer repeats the same signed transfer until the deadline and moves the signer's whole allowance to the signed recipient plus a fee per call. In the PoC one signed 10-token transfer is executed ten times."
+  },
+  {
+    "title": "executeTokenTransfer signatures have no nonce and do not bind the token: one signature is replayed and also moves any other allowed token",
+    "severity": "critical",
+    "file": "MetaTransferGateway.sol",
+    "lines": [
+      93,
+      109
+    ],
+    "description": "executeTokenTransfer (L93-109) signs only (from, to, amount, deadline) in an EIP-712 struct (L103). tokenAddr is chosen by the caller and is not in the digest; no nonce is stored.\n\nImpact: The signature for one token is reusable on every registry-allowed token of the signer and any number of times until the deadline. In the PoC the signature is replayed on the same token and then used on a second token."
+  },
+  {
+    "title": "The relayer fee is not part of the signed message and is read at execution time: a fee change after signing takes more from the signer, and a fee above the amount reverts",
+    "severity": "medium",
+    "file": "MetaTransferGateway.sol",
+    "lines": [
+      64,
+      91
+    ],
+    "description": "executeTransfer (L88-90) sends amount - relayerFee to the recipient and relayerFee to the fee recipient with the fee in force at execution. The digest (L84) does not include the fee and setRelayerFee (L64-67) has no upper bound.\n\nImpact: After the admin raises the fee (a normal operation), already signed transfers charge the new fee: at fee == amount the recipient gets 0, above it every such transfer reverts on underflow (amount - relayerFee). The signer has no way to cap the fee in the signature."
+  },
+  {
+    "title": "TokenRegistry.dailyTransferLimit is stored and settable but never enforced by the gateway",
+    "severity": "medium",
+    "file": "TokenRegistry.sol",
+    "lines": [
+      35,
+      54
+    ],
+    "description": "registerToken (L35-42) and setDailyLimit (L50-54) store dailyTransferLimit[token] and emit events, but executeTokenTransfer only calls isAllowed (MetaTransferGateway L101). No function reads the limit and no per-day volume is tracked.\n\nImpact: The admin believes each token has a daily cap while any amount can move. The cap would be the only containment for the replay finding."
+  },
+  {
+    "title": "deregisterToken leaves the token in _tokenList: re-registering duplicates it and getTokenCount and getAllowedTokens double count",
+    "severity": "low",
+    "file": "TokenRegistry.sol",
+    "lines": [
+      35,
+      78
+    ],
+    "description": "deregisterToken (L44-48) clears the flag only. registerToken allows the address again and pushes it a second time (L41). The two getters count every list entry whose flag is true.\n\nImpact: Wrong count and duplicated list after a normal deregister then register. No funds are involved and the gateway reads only isAllowed."
+  },
+  {
+    "title": "transferFrom results are ignored in both execute paths: a false-returning token makes the gateway report transfers that never happened",
+    "severity": "low",
+    "file": "MetaTransferGateway.sol",
+    "lines": [
+      88,
+      107
+    ],
+    "description": "L88, L89 and L107 call IERC20.transferFrom without checking the bool. A token that returns false on failure leaves the call successful and emits TransferExecuted or TokenTransferExecuted.\n\nImpact: Off-chain consumers of the events see settled transfers that did not happen; the signer loses nothing. No state is consumed (there is no nonce), so low."
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {"title": "swapWithPermit (and multiHopSwap) charge no protocol fee", "severity": "Medium", "file": "PermitSwapRouter.sol", "lines": "69-86, 105-122", "function": "swapWithPermit, multiHopSwap", "description": "Only swapExact deducts feeBps; the permit and multi-hop paths bypass fees entirely."},
+  {"title": "accumulatedFees not tracked per token", "severity": "Medium", "file": "PermitSwapRouter.sol", "lines": "97-98, 128-133", "function": "swapExact, collectFees", "description": "A single fee counter across all tokens lets the owner withdraw the wrong token or amount, or makes collectFees revert."},
+  {"title": "Unchecked transferFrom in swapWithPermit", "severity": "Medium", "file": "PermitSwapRouter.sol", "lines": "82", "function": "swapWithPermit", "description": "An ignored false return lets the swap proceed using router-held tokens."},
+  {"title": "Permit front-running griefing", "severity": "Low", "file": "PermitSwapRouter.sol", "lines": "81", "function": "swapWithPermit", "description": "permit without try/catch reverts when the permit was already used."},
+  {"title": "Constructor feeBps unbounded; fee-on-transfer unhandled", "severity": "Low", "file": "PermitSwapRouter.sol", "lines": "63-67, 96-100", "function": "constructor, swapExact", "description": "feeBps above 10000 underflows swaps; the received amount is not measured."}
+]

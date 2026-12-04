@@ -1,0 +1,50 @@
+[
+  {
+    "title": "execute skips the timelock when the proposal was never queued",
+    "severity": "High",
+    "file": "Governance.sol",
+    "lines": "103-114",
+    "function": "execute()",
+    "description": "The timelock is enforced only `if (executionTime[id] > 0)`. Calling execute directly after voting ends, without queue, bypasses the 2-day delay entirely."
+  },
+  {
+    "title": "Canceled proposals can still be executed",
+    "severity": "High",
+    "file": "Governance.sol",
+    "lines": "103-122",
+    "function": "execute(), cancel()",
+    "description": "cancel sets p.canceled, but execute never checks it. The owner's or proposer's cancellation of a malicious proposal has no effect."
+  },
+  {
+    "title": "queue can be called repeatedly, letting anyone push the execution time back forever",
+    "severity": "Medium",
+    "file": "Governance.sol",
+    "lines": "93-101",
+    "function": "queue()",
+    "description": "queue has no 'already queued' check and overwrites executionTime with now + 2 days. Anyone can call it just before the eta to postpone execution indefinitely (if execution goes through the timelock)."
+  },
+  {
+    "title": "Votes are accepted before votingStart and on non-existent proposals",
+    "severity": "Low",
+    "file": "Governance.sol",
+    "lines": "79-82",
+    "function": "castVote()",
+    "description": "castVote checks only block.number <= votingEnd, so VOTING_DELAY is not enforced and votes can be cast in the proposal block. For ids >= proposalCount votingEnd is 0, so the call reverts only by accident of block numbers."
+  },
+  {
+    "title": "execute performs no action",
+    "severity": "Low",
+    "file": "Governance.sol",
+    "lines": "103-114",
+    "function": "execute()",
+    "description": "Proposals have only a description; execute just sets a flag. Any on-chain effect relies on off-chain trust in the flag."
+  },
+  {
+    "title": "Vote weight is the current token balance, so the same tokens vote many times",
+    "severity": "Critical",
+    "file": "Governance.sol",
+    "lines": "79-91",
+    "function": "castVote()",
+    "description": "snapshotBlock is stored but castVote uses token.balanceOf(msg.sender) at vote time. hasVoted is per address, so a holder votes, transfers the tokens to a second address, votes again, and repeats. Flash-borrowed tokens can also vote. Any minority holder can reach quorum and pass any proposal."
+  }
+]

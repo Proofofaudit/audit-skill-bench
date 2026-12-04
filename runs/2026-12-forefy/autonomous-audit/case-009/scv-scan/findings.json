@@ -1,0 +1,5 @@
+[
+  {"title": "Removed owners' approvals still count toward threshold", "severity": "High", "file": "MultiSigWallet.sol", "lines": "90-99, 109-121", "function": "removeOwner, execute", "description": "removeOwner does not adjust approvalCount or the approved flags of pending transactions; execute compares the stale count, so transactions can execute without threshold approvals from current owners."},
+  {"title": "execute succeeds on addresses without code", "severity": "Low", "file": "MultiSigWallet.sol", "lines": "90-99", "function": "execute", "description": "A low-level call with data to an address with no code returns true, so the transaction is marked executed although nothing ran."},
+  {"title": "Unused nonce and SignatureValidator library (splitSignature lacks malleability checks)", "severity": "Informational", "file": "MultiSigWallet.sol; SignatureValidator.sol", "lines": "MultiSigWallet 7, 23, 95; SignatureValidator 1-43", "function": "execute, splitSignature", "description": "nonce is never read and the signature library is never used; splitSignature performs no s/v validation."}
+]

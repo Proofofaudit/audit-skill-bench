@@ -1,0 +1,7 @@
+[
+  {"title": "distributeRewards is permissionless and unfunded", "severity": "Critical", "file": "StakingRewards.sol", "lines": "115-120", "function": "distributeRewards", "description": "Anyone can inflate accRewardPerShare without depositing tokens and then harvest the entire reward balance."},
+  {"title": "stake does not update rewardDebt; new stakers claim historical rewards", "severity": "Critical", "file": "StakingRewards.sol", "lines": "82-89, 106-113", "function": "stake, _harvest", "description": "rewardDebt is not set on stake, so harvest pays staked*acc from launch; a large stake followed by a harvest drains the rewards."},
+  {"title": "unstake leaves rewardDebt stale, causing underflow DoS", "severity": "High", "file": "StakingRewards.sol", "lines": "91-99, 106-113, 132-143", "function": "unstake, harvest, pendingReward", "description": "rewardDebt is computed before staked decreases; later harvest/unstake/pendingReward underflow and revert."},
+  {"title": "Low 1e12 precision in reward accumulator", "severity": "Low", "file": "StakingRewards.sol", "lines": "77, 117", "function": "_updatePool, distributeRewards", "description": "reward*1e12/totalStaked truncates to 0 for large totalStaked, so rewards are lost."},
+  {"title": "setRewardRate does not check funding or end block", "severity": "Low", "file": "StakingRewards.sol", "lines": "145-150", "function": "setRewardRate", "description": "Unfunded rates make late harvests revert; a past end block is accepted."}
+]

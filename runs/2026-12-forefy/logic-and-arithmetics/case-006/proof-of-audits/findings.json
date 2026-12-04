@@ -1,0 +1,22 @@
+[
+  {
+    "title": "StableLending never reads CollateralOracle: collateral and debt are compared one for one, so the oracle's price and staleness check protect nothing",
+    "severity": "medium",
+    "file": "StableLending.sol",
+    "lines": [
+      54,
+      104
+    ],
+    "description": "borrow, withdrawCollateral, liquidate, healthFactor and maxBorrowable all use collateral * 100 / COLLATERAL_FACTOR (L55, L74, L83, L101) with no price. CollateralOracle is deployed with setPrice and a one-hour staleness check, but nothing calls getPrice.\n\nImpact: The collateral's market price can fall to any level and no position becomes unsafe or liquidatable: PoC sets the oracle price to 1 and a 66-debt borrower on 100 collateral stays healthy and can borrow more. With the shipped code the loan is paid out in ETH against ETH collateral, so no direct loss is shown; if the debt unit is the stable asset the names suggest, bad debt builds up with no liquidation. Medium because the intended risk control is absent but the shipped accounting is internally consistent."
+  },
+  {
+    "title": "liquidate gives the liquidator the borrower's entire collateral and clears the debt without any repayment",
+    "severity": "low",
+    "file": "StableLending.sol",
+    "lines": [
+      82,
+      93
+    ],
+    "description": "liquidate (L82-93) sends collateral[user] in full to msg.sender and zeroes debt[user] and totalDebt, with no payment from the liquidator, no cap by debt covered and no bonus limit.\n\nImpact: The moment the price is wired in (finding #0) or any change lets debt exceed the limit, the first caller takes all collateral for free. Rated low for the shipped state."
+  }
+]

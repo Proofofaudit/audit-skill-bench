@@ -1,0 +1,22 @@
+[
+  {
+    "title": "settle push-pays a creator-chosen royalty recipient and the creator and reverts if either call fails: a reverting recipient locks the winning bid forever",
+    "severity": "high",
+    "file": "src/AuctionHouse.sol",
+    "lines": [
+      66,
+      135
+    ],
+    "description": "createAuctionWithParams lets any creator set royaltyRecipient; settle sends ETH to it with a low-level call and reverts TransferFailed on failure before marking the payout done. The winning bid is only released by settle; withdraw refunds only outbid bids.\n\nImpact: A creator (or recipient) that rejects ETH makes settle revert permanently. The winner and any bidders hold nothing to withdraw and the highest bid stays locked in the contract."
+  },
+  {
+    "title": "Auctions escrow no asset and bind no item: anyone creates an auction for any id, winners pay and receive nothing on-chain, and ids are first-come",
+    "severity": "medium",
+    "file": "src/AuctionHouse.sol",
+    "lines": [
+      66,
+      135
+    ],
+    "description": "createAuction and createAuctionWithParams store only an id, a duration and prices; the contract never takes custody of an NFT or checks that the creator owns anything, and settle pays the bid to the creator while recording the winner as an address only.\n\nImpact: A squatter that creates an auction id first (a later creator reverts AuctionExists) collects every bid for it; winners pay ETH and get no on-chain claim on any asset."
+  }
+]

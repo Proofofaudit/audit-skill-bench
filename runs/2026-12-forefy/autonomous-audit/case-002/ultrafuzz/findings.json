@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Depositor can refund at any time, after the release block and during a dispute",
+    "severity": "High",
+    "file": "ConditionalEscrow.sol",
+    "lines": "63-70",
+    "function": "refund",
+    "description": "refund only checks that the caller is the depositor and the escrow is not settled. It ignores releaseBlock and the disputed flag. Once the release block passes (the recipient has earned the funds) the depositor can still front-run release and take the money back, and while a dispute is open the depositor can refund before the arbitrator rules, defeating arbitration. EscrowFactory's ConditionalEscrowMinimal enforces `block.number < releaseBlock` for the same action, which shows the intended rule."
+  },
+  {
+    "title": "release ignores open disputes, so anyone can bypass the arbitrator after the release block",
+    "severity": "High",
+    "file": "ConditionalEscrow.sol",
+    "lines": "54-61",
+    "function": "release",
+    "description": "release is permissionless and checks only `settled` and `releaseBlock`. A dispute raised by the depositor sets `disputed = true` but does not block release, so once releaseBlock is reached anyone can pay the recipient before the arbitrator decides, making raiseDispute ineffective for the depositor."
+  },
+  {
+    "title": "Payouts use transfer with a 2300 gas stipend, so contract recipients cannot be paid",
+    "severity": "Medium",
+    "file": "ConditionalEscrow.sol",
+    "lines": "59, 68, 86, 88",
+    "function": "release, refund, resolveDispute",
+    "description": "All ETH payouts use `address.transfer`, which forwards 2300 gas. Recipients or depositors that are smart contract wallets (multisigs, proxies) with non-trivial receive logic revert, so release or resolveDispute in their favour always fails and their escrow can only end through a refund to the depositor. ConditionalEscrowMinimal in EscrowFactory.sol (lines 69, 77) has the same pattern."
+  }
+]

@@ -1,0 +1,8 @@
+[
+  {"title": "accelerate accepts any shorter duration, including at or below the cliff or zero", "severity": "Medium", "file": "VestingVault.sol", "lines": "99-106", "function": "accelerate", "description": "Only newDuration < duration is checked; the duration > cliff rule of createGrant is not re-applied, so the admin can unlock the whole grant immediately or at the cliff."},
+  {"title": "Revoked beneficiaries can never receive a new grant", "severity": "Low", "file": "VestingVault.sol", "lines": "57, 85-97", "function": "createGrant, revokeGrant", "description": "GrantExists checks total != 0 and revocation keeps total, locking the address out forever."},
+  {"title": "GrantScheduler not connected to VestingVault", "severity": "Low", "file": "GrantScheduler.sol", "lines": "33-49", "function": "scheduleGrant, markExecuted", "description": "markExecuted creates no grant and scheduled parameters are never validated."},
+  {"title": "transferAdmin has no zero-address check", "severity": "Low", "file": "VestingVault.sol", "lines": "127-130", "function": "transferAdmin", "description": "Same in GrantScheduler.sol L67-69; admin functions can be disabled permanently."},
+  {"title": "Grant start always block.timestamp of creation", "severity": "Info", "file": "VestingVault.sol", "lines": "61", "function": "createGrant", "description": "No custom start time."},
+  {"title": "Unbounded scheduledGrants loop", "severity": "Info", "file": "GrantScheduler.sol", "lines": "51-61", "function": "getPendingGrants", "description": "View loops over all grants."}
+]

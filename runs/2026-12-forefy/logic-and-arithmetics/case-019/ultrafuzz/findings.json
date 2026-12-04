@@ -1,0 +1,34 @@
+[
+  {
+    "title": "queue can be called repeatedly by anyone, resetting queuedAt and delaying execution forever",
+    "severity": "Medium",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "97-105",
+    "function": "queue",
+    "description": "queue does not check whether the proposal is already queued and overwrites `queuedAt` with the current timestamp. Any account can call queue again before `queuedAt + timelockDelay` to restart the timelock, so a passed proposal can be blocked indefinitely."
+  },
+  {
+    "title": "execute does not check canceled, so a proposal canceled after queueing can still be executed",
+    "severity": "Medium",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "107-126",
+    "function": "execute, cancel",
+    "description": "queue rejects canceled proposals, but execute never checks `p.canceled`. If the proposer cancels a proposal after it was queued, anyone can still execute it when the timelock ends, so cancellation is ineffective."
+  },
+  {
+    "title": "Proposal threshold uses current votes, so it can be met with temporarily borrowed voting power",
+    "severity": "Low",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "66-67",
+    "function": "propose",
+    "description": "propose checks `token.getVotes(msg.sender)`, the current voting power, instead of past votes. An account can borrow or flash-loan tokens, delegate to itself, propose and return the tokens in the same transaction, bypassing the threshold meant to limit spam proposals."
+  },
+  {
+    "title": "Snapshot is the proposal block with no voting delay, so votes in that block revert and holders cannot delegate in time",
+    "severity": "Low",
+    "file": "GovernorWithSnapshot.sol",
+    "lines": "66-95",
+    "function": "propose, castVote",
+    "description": "snapshotBlock is set to the current block and voting starts immediately. ERC20Votes getPastVotes reverts for the current block, so castVote reverts in the proposal block, and holders who have not delegated before the proposal lands have no voting power, while the proposer can time the proposal right after accumulating delegated votes."
+  }
+]

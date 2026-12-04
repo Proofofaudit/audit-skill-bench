@@ -1,0 +1,26 @@
+[
+  {
+    "title": "createSchedule makes a schedule with no token, so claims pay nothing",
+    "severity": "FINDING, confidence 75",
+    "file": "src/VestingFactory.sol",
+    "lines": "54-62, 86-88, 126-129",
+    "function": "VestingFactory.createSchedule",
+    "description": "A schedule from createSchedule has token address(0), so no tokens are pulled, and claim marks the amount claimed and emits Claimed with no transfer to the beneficiary."
+  },
+  {
+    "title": "totalClaimable leaves out terminated schedules that still have a balance",
+    "severity": "LEAD (not scored)",
+    "file": "src/VestingFactory.sol",
+    "lines": "108, 150-157",
+    "function": "VestingFactory.totalClaimable",
+    "description": "A beneficiary or a front end reads a smaller claimable total than claim pays. No fund loss is proven."
+  },
+  {
+    "title": "_createSchedule accepts any start time",
+    "severity": "LEAD (not scored)",
+    "file": "src/VestingFactory.sol",
+    "lines": "75-103",
+    "function": "VestingFactory._createSchedule",
+    "description": "An admin input error vests a full grant at once or locks the factory. It needs an admin action."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Bonds can never be redeemed; issuers can settle immediately and withdraw all buyer ETH",
+    "severity": "Medium",
+    "file": "src/BondMarket.sol",
+    "lines": "86-103",
+    "function": "settleMarket, withdraw",
+    "description": "BondMarket has no redemption or maturity logic. BondToken.burn and setRedeemable exist, but the only owner of BondToken is BondMarket (Ownable(msg.sender) in the constructor) and BondMarket never calls setRedeemable or burn. An issuer can settle a market at any time, even seconds after purchases, and withdraw all proceeds, leaving buyers with tokens that carry no claim."
+  },
+  {
+    "title": "discountBps is not bounded: 10000 gives free bonds, above 10000 bricks the market",
+    "severity": "Low",
+    "file": "src/BondMarket.sol",
+    "lines": "55-79, 105-108",
+    "function": "createMarket, purchase, effectivePrice",
+    "description": "createMarket accepts any discountBps. At 10000 the effective price is 0 and anyone can mint the whole capacity for free; above 10000, `10000 - m.discountBps` underflows and purchase/effectivePrice always revert."
+  },
+  {
+    "title": "Per-unit rounding lets buyers underpay (zero price for small prices)",
+    "severity": "Low",
+    "file": "src/BondMarket.sol",
+    "lines": "78-79",
+    "function": "purchase",
+    "description": "The discounted price is truncated per unit before multiplying by amount. When price*(10000-discountBps) < 10000 the price rounds to 0 and bonds are free; otherwise buyers underpay by up to `amount` wei (one rounding loss per unit)."
+  },
+  {
+    "title": "Overpayment is not refunded",
+    "severity": "Low",
+    "file": "src/BondMarket.sol",
+    "lines": "79-81",
+    "function": "purchase",
+    "description": "purchase accepts msg.value >= cost and credits the whole msg.value to proceeds. Any excess goes to the issuer."
+  },
+  {
+    "title": "Removing an issuer does not affect its existing markets",
+    "severity": "Informational",
+    "file": "src/BondMarket.sol",
+    "lines": "50-53, 86-103",
+    "function": "removeIssuer",
+    "description": "A removed issuer keeps selling, settling and withdrawing from markets it already created."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "title": "StableLending never uses CollateralOracle, so collateral is valued 1:1 with debt regardless of price",
+    "severity": "High",
+    "file": "StableLending.sol",
+    "lines": "54-63, 72-93",
+    "function": "borrow, withdrawCollateral, liquidate",
+    "description": "borrow, withdrawCollateral and liquidate compute `collateral * 100 / COLLATERAL_FACTOR` directly on the raw ETH amount. CollateralOracle (with its staleness check) is never read, so the collateral price has no effect. If the debt asset is meant to be a stable unit, borrowers can borrow against ETH at a fixed price that does not track the market, and positions never become liquidatable when the collateral price falls, leaving the protocol with bad debt."
+  },
+  {
+    "title": "liquidate gives the liquidator all collateral and erases the debt without any repayment",
+    "severity": "High",
+    "file": "StableLending.sol",
+    "lines": "82-93",
+    "function": "liquidate",
+    "description": "liquidate is payable-less: the liquidator pays nothing, receives the borrower's entire collateral and the debt is deleted from totalDebt. The borrowed funds are never returned to the pool, so every liquidation is a pure loss for the lenders' liquidity and a windfall for the liquidator; borrowers lose all collateral even when only slightly under water."
+  },
+  {
+    "title": "repay reverts on any overpayment, so borrowers cannot reliably repay in full",
+    "severity": "Low",
+    "file": "StableLending.sol",
+    "lines": "65-70",
+    "function": "repay",
+    "description": "repay reverts with Overpayment when msg.value exceeds the debt instead of refunding the excess. Exact full repayment is possible, but contract integrations or users sending a rounded amount fail."
+  }
+]

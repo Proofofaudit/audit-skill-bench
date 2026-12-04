@@ -1,0 +1,26 @@
+[
+  {
+    "title": "flashLoan repayment check subtracts the loan amount, so borrowers keep the principal and only pay the fee",
+    "severity": "High",
+    "file": "CapitalPool.sol",
+    "lines": "80-90",
+    "function": "flashLoan",
+    "description": "After the callback the pool requires `balanceOf(this) >= balanceBefore - amount + fee`. The borrower already received `amount`, so this condition holds when the borrower returns only `fee`. The principal is never required back. Anyone (or any whitelisted account) can borrow up to maxLoanAmount, repay just the 0.3% fee and keep the rest, draining the pool in a few calls."
+  },
+  {
+    "title": "flashLoan ignores the token transfer return value",
+    "severity": "Low",
+    "file": "CapitalPool.sol",
+    "lines": "84",
+    "function": "flashLoan",
+    "description": "`token.transfer(msg.sender, amount)` is not checked. With a token that returns false, the loan is not delivered but the callback runs and the balance check passes, recording fees and loans that never happened."
+  },
+  {
+    "title": "Deposits are not recorded, so depositors cannot withdraw and the owner can take all liquidity",
+    "severity": "Low",
+    "file": "CapitalPool.sol",
+    "lines": "58-66",
+    "function": "deposit, withdraw",
+    "description": "deposit accepts tokens from anyone but records no balance or shares, and only the owner can withdraw, sending any amount to itself. Depositors have no claim to their principal or to flash-loan fees."
+  }
+]

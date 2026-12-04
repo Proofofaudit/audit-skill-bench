@@ -1,0 +1,34 @@
+[
+  {
+    "title": "MintPass sells passes that NFTMinter never accepts or burns",
+    "severity": "Medium",
+    "file": "MintPass.sol",
+    "lines": "31-44",
+    "function": "purchase, burnFrom",
+    "description": "Passes are sold for ETH and burnFrom is the redemption side, but NFTMinter never references MintPass, never burns passes, and charges full PRICE; passes have no on-chain use."
+  },
+  {
+    "title": "MintPass.purchase mints amount*1e18 while mintTo/burnFrom use raw units",
+    "severity": "Low",
+    "file": "MintPass.sol",
+    "lines": "31-44",
+    "function": "purchase",
+    "description": "Unit mismatch between purchase and minter functions; an integration burning 1 per pass would allow 1e18 redemptions per purchase."
+  },
+  {
+    "title": "Whitelist and public mint share cap and price; wallet cap bypassable",
+    "severity": "Low",
+    "file": "NFTMinter.sol",
+    "lines": "72-97",
+    "function": "whitelistMint, publicMint, _mintChecked",
+    "description": "Whitelist gives no advantage and shares MAX_PER_WALLET with public; the per-address cap is bypassed with multiple addresses."
+  },
+  {
+    "title": "Emitted startId wrong after re-entrant mint",
+    "severity": "Low",
+    "file": "NFTMinter.sol",
+    "lines": "76-83",
+    "function": "whitelistMint, publicMint",
+    "description": "startId = totalMinted - amount is computed after _safeMint callbacks; a re-entrant mint advances totalMinted and the event reports wrong ids."
+  }
+]

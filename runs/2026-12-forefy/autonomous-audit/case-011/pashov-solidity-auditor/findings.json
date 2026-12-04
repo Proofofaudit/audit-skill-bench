@@ -1,0 +1,26 @@
+[
+  {
+    "title": "claim records the payout even when the token transfer returns false",
+    "severity": "FINDING, confidence 60",
+    "file": "src/VestedAirdrop.sol",
+    "lines": "98-100, 125",
+    "function": "VestedAirdrop.claim",
+    "description": "With a token that returns false, claim marks the amount as claimed and the claimer gets no tokens."
+  },
+  {
+    "title": "claim never checks the window totalAllocation",
+    "severity": "LEAD (not scored)",
+    "file": "src/VestedAirdrop.sol",
+    "lines": "90-102, 119-128",
+    "function": "VestedAirdrop.claim",
+    "description": "A window whose tree sums to more than totalAllocation pays from tokens of other windows, and revokeWindow then reverts. It needs an admin configuration error."
+  },
+  {
+    "title": "The claim leaf does not include the window id",
+    "severity": "LEAD (not scored)",
+    "file": "src/MerkleLib.sol",
+    "lines": "33-39; src/VestedAirdrop.sol:94, 113",
+    "function": "MerkleLib.leafHash",
+    "description": "A proof for one window is valid in every window whose tree holds the same account and amount. It is unverified whether roots are reused."
+  }
+]

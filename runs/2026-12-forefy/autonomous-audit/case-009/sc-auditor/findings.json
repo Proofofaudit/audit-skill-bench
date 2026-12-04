@@ -1,0 +1,34 @@
+[
+ {
+  "title": "Approvals from removed owners keep counting toward the threshold, so a transaction can execute with fewer than threshold current owners",
+  "severity": "HIGH",
+  "file": "src/MultiSigWallet.sol",
+  "lines": "109-121",
+  "function": "removeOwner, execute, approve",
+  "description": "approve increments transactions[txId].approvalCount; removeOwner only clears isOwner and the owners array and does not decrement approvalCount of pending transactions approved by that owner. execute compares the stored approvalCount with threshold. A removed (e.g. compromised or malicious) owner's earlier approvals therefore still count: with 2-of-3, an approval by owner A followed by A's removal means a single remaining owner can execute A's transaction. The removed owner cannot be stopped, since revoke is onlyOwner. Impact: Multisig security reduced; funds can be moved with fewer current-owner approvals than the threshold."
+ },
+ {
+  "title": "A removed owner cannot revoke its approvals and its approved flags survive re-adding, leaving approvalCount permanently inconsistent",
+  "severity": "MEDIUM",
+  "file": "src/MultiSigWallet.sol",
+  "lines": "73-107",
+  "function": "revoke, addOwner, approve",
+  "description": "After removal, revoke reverts NotOwner, so the stale approval cannot be withdrawn by anyone. If the address is re-added later, approved[txId][owner] is still true: it cannot approve again (AlreadyApproved) and the old approval silently counts. Impact: Approvals cannot be cleaned up; owner-set changes do not reset trust."
+ },
+ {
+  "title": "SignatureValidator library and wallet nonce are unused",
+  "severity": "INFORMATIONAL",
+  "file": "src/SignatureValidator.sol",
+  "lines": "1-43",
+  "function": "SignatureValidator.*",
+  "description": "MultiSigWallet imports SignatureValidator with `using ... for bytes32` but never calls it; nonce is never read. Dead code; splitSignature does not normalise v. Impact: None directly."
+ },
+ {
+  "title": "Pending transactions never expire and are not tied to the wallet nonce, so long-forgotten approved transactions remain executable",
+  "severity": "LOW",
+  "file": "src/MultiSigWallet.sol",
+  "lines": "67-99",
+  "function": "submit, execute",
+  "description": "Transactions have no deadline and `nonce` is incremented but never checked. Old transactions that reached threshold (or reach it after a threshold reduction or owner changes) can be executed at any later time by any owner. Impact: Stale intents executed in a changed context."
+ }
+]

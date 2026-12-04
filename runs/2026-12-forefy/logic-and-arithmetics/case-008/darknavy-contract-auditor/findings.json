@@ -1,0 +1,50 @@
+[
+  {
+    "title": "swapWithPermit Deadline Check Is Inverted",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "97",
+    "function": "swapWithPermit",
+    "description": "`swapWithPermit` uses `block.timestamp >= deadline` (L97) where the other swaps use `deadline >= block.timestamp` (L81, L116)."
+  },
+  {
+    "title": "Anyone Inflates Token-Agnostic accumulatedFees, Blocking Fee Collection",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "83-86,138-143",
+    "function": "swapExactTokensForTokens",
+    "description": "`swapExactTokensForTokens` increases `accumulatedFees` (L85-86) without receiving any tokens, and `accumulatedFees` is one number shared by all tokens, while `collectFees` transfers that number of whatever `token` the owner names (L138-143)."
+  },
+  {
+    "title": "swapWithPermitAndSig Returns Input Token Instead Of Output Token",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "104-124",
+    "function": "swapWithPermitAndSig",
+    "description": "the function never routes through `liquidityPairs` or `path` (L117-123) and sends `tokenIn` to `to`, while the event reports `path[last]` as the output token."
+  },
+  {
+    "title": "Permit Front-Running Blocks swapWithPermitAndSig",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "118",
+    "function": "swapWithPermitAndSig",
+    "description": "`permit` is called unconditionally (L118) instead of in a try/catch with an allowance check."
+  },
+  {
+    "title": "Unbounded Constructor feeBps Bricks Swaps",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "69-72",
+    "function": "constructor",
+    "description": "`setFeeBps` caps at 1000 (L146) but the constructor (L69-72) does not."
+  },
+  {
+    "title": "Swap Functions Move No Tokens And Ignore Configured Fee",
+    "severity": "Informational",
+    "file": "DEXRouter.sol",
+    "lines": "74-102",
+    "function": "swapWithPermit",
+    "description": "neither function (L74-102) transfers tokens or calls a pair."
+  }
+]

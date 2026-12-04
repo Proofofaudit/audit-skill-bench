@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Any caller sets rewardPerBlock and takes the pool tokens",
+    "severity": "FINDING, confidence 100",
+    "file": "src/StakingPool.sol",
+    "lines": "129-132",
+    "function": "StakingPool.setRewardPerBlock",
+    "description": "Any caller sets rewardPerBlock to a huge value and calls claimRewards, because setRewardPerBlock has no guard, so the caller takes every staked token."
+  },
+  {
+    "title": "A staker changes tier at any time to boost old rewards and skip the lockup",
+    "severity": "FINDING, confidence 90",
+    "file": "src/StakingPool.sol",
+    "lines": "75-84, 98-113",
+    "function": "StakingPool.stakeWithTier",
+    "description": "A staker calls stakeWithTier(0, 2) before claimRewards for a 1.5x boost on all past rewards, then stakeWithTier(0, 0) and unstakes with no lockup."
+  },
+  {
+    "title": "Rewards use the current share for the whole past period",
+    "severity": "FINDING, confidence 85",
+    "file": "src/StakingPool.sol",
+    "lines": "86-96",
+    "function": "StakingPool._updateRewards",
+    "description": "Alice and Bob stake 100 each; after 1000 blocks Bob unstakes and gets 500, then Alice gets 1000, so the pool pays 1500 for 1000 emitted."
+  },
+  {
+    "title": "A returning staker cannot stake while totalStaked is zero",
+    "severity": "FINDING, confidence 70",
+    "file": "src/StakingPool.sol",
+    "lines": "66-73, 92",
+    "function": "StakingPool.stake",
+    "description": "A user who staked before calls stake when totalStaked is 0, and _updateRewards divides by totalStaked, so the call reverts."
+  },
+  {
+    "title": "stake credits the amount without a check of the transferFrom result",
+    "severity": "FINDING, confidence 65",
+    "file": "src/StakingPool.sol",
+    "lines": "68, 78, 104, 117, 125",
+    "function": "StakingPool.stake",
+    "description": "With a token that returns false, a caller stakes without a transfer and then unstakes real tokens of other stakers."
+  },
+  {
+    "title": "Rewards come out of the staked principal",
+    "severity": "LEAD (not scored)",
+    "file": "src/StakingPool.sol",
+    "lines": "98-106",
+    "function": "StakingPool.claimRewards",
+    "description": "Reward payouts reduce the tokens that back stakedBalance, so the last stakers cannot unstake. The funding model of rewards is unverified."
+  },
+  {
+    "title": "StakingPool never reads RewardOracle limits",
+    "severity": "LEAD (not scored)",
+    "file": "src/RewardOracle.sol",
+    "lines": "42-62",
+    "function": "RewardOracle.getRecommendedRate",
+    "description": "The cap and cooldown of the oracle do not protect the pool rate. The intended link between the two contracts is unverified."
+  }
+]

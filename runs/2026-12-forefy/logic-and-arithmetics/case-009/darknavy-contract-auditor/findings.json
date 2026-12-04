@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Auction Winner Receives No Asset, Creator Takes The Bid",
+    "severity": "High",
+    "file": "AuctionHouse.sol",
+    "lines": "66-86,114-135",
+    "function": "settle",
+    "description": "auctions record no NFT contract or token id, nothing is escrowed at creation (L66-86), and `settle` (L114-135) only pays the creator and royalty recipient without transferring anything to `highestBidder`."
+  },
+  {
+    "title": "Reverting Creator Or Royalty Recipient Locks Winning Bid Forever",
+    "severity": "Medium",
+    "file": "AuctionHouse.sol",
+    "lines": "123-133",
+    "function": "settle",
+    "description": "`settle` pushes ETH to both parties (L126-132) and reverts the whole settlement when either call fails, instead of crediting `pendingReturns`."
+  },
+  {
+    "title": "Zero-Reserve Auctions Let Zero Bids Replace The Leader",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "91-92",
+    "function": "bid",
+    "description": "the first-bid branch (L91-92) is taken whenever `highestBid == 0`, and zero-value bids keep it at 0."
+  },
+  {
+    "title": "Auction Ids Can Be Squatted Or Front-Run",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "73",
+    "function": "createAuctionWithParams",
+    "description": "ids are caller-chosen and first-come (L73) with no binding to the creator or asset."
+  },
+  {
+    "title": "Minimum Increment Rounds To Zero For Tiny Bids",
+    "severity": "Informational",
+    "file": "AuctionHouse.sol",
+    "lines": "94",
+    "function": "bid",
+    "description": "the increment (L94) rounds down."
+  },
+  {
+    "title": "Bid History Arrays Grow Without Bound",
+    "severity": "Informational",
+    "file": "AuctionHouse.sol",
+    "lines": "98-99,137-140",
+    "function": "getBidHistory",
+    "description": "history is appended on every bid (L98-99) and returned in full (L137-140)."
+  }
+]

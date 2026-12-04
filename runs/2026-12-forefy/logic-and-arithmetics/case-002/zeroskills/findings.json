@@ -1,0 +1,42 @@
+[
+  {
+    "title": "borrow has no collateral or deposit check",
+    "severity": "High",
+    "file": "LendingPool.sol",
+    "lines": "87-96",
+    "function": "borrow",
+    "description": "borrow only checks pool liquidity; any address can borrow the whole ETH balance with no collateral."
+  },
+  {
+    "title": "Borrow shares computed as amount / borrowIndex without 1e18 scaling; small borrows record zero shares",
+    "severity": "High",
+    "file": "LendingPool.sol",
+    "lines": "90-100",
+    "function": "borrow, repay",
+    "description": "shares = amount / borrowIndex truncates to 0 for amount < ~1e18 and drops fractions otherwise; repeated borrows of borrowIndex-1 wei are free, and totalBorrows drifts from recoverable debt."
+  },
+  {
+    "title": "getBorrowBalance and repay disagree by 1e18",
+    "severity": "Medium",
+    "file": "LendingPool.sol",
+    "lines": "98-114",
+    "function": "getBorrowBalance, repay",
+    "description": "View returns shares*index/1e18 while repay requires shares*index; users relying on the view underpay and revert."
+  },
+  {
+    "title": "Depositors never earn borrower interest",
+    "severity": "Medium",
+    "file": "LendingPool.sol",
+    "lines": "57-85",
+    "function": "accrueInterest, withdraw",
+    "description": "Interest increases borrowIndex/totalBorrows but depositBalances are fixed; repaid interest is stranded in the contract."
+  },
+  {
+    "title": "InterestRateModel unused; getBorrowRate not view",
+    "severity": "Low",
+    "file": "InterestRateModel.sol",
+    "lines": "13-25",
+    "function": "getBorrowRate",
+    "description": "The pool uses a constant rate; the model has no effect and getBorrowRate emits an event so cannot be used in view calls."
+  }
+]

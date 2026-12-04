@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Buy formula takes sqrt of a SCALE-scaled ratio, producing a 1e3-scaled value; every buy after the first underflows",
+    "severity": "High",
+    "file": "BondingCurve.sol",
+    "lines": "59-61,89",
+    "function": "buy(), spotBuyPrice()",
+    "description": "`_sqrt(reserveBalance * SCALE / oldReserve)` returns about 1e3 * sqrt(ratio), not 1e6 * sqrt(ratio). Subtracting SCALE (1e6) underflows unless the reserve grows by a factor of 1e6 in one buy, so all buys after the first revert and spotBuyPrice reverts too. The correct form is sqrt(ratio * SCALE^2)."
+  },
+  {
+    "title": "sell pays the average reserve per token instead of integrating the curve",
+    "severity": "Medium",
+    "file": "BondingCurve.sol",
+    "lines": "70",
+    "function": "sell()",
+    "description": "Buys use the 50%-reserve-ratio power curve while sells pay `reserveBalance * tokenAmount / totalSupply`, a linear pro-rata price. Buy and sell are not inverse operations, so a buy followed by a sell returns a different amount than paid, letting traders arbitrage the gap at other holders' expense (once buys work)."
+  },
+  {
+    "title": "sell checks minReserve before deducting the fee",
+    "severity": "Low",
+    "file": "BondingCurve.sol",
+    "lines": "70-74",
+    "function": "sell()",
+    "description": "The slippage check uses the pre-fee reserveOut, so the seller can receive up to feeBps (max 5%) less than minReserve."
+  },
+  {
+    "title": "Curve tracks only totalSupply; anyone can sell tokens they never bought and drain the reserve",
+    "severity": "Critical",
+    "file": "BondingCurve.sol",
+    "lines": "53-79",
+    "function": "buy(), sell()",
+    "description": "buy adds to totalSupply but does not mint or credit any balance to the buyer, and sell does not burn or check a balance of msg.sender. Any address calls sell(totalSupply, 0) and receives the whole reserveBalance minus the fee."
+  },
+  {
+    "title": "buy ignores the transferFrom result",
+    "severity": "Medium",
+    "file": "BondingCurve.sol",
+    "lines": "54-55",
+    "function": "buy()",
+    "description": "With a reserve token that returns false, buy credits reserveBalance and totalSupply without receiving tokens, which then lets sells withdraw real reserve paid by others. Fee-on-transfer tokens over-credit the reserve too."
+  },
+  {
+    "title": "Constructor fee is unbounded",
+    "severity": "Low",
+    "file": "BondingCurve.sol",
+    "lines": "47-51",
+    "function": "constructor()",
+    "description": "setFeeBps caps at 500 but the constructor accepts any value; above 10000 every sell underflows. Deployer-only, Low."
+  },
+  {
+    "title": "CurveConfig.checkAndRecordTrade is callable by anyone for any trader and is not used by the curve",
+    "severity": "Low",
+    "file": "CurveConfig.sol",
+    "lines": "33-41",
+    "function": "checkAndRecordTrade()",
+    "description": "Anyone can record a trade for any address, resetting its cooldown; if the curve used it, an attacker could block a victim from trading indefinitely. BondingCurve never calls it, so the configured limits and cooldown are not enforced."
+  }
+]

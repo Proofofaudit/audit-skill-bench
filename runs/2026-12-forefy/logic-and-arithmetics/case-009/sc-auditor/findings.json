@@ -1,0 +1,42 @@
+[
+ {
+  "title": "settle pushes ETH to the royalty recipient and creator; if either reverts, the winning bid is locked forever",
+  "severity": "MEDIUM",
+  "file": "src/AuctionHouse.sol",
+  "lines": "114-135",
+  "function": "settle",
+  "description": "settle sets settled = true and then requires both calls to succeed, reverting the whole settle. A creator who sets a reverting royaltyRecipient (or is a contract that rejects ETH) makes settle revert permanently. The highest bidder's ETH is not in pendingReturns, so it can never be withdrawn and the auction can never close. Impact: Permanent lock of the winning bid."
+ },
+ {
+  "title": "auctionId is first-come: anyone can pre-create an id and become its creator, receiving the bids",
+  "severity": "MEDIUM",
+  "file": "src/AuctionHouse.sol",
+  "lines": "62-86",
+  "function": "createAuction, createAuctionWithParams",
+  "description": "auctionId is caller-chosen with no link to the caller or an item. An attacker front-runs the seller's createAuction with the same id (e.g. the NFT id), the seller's call reverts AuctionExists, and bidders who bid on that id pay the attacker on settle. Ids can also be squatted to block sellers. Impact: Proceeds stolen from bidders expecting the real seller; DoS of ids."
+ },
+ {
+  "title": "Zero-value bids are accepted when reserve is 0 and the 5% increment rounds to 0 for small bids, so equal bids can displace the leader",
+  "severity": "LOW",
+  "file": "src/AuctionHouse.sol",
+  "lines": "88-103",
+  "function": "bid",
+  "description": "With reservePrice 0, a 0-wei bid sets highestBidder while highestBid stays 0, so the next bid goes through the first-bid branch again and any 0-wei bid replaces the leader. For highestBid < 20 wei, highestBid * 500 / 10000 == 0 and an equal bid wins. Impact: Leader displacement without a higher bid in edge cases."
+ },
+ {
+  "title": "No item is escrowed or delivered: the creator receives the winning bid while the winner receives nothing on-chain",
+  "severity": "HIGH",
+  "file": "src/AuctionHouse.sol",
+  "lines": "66-135",
+  "function": "createAuctionWithParams, settle",
+  "description": "The contract implements INFTAuction but never takes custody of an NFT (no token address/id in the Auction struct, no transferFrom on create, no transfer to the winner on settle). settle only pays the creator and royalty recipient. Winners rely entirely on the creator's off-chain goodwill. Impact: Bidders lose their winning bids without receiving the item."
+ },
+ {
+  "title": "No auction-end extension on late bids (sniping)",
+  "severity": "LOW",
+  "file": "src/AuctionHouse.sol",
+  "lines": "88-103",
+  "function": "bid",
+  "description": "Bids in the last second do not extend endTime, enabling sniping and lower clearing prices. Impact: Lower proceeds for creators."
+ }
+]

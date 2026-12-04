@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Borrow Requires No Collateral, Anyone Drains Pool ETH",
+    "severity": "Critical",
+    "file": "LendingPool.sol",
+    "lines": "87-96",
+    "function": "borrow",
+    "description": "`borrow` (L87-96) checks only pool liquidity and never requires collateral, a deposit, or any solvency condition, so any caller borrows the whole balance and never repays."
+  },
+  {
+    "title": "Missing 1e18 Scaling In Borrow Shares Records Zero Debt",
+    "severity": "Critical",
+    "file": "LendingPool.sol",
+    "lines": "90,100",
+    "function": "borrow",
+    "description": "`borrowIndex` is a 1e18-scaled number, but shares are computed as `amount / borrowIndex` (L90) instead of `amount * 1e18 / borrowIndex`, and `owed` as `shares * borrowIndex` (L100) without `/ 1e18`, so debt is truncated to whole multiples of the index."
+  },
+  {
+    "title": "Borrower Interest Never Reaches Depositors",
+    "severity": "Medium",
+    "file": "LendingPool.sol",
+    "lines": "57-85,98-110",
+    "function": "withdraw",
+    "description": "`depositBalances` (L19) is never scaled by interest and no supply index exists, so interest received in `repay` (L98-110) is not attributable to anyone."
+  },
+  {
+    "title": "getBorrowBalance Under-Reports Debt By 1e18",
+    "severity": "Low",
+    "file": "LendingPool.sol",
+    "lines": "112-114",
+    "function": "getBorrowBalance",
+    "description": "`getBorrowBalance` (L113) divides by 1e18 while `repay` does not, so the two disagree for every position."
+  },
+  {
+    "title": "InterestRateModel Is Unused And Has Unsafe Supply Rate Math",
+    "severity": "Informational",
+    "file": "InterestRateModel.sol",
+    "lines": "13-38",
+    "function": "getSupplyRate",
+    "description": "the kinked model (L13-38) is dead code, `getBorrowRate` is not `view`, and `getSupplyRate` does not bound `reserveFactor`."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`ConditionalEscrow::refund()` has no release-block guard, letting the depositor reclaim funds the recipient is owed",
+    "severity": "High",
+    "file": "ConditionalEscrow.sol",
+    "lines": "65-72",
+    "function": "refund",
+    "description": "refund() checks only msg.sender == depositor and !settled; it never checks block.number < releaseBlock. After releaseBlock the escrow stays unsettled until release() is called, so the depositor can front-run release() with refund() and claw the ETH back, so the recipient is never guaranteed payment. The sibling ConditionalEscrowMinimal.refundToDepositor enforces block.number < releaseBlock."
+  },
+  {
+    "title": "`ConditionalEscrow::release()` ignores an open dispute, defeating arbitration",
+    "severity": "High",
+    "file": "ConditionalEscrow.sol",
+    "lines": "54-61",
+    "function": "release",
+    "description": "release() checks only !settled and block.number >= releaseBlock and never checks e.disputed. After a dispute is raised, anyone can still settle the escrow to the recipient once releaseBlock passes, pre-empting the arbitrator and nullifying the dispute mechanism; the disputing depositor loses the funds."
+  },
+  {
+    "title": "`setArbitrator()` accepts the zero address, bricking dispute resolution",
+    "severity": "Low",
+    "file": "ConditionalEscrow.sol",
+    "lines": "40-43",
+    "function": "setArbitrator",
+    "description": "setArbitrator has no non-zero check; setting it to address(0) permanently disables resolveDispute for disputed escrows. Constrained to the current arbitrator."
+  },
+  {
+    "title": "`release()` is permissionless",
+    "severity": "Info",
+    "file": "ConditionalEscrow.sol",
+    "lines": "54",
+    "function": "release",
+    "description": "Any address, not just the parties, can call release after releaseBlock. Acceptable alone, but combined with the dispute-bypass it widens who can force a disputed release."
+  }
+]

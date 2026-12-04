@@ -1,0 +1,32 @@
+[
+  {
+    "title": "buy ignores the result of token.transfer: with a token that returns false the buyer pays ETH, tokensSold grows and nothing is delivered",
+    "severity": "medium",
+    "file": "DutchAuction.sol",
+    "lines": [
+      58,
+      71
+    ],
+    "description": "buy (L58-71) keeps msg.value, adds tokenAmount to tokensSold (L68) and calls token.transfer (L69) without checking the bool; recoverUnsoldTokens (L86) does the same. The token is chosen by the seller (untrusted) and the factory never funds the auction (see the escrow finding).\n\nImpact: For a token that returns false instead of reverting (a seller-chosen token can be built that way), every buyer pays full price and receives nothing, and the seller takes the ETH with withdrawProceeds. With a standard reverting token the buy reverts and nothing is lost."
+  },
+  {
+    "title": "createAuction never pulls tokensForSale from the seller: auctions go live without any tokens behind them",
+    "severity": "low",
+    "file": "AuctionFactory.sol",
+    "lines": [
+      36,
+      59
+    ],
+    "description": "createAuction (src L36-59) deploys a DutchAuction with tokensForSale and the price curve, but never calls transferFrom on the seller, and DutchAuction has no funding function. The auction can only sell what the seller sends to it separately.\n\nImpact: Buyers cannot tell from the contract that an auction is backed; startTime starts before funding. With a standard token a buy on an unfunded auction reverts, so nothing is lost; the harm is wasted gas and a price curve running before the sale can start, plus the loss path in the unchecked-transfer finding."
+  },
+  {
+    "title": "buy refunds the excess ETH before it updates tokensSold: a buyer re-enters buy with stale accounting and oversells past tokensForSale",
+    "severity": "low",
+    "file": "DutchAuction.sol",
+    "lines": [
+      63,
+      69
+    ],
+    "description": "buy sends the refund with a call (L65) before tokensSold += tokenAmount (L68) and has no reentrancy lock. A buyer contract re-enters from receive(), so the capacity check at L59 uses the stale tokensSold.\n\nImpact: When the auction holds more tokens than tokensForSale (the seller funded extra), a buyer takes more than the capacity. Afterwards tokensSold > tokensForSale, so remainingTokens and recoverUnsoldTokens revert on underflow. With exact funding the transfer fails and the call reverts, so low."
+  }
+]

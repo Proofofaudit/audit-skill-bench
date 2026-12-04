@@ -1,0 +1,34 @@
+[
+  {
+    "title": "withdrawTo pays out before zeroing the deposit and has no reentrancy guard, so the vault can be drained",
+    "severity": "High",
+    "file": "EscrowVault.sol",
+    "lines": "39-51",
+    "function": "withdrawTo",
+    "description": "withdrawTo reads `deposits[msg.sender]`, sends `amount - fee` to the caller-chosen `to` with a raw call, and only then sets `deposits[msg.sender] = 0`. The function lacks the nonReentrant modifier used by deposit and cancel. A depositor contract that sets `to` to itself re-enters withdrawTo from its receive function while its deposit is still recorded and withdraws again on each re-entry until the vault holds less than one payout, stealing other depositors' ETH."
+  },
+  {
+    "title": "withdrawTo ignores the stored recipient, so the escrow recipient designation has no effect",
+    "severity": "Medium",
+    "file": "EscrowVault.sol",
+    "lines": "32-37, 39-51, 62-67",
+    "function": "withdrawTo, deposit, updateRecipient",
+    "description": "deposit and updateRecipient record `recipients[depositor]`, but nothing reads it. withdrawTo pays any address the depositor passes, and only the depositor can call it, so the recipient never has a way to claim and the escrow gives the recipient no guarantee. deposit also silently overwrites the recipient of an existing balance."
+  },
+  {
+    "title": "Fees are sent to FeeCollector through receive(), so collectFee accounting is never updated",
+    "severity": "Low",
+    "file": "EscrowVault.sol",
+    "lines": "46-49; FeeCollector.sol 54-59, 74",
+    "function": "withdrawTo, FeeCollector.collectFee",
+    "description": "EscrowVault sends the fee with a plain value call that hits FeeCollector.receive(). collectFee, which records `collectedFees[vault]` and emits FeeCollected, is never called, so per-vault fee accounting and events stay at zero. collectFee is also callable by anyone with any amount and inflates `collectedFees` without paying."
+  },
+  {
+    "title": "EscrowVault does not compile: FeeCollector cast from a non-payable address",
+    "severity": "Low",
+    "file": "EscrowVault.sol",
+    "lines": "29",
+    "function": "constructor",
+    "description": "`FeeCollector(_feeCollector)` converts a plain `address` to a contract type that has a payable receive function, which solc rejects (error 7398, explicit conversion requires `payable(_feeCollector)`). The contract cannot be deployed as written."
+  }
+]

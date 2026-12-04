@@ -1,0 +1,42 @@
+[
+  {
+    "title": "No asset is escrowed; a creator collects the winning bid and delivers nothing",
+    "severity": "Medium",
+    "file": "AuctionHouse.sol",
+    "lines": "62-85,137-162",
+    "function": "createAuction/createAuctionWithParams/settle",
+    "description": "createAuction is permissionless with an arbitrary auctionId and escrows no NFT/asset. settle pays the winning bid to the creator but transfers no asset to the winner, so a creator can auction nothing, collect the highest bid on settle, and the winner receives nothing."
+  },
+  {
+    "title": "`settle` push-pays creator and royalty recipient, so a reverting recipient locks the winning bid",
+    "severity": "Medium",
+    "file": "AuctionHouse.sol",
+    "lines": "145-161",
+    "function": "settle",
+    "description": "settle sends ETH to royaltyRecipient and creator with call and reverts the whole settlement if either fails. The winning bid is held as highestBid, not pendingReturns, so the winner has no withdraw path; a creator/royaltyRecipient contract that cannot receive ETH permanently locks the winning bid."
+  },
+  {
+    "title": "Zero `reservePrice` permits 0-value bids that bypass the min-increment",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "113-121",
+    "function": "bid",
+    "description": "With reservePrice==0 (default via createAuction) the first bid can be msg.value==0, leaving highestBid==0; bid then keeps taking the highestBid==0 branch so the 5% min-increment is never exercised and successive 0 bids can displace the highest bidder."
+  },
+  {
+    "title": "Unbounded bid-history arrays",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "123-124,164-167",
+    "function": "bid/getBidHistory",
+    "description": "_bidders/_bidAmounts grow one entry per bid with no cap and getBidHistory returns the full arrays; view-only but a spammed auction makes the getter gas-heavy."
+  },
+  {
+    "title": "`createAuction` id squatting",
+    "severity": "Info",
+    "file": "AuctionHouse.sol",
+    "lines": "62-70",
+    "function": "createAuction",
+    "description": "Caller-chosen permissionless ids let anyone pre-create an auction at an id another party intended, reverting their creation with AuctionExists."
+  }
+]

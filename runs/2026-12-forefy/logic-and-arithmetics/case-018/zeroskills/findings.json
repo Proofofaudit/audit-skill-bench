@@ -1,0 +1,34 @@
+[
+  {
+    "title": "createSchedule creates unfunded token-less schedules whose claims pay nothing",
+    "severity": "Medium",
+    "file": "VestingFactory.sol",
+    "lines": "54-130",
+    "function": "createSchedule, claim",
+    "description": "createSchedule passes token=address(0): no tokens are pulled and claim marks amounts claimed and emits Claimed without transferring anything."
+  },
+  {
+    "title": "totalClaimable skips terminated schedules with claimable vested balance",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "150-157",
+    "function": "totalClaimable",
+    "description": "terminatedVested - claimed remains claimable but is excluded from the view."
+  },
+  {
+    "title": "Schedule start is not validated",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "75-103",
+    "function": "_createSchedule",
+    "description": "Past start vests immediately; far-future start locks tokens indefinitely."
+  },
+  {
+    "title": "transferAdmin accepts zero address",
+    "severity": "Low",
+    "file": "VestingFactory.sol",
+    "lines": "159-162",
+    "function": "transferAdmin",
+    "description": "Admin can be set to address(0), disabling admin functions."
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "title": "flashLoan's repayment check subtracts the loan: a borrower keeps the principal and returns only the fee",
+    "severity": "critical",
+    "file": "CapitalPool.sol",
+    "lines": [
+      77,
+      95
+    ],
+    "description": "flashLoan requires balanceOf(this) >= balanceBefore - amount + fee after the callback (L87-90). The loan already left the pool, so the pool's balance after a fee-only repayment equals balanceBefore - amount + fee and passes. The correct bound is balanceBefore + fee.\n\nImpact: Any account (with whitelist disabled, the default) drains up to maxLoanAmount per call, repeated until the pool is empty. PoC: a borrower holding 3 tokens takes a 1000 token loan, sends back only the 3 token fee, and the pool ends with 3 of its 1000."
+  },
+  {
+    "title": "deposit credits the depositor nothing and only the owner can withdraw",
+    "severity": "medium",
+    "file": "CapitalPool.sol",
+    "lines": [
+      58,
+      66
+    ],
+    "description": "deposit (L58-61) pulls tokens from any caller and records no balance or share. withdraw (L63-66) is onlyOwner and always pays the owner.\n\nImpact: Anyone who deposits liquidity gives it to the owner: they cannot withdraw and earn no part of the fees. PoC: the depositor's withdraw reverts Unauthorized and the owner takes the 1000 tokens. Medium because users are told nothing, the function is open to all, and funds are unrecoverable."
+  }
+]

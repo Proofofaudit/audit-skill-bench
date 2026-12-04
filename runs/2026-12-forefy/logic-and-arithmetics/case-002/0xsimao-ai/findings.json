@@ -1,0 +1,42 @@
+[
+  {
+    "title": "`borrow` records `shares = amount / borrowIndex`, mis-scaled so small borrows are free",
+    "severity": "High",
+    "file": "LendingPool.sol",
+    "lines": "93-99",
+    "function": "borrow",
+    "description": "shares = amount / borrowIndex omits the 1e18 numerator (should be amount*1e18/borrowIndex), truncating shares by ~1e18. With borrowIndex=1e18, any amount < 1 ETH yields shares=0 while the caller receives ETH and totalBorrows += amount, so the loan is unrecorded and unrepayable (getBorrowBalance and repay owed read 0). Repeatable to drain the pool with zero recorded debt."
+  },
+  {
+    "title": "`borrow` requires no collateral",
+    "severity": "High",
+    "file": "LendingPool.sol",
+    "lines": "92-101",
+    "function": "borrow",
+    "description": "borrow checks only address(this).balance >= amount before sending ETH and recording debt. No collateral is posted or valued, so any address can borrow the full pool liquidity (and per H-1 record little/no debt), an unsecured total loss of depositors' ETH."
+  },
+  {
+    "title": "`totalBorrows` desyncs between `borrow` and `repay`",
+    "severity": "Medium",
+    "file": "LendingPool.sol",
+    "lines": "96,112-116",
+    "function": "borrow/repay",
+    "description": "borrow does totalBorrows += amount (raw ETH) while repay does totalBorrows -= owed with owed = borrowShares*borrowIndex. Truncation makes owed != amount, so totalBorrows drifts: left permanently positive after full repayment, or underflows and reverts when owed exceeds recorded totalBorrows after index growth, bricking repay."
+  },
+  {
+    "title": "`getBorrowBalance` and `repay` disagree on debt scale by 1e18",
+    "severity": "Medium",
+    "file": "LendingPool.sol",
+    "lines": "112,119-121",
+    "function": "repay/getBorrowBalance",
+    "description": "repay computes owed = borrowShares*borrowIndex (no /1e18) while getBorrowBalance returns borrowShares*borrowIndex/1e18. The two differ by 1e18, so the public debt view under-reports what repay requires; integrations relying on it underpay and revert."
+  },
+  {
+    "title": "`InterestRateModel` is never used by `LendingPool`",
+    "severity": "Info",
+    "file": "LendingPool.sol",
+    "lines": "26",
+    "function": "accrueInterest",
+    "description": "LendingPool accrues at a fixed INTEREST_RATE_PER_BLOCK and never calls InterestRateModel; the kinked-rate model (including getSupplyRate's order-dependent truncation) is dead relative to the pool."
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "buy refunds excess ETH before updating tokensSold, so a re-entrant buyer exceeds tokensForSale and bricks remainingTokens/recoverUnsoldTokens",
+    "severity": "Medium",
+    "file": "src/DutchAuction.sol",
+    "lines": "58-71",
+    "function": "buy",
+    "description": "The sold-out check uses tokensSold before the refund call (L65); tokensSold only increases at L68. A buyer contract re-enters buy from receive and passes the check again, so total sold exceeds tokensForSale. Then tokensForSale - tokensSold underflows and remainingTokens/recoverUnsoldTokens revert."
+  },
+  {
+    "title": "buy has no end-time check and ignores the token transfer result: buyers can pay ETH after the auction and receive nothing",
+    "severity": "Medium",
+    "file": "src/DutchAuction.sol",
+    "lines": "58-71",
+    "function": "buy",
+    "description": "buy never checks block.timestamp < startTime + duration. After the seller recovers unsold tokens the auction keeps selling at reservePrice; with a token that returns false the ETH is kept and the seller withdraws it."
+  },
+  {
+    "title": "recoverUnsoldTokens can be called repeatedly and settled is never set",
+    "severity": "Low",
+    "file": "src/DutchAuction.sol",
+    "lines": "81-89",
+    "function": "recoverUnsoldTokens",
+    "description": "No flag records recovery, so each call sends tokensForSale - tokensSold again; settled is declared but never written."
+  },
+  {
+    "title": "cost = tokenAmount * price / 1e18 rounds down; small buys are free",
+    "severity": "Low",
+    "file": "src/DutchAuction.sol",
+    "lines": "61",
+    "function": "buy",
+    "description": "When tokenAmount * price < 1e18 the cost is 0, so dust-sized purchases are free; repeated it lets a buyer take tokens without paying (999,000 wei units for 0 ETH in PoC)."
+  },
+  {
+    "title": "createAuction does not transfer tokensForSale into the auction",
+    "severity": "Low",
+    "file": "src/AuctionFactory.sol",
+    "lines": "36-59",
+    "function": "createAuction",
+    "description": "The factory deploys DutchAuction without funding it; buyers depend on the seller funding separately, and unfunded auctions accept ETH until transfers fail."
+  }
+]

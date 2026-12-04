@@ -1,0 +1,50 @@
+[
+  {
+    "title": "tx.origin Operator Check Lets Any Contract Spend Vault Funds",
+    "severity": "High",
+    "file": "BatchTransfer.sol",
+    "lines": "71-84",
+    "function": "batchSend",
+    "description": "`batchSend` authorizes with `operators[tx.origin]` instead of `msg.sender` (unlike `batchSendToken` at L92), so any contract in an operator-originated call chain can call `batchSend` with its own recipients and amounts and loop it until the vault is empty."
+  },
+  {
+    "title": "Unchecked ERC20 Transfer Return Values Silently Skip Payouts",
+    "severity": "Low",
+    "file": "BatchTransfer.sol",
+    "lines": "81,102,108,113",
+    "function": "batchSendToken",
+    "description": "the return values of `token.transfer` (L81, L113), `t.transfer` (L102) and `token.transferFrom` (L108) are discarded, so a failed transfer is treated as success and off-chain accounting based on events diverges from actual payouts; tokens like USDT that return nothing make every call revert."
+  },
+  {
+    "title": "Per-Batch Spending Limit Bypassed By Repeated Batches",
+    "severity": "Low",
+    "file": "BatchTransfer.sol",
+    "lines": "78-79,98-99",
+    "function": "batchSendToken",
+    "description": "`spendingLimit` is checked against the current call's `total` only (L79, L99) and nothing is accumulated, so splitting a payout across several calls moves any amount."
+  },
+  {
+    "title": "Re-Registering Operator Duplicates Entry In Operator List",
+    "severity": "Low",
+    "file": "OperatorRegistry.sol",
+    "lines": "34-47",
+    "function": "register",
+    "description": "`deregister` clears `registeredOperators` but leaves the address in `_operatorList`, and `register` only checks `registeredOperators`, so it pushes the same address again and both view loops count every copy whose flag is true."
+  },
+  {
+    "title": "Owner Withdraw Cannot Recover Non-Primary Supported Tokens",
+    "severity": "Informational",
+    "file": "BatchTransfer.sol",
+    "lines": "107-115",
+    "function": "withdraw",
+    "description": "`withdraw` and `deposit` are hard-wired to `token` (L108, L113) although the contract supports multiple tokens through `supportedTokens`."
+  },
+  {
+    "title": "BatchTransfer Ignores OperatorRegistry Deregistration",
+    "severity": "Informational",
+    "file": "BatchTransfer.sol",
+    "lines": "13,72,92",
+    "function": "batchSend",
+    "description": "BatchTransfer keeps its own `operators` mapping (L13) and never calls `OperatorRegistry.isAuthorized`, so the two operator sets can diverge."
+  }
+]

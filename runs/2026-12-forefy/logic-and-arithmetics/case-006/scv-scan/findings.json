@@ -1,0 +1,6 @@
+[
+  {"title": "Collateral valued without the oracle (1:1 with debt)", "severity": "High", "file": "StableLending.sol; CollateralOracle.sol", "lines": "StableLending 99-149; CollateralOracle 36-39", "function": "borrow, withdrawCollateral, liquidate, healthFactor", "description": "Solvency checks compare collateral wei to debt directly and never call the oracle; price drops never trigger liquidation and bad debt accrues."},
+  {"title": "liquidate gives all collateral to the caller without debt repayment", "severity": "High", "file": "StableLending.sol", "lines": "127-138", "function": "liquidate", "description": "Non-payable liquidate clears debt and sends the full collateral to msg.sender for free; there is no close factor."},
+  {"title": "Borrowed ETH paid from users' collateral pool", "severity": "Medium", "file": "StableLending.sol", "lines": "94-125", "function": "borrow, withdrawCollateral", "description": "There is no separate reserve; borrows consume other users' collateral and can block their withdrawals."},
+  {"title": "transferOwnership allows address(0)", "severity": "Low", "file": "CollateralOracle.sol", "lines": "41-44", "function": "transferOwnership", "description": "Ownership can be renounced by mistake, freezing the price, which goes stale after one hour."}
+]

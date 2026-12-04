@@ -1,0 +1,22 @@
+[
+  {
+    "title": "A tier switch overwrites the tier of all remaining prepaid time: buy cheap Basic weeks, add one Premium week and cancel for a Premium-rate refund of the whole period",
+    "severity": "critical",
+    "file": "src/SubscriptionManager.sol",
+    "lines": [
+      73,
+      104
+    ],
+    "description": "_subscribeWithTier extends expiry from the current expiry but writes Subscription(newExpiry, tier) with the new tier; cancel refunds remaining time at tierConfigs[sub.tier].weeklyRate. The weeks paid at the Basic rate are therefore refunded at the Premium rate. subscribe() always writes Basic, relabelling in the other direction.\n\nImpact: An attacker pays 20 tokens for 11 weeks (10 Basic at 1 + 1 Premium at 10) and cancels for 110, taking 90 tokens of other subscribers payments; the pool balance is the only limit."
+  },
+  {
+    "title": "cancel refunds remaining time at the tier rate at cancel time, not the rate paid: after a normal owner rate increase subscribers cancel for more than they paid",
+    "severity": "high",
+    "file": "src/SubscriptionManager.sol",
+    "lines": [
+      95,
+      127
+    ],
+    "description": "cancel computes refund = remaining * tierConfigs[sub.tier].weeklyRate / 1 weeks from the current config; no paid amount or rate is stored with the subscription.\n\nImpact: When the owner changes a rate in normal operation, existing subscribers cancel for the new rate (up or down) instead of the price they paid. After an increase the pool pays out more than it received."
+  }
+]

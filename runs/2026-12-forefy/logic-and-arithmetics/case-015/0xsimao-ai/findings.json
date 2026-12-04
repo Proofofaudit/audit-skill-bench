@@ -1,0 +1,42 @@
+[
+  {
+    "title": "`buy` sqrt pricing is mis-scaled and reverts for normal purchases",
+    "severity": "High",
+    "file": "BondingCurve.sol",
+    "lines": "58-69",
+    "function": "buy",
+    "description": "tokensOut = totalSupply*(_sqrt(reserveBalance*SCALE/(reserveBalance-reserveAmount)) - SCALE)/SCALE. _sqrt(ratio*SCALE) = sqrt(ratio)*1000 but the code subtracts SCALE=1_000_000, so for any ratio below ~1e6 (almost every purchase) the subtraction underflows and reverts; to get sqrt(ratio)*SCALE the argument must be ratio*SCALE^2. All normal buys after the first revert or return garbage."
+  },
+  {
+    "title": "Buy and sell use different curves, enabling round-trip arbitrage",
+    "severity": "High",
+    "file": "BondingCurve.sol",
+    "lines": "72-84",
+    "function": "sell",
+    "description": "buy prices on the sqrt bonding curve while sell pays reserveOut = reserveBalance*tokenAmount/totalSupply (linear pro-rata), not the inverse of the buy curve. The two are not inverses, so a buy-then-sell round trip is not value-neutral and (once buy is fixed) lets an actor extract reserve each loop, draining other holders' backing."
+  },
+  {
+    "title": "`CurveConfig` limits and cooldown are never enforced",
+    "severity": "Medium",
+    "file": "CurveConfig.sol",
+    "lines": "33-45",
+    "function": "checkAndRecordTrade",
+    "description": "BondingCurve.buy/sell never call CurveConfig.checkAndRecordTrade, so maxBuyAmount, maxSellAmount and cooldownPeriod have no effect; the implied trade-size and frequency protections are absent."
+  },
+  {
+    "title": "First buyer sets a 1:1 mint with no minimum",
+    "severity": "Low",
+    "file": "BondingCurve.sol",
+    "lines": "58-61",
+    "function": "buy",
+    "description": "When totalSupply==0 buy mints tokensOut=reserveAmount with no minimum seed; a 1-wei first buy sets the curve's starting point, which combined with the broken sqrt skews all later pricing."
+  },
+  {
+    "title": "Sell fee reconciles with reserveBalance",
+    "severity": "Info",
+    "file": "BondingCurve.sol",
+    "lines": "76-82",
+    "function": "sell",
+    "description": "sell decrements reserveBalance by reserveOut+fee and accrues fee to accumulatedFees paid later by collectFees; contract balance equals reserveBalance + accumulatedFees, so no fee desync was found."
+  }
+]

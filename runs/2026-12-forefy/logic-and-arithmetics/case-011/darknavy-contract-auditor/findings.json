@@ -1,0 +1,42 @@
+[
+  {
+    "title": "accelerate Can Set Duration Below Cliff",
+    "severity": "Low",
+    "file": "VestingVault.sol",
+    "lines": "99-106",
+    "function": "accelerate",
+    "description": "`accelerate` only requires `newDuration < g.duration` (L103) and does not re-check `newDuration > g.cliff`."
+  },
+  {
+    "title": "Beneficiary Can Never Receive A Second Grant",
+    "severity": "Low",
+    "file": "VestingVault.sol",
+    "lines": "57",
+    "function": "createGrant",
+    "description": "the existence check uses `total != 0` (L57) and grants are never deleted."
+  },
+  {
+    "title": "Fee-On-Transfer Token Makes Vault Insolvent",
+    "severity": "Low",
+    "file": "VestingVault.sol",
+    "lines": "60-61",
+    "function": "createGrant",
+    "description": "the recorded total (L61) is the requested amount, not the balance received (L60)."
+  },
+  {
+    "title": "transferAdmin Accepts Zero Address",
+    "severity": "Low",
+    "file": "VestingVault.sol",
+    "lines": "127-130",
+    "function": "transferAdmin",
+    "description": "neither `transferAdmin` (VestingVault L127-130, GrantScheduler L67-69) validates the new address."
+  },
+  {
+    "title": "GrantScheduler Is Disconnected From VestingVault",
+    "severity": "Informational",
+    "file": "GrantScheduler.sol",
+    "lines": "33-49",
+    "function": "markExecuted",
+    "description": "`scheduleGrant` (L33-42) validates nothing and `markExecuted` (L44-49) only flips a flag."
+  }
+]

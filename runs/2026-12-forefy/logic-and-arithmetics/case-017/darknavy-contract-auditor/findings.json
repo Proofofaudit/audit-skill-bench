@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Unchecked transferFrom Lets Callers Swap Router-Held Fees",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "82-83",
+    "function": "swapWithPermit",
+    "description": "`swapWithPermit` ignores the `transferFrom` return value (L82), unlike `swapExact` and `multiHopSwap`, and then has the DEX spend `amountIn` from the router's own balance (L83)."
+  },
+  {
+    "title": "swapWithPermit And multiHopSwap Bypass The Fee",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "69-86,105-122",
+    "function": "multiHopSwap",
+    "description": "only `swapExact` deducts `feeBps` (L97-99); the other two entry points (L69-86, L105-122) pass the full `amountIn` to the DEX."
+  },
+  {
+    "title": "Token-Agnostic accumulatedFees Mixes Fee Tokens",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "36,97-98,128-133",
+    "function": "collectFees",
+    "description": "`accumulatedFees` (L36) is one counter for all input tokens and `collectFees` (L128-133) applies it to any token."
+  },
+  {
+    "title": "Router Never Approves The DEX For Input Tokens",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "83,100,117",
+    "function": "swapExact",
+    "description": "the router holds the tokens but never calls `approve(dex, amount)` before L83, L100 and L117."
+  },
+  {
+    "title": "Permit Front-Running Blocks swapWithPermit",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "81",
+    "function": "swapWithPermit",
+    "description": "`permit` is called unconditionally (L81)."
+  },
+  {
+    "title": "Unbounded Constructor feeBps Bricks swapExact",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "63-67",
+    "function": "constructor",
+    "description": "`setFeeBps` caps at 300 (L136) but the constructor (L63-67) does not."
+  }
+]

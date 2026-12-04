@@ -1,0 +1,450 @@
+[
+ {
+  "title": "[Phase 1 Test Coverage] below_threshold: Branch coverage 0% (estimated: forge coverage failed to compile the project) \u2014 audit requires minimum 90%",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Branch coverage 0% (estimated: forge coverage failed to compile the project) \u2014 audit requires minimum 90%. Recommendation: Add tests to reach 90%+ branch coverage before scheduling audit"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] no_coverage: No test file imports or references FeeDistributor.sol (no test/ directory exists)",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file imports or references FeeDistributor.sol (no test/ directory exists). Recommendation: Create test/FeeDistributor.t.sol with unit tests"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] no_coverage: No test file imports or references LiquidityPool.sol (no test/ directory exists)",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file imports or references LiquidityPool.sol (no test/ directory exists). Recommendation: Create test/LiquidityPool.t.sol with unit tests"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] no_coverage: No test file imports or references PriceLib.sol (no test/ directory exists)",
+  "severity": "Informational",
+  "file": "src/PriceLib.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file imports or references PriceLib.sol (no test/ directory exists). Recommendation: Create test/PriceLib.t.sol with unit tests"
+ },
+ {
+  "title": "[Phase 2 Test Quality] no_tests: No test files found (0 tests, 0 assertions)",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No test files found (0 tests, 0 assertions). Recommendation: Create a test/ suite before the audit"
+ },
+ {
+  "title": "[Phase 2 Test Quality] edge_cases: No edge-case tests (address(0), max values) found",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No edge-case tests (address(0), max values) found. Recommendation: Add tests for zero address, zero amount and type(uint256).max inputs"
+ },
+ {
+  "title": "[Phase 2 Test Quality] assertion_density: 0 assertions/test (0/0) \u2014 below 1.0 threshold",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "0 assertions/test (0/0) \u2014 below 1.0 threshold. Recommendation: Add assertions to every test (assertEq, vm.expectRevert, vm.expectEmit)"
+ },
+ {
+  "title": "[Phase 2 Test Quality] negative_tests: 0% revert checks (0/0 tests) \u2014 below 20%",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "0% revert checks (0/0 tests) \u2014 below 20%. Recommendation: Add vm.expectRevert tests for every custom error and require"
+ },
+ {
+  "title": "[Phase 2 Test Quality] integration: No integration tests for a 3-contract system",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No integration tests for a 3-contract system. Recommendation: Add integration tests that exercise the contracts together"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: depositFees() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "37",
+  "function": "depositFees",
+  "description": "depositFees() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: claimFees() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "52",
+  "function": "claimFees",
+  "description": "claimFees() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: pendingFees() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "64",
+  "function": "pendingFees",
+  "description": "pendingFees() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: setFeeDistributor() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "42",
+  "function": "setFeeDistributor",
+  "description": "setFeeDistributor() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: addLiquidity() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "48",
+  "function": "addLiquidity",
+  "description": "addLiquidity() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: removeLiquidity() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "70",
+  "function": "removeLiquidity",
+  "description": "removeLiquidity() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: swapAForB() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "86",
+  "function": "swapAForB",
+  "description": "swapAForB() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: swapBForA() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "100",
+  "function": "swapBForA",
+  "description": "swapBForA() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: distributeFees() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "114",
+  "function": "distributeFees",
+  "description": "distributeFees() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: getReserves() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "125",
+  "function": "getReserves",
+  "description": "getReserves() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: 2 more public/external functions without NatSpec (first 10 listed)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "2 more public/external functions without NatSpec (first 10 listed). Recommendation: Add NatSpec to every public/external function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: contract FeeDistributor has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "8",
+  "function": "",
+  "description": "contract FeeDistributor has no @title/@notice. Recommendation: Add /// @title FeeDistributor and /// @notice above the contract"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: contract LiquidityPool has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "9",
+  "function": "",
+  "description": "contract LiquidityPool has no @title/@notice. Recommendation: Add /// @title LiquidityPool and /// @notice above the contract"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: library PriceLib has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/PriceLib.sol",
+  "lines": "4",
+  "function": "",
+  "description": "library PriceLib has no @title/@notice. Recommendation: Add /// @title PriceLib and /// @notice above the library"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: pendingFees() has named return 'pendingA, pendingB' but no @return tag",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "64",
+  "function": "pendingFees",
+  "description": "pendingFees() has named return 'pendingA, pendingB' but no @return tag. Recommendation: Add /// @return pendingA above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: addLiquidity() has named return 'lpTokens' but no @return tag",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "48",
+  "function": "addLiquidity",
+  "description": "addLiquidity() has named return 'lpTokens' but no @return tag. Recommendation: Add /// @return lpTokens above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: removeLiquidity() has named return 'amountA, amountB' but no @return tag",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "70",
+  "function": "removeLiquidity",
+  "description": "removeLiquidity() has named return 'amountA, amountB' but no @return tag. Recommendation: Add /// @return amountA above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: swapAForB() has named return 'amountBOut' but no @return tag",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "86",
+  "function": "swapAForB",
+  "description": "swapAForB() has named return 'amountBOut' but no @return tag. Recommendation: Add /// @return amountBOut above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: swapBForA() has named return 'amountAOut' but no @return tag",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "100",
+  "function": "swapBForA",
+  "description": "swapBForA() has named return 'amountAOut' but no @return tag. Recommendation: Add /// @return amountAOut above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: getAmountOut() has named return 'amountOut' but no @return tag",
+  "severity": "Informational",
+  "file": "src/PriceLib.sol",
+  "lines": "12",
+  "function": "getAmountOut",
+  "description": "getAmountOut() has named return 'amountOut' but no @return tag. Recommendation: Add /// @return amountOut above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: getAmountIn() has named return 'amountIn' but no @return tag",
+  "severity": "Informational",
+  "file": "src/PriceLib.sol",
+  "lines": "26",
+  "function": "getAmountIn",
+  "description": "getAmountIn() has named return 'amountIn' but no @return tag. Recommendation: Add /// @return amountIn above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: quoteProportional() has named return 'amountB' but no @return tag",
+  "severity": "Informational",
+  "file": "src/PriceLib.sol",
+  "lines": "38",
+  "function": "quoteProportional",
+  "description": "quoteProportional() has named return 'amountB' but no @return tag. Recommendation: Add /// @return amountB above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: spotPrice() has named return 'y' but no @return tag",
+  "severity": "Informational",
+  "file": "src/PriceLib.sol",
+  "lines": "49",
+  "function": "spotPrice",
+  "description": "spotPrice() has named return 'y' but no @return tag. Recommendation: Add /// @return y above the function"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] console_import: console.sol import or console.log in production code",
+  "severity": "Informational",
+  "file": "=== P4 c3 commented code ===",
+  "lines": "",
+  "function": "",
+  "description": "console.sol import or console.log in production code. Recommendation: Remove import and all console.log calls"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] floating_pragma: Floating pragma ^0.8.0 in 3/3 files allows untested compiler versions",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "2",
+  "function": "",
+  "description": "Floating pragma ^0.8.0 in 3/3 files allows untested compiler versions. Recommendation: Change to pragma solidity 0.8.0 (or the exact tested version) in all source files"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] test_import: Test imports (forge-std/Test) in source",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Test imports (forge-std/Test) in source. Recommendation: Move test helpers out of src/"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] error_style: Mixed error handling: 8 require() and 5 custom error declarations/usages",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Mixed error handling: 8 require() and 5 custom error declarations/usages. Recommendation: Convert require() strings to custom errors consistently"
+ },
+ {
+  "title": "[Phase 5 Dependencies] missing_dependency: @openzeppelin/contracts is imported but not vendored (no lib/, no git submodules, no package.json) \u2014 version unverifiable and the build cannot resolve it",
+  "severity": "Informational",
+  "file": "@openzeppelin/contracts",
+  "lines": "",
+  "function": "",
+  "description": "@openzeppelin/contracts is imported but not vendored (no lib/, no git submodules, no package.json) \u2014 version unverifiable and the build cannot resolve it. Recommendation: Add @openzeppelin/contracts as a pinned dependency (forge install openzeppelin-contracts@<tag> or package.json + lock file)"
+ },
+ {
+  "title": "[Phase 5 Dependencies] no_dependency_manifest: Project is not a git repository and has no foundry.toml, lib/, package.json or lock file",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Project is not a git repository and has no foundry.toml, lib/, package.json or lock file. Recommendation: Initialise git, add foundry.toml and pin dependencies"
+ },
+ {
+  "title": "[Phase 6 Best Practices] unsafe_erc20: Raw ERC20 transfer/transferFrom/approve calls without SafeERC20 at lines 40, 45, 59, 60",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "40",
+  "function": "depositFees",
+  "description": "Raw ERC20 transfer/transferFrom/approve calls without SafeERC20 at lines 40, 45, 59, 60. Recommendation: Add using SafeERC20 for IERC20 and switch to safeTransfer/safeTransferFrom/forceApprove"
+ },
+ {
+  "title": "[Phase 6 Best Practices] unsafe_erc20: Raw ERC20 transfer/transferFrom/approve calls without SafeERC20 at lines 50, 51, 81, 82, 93, 96, 107, 110, 120, 121",
+  "severity": "Informational",
+  "file": "src/LiquidityPool.sol",
+  "lines": "50",
+  "function": "addLiquidity",
+  "description": "Raw ERC20 transfer/transferFrom/approve calls without SafeERC20 at lines 50, 51, 81, 82, 93, 96, 107, 110, 120, 121. Recommendation: Add using SafeERC20 for IERC20 and switch to safeTransfer/safeTransferFrom/forceApprove"
+ },
+ {
+  "title": "[Phase 6 Best Practices] single_step_ownership: Ownable used without Ownable2Step (single-step ownership transfer)",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "5",
+  "function": "",
+  "description": "Ownable used without Ownable2Step (single-step ownership transfer). Recommendation: Inherit Ownable2Step instead of Ownable"
+ },
+ {
+  "title": "[Phase 6 Best Practices] no_pause: Contracts hold user funds (depositFees()) but have no pause mechanism",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "37",
+  "function": "depositFees",
+  "description": "Contracts hold user funds (depositFees()) but have no pause mechanism. Recommendation: Add OpenZeppelin Pausable with whenNotPaused on fund-moving functions and an guarded pause()"
+ },
+ {
+  "title": "[Phase 7 Deployment] build_failed: forge build fails: Error (6275): Source \"@openzeppelin/contracts/token/ERC20/ERC20.sol\" not found: File not found. Searched the following locations: \"/projects/sandb",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "4",
+  "function": "",
+  "description": "forge build fails: Error (6275): Source \"@openzeppelin/contracts/token/ERC20/ERC20.sol\" not found: File not found. Searched the following locations: \"/projects/sandbox/calibration/forefy/cases/autonomous-audit/case-008/solo/cdsecurity/project\".. Recommendation: Fix the compile error so a clean checkout builds"
+ },
+ {
+  "title": "[Phase 7 Deployment] build_failed: forge build fails: Error (6275): Source \"@openzeppelin/contracts/access/Ownable.sol\" not found: File not found. Searched the following locations: \"/projects/sandbox/",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "5",
+  "function": "",
+  "description": "forge build fails: Error (6275): Source \"@openzeppelin/contracts/access/Ownable.sol\" not found: File not found. Searched the following locations: \"/projects/sandbox/calibration/forefy/cases/autonomous-audit/case-008/solo/cdsecurity/project\".. Recommendation: Fix the compile error so a clean checkout builds"
+ },
+ {
+  "title": "[Phase 7 Deployment] build_failed: forge build fails: Error (6275): Source \"@openzeppelin/contracts/security/ReentrancyGuard.sol\" not found: File not found. Searched the following locations: \"/project",
+  "severity": "Informational",
+  "file": "src/FeeDistributor.sol",
+  "lines": "6",
+  "function": "",
+  "description": "forge build fails: Error (6275): Source \"@openzeppelin/contracts/security/ReentrancyGuard.sol\" not found: File not found. Searched the following locations: \"/projects/sandbox/calibration/forefy/cases/autonomous-audit/case-008/solo/cdsecurity/project\".. Recommendation: Fix the compile error so a clean checkout builds"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_tests_run: forge test found no tests (0/0 passed)",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "forge test found no tests (0/0 passed). Recommendation: Add a test suite that passes on a clean checkout"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_deploy_scripts: No deploy scripts (script/Deploy*, scripts/deploy*, deploy/, ignition/)",
+  "severity": "Informational",
+  "file": "script/",
+  "lines": "",
+  "function": "",
+  "description": "No deploy scripts (script/Deploy*, scripts/deploy*, deploy/, ignition/). Recommendation: Create script/Deploy.s.sol with the deployment and wiring steps"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_verification: No contract verification setup (--verify/etherscan/blockscout/sourcify)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No contract verification setup (--verify/etherscan/blockscout/sourcify). Recommendation: Add an [etherscan] section to foundry.toml and use --verify in deploy scripts"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_readme_setup: No README.md with install/build/test instructions",
+  "severity": "Informational",
+  "file": "README.md",
+  "lines": "",
+  "function": "",
+  "description": "No README.md with install/build/test instructions. Recommendation: Create README.md with forge install / build / test commands"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_deploy_docs: No deployment documentation (networks, parameters, multisig setup)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No deployment documentation (networks, parameters, multisig setup). Recommendation: Document deployment procedure and constructor parameters in README or docs/"
+ },
+ {
+  "title": "[Phase 7 Deployment] not_git_repo: Working tree is not a git repository, so cleanliness and the audited commit cannot be checked",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Working tree is not a git repository, so cleanliness and the audited commit cannot be checked. Recommendation: Commit the code and give auditors a commit hash"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_architecture: No README or docs/ describing the system and contract relationships",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No README or docs/ describing the system and contract relationships. Recommendation: Write a README architecture section (contracts, roles, flows, diagram)"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_trust_model: No trust assumptions or threat model documented (no SECURITY.md)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No trust assumptions or threat model documented (no SECURITY.md). Recommendation: Create SECURITY.md with admin roles, trust boundaries, known risks"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_invariants: No documented system invariants (no docs/invariants.md, no @custom:invariant)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No documented system invariants (no docs/invariants.md, no @custom:invariant). Recommendation: Write down the invariants the system must keep (e.g. balances vs accounting)"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_known_issues: No KNOWN_ISSUES.md or known-limitations section",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No KNOWN_ISSUES.md or known-limitations section. Recommendation: Create KNOWN_ISSUES.md listing accepted risks"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_scope_definition: No audit scope file defining in-scope contracts and target chains",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No audit scope file defining in-scope contracts and target chains. Recommendation: Create scope.md listing contracts in scope, target chains, and entry points"
+ }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Switching tier re-labels all prepaid time, so a Basic subscriber can upgrade for one week and cancel for a Premium-rate refund",
+    "severity": "High",
+    "file": "SubscriptionManager.sol",
+    "lines": "81-104",
+    "function": "_subscribeWithTier, cancel",
+    "description": "_subscribeWithTier extends from the current expiry but overwrites `subscriptions[msg.sender].tier` with the new tier for the whole remaining period. cancel refunds `remaining * tierConfigs[sub.tier].weeklyRate / 1 weeks`. A user buys many weeks at the Basic rate, buys one week of Premium (all remaining time is now Premium), and cancels: the refund is computed at the Premium rate on time paid at the Basic rate, extracting other subscribers' payments. The same switch also gives Premium access for time paid at Basic."
+  },
+  {
+    "title": "Refunds use the current weekly rate, not the rate the subscriber paid",
+    "severity": "Medium",
+    "file": "SubscriptionManager.sol",
+    "lines": "95-104, 124-127",
+    "function": "cancel, setTierConfig",
+    "description": "cancel reads tierConfigs[sub.tier].weeklyRate at cancel time. After the owner changes a rate, cancelling subscribers are refunded at the new rate: a rate increase pays them more than they paid (draining the contract) and a decrease or setting it to 0 refunds less or nothing."
+  },
+  {
+    "title": "Owner can withdraw prepaid subscription funds, making cancel refunds fail",
+    "severity": "Low",
+    "file": "SubscriptionManager.sol",
+    "lines": "129-138",
+    "function": "withdraw, withdrawAll",
+    "description": "withdraw and withdrawAll let the owner take any amount, including the unearned prepaid balance owed back to subscribers on cancel. After withdrawAll, every cancel reverts with TransferFailed or insufficient balance."
+  }
+]

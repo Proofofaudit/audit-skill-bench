@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Any caller raises accRewardPerShare with no tokens",
+    "severity": "FINDING, confidence 100",
+    "file": "src/StakingRewards.sol",
+    "lines": "115-120",
+    "function": "StakingRewards.distributeRewards",
+    "description": "Any staker calls distributeRewards with a huge rewardAmount and then harvest, because the function has no guard and pulls no tokens, so the staker takes every reward token."
+  },
+  {
+    "title": "stake never sets rewardDebt, so a new staker takes past rewards",
+    "severity": "FINDING, confidence 95",
+    "file": "src/StakingRewards.sol",
+    "lines": "82-89",
+    "function": "StakingRewards.stake",
+    "description": "A new staker stakes 100 when accRewardPerShare is 10e12 and harvests 1000 at once, because stake leaves rewardDebt at 0."
+  },
+  {
+    "title": "unstake keeps the old rewardDebt, so later harvests revert",
+    "severity": "FINDING, confidence 85",
+    "file": "src/StakingRewards.sol",
+    "lines": "91-99, 106-108",
+    "function": "StakingRewards.unstake",
+    "description": "A staker unstakes half, so rewardDebt is above staked * accRewardPerShare and every later harvest or unstake underflows until the index doubles."
+  },
+  {
+    "title": "Reward per share uses only 1e12 precision",
+    "severity": "LEAD (not scored)",
+    "file": "src/StakingRewards.sol",
+    "lines": "73-78",
+    "function": "StakingRewards._updatePool",
+    "description": "With a large totalStaked and a small rewardRate, a caller who updates the pool every block makes per-block rewards round to zero. The values that trigger it are unverified."
+  }
+]

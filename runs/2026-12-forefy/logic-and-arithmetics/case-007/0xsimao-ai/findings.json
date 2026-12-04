@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`stake` does not settle or resync `rewardDebt`, letting a new staker claim historical rewards",
+    "severity": "High",
+    "file": "StakingRewards.sol",
+    "lines": "95-101",
+    "function": "stake",
+    "description": "stake calls _updatePool but never harvests and never sets rewardDebt = staked*accRewardPerShare/1e12. A fresh staker keeps rewardDebt==0 while staked jumps, so their first pendingReward equals staked*accRewardPerShare/1e12 (the entire accumulator), claiming rewards as if staked since inception and stealing from existing stakers; adding to a position gives retroactive rewards on the increment."
+  },
+  {
+    "title": "`distributeRewards` is unprotected and moves no tokens",
+    "severity": "High",
+    "file": "StakingRewards.sol",
+    "lines": "130-135",
+    "function": "distributeRewards",
+    "description": "distributeRewards has no access control and takes a caller-supplied rewardAmount, bumping accRewardPerShare without transferring any rewardToken in. Anyone can inflate the accumulator and then harvest real rewardToken out, draining the reward reservoir."
+  },
+  {
+    "title": "`unstake` leaves `rewardDebt` above the new position, bricking later harvests",
+    "severity": "Medium",
+    "file": "StakingRewards.sol",
+    "lines": "104-112",
+    "function": "unstake",
+    "description": "unstake calls _harvest (which sets rewardDebt from the pre-decrement staked) then does staked -= amount, so rewardDebt reflects the larger old stake. The next _harvest computes staked*acc/1e12 - rewardDebt as negative and underflows, reverting; the user cannot harvest until accRewardPerShare rises enough."
+  },
+  {
+    "title": "Rewards are unfunded by design",
+    "severity": "Info",
+    "file": "StakingRewards.sol",
+    "lines": "125-135",
+    "function": "_harvest/distributeRewards",
+    "description": "Rewards are paid from the contract's rewardToken balance with no funding accounting; combined with the unguarded distributeRewards there is no guarantee the balance covers accrued rewards."
+  }
+]

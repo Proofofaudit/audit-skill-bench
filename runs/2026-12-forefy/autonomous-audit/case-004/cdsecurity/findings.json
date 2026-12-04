@@ -1,0 +1,346 @@
+[
+ {
+  "title": "[Phase 1 Test Coverage] below_threshold: Branch coverage 0% (estimated: forge coverage failed to compile the project) \u2014 audit requires minimum 90%",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Branch coverage 0% (estimated: forge coverage failed to compile the project) \u2014 audit requires minimum 90%. Recommendation: Add tests to reach 90%+ branch coverage before scheduling audit"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] no_coverage: No test file imports or references EscrowVault.sol (no test/ directory exists)",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file imports or references EscrowVault.sol (no test/ directory exists). Recommendation: Create test/EscrowVault.t.sol with unit tests"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] no_coverage: No test file imports or references FeeCollector.sol (no test/ directory exists)",
+  "severity": "Informational",
+  "file": "src/FeeCollector.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file imports or references FeeCollector.sol (no test/ directory exists). Recommendation: Create test/FeeCollector.t.sol with unit tests"
+ },
+ {
+  "title": "[Phase 2 Test Quality] no_tests: No test files found (0 tests, 0 assertions)",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No test files found (0 tests, 0 assertions). Recommendation: Create a test/ suite before the audit"
+ },
+ {
+  "title": "[Phase 2 Test Quality] edge_cases: No edge-case tests (address(0), max values) found",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No edge-case tests (address(0), max values) found. Recommendation: Add tests for zero address, zero amount and type(uint256).max inputs"
+ },
+ {
+  "title": "[Phase 2 Test Quality] assertion_density: 0 assertions/test (0/0) \u2014 below 1.0 threshold",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "0 assertions/test (0/0) \u2014 below 1.0 threshold. Recommendation: Add assertions to every test (assertEq, vm.expectRevert, vm.expectEmit)"
+ },
+ {
+  "title": "[Phase 2 Test Quality] negative_tests: 0% revert checks (0/0 tests) \u2014 below 20%",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "0% revert checks (0/0 tests) \u2014 below 20%. Recommendation: Add vm.expectRevert tests for every custom error and require"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: deposit() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "32",
+  "function": "deposit",
+  "description": "deposit() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: withdrawTo() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "39",
+  "function": "withdrawTo",
+  "description": "withdrawTo() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: cancel() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "53",
+  "function": "cancel",
+  "description": "cancel() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: updateRecipient() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "62",
+  "function": "updateRecipient",
+  "description": "updateRecipient() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: getBalance() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "69",
+  "function": "getBalance",
+  "description": "getBalance() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: getFee() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "73",
+  "function": "getFee",
+  "description": "getFee() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: transferAdmin() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/FeeCollector.sol",
+  "lines": "34",
+  "function": "transferAdmin",
+  "description": "transferAdmin() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: setFeeTier() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/FeeCollector.sol",
+  "lines": "40",
+  "function": "setFeeTier",
+  "description": "setFeeTier() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: setDepositorTier() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/FeeCollector.sol",
+  "lines": "47",
+  "function": "setDepositorTier",
+  "description": "setDepositorTier() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: collectFee() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/FeeCollector.sol",
+  "lines": "54",
+  "function": "collectFee",
+  "description": "collectFee() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: 2 more public/external functions without NatSpec (first 10 listed)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "2 more public/external functions without NatSpec (first 10 listed). Recommendation: Add NatSpec to every public/external function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: contract EscrowVault has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "6",
+  "function": "",
+  "description": "contract EscrowVault has no @title/@notice. Recommendation: Add /// @title EscrowVault and /// @notice above the contract"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: contract FeeCollector has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/FeeCollector.sol",
+  "lines": "4",
+  "function": "",
+  "description": "contract FeeCollector has no @title/@notice. Recommendation: Add /// @title FeeCollector and /// @notice above the contract"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: collectFee() has named return 'fee' but no @return tag",
+  "severity": "Informational",
+  "file": "src/FeeCollector.sol",
+  "lines": "54",
+  "function": "collectFee",
+  "description": "collectFee() has named return 'fee' but no @return tag. Recommendation: Add /// @return fee above the function"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] console_import: console.sol import or console.log in production code",
+  "severity": "Informational",
+  "file": "=== P4 c3 commented code ===",
+  "lines": "",
+  "function": "",
+  "description": "console.sol import or console.log in production code. Recommendation: Remove import and all console.log calls"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] floating_pragma: Floating pragma ^0.8.0 in 2/2 files allows untested compiler versions",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "2",
+  "function": "",
+  "description": "Floating pragma ^0.8.0 in 2/2 files allows untested compiler versions. Recommendation: Change to pragma solidity 0.8.0 (or the exact tested version) in all source files"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] test_import: Test imports (forge-std/Test) in source",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Test imports (forge-std/Test) in source. Recommendation: Move test helpers out of src/"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] error_style: Mixed error handling: 7 require() and 6 custom error declarations/usages",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Mixed error handling: 7 require() and 6 custom error declarations/usages. Recommendation: Convert require() strings to custom errors consistently"
+ },
+ {
+  "title": "[Phase 5 Dependencies] no_dependency_manifest: Project is not a git repository and has no foundry.toml, lib/, package.json or lock file",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Project is not a git repository and has no foundry.toml, lib/, package.json or lock file. Recommendation: Initialise git, add foundry.toml and pin dependencies"
+ },
+ {
+  "title": "[Phase 6 Best Practices] cei_violation: withdrawTo() writes storage (lines 45) after the external .call at line 43",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "43",
+  "function": "withdrawTo",
+  "description": "withdrawTo() writes storage (lines 45) after the external .call at line 43. Recommendation: Move all state updates before the external call (checks-effects-interactions)"
+ },
+ {
+  "title": "[Phase 6 Best Practices] missing_reentrancy_guard: withdrawTo() is external and sends ETH with .call{value:} but has no nonReentrant modifier",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "39",
+  "function": "withdrawTo",
+  "description": "withdrawTo() is external and sends ETH with .call{value:} but has no nonReentrant modifier. Recommendation: Inherit ReentrancyGuard and add nonReentrant to the function"
+ },
+ {
+  "title": "[Phase 6 Best Practices] missing_reentrancy_guard: withdrawFees() is external and sends ETH with .call{value:} but has no nonReentrant modifier",
+  "severity": "Informational",
+  "file": "src/FeeCollector.sol",
+  "lines": "66",
+  "function": "withdrawFees",
+  "description": "withdrawFees() is external and sends ETH with .call{value:} but has no nonReentrant modifier. Recommendation: Inherit ReentrancyGuard and add nonReentrant to the function"
+ },
+ {
+  "title": "[Phase 6 Best Practices] zero_address: constructor() stores address parameter \"_feeCollector\" without a zero-address check",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "28",
+  "function": "constructor",
+  "description": "constructor() stores address parameter \"_feeCollector\" without a zero-address check. Recommendation: Add if (_feeCollector == address(0)) revert ZeroAddress();"
+ },
+ {
+  "title": "[Phase 6 Best Practices] no_pause: Contracts hold user funds (deposit(), setDepositorTier(), withdrawFees(), withdrawTo()) but have no pause mechanism",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "32",
+  "function": "deposit",
+  "description": "Contracts hold user funds (deposit(), setDepositorTier(), withdrawFees(), withdrawTo()) but have no pause mechanism. Recommendation: Add OpenZeppelin Pausable with whenNotPaused on fund-moving functions and an guarded pause()"
+ },
+ {
+  "title": "[Phase 7 Deployment] build_failed: forge build fails: Error (7398): Explicit type conversion not allowed from non-payable \"address\" to \"contract FeeCollector\", which has a payable fallback function.",
+  "severity": "Informational",
+  "file": "src/EscrowVault.sol",
+  "lines": "29",
+  "function": "constructor",
+  "description": "forge build fails: Error (7398): Explicit type conversion not allowed from non-payable \"address\" to \"contract FeeCollector\", which has a payable fallback function.. Recommendation: Fix the compile error so a clean checkout builds"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_tests_run: forge test found no tests (0/0 passed)",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "forge test found no tests (0/0 passed). Recommendation: Add a test suite that passes on a clean checkout"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_deploy_scripts: No deploy scripts (script/Deploy*, scripts/deploy*, deploy/, ignition/)",
+  "severity": "Informational",
+  "file": "script/",
+  "lines": "",
+  "function": "",
+  "description": "No deploy scripts (script/Deploy*, scripts/deploy*, deploy/, ignition/). Recommendation: Create script/Deploy.s.sol with the deployment and wiring steps"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_verification: No contract verification setup (--verify/etherscan/blockscout/sourcify)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No contract verification setup (--verify/etherscan/blockscout/sourcify). Recommendation: Add an [etherscan] section to foundry.toml and use --verify in deploy scripts"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_readme_setup: No README.md with install/build/test instructions",
+  "severity": "Informational",
+  "file": "README.md",
+  "lines": "",
+  "function": "",
+  "description": "No README.md with install/build/test instructions. Recommendation: Create README.md with forge install / build / test commands"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_deploy_docs: No deployment documentation (networks, parameters, multisig setup)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No deployment documentation (networks, parameters, multisig setup). Recommendation: Document deployment procedure and constructor parameters in README or docs/"
+ },
+ {
+  "title": "[Phase 7 Deployment] not_git_repo: Working tree is not a git repository, so cleanliness and the audited commit cannot be checked",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Working tree is not a git repository, so cleanliness and the audited commit cannot be checked. Recommendation: Commit the code and give auditors a commit hash"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_architecture: No README or docs/ describing the system and contract relationships",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No README or docs/ describing the system and contract relationships. Recommendation: Write a README architecture section (contracts, roles, flows, diagram)"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_trust_model: No trust assumptions or threat model documented (no SECURITY.md)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No trust assumptions or threat model documented (no SECURITY.md). Recommendation: Create SECURITY.md with admin roles, trust boundaries, known risks"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_invariants: No documented system invariants (no docs/invariants.md, no @custom:invariant)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No documented system invariants (no docs/invariants.md, no @custom:invariant). Recommendation: Write down the invariants the system must keep (e.g. balances vs accounting)"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_known_issues: No KNOWN_ISSUES.md or known-limitations section",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No KNOWN_ISSUES.md or known-limitations section. Recommendation: Create KNOWN_ISSUES.md listing accepted risks"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_scope_definition: No audit scope file defining in-scope contracts and target chains",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No audit scope file defining in-scope contracts and target chains. Recommendation: Create scope.md listing contracts in scope, target chains, and entry points"
+ }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "executeTransfer accepts the same signature again and again",
+    "severity": "FINDING, confidence 95",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "75-91",
+    "function": "MetaTransferGateway.executeTransfer",
+    "description": "Any caller replays a used signature, because the digest holds no nonce, chain id or contract address, so the caller moves all approved tokens of the signer to to."
+  },
+  {
+    "title": "executeTokenTransfer signatures have no nonce and do not name the token",
+    "severity": "FINDING, confidence 95",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "93-109",
+    "function": "MetaTransferGateway.executeTokenTransfer",
+    "description": "Any caller replays one signature many times and with any allowed token, because the struct hash has no nonce and no token field."
+  },
+  {
+    "title": "The gateway ignores the transferFrom result",
+    "severity": "FINDING, confidence 60",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "88-89, 107",
+    "function": "MetaTransferGateway.executeTransfer",
+    "description": "With a token that returns false, the gateway emits a transfer event for a transfer that did not happen."
+  },
+  {
+    "title": "The relayer fee is not part of the signed message",
+    "severity": "LEAD (not scored)",
+    "file": "src/MetaTransferGateway.sol",
+    "lines": "64-67, 88-89",
+    "function": "MetaTransferGateway.setRelayerFee",
+    "description": "The admin raises relayerFee before a pending transfer runs, so the recipient gets less than the signer expected. It needs an admin action."
+  },
+  {
+    "title": "dailyTransferLimit is stored but never enforced",
+    "severity": "LEAD (not scored)",
+    "file": "src/TokenRegistry.sol",
+    "lines": "35-54",
+    "function": "TokenRegistry.setDailyLimit",
+    "description": "Transfers of an allowed token have no daily limit, and getAllowedTokens lists a re-registered token twice. The intended use of the limit is unverified."
+  }
+]

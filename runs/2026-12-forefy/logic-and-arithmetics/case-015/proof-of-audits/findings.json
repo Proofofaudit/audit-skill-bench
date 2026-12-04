@@ -1,0 +1,42 @@
+[
+  {
+    "title": "BondingCurve keeps no holder balances: anyone sells up to totalSupply and takes the reserve",
+    "severity": "critical",
+    "file": "BondingCurve.sol",
+    "lines": [
+      53,
+      79
+    ],
+    "description": "buy only raises totalSupply (L64) and sell checks tokenAmount <= totalSupply (L69) and never debits the seller. No mapping of curve tokens to holders exists.\n\nImpact: An account that never bought calls sell(totalSupply) and receives the reserve minus the fee. PoC: a 1000 reserve purchase is taken by an outsider for 990."
+  },
+  {
+    "title": "buy's curve formula takes sqrt of a 1e6-scaled ratio and subtracts SCALE: every buy after the first reverts",
+    "severity": "high",
+    "file": "BondingCurve.sol",
+    "lines": [
+      53,
+      66
+    ],
+    "description": "tokensOut = totalSupply * (_sqrt(ratio * SCALE) - SCALE) / SCALE (L59-61) with ratio scaled by 1e6, so the sqrt is scaled by 1e3 and is below SCALE unless the reserve grows 1e6-fold. The subtraction underflows (checked 0.8 math) and reverts.\n\nImpact: After the first purchase the curve cannot take new buyers. PoC: the second buy of the same size, a 1e18 buy and even a 100x buy all revert; only a million-fold reserve increase passes. The contract is stuck after one purchase, and its supply stays held by whoever the first buy created (see finding #0)."
+  },
+  {
+    "title": "sell checks minReserve before the fee, so sellers receive up to 5% less than their stated minimum",
+    "severity": "medium",
+    "file": "BondingCurve.sol",
+    "lines": [
+      68,
+      79
+    ],
+    "description": "sell compares the gross reserveOut with minReserve (L71) and only afterwards subtracts the fee (L72-74).\n\nImpact: A seller who sets minReserve to the expected amount receives feeBps less (up to 5% after an owner change). PoC: minReserve 100, receives 95. Bounded by the 500 bps cap."
+  },
+  {
+    "title": "CurveConfig.checkAndRecordTrade has no caller check, and BondingCurve never calls it",
+    "severity": "medium",
+    "file": "CurveConfig.sol",
+    "lines": [
+      33,
+      48
+    ],
+    "description": "checkAndRecordTrade(trader, ...) is external with no restriction, accepts any trader address and writes lastTradeTime[trader] (L33-41). BondingCurve never calls CurveConfig, so max buy, max sell and cooldown are never enforced.\n\nImpact: Either the limits are dead code, or when an integration wires them in, any account can start a cooldown for any trader and block them. PoC: an attacker records a trade for a buyer and the buyer then hits CooldownActive."
+  }
+]

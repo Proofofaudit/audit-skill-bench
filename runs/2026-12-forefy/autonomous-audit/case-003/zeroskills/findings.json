@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Bond tokens minted on purchase can never be burned or redeemed",
+    "severity": "Medium",
+    "file": "BondMarket.sol",
+    "lines": "74-103",
+    "function": "purchase, withdraw",
+    "description": "BondToken.burn is onlyBondMarket and setRedeemable is onlyOwner (owner = BondMarket), but BondMarket has no redeem path and never calls burn or setRedeemable. Buyers pay ETH, the issuer withdraws all proceeds, and bondholders have no on-chain claim."
+  },
+  {
+    "title": "Overpayment in purchase is credited to issuer proceeds and never refunded",
+    "severity": "Medium",
+    "file": "BondMarket.sol",
+    "lines": "74-84",
+    "function": "purchase",
+    "description": "purchase accepts msg.value >= ep*amount and adds the full msg.value to proceeds; the excess is paid to the issuer on withdraw."
+  },
+  {
+    "title": "Effective price rounds down and discountBps is unbounded",
+    "severity": "Low",
+    "file": "BondMarket.sol",
+    "lines": "55-79",
+    "function": "createMarket, purchase",
+    "description": "ep = price*(10000-discountBps)/10000 rounds down per unit (free bonds for small prices). discountBps is not checked: 10000 makes bonds free, >10000 underflows and bricks purchase/effectivePrice."
+  }
+]

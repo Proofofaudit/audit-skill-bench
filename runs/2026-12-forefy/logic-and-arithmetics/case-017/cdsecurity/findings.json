@@ -1,0 +1,434 @@
+[
+ {
+  "title": "[Phase 1 Test Coverage] below_threshold: Branch coverage 0% \u2014 audit requires minimum 90%",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Branch coverage 0% \u2014 audit requires minimum 90%. Recommendation: Add tests to reach 90%+ branch coverage before scheduling audit"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] contract_coverage: PermitSwapRouter.sol \u2014 0% line, 0% branch (0/17 branches)",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "",
+  "function": "",
+  "description": "PermitSwapRouter.sol \u2014 0% line, 0% branch (0/17 branches). Recommendation: Write a Foundry test suite for PermitSwapRouter.sol covering every external function and branch"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] no_coverage: No test file imports or references PermitSwapRouter.sol (no test/ directory exists)",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "",
+  "function": "",
+  "description": "No test file imports or references PermitSwapRouter.sol (no test/ directory exists). Recommendation: Create test/PermitSwapRouter.t.sol with unit tests"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "81",
+  "function": "swapWithPermit",
+  "description": "forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "82",
+  "function": "swapWithPermit",
+  "description": "forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "83",
+  "function": "swapWithPermit",
+  "description": "forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "80",
+  "function": "swapWithPermit",
+  "description": "forge build warning [block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 mus",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "85",
+  "function": "swapWithPermit",
+  "description": "forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [erc20-unchecked-transfer]: ERC20 `transfer` or `transferFrom` call does not check the return value \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "82",
+  "function": "swapWithPermit",
+  "description": "forge build warning [erc20-unchecked-transfer]: ERC20 `transfer` or `transferFrom` call does not check the return value \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "96",
+  "function": "swapExact",
+  "description": "forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "100",
+  "function": "swapExact",
+  "description": "forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "95",
+  "function": "swapExact",
+  "description": "forge build warning [block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 mus",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "102",
+  "function": "swapExact",
+  "description": "forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "113",
+  "function": "multiHopSwap",
+  "description": "forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "117",
+  "function": "multiHopSwap",
+  "description": "forge build warning [reentrancy-no-eth]: external call can be reentered before `_locked` is updated \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "111",
+  "function": "multiHopSwap",
+  "description": "forge build warning [block-timestamp]: usage of `block.timestamp` in a comparison may be manipulated by validators \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [calls-loop]: external call inside a loop \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "117",
+  "function": "multiHopSwap",
+  "description": "forge build warning [calls-loop]: external call inside a loop \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 mus",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "121",
+  "function": "multiHopSwap",
+  "description": "forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check \u2014 must fix before audit",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "128",
+  "function": "collectFees",
+  "description": "forge build warning [missing-zero-check]: address parameter is used in a state write or value transfer without a zero-address check \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 1 Test Coverage] compiler_warning: forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 mus",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "132",
+  "function": "collectFees",
+  "description": "forge build warning [reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on \u2014 must fix before audit. Recommendation: Fix the flagged code (or justify and silence the lint) so the build is warning-free"
+ },
+ {
+  "title": "[Phase 2 Test Quality] no_tests: No test files found (0 tests, 0 assertions)",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No test files found (0 tests, 0 assertions). Recommendation: Create a test/ suite before the audit"
+ },
+ {
+  "title": "[Phase 2 Test Quality] edge_cases: No edge-case tests (address(0), max values) found",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "No edge-case tests (address(0), max values) found. Recommendation: Add tests for zero address, zero amount and type(uint256).max inputs"
+ },
+ {
+  "title": "[Phase 2 Test Quality] assertion_density: 0 assertions/test (0/0) \u2014 below 1.0 threshold",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "0 assertions/test (0/0) \u2014 below 1.0 threshold. Recommendation: Add assertions to every test (assertEq, vm.expectRevert, vm.expectEmit)"
+ },
+ {
+  "title": "[Phase 2 Test Quality] negative_tests: 0% revert checks (0/0 tests) \u2014 below 20%",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "0% revert checks (0/0 tests) \u2014 below 20%. Recommendation: Add vm.expectRevert tests for every custom error and require"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: swap() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "22",
+  "function": "swap",
+  "description": "swap() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: getAmountOut() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "29",
+  "function": "getAmountOut",
+  "description": "getAmountOut() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: swapExact() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "88",
+  "function": "swapExact",
+  "description": "swapExact() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: multiHopSwap() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "105",
+  "function": "multiHopSwap",
+  "description": "multiHopSwap() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: quoteSwap() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "124",
+  "function": "quoteSwap",
+  "description": "quoteSwap() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: collectFees() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "128",
+  "function": "collectFees",
+  "description": "collectFees() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_natspec: setFeeBps() missing @notice and @param tags",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "135",
+  "function": "setFeeBps",
+  "description": "setFeeBps() missing @notice and @param tags. Recommendation: Add /// @notice and /// @param above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: interface IERC20Permit has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "6",
+  "function": "",
+  "description": "interface IERC20Permit has no @title/@notice. Recommendation: Add /// @title IERC20Permit and /// @notice above the interface"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: interface IDex has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "21",
+  "function": "",
+  "description": "interface IDex has no @title/@notice. Recommendation: Add /// @title IDex and /// @notice above the interface"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_contract_natspec: contract PermitSwapRouter has no @title/@notice",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "32",
+  "function": "",
+  "description": "contract PermitSwapRouter has no @title/@notice. Recommendation: Add /// @title PermitSwapRouter and /// @notice above the contract"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: swap() has named return 'amountOut' but no @return tag",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "28",
+  "function": "swap",
+  "description": "swap() has named return 'amountOut' but no @return tag. Recommendation: Add /// @return amountOut above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: swapWithPermit() has named return 'amountOut' but no @return tag",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "79",
+  "function": "swapWithPermit",
+  "description": "swapWithPermit() has named return 'amountOut' but no @return tag. Recommendation: Add /// @return amountOut above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: swapExact() has named return 'amountOut' but no @return tag",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "94",
+  "function": "swapExact",
+  "description": "swapExact() has named return 'amountOut' but no @return tag. Recommendation: Add /// @return amountOut above the function"
+ },
+ {
+  "title": "[Phase 3 Documentation] missing_return: multiHopSwap() has named return 'amountOut' but no @return tag",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "110",
+  "function": "multiHopSwap",
+  "description": "multiHopSwap() has named return 'amountOut' but no @return tag. Recommendation: Add /// @return amountOut above the function"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] console_import: console.sol import or console.log in production code",
+  "severity": "Informational",
+  "file": "=== P4 c3 commented code ===",
+  "lines": "",
+  "function": "",
+  "description": "console.sol import or console.log in production code. Recommendation: Remove import and all console.log calls"
+ },
+ {
+  "title": "[Phase 4 Code Hygiene] test_import: Test imports (forge-std/Test) in source",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Test imports (forge-std/Test) in source. Recommendation: Move test helpers out of src/"
+ },
+ {
+  "title": "[Phase 5 Dependencies] no_dependency_manifest: Project is not a git repository and has no foundry.toml, lib/, package.json or lock file",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Project is not a git repository and has no foundry.toml, lib/, package.json or lock file. Recommendation: Initialise git, add foundry.toml and pin dependencies"
+ },
+ {
+  "title": "[Phase 6 Best Practices] unsafe_erc20: Raw ERC20 transfer/transferFrom/approve calls without SafeERC20 at lines 82, 96, 113, 131",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "82",
+  "function": "swapWithPermit",
+  "description": "Raw ERC20 transfer/transferFrom/approve calls without SafeERC20 at lines 82, 96, 113, 131. Recommendation: Add using SafeERC20 for IERC20 and switch to safeTransfer/safeTransferFrom/forceApprove"
+ },
+ {
+  "title": "[Phase 6 Best Practices] zero_address: constructor() stores address parameter \"_dex\" without a zero-address check",
+  "severity": "Informational",
+  "file": "src/PermitSwapRouter.sol",
+  "lines": "63",
+  "function": "constructor",
+  "description": "constructor() stores address parameter \"_dex\" without a zero-address check. Recommendation: Add if (_dex == address(0)) revert ZeroAddress();"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_tests_run: forge test found no tests (0/0 passed)",
+  "severity": "Informational",
+  "file": "test/",
+  "lines": "",
+  "function": "",
+  "description": "forge test found no tests (0/0 passed). Recommendation: Add a test suite that passes on a clean checkout"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_deploy_scripts: No deploy scripts (script/Deploy*, scripts/deploy*, deploy/, ignition/)",
+  "severity": "Informational",
+  "file": "script/",
+  "lines": "",
+  "function": "",
+  "description": "No deploy scripts (script/Deploy*, scripts/deploy*, deploy/, ignition/). Recommendation: Create script/Deploy.s.sol with the deployment and wiring steps"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_verification: No contract verification setup (--verify/etherscan/blockscout/sourcify)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No contract verification setup (--verify/etherscan/blockscout/sourcify). Recommendation: Add an [etherscan] section to foundry.toml and use --verify in deploy scripts"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_readme_setup: No README.md with install/build/test instructions",
+  "severity": "Informational",
+  "file": "README.md",
+  "lines": "",
+  "function": "",
+  "description": "No README.md with install/build/test instructions. Recommendation: Create README.md with forge install / build / test commands"
+ },
+ {
+  "title": "[Phase 7 Deployment] no_deploy_docs: No deployment documentation (networks, parameters, multisig setup)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No deployment documentation (networks, parameters, multisig setup). Recommendation: Document deployment procedure and constructor parameters in README or docs/"
+ },
+ {
+  "title": "[Phase 7 Deployment] not_git_repo: Working tree is not a git repository, so cleanliness and the audited commit cannot be checked",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "Working tree is not a git repository, so cleanliness and the audited commit cannot be checked. Recommendation: Commit the code and give auditors a commit hash"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_architecture: No README or docs/ describing the system and contract relationships",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No README or docs/ describing the system and contract relationships. Recommendation: Write a README architecture section (contracts, roles, flows, diagram)"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_trust_model: No trust assumptions or threat model documented (no SECURITY.md)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No trust assumptions or threat model documented (no SECURITY.md). Recommendation: Create SECURITY.md with admin roles, trust boundaries, known risks"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_invariants: No documented system invariants (no docs/invariants.md, no @custom:invariant)",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No documented system invariants (no docs/invariants.md, no @custom:invariant). Recommendation: Write down the invariants the system must keep (e.g. balances vs accounting)"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_known_issues: No KNOWN_ISSUES.md or known-limitations section",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No KNOWN_ISSUES.md or known-limitations section. Recommendation: Create KNOWN_ISSUES.md listing accepted risks"
+ },
+ {
+  "title": "[Phase 8 Project Docs] no_scope_definition: No audit scope file defining in-scope contracts and target chains",
+  "severity": "Informational",
+  "file": "",
+  "lines": "",
+  "function": "",
+  "description": "No audit scope file defining in-scope contracts and target chains. Recommendation: Create scope.md listing contracts in scope, target chains, and entry points"
+ }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Accumulated fees stay in the share-price balance; redeemers take the owner's fees",
+    "severity": "High",
+    "file": "src/YieldVault.sol",
+    "lines": "58-99",
+    "function": "deposit, redeem, collectFees",
+    "description": "redeem keeps the fee in the vault and adds it to accumulatedFees, but deposit and redeem price shares with asset.balanceOf(this), which still includes those fees. Remaining shareholders are credited with the fees, and new depositors are charged for them. The last redeemers take the fee tokens, after which collectFees reverts for lack of balance (or the owner collects and the last holders cannot redeem in full)."
+  },
+  {
+    "title": "First-depositor share inflation through donation",
+    "severity": "High",
+    "file": "src/YieldVault.sol",
+    "lines": "58-66",
+    "function": "deposit",
+    "description": "Shares are priced from balanceOf. The first depositor deposits 1 wei (1 share) and donates a large amount; later deposits get assets * 1 / balance, which rounds down to 0 (reverts ZeroShares) or to a much smaller share, and the attacker redeems the victims' deposits. There is no virtual offset or minimum deposit."
+  },
+  {
+    "title": "deposit divides by zero when shares exist but the balance is 0",
+    "severity": "Low",
+    "file": "src/YieldVault.sol",
+    "lines": "61",
+    "function": "deposit",
+    "description": "If the asset balance drops to zero while totalShares > 0 (for example rebasing loss, or all assets redeemed except dust shares with rounding), every deposit reverts with a division by zero and the vault is bricked."
+  },
+  {
+    "title": "VaultRegistry cannot reactivate vaults and does not validate the vault's asset",
+    "severity": "Informational",
+    "file": "src/VaultRegistry.sol",
+    "lines": "36-48",
+    "function": "registerVault, deactivateVault",
+    "description": "A deactivated vault cannot be reactivated or re-registered (isRegistered stays true), and the asset field is not checked against the vault's asset."
+  }
+]

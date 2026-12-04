@@ -1,0 +1,42 @@
+[
+  {
+    "title": "YieldVault keeps no per-user share balance: anyone redeems any amount of the global shares and drains the vault",
+    "severity": "critical",
+    "file": "src/YieldVault.sol",
+    "lines": [
+      58,
+      78
+    ],
+    "description": "deposit only increases totalShares and never records who owns the shares; redeem burns from totalShares and pays assets to msg.sender without checking any balance of the caller.\n\nImpact: Any address, including one that never deposited, redeems up to totalShares and takes the vault assets (minus 0.1% fee). All depositors can be drained."
+  },
+  {
+    "title": "First-depositor donation inflation: shares are priced on balanceOf and rounded down with no minimum-out, so a donation makes later deposits mint too few shares",
+    "severity": "high",
+    "file": "src/YieldVault.sol",
+    "lines": [
+      58,
+      88
+    ],
+    "description": "deposit computes shares = assets * supply / balanceOf(vault) from a balance anyone can raise by a direct transfer, rounds down, and offers no minShares parameter or virtual offset; the first deposit mints 1:1, so a 1-wei first deposit followed by a donation sets an inflated price.\n\nImpact: A later depositor loses up to half of a deposit to rounding (2e18-1 buys 1 share worth 1.5e18); the attacker redeems the share and keeps the difference."
+  },
+  {
+    "title": "Redeem fees stay in the share-pricing balance and are also owed to the owner via accumulatedFees: fees are counted twice and the last redeemer or collectFees underpays",
+    "severity": "medium",
+    "file": "src/YieldVault.sol",
+    "lines": [
+      68,
+      100
+    ],
+    "description": "redeem subtracts the fee from the payout but leaves it in the vault, so the next redeemer prices shares from a balance that includes it, while accumulatedFees still records the same amount for collectFees.\n\nImpact: Total claims (share value plus accumulatedFees) exceed the vault balance: after both depositors redeem, accumulatedFees (2.001e18) exceeds the balance (1.001e18) and collectFees reverts, or the last redeemer is paid short if fees are collected first."
+  },
+  {
+    "title": "deactivateVault is one-way: isRegistered stays true so a vault can never be reactivated or registered again",
+    "severity": "low",
+    "file": "src/VaultRegistry.sol",
+    "lines": [
+      36,
+      48
+    ],
+    "description": "registerVault reverts when isRegistered[vault] is true and deactivateVault only clears active; no function sets active back or clears isRegistered.\n\nImpact: A deactivated vault cannot be listed again, even after a fix; no funds are involved, the owner needs a new vault address."
+  }
+]

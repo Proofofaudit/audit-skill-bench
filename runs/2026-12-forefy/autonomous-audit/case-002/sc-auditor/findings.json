@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Depositor can refund at any time, including after releaseBlock and during a dispute",
+  "severity": "HIGH",
+  "file": "src/ConditionalEscrow.sol",
+  "lines": "63-70",
+  "function": "refund",
+  "description": "ConditionalEscrow.refund only checks msg.sender == depositor and !settled. There is no `block.number < releaseBlock` check (ConditionalEscrowMinimal.refundToDepositor has one, line 75) and no check of `disputed`. A depositor can receive the goods/service, wait until releaseBlock, and refund before anyone calls release, or front-run the recipient's release transaction. The escrow gives the recipient no guarantee at all. Impact: Recipient loses the full escrowed amount they are owed; escrow guarantee broken."
+ },
+ {
+  "title": "release ignores an open dispute, so anyone can settle a disputed escrow and pre-empt the arbitrator",
+  "severity": "HIGH",
+  "file": "src/ConditionalEscrow.sol",
+  "lines": "54-61",
+  "function": "release, refund, resolveDispute",
+  "description": "raiseDispute sets e.disputed = true but neither release (lines 54-61) nor refund checks it. After releaseBlock anyone can call release on a disputed escrow and pay the recipient; the depositor can likewise refund a disputed escrow. resolveDispute then reverts with AlreadySettled. The dispute mechanism protects neither party. Impact: Arbitration is bypassed; the party who disputed (e.g. depositor who did not receive goods) loses the funds."
+ },
+ {
+  "title": "ETH payouts use transfer() (2300 gas); contract recipients cannot be paid and ConditionalEscrowMinimal funds become permanently locked",
+  "severity": "MEDIUM",
+  "file": "src/EscrowFactory.sol",
+  "lines": "65-78",
+  "function": "ConditionalEscrowMinimal.release, ConditionalEscrow.release/refund/resolveDispute",
+  "description": "All payouts use `address.transfer`, forwarding 2300 gas. A recipient that is a smart wallet / multisig (e.g. Safe proxy) or any contract whose receive() writes storage reverts. In ConditionalEscrowMinimal, release() then always reverts, and after releaseBlock refundToDepositor() is blocked by `block.number < releaseBlock`, so the ETH is locked forever with no recovery path. In ConditionalEscrow the same applies to release and to resolveDispute in the recipient's favour. Impact: Permanent loss of escrowed ETH for contract recipients."
+ },
+ {
+  "title": "Missing zero-address check on recipient lets release burn the escrowed ETH",
+  "severity": "LOW",
+  "file": "src/ConditionalEscrow.sol",
+  "lines": "46-52",
+  "function": "create, EscrowFactory.deployEscrow",
+  "description": "create and deployEscrow accept recipient == address(0). Since release is permissionless, anyone can call it after releaseBlock and the ETH is sent to address(0) before the depositor notices and refunds. Impact: Loss of funds on user input error."
+ },
+ {
+  "title": "Arbitrator can be set to address(0), leaving disputes unresolvable",
+  "severity": "LOW",
+  "file": "src/ConditionalEscrow.sol",
+  "lines": "37-44",
+  "function": "constructor, setArbitrator",
+  "description": "Neither the constructor nor setArbitrator rejects address(0). With a zero arbitrator, resolveDispute and setArbitrator are uncallable forever; disputes can only end through release/refund (which ignore disputes, HS-002). Impact: Loss of arbitration function after a misconfiguration."
+ }
+]

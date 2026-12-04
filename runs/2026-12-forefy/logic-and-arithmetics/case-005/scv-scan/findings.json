@@ -1,0 +1,7 @@
+[
+  {"title": "No per-user share accounting; anyone can redeem all shares", "severity": "Critical", "file": "YieldVault.sol", "lines": "123-143", "function": "deposit, redeem", "description": "Only totalShares is tracked; redeem never checks caller ownership, so anyone can redeem totalShares and drain the vault."},
+  {"title": "First-depositor share inflation via donation (balanceOf pricing)", "severity": "High", "file": "YieldVault.sol", "lines": "123-131, 149-153", "function": "deposit, convertToShares", "description": "A 1-wei deposit plus a direct donation inflates the share price, so later deposits round to 0 shares or lose value to the attacker."},
+  {"title": "Accumulated fees remain in the share-pricing balance", "severity": "Medium", "file": "YieldVault.sol", "lines": "133-143, 160-165", "function": "redeem, collectFees", "description": "Fees are counted in balanceOf for redemptions, so they are paid to redeemers or later taken from remaining holders when collected."},
+  {"title": "Shares minted on nominal amount; fee-on-transfer not handled", "severity": "Low", "file": "YieldVault.sol", "lines": "123-131", "function": "deposit", "description": "Shares are minted before the transfer for the nominal assets, not the received amount."},
+  {"title": "Deactivated vaults cannot be re-registered; unbounded view loop", "severity": "Informational", "file": "VaultRegistry.sol", "lines": "36-60", "function": "deactivateVault, getActiveVaults", "description": "isRegistered stays true after deactivation; getActiveVaults iterates over all entries."}
+]

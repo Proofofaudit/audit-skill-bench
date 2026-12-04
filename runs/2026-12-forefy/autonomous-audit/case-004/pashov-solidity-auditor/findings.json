@@ -1,0 +1,26 @@
+[
+  {
+    "title": "withdrawTo pays before it clears the deposit, so a caller re-enters and drains the vault",
+    "severity": "FINDING, confidence 95",
+    "file": "src/EscrowVault.sol",
+    "lines": "39-51",
+    "function": "EscrowVault.withdrawTo",
+    "description": "A depositor calls withdrawTo with a contract as to, and its receive hook calls withdrawTo or cancel again, because deposits is cleared after the call and withdrawTo has no lock."
+  },
+  {
+    "title": "withdrawTo and cancel never use the stored recipient",
+    "severity": "LEAD (not scored)",
+    "file": "src/EscrowVault.sol",
+    "lines": "32-67",
+    "function": "EscrowVault.withdrawTo",
+    "description": "The depositor sends the escrow to any address, so the recipient has no claim. It is unverified whether the escrow must pay only the stored recipient."
+  },
+  {
+    "title": "EscrowVault sends fees without collectFee, so collectedFees stays zero",
+    "severity": "LEAD (not scored)",
+    "file": "src/FeeCollector.sol",
+    "lines": "54-59; src/EscrowVault.sol:46-49",
+    "function": "FeeCollector.collectFee",
+    "description": "The fee ledger never matches the ETH the collector holds, and any caller writes fake entries. No fund loss through collectedFees is proven."
+  }
+]

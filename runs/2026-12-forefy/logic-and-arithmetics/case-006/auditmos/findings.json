@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Loans are paid from other users' collateral, so depositors can be unable to withdraw",
+    "severity": "Medium",
+    "file": "StableLending.sol",
+    "lines": "54-63,72-80",
+    "function": "borrow(), withdrawCollateral()",
+    "description": "There is no separate lending liquidity: borrow sends ETH out of the same balance that holds everyone's collateral. When borrowers hold the ETH, other users' withdrawCollateral fails with TransferFailed until borrowers repay, which they never have to."
+  },
+  {
+    "title": "liquidate hands all collateral to the caller without repaying any debt",
+    "severity": "Medium",
+    "file": "StableLending.sol",
+    "lines": "82-93",
+    "function": "liquidate()",
+    "description": "If a position ever becomes liquidatable (e.g. once a price is integrated), the liquidator sends no ETH, receives all of the user's collateral, and the debt is erased. With the current 1:1 accounting the condition cannot be reached, so Medium."
+  },
+  {
+    "title": "No gap between maximum borrow LTV and liquidation threshold",
+    "severity": "Low",
+    "file": "StableLending.sol",
+    "lines": "55,83",
+    "function": "borrow(), liquidate()",
+    "description": "Both borrow and liquidate use the same 150% factor, so a position borrowed to the maximum becomes liquidatable on the smallest adverse change once prices are used."
+  },
+  {
+    "title": "StableLending never uses CollateralOracle; collateral and debt are compared 1:1",
+    "severity": "High",
+    "file": "StableLending.sol",
+    "lines": "54-63,82-84",
+    "function": "borrow(), liquidate()",
+    "description": "A CollateralOracle with a staleness check is deployed, but StableLending computes maxBorrow as `collateral * 100 / 150` with no price. Debt is treated as the same unit as the ETH collateral, so collateral value never changes, liquidations can never trigger from price moves, and if the debt is meant to be a stable unit the borrow limit is wrong by the ETH price."
+  },
+  {
+    "title": "setPrice has no bounds or deviation check",
+    "severity": "Low",
+    "file": "CollateralOracle.sol",
+    "lines": "29-34",
+    "function": "setPrice()",
+    "description": "The owner can set any non-zero price in one transaction. Owner-only, Low."
+  },
+  {
+    "title": "CollateralOracle.transferOwnership is single-step and accepts address(0)",
+    "severity": "Medium",
+    "file": "CollateralOracle.sol",
+    "lines": "41-44",
+    "function": "transferOwnership()",
+    "description": "Ownership moves immediately to any address, including address(0). After a mistaken transfer nobody can call setPrice, and getPrice reverts with StalePrice one hour later, permanently, for every consumer."
+  }
+]

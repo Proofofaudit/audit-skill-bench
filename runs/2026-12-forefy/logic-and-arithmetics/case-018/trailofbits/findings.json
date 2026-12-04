@@ -1,0 +1,42 @@
+[
+  {
+    "title": "createSchedule creates unfunded schedules whose claims transfer nothing",
+    "severity": "Low",
+    "file": "src/VestingFactory.sol",
+    "lines": "54-62, 119-130",
+    "function": "createSchedule, claim",
+    "description": "createSchedule (the interface function) uses token address(0): no tokens are pulled, and claim only increases `claimed` without a transfer. Beneficiaries see a vesting schedule and Claimed events but receive nothing."
+  },
+  {
+    "title": "totalClaimable ignores terminated schedules that still have vested, unclaimed tokens",
+    "severity": "Low",
+    "file": "src/VestingFactory.sol",
+    "lines": "150-157",
+    "function": "totalClaimable",
+    "description": "After termination, terminatedVested - claimed is still claimable, but totalClaimable skips terminated schedules, so beneficiaries and UIs under-report what they can claim."
+  },
+  {
+    "title": "transferAdmin accepts the zero address",
+    "severity": "Low",
+    "file": "src/VestingFactory.sol",
+    "lines": "159-162",
+    "function": "transferAdmin",
+    "description": "One-step transfer to address(0) bricks schedule creation and termination; terminated tokens would go to the new admin."
+  },
+  {
+    "title": "Fee-on-transfer tokens leave schedules underfunded",
+    "severity": "Low",
+    "file": "src/VestingFactory.sol",
+    "lines": "86-88",
+    "function": "_createSchedule",
+    "description": "total is recorded from the argument rather than the received balance; tokens are pooled, so one schedule's shortfall is paid from another schedule's tokens."
+  },
+  {
+    "title": "start can be in the past, so schedules can vest immediately",
+    "severity": "Informational",
+    "file": "src/VestingFactory.sol",
+    "lines": "75-101",
+    "function": "_createSchedule",
+    "description": "start is not validated against block.timestamp; a mistaken past start makes most or all of total claimable at once."
+  }
+]

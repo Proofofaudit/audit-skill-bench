@@ -1,0 +1,26 @@
+[
+  {
+    "title": "purchase rounds the unit price down before it multiplies by amount",
+    "severity": "FINDING, confidence 85",
+    "file": "src/BondMarket.sol",
+    "lines": "78-79",
+    "function": "BondMarket.purchase",
+    "description": "A buyer pays ep * amount where ep is already truncated, so with price 1 and discountBps 1 the price is 0 and the buyer mints the full capacity for free."
+  },
+  {
+    "title": "Bond holders have no path to redeem, and the issuer takes all proceeds",
+    "severity": "LEAD (not scored)",
+    "file": "src/BondToken.sol",
+    "lines": "7-43; src/BondMarket.sol:86-103",
+    "function": "BondToken.setRedeemable",
+    "description": "Buyers pay ETH for bond tokens that no function redeems, while the market owner settles and withdraws at any time. The intended repayment flow is unverified."
+  },
+  {
+    "title": "purchase keeps any overpayment",
+    "severity": "LEAD (not scored)",
+    "file": "src/BondMarket.sol",
+    "lines": "79-81",
+    "function": "BondMarket.purchase",
+    "description": "A buyer who sends more ETH than the cost loses the excess to the issuer. This is a buyer mistake, so the impact is limited."
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "title": "The paid rate is not stored: every extension overwrites the tier and cancel refunds all remaining time at the tier's current rate",
+    "severity": "critical",
+    "file": "SubscriptionManager.sol",
+    "lines": [
+      77,
+      148
+    ],
+    "description": "_subscribeWithTier extends from the existing expiry but overwrites Subscription.tier with the new tier (L87-91). cancel (L94-106) refunds remaining time at tierConfigs[sub.tier].weeklyRate as it is right now. Neither the rate paid nor a per-tier split of the prepaid time is stored.\n\nImpact: A user buys many cheap Basic weeks, adds one Premium week, and cancels for a Premium-rate refund of all of it, paid from other subscribers' funds. PoC: 100 Basic weeks (100) plus 1 Premium week (10) paid 110, refund 1010, net +900."
+  }
+]

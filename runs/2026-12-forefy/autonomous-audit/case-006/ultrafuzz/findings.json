@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Signed transfers have no nonce and can be replayed until the deadline",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "75-109",
+    "function": "executeTransfer, executeTokenTransfer",
+    "description": "Neither signed message includes a nonce and the contract records no used digests. Anyone who sees a valid signature (relayer, mempool observer, `to`) can submit it again and again until `deadline`, each time moving `amount` from `from` to `to` (plus the relayer fee in executeTransfer), until the signer's allowance or balance is exhausted."
+  },
+  {
+    "title": "executeTokenTransfer does not sign the token address, so a signature for one token moves any allowed token",
+    "severity": "High",
+    "file": "MetaTransferGateway.sol",
+    "lines": "93-109",
+    "function": "executeTokenTransfer",
+    "description": "The EIP-712 struct is `Transfer(from,to,amount,deadline)`; tokenAddr is a free parameter. A signature that authorizes moving 100 units of a cheap token can be executed with tokenAddr set to any other allowed token the signer has approved (for example a high-value token), transferring 100 units of it."
+  },
+  {
+    "title": "executeTransfer signs a raw packed hash with no chain id or contract address",
+    "severity": "Medium",
+    "file": "MetaTransferGateway.sol",
+    "lines": "84-86",
+    "function": "executeTransfer",
+    "description": "executeTransfer verifies `keccak256(abi.encodePacked(from, to, amount, deadline))` as an eth_sign message, ignoring the contract's own DOMAIN_SEPARATOR. The same signature is valid on every chain and on every deployment of this gateway (or any contract using the same scheme) where the signer has an allowance."
+  },
+  {
+    "title": "TokenRegistry daily transfer limits are never enforced",
+    "severity": "Medium",
+    "file": "TokenRegistry.sol",
+    "lines": "8, 35-54; MetaTransferGateway.sol 93-109",
+    "function": "registerToken, setDailyLimit, executeTokenTransfer",
+    "description": "TokenRegistry stores dailyTransferLimit per token and lets the admin update it, but MetaTransferGateway only checks isAllowed. No transfer volume is tracked, so the limit that is supposed to bound losses per day has no effect, including during replay of signatures."
+  },
+  {
+    "title": "transferFrom return values are ignored",
+    "severity": "Low",
+    "file": "MetaTransferGateway.sol",
+    "lines": "88-89, 107",
+    "function": "executeTransfer, executeTokenTransfer",
+    "description": "The gateway ignores the bool returned by transferFrom. For allowed tokens that return false, executions emit success events without moving tokens, and the relayer-fee leg can fail silently while the main leg succeeds."
+  }
+]

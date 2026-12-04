@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Window Budget Not Enforced, Claims Consume Other Windows' Tokens",
+    "severity": "Medium",
+    "file": "VestedAirdrop.sol",
+    "lines": "90-102",
+    "function": "claim",
+    "description": "`claim` never checks `w.claimed + amount <= w.totalAllocation` (L96-99), and `accelerateVesting` adds up to 5% per account on top of the Merkle allocation (L82-84) without reducing any budget, so one window can draw more than its allocation from the shared token balance."
+  },
+  {
+    "title": "revokeWindow Confiscates Vested But Unclaimed Tokens",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "119-128",
+    "function": "revokeWindow",
+    "description": "`revokeWindow` returns everything not yet claimed (L123-125) instead of only the unvested part, and `claim` and `claimable` stop all payouts once `revoked` is set (L77, L92)."
+  },
+  {
+    "title": "Merkle Leaf Not Bound To Window Id",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "94,113",
+    "function": "claim",
+    "description": "`claim` and `accelerateVesting` use `leafHash(account, amount)` (L94, L113) without the window id, while the unused `doubleLeafHash` (MerkleLib L37-39) shows window binding was intended."
+  },
+  {
+    "title": "revokeWindow Underflows After Over-Claim",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "123",
+    "function": "revokeWindow",
+    "description": "the subtraction at L123 assumes `claimed <= totalAllocation`, which `claim` does not enforce."
+  },
+  {
+    "title": "Unchecked Token Transfer Return Values",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "100,125",
+    "function": "claim",
+    "description": "return values at L100 and L125 are discarded."
+  }
+]

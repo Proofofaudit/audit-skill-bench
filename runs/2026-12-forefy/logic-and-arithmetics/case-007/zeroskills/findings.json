@@ -1,0 +1,34 @@
+[
+  {
+    "title": "stake does not update rewardDebt; new stake claims all historical rewards",
+    "severity": "High",
+    "file": "StakingRewards.sol",
+    "lines": "82-113",
+    "function": "stake",
+    "description": "stake increases staked without harvesting or setting rewardDebt, so a new staker harvests staked*accRewardPerShare for the whole history."
+  },
+  {
+    "title": "distributeRewards is permissionless and transfers no tokens",
+    "severity": "High",
+    "file": "StakingRewards.sol",
+    "lines": "115-120",
+    "function": "distributeRewards",
+    "description": "Anyone can inflate accRewardPerShare without depositing rewards, then harvest the reward token balance."
+  },
+  {
+    "title": "unstake sets rewardDebt before reducing stake, causing underflow on later harvests",
+    "severity": "Medium",
+    "file": "StakingRewards.sol",
+    "lines": "91-99",
+    "function": "unstake",
+    "description": "rewardDebt is computed from the pre-unstake balance; after partial unstake, staked*acc/1e12 - rewardDebt underflows and harvest/unstake revert, losing rewards."
+  },
+  {
+    "title": "1e12 reward precision truncates for large totalStaked",
+    "severity": "Low",
+    "file": "StakingRewards.sol",
+    "lines": "77-117",
+    "function": "_updatePool, distributeRewards",
+    "description": "reward*1e12/totalStaked rounds to zero for large stakes, losing emissions."
+  }
+]

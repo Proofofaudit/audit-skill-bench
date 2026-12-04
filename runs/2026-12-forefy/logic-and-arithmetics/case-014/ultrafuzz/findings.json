@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Votes are weighted by current balance instead of the snapshot, so the same tokens can vote many times",
+    "severity": "High",
+    "file": "Governance.sol",
+    "lines": "79-91",
+    "function": "castVote",
+    "description": "propose records snapshotBlock, but castVote uses `token.balanceOf(msg.sender)` at vote time. hasVoted is per address, so a holder can vote, transfer the tokens to a second address, vote again, and repeat, multiplying its voting power. Flash-loaned or briefly borrowed tokens also count in full."
+  },
+  {
+    "title": "execute skips the timelock when a proposal was never queued",
+    "severity": "Medium",
+    "file": "Governance.sol",
+    "lines": "103-114",
+    "function": "execute",
+    "description": "execute only enforces the timelock `if (executionTime[proposalId] > 0)`. A succeeded proposal that is never queued has executionTime 0 and can be executed right after voting ends, bypassing the 2-day TIMELOCK_DELAY that queue sets."
+  },
+  {
+    "title": "Canceled proposals can still be executed",
+    "severity": "Medium",
+    "file": "Governance.sol",
+    "lines": "103-122",
+    "function": "execute, cancel",
+    "description": "cancel sets `p.canceled`, but execute never checks it. A proposal canceled by its proposer or the owner (for example because it is malicious) can still be executed by anyone once it meets quorum and majority."
+  },
+  {
+    "title": "queue can be called repeatedly by anyone, resetting the timelock and delaying execution indefinitely",
+    "severity": "Medium",
+    "file": "Governance.sol",
+    "lines": "93-101",
+    "function": "queue",
+    "description": "queue has no check that the proposal is already queued and overwrites executionTime with `block.timestamp + 2 days` each time. Any account can call queue again before the eta to push execution back, blocking a passed proposal forever."
+  },
+  {
+    "title": "castVote does not check votingStart, so votes are accepted in the proposal block and for canceled proposals",
+    "severity": "Low",
+    "file": "Governance.sol",
+    "lines": "79-83",
+    "function": "castVote",
+    "description": "castVote only checks `block.number <= p.votingEnd`. Voting is possible in the creation block, before the VOTING_DELAY, and on canceled proposals, contrary to the Pending state that ProposalState defines."
+  }
+]

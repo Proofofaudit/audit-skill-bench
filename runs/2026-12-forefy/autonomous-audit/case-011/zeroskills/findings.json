@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Claims not bounded by window totalAllocation; cross-window drain and revokeWindow underflow",
+    "severity": "Medium",
+    "file": "VestedAirdrop.sol",
+    "lines": "90-128",
+    "function": "claim, revokeWindow",
+    "description": "claim never checks w.claimed <= w.totalAllocation; leaves plus acceleration bonuses can exceed it, spending tokens of other windows, and revokeWindow then underflows and always reverts."
+  },
+  {
+    "title": "revokeWindow sweeps vested but unclaimed tokens",
+    "severity": "Medium",
+    "file": "VestedAirdrop.sol",
+    "lines": "119-128",
+    "function": "revokeWindow",
+    "description": "Revocation transfers totalAllocation - claimed to admin and blocks claims, confiscating amounts already vested to users."
+  },
+  {
+    "title": "Merkle leaf not bound to windowId",
+    "severity": "Medium",
+    "file": "VestedAirdrop.sol",
+    "lines": "94-114",
+    "function": "claim, accelerateVesting",
+    "description": "leafHash(account, amount) omits windowId (doubleLeafHash is unused); proofs are valid in any window sharing a root or leaves."
+  },
+  {
+    "title": "token.transfer return values ignored",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "100-125",
+    "function": "claim, revokeWindow",
+    "description": "False-returning tokens mark claims as paid without transferring."
+  },
+  {
+    "title": "claimable divides by zero for unconfigured windows",
+    "severity": "Low",
+    "file": "VestedAirdrop.sol",
+    "lines": "75-81",
+    "function": "claimable",
+    "description": "duration is 0 for non-existent window ids; the call panics."
+  }
+]

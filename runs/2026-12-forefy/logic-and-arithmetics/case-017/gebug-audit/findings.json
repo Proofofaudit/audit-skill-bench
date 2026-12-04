@@ -1,0 +1,34 @@
+[
+  {
+    "title": "swapWithPermit calls permit unconditionally: anyone replaying the mempool signature first makes the swap revert",
+    "severity": "Medium",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "69-86",
+    "function": "swapWithPermit",
+    "description": "The attacker submits token.permit(owner, router, value, deadline, v, r, s) before the user's tx; the nonce is consumed and the router's permit call reverts, so permit-based swaps can be blocked repeatedly at gas cost only."
+  },
+  {
+    "title": "swapWithPermit charges no router fee, and accumulatedFees is one counter for all tokens so collectFees pays it out in any token",
+    "severity": "Medium",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "69-133",
+    "function": "swapWithPermit, swapExact, collectFees",
+    "description": "swapExact deducts feeBps and adds it to accumulatedFees, but swapWithPermit forwards the full amountIn with no fee, so users avoid fees via the permit path. accumulatedFees mixes token units: collectFees(token) transfers the summed number in whatever token the owner names, so fees in a cheap token can be collected in an expensive one (or reverts when the token balance is short, stranding real fees)."
+  },
+  {
+    "title": "swapWithPermit ignores the transferFrom return value",
+    "severity": "Low",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "82",
+    "function": "swapWithPermit",
+    "description": "Unlike swapExact (L96), a false return is not checked; with a falsy token the dex is asked to swap tokens the router never received, spending router-held balances (e.g. accumulated fees)."
+  },
+  {
+    "title": "multiHopSwap passes minAmountOut 0 to every hop and has no fee",
+    "severity": "Low",
+    "file": "src/PermitSwapRouter.sol",
+    "lines": "105-122",
+    "function": "multiHopSwap",
+    "description": "Only the final amount is checked, which still protects the user; intermediate hops are individually sandwichable but the end check bounds loss. Multi-hop also skips the router fee."
+  }
+]

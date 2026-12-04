@@ -1,0 +1,58 @@
+[
+  {
+    "title": "withdrawTo sends ETH before zeroing the deposit and has no nonReentrant guard, so the vault can be drained",
+    "severity": "Critical",
+    "file": "EscrowVault.sol",
+    "lines": "39-51",
+    "function": "withdrawTo()",
+    "description": "withdrawTo reads deposits[msg.sender], sends `amount - fee` with a raw call to an attacker-chosen `to`, and only then sets deposits[msg.sender] = 0. It has no nonReentrant modifier, so the receiver re-enters withdrawTo (or cancel, whose guard is not held) and is paid again for the same deposit until the vault is empty."
+  },
+  {
+    "title": "Recipient designation is never enforced: depositor can withdraw to any address or cancel at will",
+    "severity": "Medium",
+    "file": "EscrowVault.sol",
+    "lines": "32-37,39-44,53-60",
+    "function": "withdrawTo(), cancel(), updateRecipient()",
+    "description": "deposit records a recipient and updateRecipient changes it, but withdrawTo takes an arbitrary `to` and is callable only by the depositor, and cancel refunds the depositor at any time. The recipient mapping is written but never read, so the escrow gives the recipient no guarantee."
+  },
+  {
+    "title": "EscrowVault does not compile: FeeCollector(_feeCollector) needs payable conversion",
+    "severity": "Low",
+    "file": "EscrowVault.sol",
+    "lines": "28-30",
+    "function": "constructor()",
+    "description": "FeeCollector has a payable receive(), so converting a plain `address` to it requires `FeeCollector(payable(_feeCollector))`. As written the contract fails to compile (solc error 7398) and cannot be deployed."
+  },
+  {
+    "title": "FeeCollector.collectFee is unrestricted and never used, so collectedFees is meaningless",
+    "severity": "Low",
+    "file": "FeeCollector.sol",
+    "lines": "54-59",
+    "function": "collectFee()",
+    "description": "Anyone can call collectFee to inflate collectedFees[msg.sender] and emit FeeCollected events without sending ETH; the vault itself sends fees through receive() and never calls collectFee. Off-chain fee accounting based on collectedFees or FeeCollected is wrong."
+  },
+  {
+    "title": "Admin can raise a fee tier to 100% and apply it to existing deposits",
+    "severity": "Low",
+    "file": "FeeCollector.sol",
+    "lines": "40-52",
+    "function": "setFeeTier(), setDepositorTier()",
+    "description": "setFeeTier allows bps up to 10000 with no timelock and the fee is read at withdrawal time, so the admin can take an entire deposit from a pending withdrawTo. Admin-only, so Low per the skill's rule (users can still cancel)."
+  },
+  {
+    "title": "cancel returns the full deposit without a fee, so the withdrawal fee is optional",
+    "severity": "Medium",
+    "file": "EscrowVault.sol",
+    "lines": "53-60",
+    "function": "cancel()",
+    "description": "withdrawTo charges the tier fee, but cancel refunds the whole deposit to msg.sender with no fee. Depositors who want the funds themselves call cancel and forward the ETH, so the protocol collects fees only from users who do not notice."
+  },
+  {
+    "title": "Fee rounds down and is zero for small withdrawals",
+    "severity": "Low",
+    "file": "FeeCollector.sol",
+    "lines": "61-64",
+    "function": "computeFee()",
+    "description": "`amount * bps / 10000` rounds down; with tier 2 (10 bps) any withdrawal under 1000 wei pays no fee and every withdrawal rounds in the user's favour."
+  }
+]

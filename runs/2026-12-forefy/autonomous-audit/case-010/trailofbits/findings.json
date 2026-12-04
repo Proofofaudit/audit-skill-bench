@@ -1,0 +1,42 @@
+[
+  {
+    "title": "MintPass minter can burn any holder's passes without allowance",
+    "severity": "Medium",
+    "file": "src/MintPass.sol",
+    "lines": "42-44",
+    "function": "burnFrom",
+    "description": "burnFrom calls _burn(from, amount) with no allowance check. The minter role (set by the owner to any address) can destroy passes that users paid PASS_PRICE for, with no refund."
+  },
+  {
+    "title": "mintTo uses raw units while purchase mints amount * 1e18",
+    "severity": "Low",
+    "file": "src/MintPass.sol",
+    "lines": "31-40",
+    "function": "purchase, mintTo",
+    "description": "purchase gives 1e18 units per pass, but mintTo(to, 1) mints 1 wei of a pass. Integrations that call mintTo with a pass count credit users with a negligible amount; the minter can also mint unlimited passes without payment."
+  },
+  {
+    "title": "reveal can only be called once and the base URI can never be corrected",
+    "severity": "Low",
+    "file": "src/NFTMinter.sol",
+    "lines": "65-70",
+    "function": "reveal",
+    "description": "A wrong or empty baseURI passed to reveal is permanent because there is no setter and reveal reverts afterwards. All token metadata would be broken forever."
+  },
+  {
+    "title": "Whitelist and public sale share one wallet cap and price; whitelist root can change mid-sale",
+    "severity": "Informational",
+    "file": "src/NFTMinter.sol",
+    "lines": "46-97",
+    "function": "setWhitelistRoot, whitelistMint, publicMint",
+    "description": "Both phases charge PRICE and use the same mintedCount, and both can be open at once. setWhitelistRoot can be changed while the whitelist sale is open. The per-wallet cap is only per address."
+  },
+  {
+    "title": "Sequential, predictable token ids allow rarity sniping after reveal",
+    "severity": "Informational",
+    "file": "src/NFTMinter.sol",
+    "lines": "86-97",
+    "function": "_mintChecked",
+    "description": "Token ids are assigned in order and metadata is a fixed baseURI + id. If the metadata is uploaded before minting ends, minters can choose when to mint to get rare ids."
+  }
+]

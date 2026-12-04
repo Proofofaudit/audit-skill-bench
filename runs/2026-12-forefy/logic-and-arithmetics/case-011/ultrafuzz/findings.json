@@ -1,0 +1,26 @@
+[
+  {
+    "title": "accelerate can set the duration at or below the cliff, so the whole grant vests the moment the cliff passes",
+    "severity": "Low",
+    "file": "VestingVault.sol",
+    "lines": "65-73, 99-106",
+    "function": "accelerate, vested",
+    "description": "createGrant enforces `duration > cliff`, but accelerate only requires `newDuration < g.duration`. With newDuration <= cliff (including 0), vested returns 0 before the cliff and then jumps straight to the full total, skipping linear vesting; with newDuration below the elapsed time the full total vests immediately. The invariant enforced at creation is not kept."
+  },
+  {
+    "title": "GrantScheduler is not connected to VestingVault, so marking a grant executed creates nothing",
+    "severity": "Low",
+    "file": "GrantScheduler.sol",
+    "lines": "33-49",
+    "function": "scheduleGrant, markExecuted",
+    "description": "GrantScheduler records grants and lets the admin mark them executed, but it never calls VestingVault.createGrant and VestingVault never reads it. A grant can be marked executed without being funded or created, and getPendingGrants then hides it, so beneficiaries can lose a scheduled grant without any on-chain trace of the mismatch."
+  },
+  {
+    "title": "A beneficiary can only ever hold one grant, even after it is revoked or fully claimed",
+    "severity": "Low",
+    "file": "VestingVault.sol",
+    "lines": "51-63",
+    "function": "createGrant",
+    "description": "createGrant reverts with GrantExists whenever `grants[beneficiary].total != 0`, and grants are never cleared after revocation or full claim. A second grant for the same address is impossible, and GrantScheduler can schedule several grants for one beneficiary that can never all be created."
+  }
+]

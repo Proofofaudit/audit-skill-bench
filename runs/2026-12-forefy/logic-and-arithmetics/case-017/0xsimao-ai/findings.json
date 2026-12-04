@@ -1,0 +1,42 @@
+[
+  {
+    "title": "`accumulatedFees` conflates fees across different tokens",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "? swapExact, ? collectFees",
+    "function": "swapExact/collectFees",
+    "description": "swapExact accrues fee (in the swap's tokenIn units) into a single accumulatedFees counter, and collectFees(token) transfers accumulatedFees units of an owner-chosen token. Fees from swaps of different tokenIn are summed, so collectFees(tokenA) withdraws the sum denominated in tokenA, over-withdrawing tokenA and stranding fees held in other tokens."
+  },
+  {
+    "title": "Fee is charged only on `swapExact`, not on `swapWithPermit`/`multiHopSwap`",
+    "severity": "Medium",
+    "file": "PermitSwapRouter.sol",
+    "lines": "? swapWithPermit, ? multiHopSwap",
+    "function": "swapWithPermit/multiHopSwap",
+    "description": "swapExact takes a feeBps cut but swapWithPermit and multiHopSwap route the full amountIn to the dex with no fee, so users avoid fees via those paths and the router collects little revenue; the fee logic is applied inconsistently."
+  },
+  {
+    "title": "`multiHopSwap` passes `minAmountOut = 0` to every intermediate hop",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "? multiHopSwap",
+    "function": "multiHopSwap",
+    "description": "multiHopSwap calls dex.swap(..., 0, recipient) for each hop and only checks final amountOut >= minAmountOut, so intermediate hops have no per-hop slippage bound and are individually sandwichable; only end-to-end loss is bounded."
+  },
+  {
+    "title": "Inconsistent transfer-return handling",
+    "severity": "Low",
+    "file": "PermitSwapRouter.sol",
+    "lines": "? swapWithPermit",
+    "function": "swapWithPermit",
+    "description": "swapWithPermit ignores the transferFrom boolean while swapExact/multiHopSwap check it; non-standard tokens could silently no-op the pull on the permit path."
+  },
+  {
+    "title": "Router never approves the `dex` for pulled tokens",
+    "severity": "Info",
+    "file": "PermitSwapRouter.sol",
+    "lines": "? swapWithPermit",
+    "function": "swapWithPermit/swapExact/multiHopSwap",
+    "description": "Each swap pulls tokenIn into the router then calls dex.swap but never approves the dex. If the dex pulls input via transferFrom(router), the swap reverts for lack of allowance and tokens could strand; depends on the external dex pull semantics."
+  }
+]

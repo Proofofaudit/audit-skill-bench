@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Flash-loan repayment check subtracts the principal; borrowers keep amount - fee",
+    "severity": "Critical",
+    "file": "src/CapitalPool.sol",
+    "lines": "77-95",
+    "function": "flashLoan",
+    "description": "After the callback the pool requires balanceOf(this) >= balanceBefore - amount + fee. Since the transfer out already lowered the balance to balanceBefore - amount, a borrower only needs to send back `fee`. A borrower contract that repays only the fee keeps amount - fee each call and drains the pool up to maxLoanAmount per call."
+  },
+  {
+    "title": "Deposits are not tracked; depositors cannot withdraw and the owner takes everything",
+    "severity": "Medium",
+    "file": "src/CapitalPool.sol",
+    "lines": "58-66",
+    "function": "deposit, withdraw",
+    "description": "deposit records nothing per depositor, and withdraw is owner-only and sends any amount to the owner. Liquidity providers have no claim on their principal or on fees."
+  },
+  {
+    "title": "Unchecked transfer return values in the loan and in LoanReceiver",
+    "severity": "Medium",
+    "file": "src/CapitalPool.sol",
+    "lines": "84",
+    "function": "flashLoan",
+    "description": "token.transfer(msg.sender, amount) is unchecked; LoanReceiver.onFlashLoan (LoanReceiver.sol:42) and rescue (LoanReceiver.sol:50) also ignore the result. With a token that returns false, a failed repayment in LoanReceiver goes unnoticed until the pool's balance check."
+  },
+  {
+    "title": "Flash fee rounds down to zero for small loans",
+    "severity": "Low",
+    "file": "src/CapitalPool.sol",
+    "lines": "73-75, 82",
+    "function": "flashFee, flashLoan",
+    "description": "amount * 30 / 10000 is 0 for amount < 334, so small loans are free and every loan underpays by up to one unit."
+  },
+  {
+    "title": "LoanReceiver does not check who initiated the loan or the token",
+    "severity": "Informational",
+    "file": "src/LoanReceiver.sol",
+    "lines": "33-43",
+    "function": "onFlashLoan",
+    "description": "onFlashLoan only checks msg.sender == pool; it does not check the initiator or the token, and ignores data. With this pool only the receiver itself can trigger the callback, but under EIP-3156 any initiator could make the receiver pay fees."
+  }
+]

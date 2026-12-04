@@ -1,0 +1,42 @@
+[
+ {
+  "title": "castVote weighs votes by current balanceOf instead of the snapshot, so the same tokens can vote again from new addresses (and flash-loaned tokens can vote)",
+  "severity": "CRITICAL",
+  "file": "src/Governance.sol",
+  "lines": "79-91",
+  "function": "castVote",
+  "description": "propose records snapshotBlock but castVote reads token.balanceOf(msg.sender) at vote time. hasVoted is per address, so a holder votes, transfers the tokens to a second address, votes again, and so on. Flash-loaned or briefly borrowed tokens also count. Any minority holder can reach quorum and outvote the majority. Impact: Governance takeover."
+ },
+ {
+  "title": "execute only enforces the timelock if queue was called, so a passed proposal can be executed immediately without any delay",
+  "severity": "HIGH",
+  "file": "src/Governance.sol",
+  "lines": "103-114",
+  "function": "execute, queue",
+  "description": "execute checks executionTime only when it is non-zero (line 109). A proposal that was never queued has executionTime 0 and can be executed right after votingEnd, bypassing TIMELOCK_DELAY. Combined with HS-001 an attacker passes and executes a proposal before anyone can react. Impact: Timelock protection bypassed."
+ },
+ {
+  "title": "execute does not check the canceled flag, so canceled proposals can still be executed",
+  "severity": "HIGH",
+  "file": "src/Governance.sol",
+  "lines": "103-122",
+  "function": "execute, cancel",
+  "description": "cancel sets p.canceled, and queue rejects canceled proposals, but execute only checks executed, quorum and majority. A canceled (e.g. malicious, owner-canceled) proposal that passed can still be executed directly (no queue needed, HS-002). Impact: Owner/proposer cancellation is ineffective."
+ },
+ {
+  "title": "queue can be called repeatedly by anyone, resetting the execution time and delaying execution indefinitely",
+  "severity": "MEDIUM",
+  "file": "src/Governance.sol",
+  "lines": "93-101",
+  "function": "queue",
+  "description": "queue has no 'already queued' check and overwrites executionTime with block.timestamp + 2 days each call. An opponent re-queues just before the eta, so a queued proposal can never pass the timelock check in execute. Impact: Griefing DoS of execution of queued proposals."
+ },
+ {
+  "title": "Voting delay is not enforced and votes are accepted on canceled or non-started proposals",
+  "severity": "LOW",
+  "file": "src/Governance.sol",
+  "lines": "79-91",
+  "function": "castVote",
+  "description": "castVote checks only block.number <= votingEnd; votingStart (VOTING_DELAY) and canceled are ignored, so votes can be cast in the proposal block itself, before holders can react. Impact: Weakens the review window; vote on canceled proposals."
+ }
+]

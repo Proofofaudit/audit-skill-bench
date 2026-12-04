@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`PriceAccumulator.getPrice()` divides the cumulative price by a constant, not the sample count",
+    "severity": "High",
+    "file": "PriceAccumulator.sol",
+    "lines": "60-63",
+    "function": "getPrice",
+    "description": "getPrice returns _cumulativePrice / TWAP_WINDOW with TWAP_WINDOW hardcoded to 10. _cumulativePrice adds one spot per updating block with no bound and no division by actual sample count, so after k blocks the price is k*spot/10: low for 10 blocks then unbounded. Anyone can call update() each block to inflate getPrice, corrupting all LendingCore collateral valuations (over-borrow / dodge liquidation)."
+  },
+  {
+    "title": "Spot price is read from the accumulator's live balances and is donation-manipulable",
+    "severity": "High",
+    "file": "PriceAccumulator.sol",
+    "lines": "44-49",
+    "function": "_spotPrice",
+    "description": "_spotPrice computes wethBal*1e18/tokenBal from balanceOf(address(this)); anyone can donate tokens/WETH to move the ratio in one transaction. This poisons update()'s cumulative and getPrice() when _lastUpdateBlock==0 (returns spot directly), letting an attacker set the price used by every LendingCore valuation."
+  },
+  {
+    "title": "`liquidate` erases debt and hands all collateral to the liquidator without any repayment",
+    "severity": "Medium",
+    "file": "LendingCore.sol",
+    "lines": "116-128",
+    "function": "liquidate",
+    "description": "liquidate seizes the borrower's entire collateral to the liquidator and zeroes collateral and debt, but the liquidator pays nothing and the debt is deleted rather than repaid. If borrowedAmounts tracks real lent value, the lender/protocol absorbs the cleared debt while the liquidator takes all collateral."
+  },
+  {
+    "title": "`borrow`/`repay` move no underlying asset",
+    "severity": "Info",
+    "file": "LendingCore.sol",
+    "lines": "84-99",
+    "function": "borrow/repay",
+    "description": "borrow and repay only adjust the abstract borrowedAmounts counter; no borrow token is transferred. If a borrowable asset is intended, the transfer legs are missing."
+  }
+]

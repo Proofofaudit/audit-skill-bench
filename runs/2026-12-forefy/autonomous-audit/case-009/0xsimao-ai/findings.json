@@ -1,0 +1,26 @@
+[
+  {
+    "title": "`removeOwner` leaves the removed owner's approvals counted, lowering the effective threshold",
+    "severity": "Medium",
+    "file": "MultiSigWallet.sol",
+    "lines": "105-120",
+    "function": "removeOwner",
+    "description": "approve increments approvalCount and records approved[txId][owner], but removeOwner never decrements approvalCount for the removed owner's outstanding approvals nor clears their approved entries. A pending transaction keeps approvals from addresses no longer owners, so execute can reach threshold with fewer than threshold current owners actually in favor, silently reducing the real approval threshold."
+  },
+  {
+    "title": "`SignatureValidator` is imported and using-bound but never called",
+    "severity": "Low",
+    "file": "SignatureValidator.sol",
+    "lines": "1-52",
+    "function": "n/a",
+    "description": "MultiSigWallet declares using SignatureValidator for bytes32 but never calls any library function; approvals are purely on-chain. The entire library (including splitSignature) is dead code, misleading and a latent surface if wired in later without nonce/domain protection."
+  },
+  {
+    "title": "`execute` makes an external call that can re-enter other approved transactions",
+    "severity": "Info",
+    "file": "MultiSigWallet.sol",
+    "lines": "122-131",
+    "function": "execute",
+    "description": "execute sets executed=true before the call (CEI ok) but the target can re-enter execute for any other already-approved transaction. Approvals are not bypassed, but pre-approved transactions can be chained in one outer call in an unexpected order; add nonReentrant if one-at-a-time execution is intended."
+  }
+]

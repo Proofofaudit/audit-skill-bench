@@ -1,0 +1,50 @@
+[
+  {
+    "title": "swapExactTokensForTokens moves no tokens but credits phantom fees that collectFees pays out",
+    "severity": "High",
+    "file": "src/DEXRouter.sol",
+    "lines": "74-88, 138-143",
+    "function": "swapExactTokensForTokens, collectFees",
+    "description": "The function never pulls amountIn or sends amountOut; it only adds amountIn - amountOut to accumulatedFees. Anyone can call it repeatedly with a huge amountIn to grow accumulatedFees, and collectFees(token) then transfers that amount of any token the router holds (for example tokens left in transit by swapWithPermitAndSig users) to the owner. Users relying on the function receive nothing."
+  },
+  {
+    "title": "swapWithPermit deadline check is inverted: only expired swaps succeed",
+    "severity": "High",
+    "file": "src/DEXRouter.sol",
+    "lines": "90-102",
+    "function": "swapWithPermit",
+    "description": "require(block.timestamp >= deadline) accepts calls only at or after the deadline, the opposite of the intent, so stale quotes are executed and fresh ones revert. The function also moves no tokens and uses a hard-coded 97% rate instead of feeBps."
+  },
+  {
+    "title": "swapWithPermitAndSig returns the same token minus a fee instead of swapping along the path",
+    "severity": "Medium",
+    "file": "src/DEXRouter.sol",
+    "lines": "104-124",
+    "function": "swapWithPermitAndSig",
+    "description": "The function pulls tokenIn and sends amountOut of the same tokenIn back to `to`; `path` is only length-checked. Users pay a fee and receive no output token. The withheld fee is not added to accumulatedFees, so per-token fee accounting is wrong."
+  },
+  {
+    "title": "Permit can be front-run to make swapWithPermitAndSig revert",
+    "severity": "Low",
+    "file": "src/DEXRouter.sol",
+    "lines": "118",
+    "function": "swapWithPermitAndSig",
+    "description": "Anyone who sees the transaction can submit the same permit signature to the token first; the router's permit call then reverts (nonce used) and the swap fails."
+  },
+  {
+    "title": "Constructor does not bound feeBps",
+    "severity": "Low",
+    "file": "src/DEXRouter.sol",
+    "lines": "69-72",
+    "function": "constructor",
+    "description": "setFeeBps caps the fee at 1000, but the constructor accepts any value; above 10000 every swap underflows and reverts."
+  },
+  {
+    "title": "accumulatedFees is a single counter for all tokens",
+    "severity": "Informational",
+    "file": "src/DEXRouter.sol",
+    "lines": "34, 138-143",
+    "function": "collectFees",
+    "description": "Fees in different tokens and decimals are summed into one number, so collectFees(token) cannot pay the right amount in any token."
+  }
+]

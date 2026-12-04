@@ -1,0 +1,50 @@
+[
+  {
+    "title": "repay reduces debt without collecting any payment",
+    "severity": "Critical",
+    "file": "src/LendingCore.sol",
+    "lines": "81-86",
+    "function": "repay",
+    "description": "repay subtracts the requested amount from borrowedAmounts but never transfers tokens from the caller. Any borrower clears its debt for free and then withdraws all its collateral, so debt and solvency checks mean nothing."
+  },
+  {
+    "title": "getPrice divides an ever-growing cumulative sum by a constant, so the price inflates without bound",
+    "severity": "High",
+    "file": "src/PriceAccumulator.sol",
+    "lines": "48-61",
+    "function": "update, getPrice",
+    "description": "update adds the spot price to _cumulativePrice once per block and getPrice returns _cumulativePrice / TWAP_WINDOW (10). There is no window and no division by elapsed time. After 10 updates the price equals the sum of 10 spots; after 100 updates it is about 10x the real price. Anyone can call update every block, inflating collateral value so borrowers can borrow far beyond their collateral and healthy positions never become liquidatable. Before 10 updates the price is understated, making every borrower liquidatable."
+  },
+  {
+    "title": "Spot price derived from the oracle contract's own token balances can be manipulated by donation",
+    "severity": "High",
+    "file": "src/PriceAccumulator.sol",
+    "lines": "41-46",
+    "function": "_spotPrice",
+    "description": "The spot price is wethBal / tokenBal of the PriceAccumulator itself. Anyone can transfer WETH (or the token) to it to move the price, then call update, and before the first update getPrice returns the spot price directly. An attacker can inflate collateral value to borrow, or deflate it to liquidate others."
+  },
+  {
+    "title": "Liquidation seizes all collateral without the liquidator repaying any debt",
+    "severity": "High",
+    "file": "src/LendingCore.sol",
+    "lines": "100-111",
+    "function": "liquidate",
+    "description": "liquidate sets the borrower's debt and collateral to 0 and transfers all collateral to msg.sender, who pays nothing. Combined with the manipulable oracle, an attacker can push a position over the threshold and take all of its collateral; even with a correct price the borrower loses 100% of collateral for a marginal shortfall."
+  },
+  {
+    "title": "Liquidation threshold is applied in the wrong direction relative to the collateral factor",
+    "severity": "Medium",
+    "file": "src/LendingCore.sol",
+    "lines": "103-105",
+    "function": "liquidate",
+    "description": "A position is liquidatable only when debt > 85% of collateral value, while borrowing allows 75%. This is the usual convention, but with full-collateral seizure and no bonus cap the 85% threshold leaves just 15% buffer before bad debt; with a price drop beyond that, positions become undercollateralised with no incentive structure. Recorded as a design risk tied to H-03."
+  },
+  {
+    "title": "Collateral value rounds down per step (divide before multiply)",
+    "severity": "Informational",
+    "file": "src/LendingCore.sol",
+    "lines": "74-75, 92-93, 103-104, 117-118",
+    "function": "borrow, withdrawCollateral, liquidate, healthFactor",
+    "description": "collateral * price / 1e18 is truncated and then multiplied by the factor; the rounding favours the protocol in borrow but the borrower in liquidate by at most a few wei."
+  }
+]

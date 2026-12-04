@@ -1,0 +1,6 @@
+[
+  {"title": "createSchedule creates unfunded schedules with token address(0)", "severity": "Medium", "file": "VestingFactory.sol", "lines": "54-62, 86-88, 119-130", "function": "createSchedule, claim, terminate", "description": "No tokens are pulled; claim increments claimed and emits Claimed without paying anything."},
+  {"title": "totalClaimable skips terminated schedules that still have claimable amounts", "severity": "Low", "file": "VestingFactory.sol", "lines": "150-157", "function": "totalClaimable", "description": "terminatedVested - claimed is claimable but excluded from the view."},
+  {"title": "Schedule start not validated (past start or overflow lock)", "severity": "Low", "file": "VestingFactory.sol", "lines": "75-103", "function": "_createSchedule, vested", "description": "A past start vests instantly; a huge start overflows start+cliff and locks funded tokens."},
+  {"title": "transferAdmin lacks zero-address check", "severity": "Low", "file": "VestingFactory.sol", "lines": "159-162", "function": "transferAdmin", "description": "The admin can be lost to address(0)."}
+]

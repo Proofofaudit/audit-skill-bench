@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Live Balance Vote Weight Allows Recycled Double Voting",
+    "severity": "High",
+    "file": "Governance.sol",
+    "lines": "79-91",
+    "function": "castVote",
+    "description": "`castVote` weights votes with the current `token.balanceOf(msg.sender)` (L84) instead of the balance at `p.snapshotBlock`, and double-voting is only blocked per address, so moving tokens to fresh addresses repeats the weight."
+  },
+  {
+    "title": "Unqueued Proposals Execute Without Timelock",
+    "severity": "High",
+    "file": "Governance.sol",
+    "lines": "103-114",
+    "function": "execute",
+    "description": "`execute` only enforces the timelock `if (executionTime[proposalId] > 0)` (L109-111) instead of requiring the proposal to be queued."
+  },
+  {
+    "title": "Canceled Proposals Can Still Be Executed",
+    "severity": "Medium",
+    "file": "Governance.sol",
+    "lines": "103-122",
+    "function": "execute",
+    "description": "`queue` checks `p.canceled` (L96) but `execute` (L103-114) does not."
+  },
+  {
+    "title": "Repeated queue Calls Postpone Execution Indefinitely",
+    "severity": "Medium",
+    "file": "Governance.sol",
+    "lines": "93-101",
+    "function": "queue",
+    "description": "`queue` (L93-101) never checks whether the proposal is already queued and overwrites `executionTime` each call."
+  },
+  {
+    "title": "Votes Accepted Before votingStart",
+    "severity": "Low",
+    "file": "Governance.sol",
+    "lines": "81",
+    "function": "castVote",
+    "description": "`castVote` (L81) checks the end but not `block.number >= p.votingStart`."
+  },
+  {
+    "title": "execute Performs No Action And snapshotBlock Is Unused",
+    "severity": "Informational",
+    "file": "Governance.sol",
+    "lines": "73,112",
+    "function": "execute",
+    "description": "proposals store no targets or calldata, and `execute` (L112-113) only flips a flag."
+  }
+]

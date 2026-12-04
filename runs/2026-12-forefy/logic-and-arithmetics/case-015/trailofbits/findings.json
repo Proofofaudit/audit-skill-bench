@@ -1,0 +1,58 @@
+[
+  {
+    "title": "sell burns no balance: anyone can sell tokens it never bought and drain the reserve",
+    "severity": "Critical",
+    "file": "src/BondingCurve.sol",
+    "lines": "68-79",
+    "function": "sell",
+    "description": "The contract keeps only a global totalSupply, no per-user balances, and sell only checks tokenAmount <= totalSupply. Any address calls sell(totalSupply, 0) and receives the whole reserveBalance minus fee, taking every buyer's deposit."
+  },
+  {
+    "title": "Bonding-curve formula has a scale error; buy reverts after the first purchase",
+    "severity": "High",
+    "file": "src/BondingCurve.sol",
+    "lines": "59-61, 86-90",
+    "function": "buy, spotBuyPrice",
+    "description": "tokensOut = supply * (sqrt(newReserve * 1e6 / oldReserve) - 1e6) / 1e6. sqrt of a 1e6-scaled ratio is only about 1e3 * sqrt(ratio), so the subtraction underflows (revert) unless the reserve grows a million-fold in one buy. After the first buyer, practically every buy reverts; spotBuyPrice has the same error. Intended: sqrt(ratio * SCALE^2)."
+  },
+  {
+    "title": "buy ignores the transferFrom result",
+    "severity": "High",
+    "file": "src/BondingCurve.sol",
+    "lines": "53-55",
+    "function": "buy",
+    "description": "reserve.transferFrom's return value is not checked, so with a token that returns false the buyer receives curve tokens and reserveBalance grows without any reserve received."
+  },
+  {
+    "title": "Sell pays the average price while buy uses the curve, and the first buyer sets a 1:1 price",
+    "severity": "Medium",
+    "file": "src/BondingCurve.sol",
+    "lines": "56-58, 70",
+    "function": "buy, sell",
+    "description": "The first buy mints reserveAmount tokens; sells pay reserveBalance * amount / supply (average price), unrelated to the RESERVE_RATIO curve. Prices for buy and sell are inconsistent, which allows value transfer between early and late participants."
+  },
+  {
+    "title": "Slippage check on sell is applied before the fee",
+    "severity": "Low",
+    "file": "src/BondingCurve.sol",
+    "lines": "70-74",
+    "function": "sell",
+    "description": "minReserve is compared with reserveOut before the fee is subtracted, so the seller can receive less than minReserve."
+  },
+  {
+    "title": "Constructor does not cap feeBps",
+    "severity": "Low",
+    "file": "src/BondingCurve.sol",
+    "lines": "47-51",
+    "function": "constructor",
+    "description": "setFeeBps caps at 500, but the constructor accepts any fee; above 10000 every sell underflows."
+  },
+  {
+    "title": "CurveConfig.checkAndRecordTrade has no access control and is not used",
+    "severity": "Informational",
+    "file": "src/CurveConfig.sol",
+    "lines": "33-41",
+    "function": "checkAndRecordTrade",
+    "description": "Anyone can record a trade for any trader, resetting its cooldown and blocking it if the config were wired in. BondingCurve never calls it, so the limits do not apply."
+  }
+]

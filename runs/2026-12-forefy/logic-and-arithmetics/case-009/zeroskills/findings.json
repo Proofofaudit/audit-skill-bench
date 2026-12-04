@@ -1,0 +1,34 @@
+[
+  {
+    "title": "settle pushes ETH to creator and royalty recipient; a reverting recipient locks the winning bid",
+    "severity": "Medium",
+    "file": "AuctionHouse.sol",
+    "lines": "114-135",
+    "function": "settle",
+    "description": "Settlement reverts if the creator or creator-chosen royaltyRecipient rejects ETH; the winner has no refund path, so the bid is locked."
+  },
+  {
+    "title": "Anyone can create an auction for any auctionId (id squatting/front-running)",
+    "severity": "Medium",
+    "file": "AuctionHouse.sol",
+    "lines": "62-86",
+    "function": "createAuction, createAuctionWithParams",
+    "description": "Ids are caller-chosen and unrestricted; a front-runner becomes creator and receives proceeds of bids on that id."
+  },
+  {
+    "title": "Zero-value bids with zero reserve keep highestBid at 0 and bypass min increment",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "88-103",
+    "function": "bid",
+    "description": "With reservePrice 0, a 0 wei bid sets highestBidder but highestBid stays 0, so each subsequent 0 bid is treated as the first bid."
+  },
+  {
+    "title": "Minimum bid increment rounds to zero for small bids",
+    "severity": "Low",
+    "file": "AuctionHouse.sol",
+    "lines": "94",
+    "function": "bid",
+    "description": "highestBid*500/10000 is 0 for bids under 20 wei."
+  }
+]

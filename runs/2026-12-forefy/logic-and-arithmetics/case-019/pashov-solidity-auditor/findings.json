@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Any caller re-queues a passed proposal and resets its timelock",
+    "severity": "FINDING, confidence 90",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "97-105, 113-115",
+    "function": "GovernorWithSnapshot.queue",
+    "description": "An attacker calls queue again before queuedAt + timelockDelay, because queue never checks queuedAt, so the proposal never reaches execute."
+  },
+  {
+    "title": "execute runs a proposal that was canceled after queue",
+    "severity": "FINDING, confidence 85",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "107-126",
+    "function": "GovernorWithSnapshot.execute",
+    "description": "Any caller executes a queued proposal after the proposer cancels it, because execute never reads p.canceled."
+  },
+  {
+    "title": "propose checks current votes, so borrowed votes pass the threshold",
+    "severity": "FINDING, confidence 70",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "66-80",
+    "function": "GovernorWithSnapshot.propose",
+    "description": "An attacker borrows and delegates tokens in one transaction and calls propose, because getVotes reads the current balance, so the threshold does not stop spam proposals."
+  },
+  {
+    "title": "The snapshot is the proposal block and there is no voting delay",
+    "severity": "LEAD (not scored)",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "72-73, 87",
+    "function": "GovernorWithSnapshot.castVote",
+    "description": "Votes cast in the proposal block revert, and a holder who buys in that block votes with the new tokens. The token implementation is out of scope."
+  },
+  {
+    "title": "The proposer can cancel a passed proposal at any time",
+    "severity": "LEAD (not scored)",
+    "file": "src/GovernorWithSnapshot.sol",
+    "lines": "120-126",
+    "function": "GovernorWithSnapshot.cancel",
+    "description": "The proposer cancels a proposal that voters passed. The intended cancel rules are unverified."
+  }
+]

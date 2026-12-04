@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Bonds can never be redeemed: BondToken is owned by BondMarket, which has no redeem/setRedeemable path, while the issuer withdraws all proceeds",
+  "severity": "HIGH",
+  "file": "src/BondToken.sol",
+  "lines": "22-43",
+  "function": "BondToken.constructor/setRedeemable, BondMarket.withdraw",
+  "description": "BondToken is deployed by BondMarket with Ownable(msg.sender), so its owner is BondMarket. BondMarket never calls setRedeemable or burn and has no redeem function. Buyers' ETH goes to m.proceeds, which the issuer withdraws in full after settleMarket. Bond holders keep a token with no claim on any funds; the issuer can take the money with no obligation enforced on-chain. Impact: Buyers lose 100% of what they paid; bonds are worthless."
+ },
+ {
+  "title": "discountBps is not bounded: values above 10000 make purchase revert (underflow), 10000 makes bonds free",
+  "severity": "MEDIUM",
+  "file": "src/BondMarket.sol",
+  "lines": "55-79",
+  "function": "createMarket, purchase, effectivePrice",
+  "description": "createMarket does not require discountBps <= 10000. `10000 - m.discountBps` underflows for >10000, so purchase and effectivePrice revert and the market is unusable; discountBps == 10000 gives effective price 0 and anyone can mint the full capacity for free. Impact: Bricked markets or free bonds."
+ },
+ {
+  "title": "Per-unit effective price is rounded down before multiplying by amount, undercharging and allowing free bonds for low prices",
+  "severity": "LOW",
+  "file": "src/BondMarket.sol",
+  "lines": "78-79",
+  "function": "purchase",
+  "description": "ep = price*(10000-discountBps)/10000 is computed per unit and truncated, then multiplied by amount. Rounding favours the buyer; with small prices (e.g. price 1, discount 1 bps) ep is 0 and any amount is free. Impact: Issuer undercharged; free bonds when price < 10000/(10000-discount)."
+ },
+ {
+  "title": "Excess ETH sent to purchase is not refunded and is credited to the issuer",
+  "severity": "LOW",
+  "file": "src/BondMarket.sol",
+  "lines": "79-81",
+  "function": "purchase",
+  "description": "purchase requires msg.value >= ep*amount and adds the full msg.value to proceeds; any overpayment is kept by the issuer. Impact: Buyer loses the overpaid amount."
+ },
+ {
+  "title": "Removing an issuer does not stop its existing markets from selling or withdrawing",
+  "severity": "LOW",
+  "file": "src/BondMarket.sol",
+  "lines": "50-103",
+  "function": "removeIssuer, purchase, settleMarket, withdraw",
+  "description": "authorizedIssuers is only checked in createMarket. A removed (e.g. compromised) issuer's markets keep accepting purchases and the issuer can still settle and withdraw proceeds. Impact: Admin cannot stop a de-authorised issuer from collecting funds."
+ }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Approvals of a removed owner still count toward the threshold",
+    "severity": "FINDING, confidence 75",
+    "file": "src/MultiSigWallet.sol",
+    "lines": "73-99, 109-121",
+    "function": "MultiSigWallet.removeOwner",
+    "description": "A removed owner keeps the approvals it gave, because removeOwner never clears approved or approvalCount, so a pending transaction runs with fewer approvals from current owners."
+  },
+  {
+    "title": "splitSignature does not check v or the s range",
+    "severity": "LEAD (not scored)",
+    "file": "src/SignatureValidator.sol",
+    "lines": "35-42",
+    "function": "SignatureValidator.splitSignature",
+    "description": "A future caller that feeds splitSignature into ecrecover accepts malleable signatures. No current path uses the library, so the impact is unverified."
+  }
+]

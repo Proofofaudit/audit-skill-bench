@@ -1,0 +1,34 @@
+[
+  {
+    "title": "First-depositor / donation inflation attack in `YieldVault`",
+    "severity": "High",
+    "file": "YieldVault.sol",
+    "lines": "85-93",
+    "function": "deposit",
+    "description": "deposit mints shares = supply==0 ? assets : assets*supply/totalAssets with totalAssets = balanceOf, no MINIMUM_LIQUIDITY and no virtual-share offset. The first depositor mints 1 share for 1 wei, donates a large amount of asset to inflate balanceOf, and later depositors' shares round down to 0 (or far too few), letting the attacker's single share redeem a slice of their deposit."
+  },
+  {
+    "title": "`accumulatedFees` is part of the share-pricing balance and dilutes redeemers on collection",
+    "severity": "Medium",
+    "file": "YieldVault.sol",
+    "lines": "96-106,117-122",
+    "function": "redeem/collectFees",
+    "description": "redeem prices assets = shares*balanceOf/totalShares using the full balance which still includes owner-earmarked accumulatedFees, so redeemers price against assets not theirs, and when collectFees later removes accumulatedFees the remaining holders' backing drops. Fees are double-counted until collected."
+  },
+  {
+    "title": "Division by zero when `totalShares > 0` and the balance is empty",
+    "severity": "Low",
+    "file": "YieldVault.sol",
+    "lines": "90,108-111",
+    "function": "deposit/convertToShares",
+    "description": "deposit (assets*supply/totalAssets) and convertToShares divide by balanceOf; if the asset balance reaches 0 while totalShares>0 these revert, bricking deposits until assets return."
+  },
+  {
+    "title": "`VaultRegistry` is decorative and its active-list view is unbounded",
+    "severity": "Info",
+    "file": "VaultRegistry.sol",
+    "lines": "62-73",
+    "function": "getActiveVaults",
+    "description": "VaultRegistry never interacts with vault funds and getActiveVaults loops over every entry ever registered (deactivation only flips a flag). View-only."
+  }
+]

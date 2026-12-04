@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Share price uses the raw token balance, so the first depositor can inflate it with a donation and steal later deposits",
+    "severity": "High",
+    "file": "YieldVault.sol",
+    "lines": "58-66",
+    "function": "deposit",
+    "description": "deposit mints `assets * totalShares / asset.balanceOf(this)`, rounded down, and the balance can be raised by a direct token transfer. An attacker deposits 1 wei (1 share), donates a large amount D, and a victim depositing less than D receives 0 shares (reverts) or, for deposits slightly above D, 1 share, losing up to half of the deposit to the attacker, who redeems its share for most of the pool."
+  },
+  {
+    "title": "Accumulated fees stay in the balance used for share pricing, so redeemers take the owner's fees and collectFees can fail",
+    "severity": "Medium",
+    "file": "YieldVault.sol",
+    "lines": "68-78, 80-100",
+    "function": "redeem, deposit, convertToAssets, collectFees",
+    "description": "redeem records the fee in accumulatedFees but leaves it in the vault, and every share price calculation uses `asset.balanceOf(this)`, which includes the unclaimed fees. Remaining shareholders are credited with the fees (later redeemers get a share of them), new depositors are charged a price that includes them, and after everyone redeems the balance is below accumulatedFees so collectFees reverts with insufficient balance and the owner cannot collect."
+  },
+  {
+    "title": "convertToShares and deposit divide by a zero balance when shares exist but the vault is empty",
+    "severity": "Low",
+    "file": "YieldVault.sol",
+    "lines": "58-62, 84-88",
+    "function": "deposit, convertToShares",
+    "description": "When totalShares > 0 but the token balance is 0 (for example after a loss or after rounding leaves only shares outstanding), deposit and convertToShares divide by zero and revert, so the vault cannot accept new deposits."
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {"title": "swapWithPermit deadline check inverted", "severity": "Medium", "file": "DEXRouter.sol", "lines": "90-102", "function": "swapWithPermit", "description": "require(block.timestamp >= deadline) accepts only expired deadlines and rejects valid ones; the function also uses a hard-coded 97/100 instead of feeBps."},
+  {"title": "swapExactTokensForTokens moves no tokens and lets anyone inflate accumulatedFees; collectFees ignores token", "severity": "High", "file": "DEXRouter.sol", "lines": "74-88, 138-143", "function": "swapExactTokensForTokens, collectFees", "description": "There is no transfer or pair swap, yet fees accrue; anyone can inflate accumulatedFees, which is not tied to a token, so the owner can withdraw any token or collectFees reverts."},
+  {"title": "swapWithPermitAndSig returns tokenIn instead of swapping; path not validated", "severity": "Medium", "file": "DEXRouter.sol", "lines": "104-124", "function": "swapWithPermitAndSig", "description": "It pulls and sends the same token, keeps the fee untracked, and path[0] is not checked against tokenIn."},
+  {"title": "Permit front-run griefing", "severity": "Low", "file": "DEXRouter.sol", "lines": "118", "function": "swapWithPermitAndSig", "description": "A permit call without try/catch reverts if the permit was already used by a front-runner."},
+  {"title": "Constructor feeBps unbounded", "severity": "Low", "file": "DEXRouter.sol", "lines": "69-72", "function": "constructor", "description": "feeBps above 10000 underflows every swap; the constructor lacks setFeeBps's cap."}
+]

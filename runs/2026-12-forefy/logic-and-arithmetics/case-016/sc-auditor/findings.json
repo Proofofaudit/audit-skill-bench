@@ -1,0 +1,34 @@
+[
+ {
+  "title": "Extending with another tier re-labels all remaining paid time with the new tier, so a user buys cheap Basic weeks, adds one Premium week and cancels for a Premium-rate refund of the whole period",
+  "severity": "CRITICAL",
+  "file": "src/SubscriptionManager.sol",
+  "lines": "81-104",
+  "function": "_subscribeWithTier, cancel",
+  "description": "_subscribeWithTier stacks the new weeks onto the existing expiry but overwrites subscriptions[msg.sender].tier with the new tier. cancel refunds remaining * tierConfigs[sub.tier].weeklyRate. Buying N Basic weeks (1 each), then 1 Premium week (10), then cancelling refunds (N+1)*10, paid out of other subscribers' funds. Also gives Premium service for Basic weeks without cancelling. Impact: Theft of contract funds (other users' payments)."
+ },
+ {
+  "title": "cancel refunds at the current weekly rate instead of the rate the user paid, so rate changes over- or under-refund",
+  "severity": "MEDIUM",
+  "file": "src/SubscriptionManager.sol",
+  "lines": "95-127",
+  "function": "cancel, setTierConfig",
+  "description": "setTierConfig changes weeklyRate for existing subscribers' refunds. A price cut makes users lose prepaid value on cancel; a price increase lets users refund more than they paid (users can watch for setTierConfig and cancel after). Impact: Refund mismatch; loss to users or the contract."
+ },
+ {
+  "title": "transferOwnership lacks zero-address check and two-step acceptance",
+  "severity": "LOW",
+  "file": "src/SubscriptionManager.sol",
+  "lines": "145-148",
+  "function": "transferOwnership",
+  "description": "Mistaken transfer locks revenue and configuration forever. Impact: Loss of admin."
+ },
+ {
+  "title": "Owner can withdraw prepaid funds of active subscriptions, after which cancel refunds revert",
+  "severity": "LOW",
+  "file": "src/SubscriptionManager.sol",
+  "lines": "129-138",
+  "function": "withdraw, withdrawAll, cancel",
+  "description": "withdraw/withdrawAll are not limited to earned (elapsed) revenue. After a withdrawal the contract cannot honour cancel refunds. Impact: Refund DoS."
+ }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "title": "borrow has no collateral or limit check, so anyone can borrow all deposited ETH",
+    "severity": "High",
+    "file": "LendingPool.sol",
+    "lines": "87-96",
+    "function": "borrow",
+    "description": "borrow only checks that the pool holds enough ETH. There is no collateral, credit limit or deposit requirement, so any account can borrow the pool's entire balance and never repay. Depositors' withdrawals then fail with InsufficientLiquidity."
+  },
+  {
+    "title": "Borrow shares are computed as amount / borrowIndex without 1e18 scaling, truncating debt by up to one index unit",
+    "severity": "High",
+    "file": "LendingPool.sol",
+    "lines": "90, 100",
+    "function": "borrow, repay",
+    "description": "borrowIndex is 1e18-scaled, but borrow computes `shares = amount / borrowIndex` without multiplying by 1e18. Shares are whole units of ~1 ETH: borrowing 0.99 ETH records 0 shares (debt 0), and borrowing 1.99 ETH records 1 share (debt 1 ETH). repay computes owed as `shares * borrowIndex`, so the truncated part is never owed. An attacker can borrow just under borrowIndex wei repeatedly and owe nothing."
+  },
+  {
+    "title": "Depositors never earn the interest borrowers pay",
+    "severity": "Medium",
+    "file": "LendingPool.sol",
+    "lines": "57-85",
+    "function": "accrueInterest, withdraw",
+    "description": "accrueInterest grows borrowIndex and totalBorrows, but depositBalances and totalDeposits never change. Interest paid in repay stays in the contract with no way to withdraw it: depositors can only withdraw their principal and there is no owner sweep."
+  },
+  {
+    "title": "getBorrowBalance divides by 1e18 again and under-reports debt by 1e18",
+    "severity": "Low",
+    "file": "LendingPool.sol",
+    "lines": "112-114",
+    "function": "getBorrowBalance",
+    "description": "Because shares are not 1e18-scaled, `borrowShares * borrowIndex / 1e18` returns roughly the debt divided by 1e18 (0 for any debt below 1e18 ETH), while repay charges `borrowShares * borrowIndex`. Integrations and users reading the view see near-zero debt and send too little to repay."
+  },
+  {
+    "title": "InterestRateModel is never used; the pool charges a fixed rate regardless of utilization",
+    "severity": "Low",
+    "file": "LendingPool.sol",
+    "lines": "16, 57-67; InterestRateModel.sol 13-38",
+    "function": "accrueInterest",
+    "description": "LendingPool accrues at the constant INTEREST_RATE_PER_BLOCK and never calls InterestRateModel. The kink/jump model meant to push utilization down at high usage has no effect, so nothing discourages borrowers from draining liquidity."
+  }
+]

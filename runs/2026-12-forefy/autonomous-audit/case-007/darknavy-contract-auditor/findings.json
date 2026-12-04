@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Refund Callback Before tokensSold Update Allows Overselling",
+    "severity": "Medium",
+    "file": "DutchAuction.sol",
+    "lines": "58-71",
+    "function": "buy",
+    "description": "`buy` checks `tokensSold + tokenAmount <= tokensForSale` (L59), then sends the ETH refund to `msg.sender` (L65) before `tokensSold += tokenAmount` (L68), so the buyer re-enters `buy` and every nested call passes the cap check against the old `tokensSold`."
+  },
+  {
+    "title": "Sale Never Closes And Unsold Recovery Is Not One-Shot",
+    "severity": "Medium",
+    "file": "DutchAuction.sol",
+    "lines": "58,81-89",
+    "function": "recoverUnsoldTokens",
+    "description": "`buy` (L58) never checks `block.timestamp < startTime + duration` or `settled`, and `recoverUnsoldTokens` (L81-89) neither sets `settled` nor reduces the unsold amount, so the declared `settled` flag and `AuctionFinished`/`AlreadySettled` errors are never used."
+  },
+  {
+    "title": "Purchase Cost Rounds Down To Zero For Small Amounts",
+    "severity": "Low",
+    "file": "DutchAuction.sol",
+    "lines": "61-62",
+    "function": "buy",
+    "description": "`cost` rounds down (L61) and there is no minimum purchase, so dust-sized purchases are free."
+  },
+  {
+    "title": "Auctions Are Never Funded And Token Transfers Are Unchecked",
+    "severity": "Low",
+    "file": "DutchAuction.sol",
+    "lines": "69,86",
+    "function": "buy",
+    "description": "`createAuction` (L47-54) never pulls `tokensForSale` from the seller, and `buy`/`recoverUnsoldTokens` ignore `transfer` return values (L69, L86)."
+  },
+  {
+    "title": "Oversold Auction Makes Recovery And Views Revert",
+    "severity": "Low",
+    "file": "DutchAuction.sol",
+    "lines": "84,92",
+    "function": "recoverUnsoldTokens",
+    "description": "both functions subtract without guarding against `tokensSold > tokensForSale` (L84, L92)."
+  },
+  {
+    "title": "AuctionFactory Uses DutchAuction Without Importing It",
+    "severity": "Informational",
+    "file": "AuctionFactory.sol",
+    "lines": "47",
+    "function": "createAuction",
+    "description": "`DutchAuction` is referenced at L47 but AuctionFactory.sol only declares `IERC20` and `DutchAuctionLike` and has no `import \"./DutchAuction.sol\"`."
+  }
+]

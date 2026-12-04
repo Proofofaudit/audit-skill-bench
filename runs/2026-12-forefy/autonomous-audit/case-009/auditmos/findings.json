@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Approvals of removed owners keep counting toward the threshold",
+    "severity": "High",
+    "file": "MultiSigWallet.sol",
+    "lines": "90-99,109-121",
+    "function": "execute(), removeOwner()",
+    "description": "approvalCount is a plain counter and removeOwner does not touch approvals. When an owner is removed (e.g. because the key is compromised), every pending transaction they approved still has their vote in approvalCount, and execute only compares approvalCount with threshold. The removed owner also can no longer revoke, because revoke is onlyOwner. A transaction can thus execute with fewer than `threshold` current owners agreeing."
+  },
+  {
+    "title": "Re-added owners inherit their old approvals, and removed owners cannot revoke",
+    "severity": "Medium",
+    "file": "MultiSigWallet.sol",
+    "lines": "82-88,101-107",
+    "function": "revoke(), addOwner()",
+    "description": "approved[txId][owner] is never cleared. An owner who is removed and later re-added still has approvals on old pending transactions, and while removed they cannot revoke them. Pending transactions that the current owners consider dead can become executable again."
+  },
+  {
+    "title": "Pending transactions cannot be cancelled or expire",
+    "severity": "Low",
+    "file": "MultiSigWallet.sol",
+    "lines": "67-99",
+    "function": "submit(), execute()",
+    "description": "Transactions have no expiry and no cancel path. Once approvals reach the threshold, any owner can execute it at any later time, even after circumstances changed, unless approvers individually revoke."
+  },
+  {
+    "title": "revoke and execute do not check txId bounds",
+    "severity": "Low",
+    "file": "MultiSigWallet.sol",
+    "lines": "82-93",
+    "function": "revoke(), execute()",
+    "description": "Unlike approve, revoke and execute index transactions[txId] without a bounds check and revert with an array-out-of-bounds panic instead of InvalidTransaction."
+  },
+  {
+    "title": "nonce is incremented but never used",
+    "severity": "Low",
+    "file": "MultiSigWallet.sol",
+    "lines": "23,95",
+    "function": "execute()",
+    "description": "nonce suggests replay protection for signed approvals, but nothing reads it and SignatureValidator is unused, so off-chain tooling may assume signature-based approvals exist."
+  },
+  {
+    "title": "SignatureValidator.splitSignature has no s-range or v checks",
+    "severity": "Low",
+    "file": "SignatureValidator.sol",
+    "lines": "35-42",
+    "function": "splitSignature()",
+    "description": "splitSignature returns raw (v, r, s) without enforcing low-s or v in {27, 28}. If a caller passes them to ecrecover, malleable signatures and address(0) results are accepted. The wallet does not use the library today, so Low."
+  }
+]

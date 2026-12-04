@@ -1,0 +1,8 @@
+[
+  {"title": "Flash-loan repayment check subtracts the loan, borrower keeps principal and pays only the fee", "severity": "Critical", "file": "CapitalPool.sol", "lines": "77-95", "function": "flashLoan", "description": "require(balance >= balanceBefore - amount + fee) is checked against the post-loan balance instead of balanceBefore + fee; a borrower returns only the fee and keeps the amount, draining the pool repeatedly."},
+  {"title": "Deposits not credited; only owner can withdraw", "severity": "Medium", "file": "CapitalPool.sol", "lines": "58-66", "function": "deposit, withdraw", "description": "deposit records nothing per depositor and withdraw is onlyOwner for any amount, so depositors cannot recover funds."},
+  {"title": "Unchecked transfer of the loan amount", "severity": "Low", "file": "CapitalPool.sol", "lines": "84", "function": "flashLoan", "description": "Return value ignored unlike other transfers in the contract."},
+  {"title": "Flash fee rounds to zero for small loans", "severity": "Low", "file": "CapitalPool.sol", "lines": "73-75, 82", "function": "flashFee, flashLoan", "description": "amount * 30 / 10000 is 0 for amounts below 334."},
+  {"title": "LoanReceiver does not check initiator and ignores transfer result", "severity": "Low", "file": "LoanReceiver.sol", "lines": "33-43", "function": "onFlashLoan", "description": "Only msg.sender == pool is checked; transfer boolean ignored."},
+  {"title": "Config setters lack bounds and events", "severity": "Info", "file": "CapitalPool.sol", "lines": "102-109", "function": "setWhitelistEnabled, setMaxLoan", "description": "No event for whitelist toggle, no validation of max loan."}
+]

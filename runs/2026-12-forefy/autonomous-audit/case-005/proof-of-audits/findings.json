@@ -1,0 +1,52 @@
+[
+  {
+    "title": "setRewardPerBlock has no access control: anyone sets a huge rate and claims the pool's balance as rewards",
+    "severity": "critical",
+    "file": "src/StakingPool.sol",
+    "lines": [
+      129,
+      132
+    ],
+    "description": "setRewardPerBlock (L129-132) lacks onlyOwner, and StakingPool never reads RewardOracle's cap or cooldown, so the rate is unbounded.\n\nImpact: An attacker stakes 1 token, sets rewardPerBlock to a huge value, waits one block and claims the pool's whole token balance, including other stakers' principal."
+  },
+  {
+    "title": "Rewards are computed per user against the current totalStaked over that user's whole span, so total payouts exceed rewardPerBlock and depend on who touches the pool last",
+    "severity": "high",
+    "file": "src/StakingPool.sol",
+    "lines": [
+      86,
+      127
+    ],
+    "description": "_updateRewards (L86-96) takes userShare = stakedBalance / totalStaked at the time of the update and applies it to every block since lastUpdateBlock, with no accumulator. slash (L121-127) also changes balances without settling first.\n\nImpact: When others leave, a later claim values the whole earlier period at a larger share. In the PoC, A and B each hold half for 100 blocks; A unstakes and is owed 50, then B claims 100 for the same blocks: 150 paid for 100 emitted, from other stakers' tokens."
+  },
+  {
+    "title": "The lockup tier is overwritten on every stakeWithTier, so a locked staker drops to tier 0 with a zero stake and exits, and a tier-0 staker takes the 1.5x boost without locking",
+    "severity": "high",
+    "file": "src/StakingPool.sol",
+    "lines": [
+      66,
+      119
+    ],
+    "description": "stakeWithTier sets lockupTier[msg.sender] = tier (L81) with no minimum amount and no rule that a position keeps its tier. unstake checks the current tier (L110-113) and claimRewards applies the current tier's multiplier to all pending rewards (L102-103).\n\nImpact: A tier-2 staker calls stakeWithTier(0,0), then unstakes at once, so the lock gives nothing. A tier-0 staker calls stakeWithTier(0,2), claims 1.5x on everything accrued, then resets to tier 0 and unstakes. The extra 50% is paid from the pool."
+  },
+  {
+    "title": "ERC20 transfer and transferFrom return values are ignored in stake, claim, unstake and slash",
+    "severity": "medium",
+    "file": "src/StakingPool.sol",
+    "lines": [
+      66,
+      127
+    ],
+    "description": "token.transferFrom (L68, L78) and token.transfer (L104, L117, L125) results are dropped.\n\nImpact: With a token that returns false instead of reverting, stake credits a balance that was never paid and the staker then unstakes other users' tokens; claims and unstakes record payments that did not happen."
+  },
+  {
+    "title": "_updateRewards divides by totalStaked, so a returning staker cannot stake or claim while totalStaked is zero",
+    "severity": "medium",
+    "file": "src/StakingPool.sol",
+    "lines": [
+      86,
+      96
+    ],
+    "description": "For any user with lastUpdateBlock != 0, _updateRewards computes stakedBalance * 1e18 / totalStaked (L92) even when totalStaked is 0, which panics.\n\nImpact: After the last staker unstakes, every earlier staker's stake and claimRewards revert, so their accrued rewards cannot be claimed until a brand-new address stakes."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "title": "batchSend authorises with tx.origin, so any contract an operator calls can drain the main token",
+    "severity": "high",
+    "file": "src/BatchTransfer.sol",
+    "lines": [
+      71,
+      84
+    ],
+    "description": "batchSend checks operators[tx.origin] (L72) instead of msg.sender; batchSendToken checks msg.sender (L92).\n\nImpact: A contract the attacker controls, called by an operator for any reason, calls batchSend and sends the vault's main token to the attacker, up to the per-batch limit on each call and without bound over repeated calls."
+  },
+  {
+    "title": "One operator transaction through an attacker contract drains the whole vault, because tx.origin auth meets a limit that applies per call only",
+    "severity": "high",
+    "file": "src/BatchTransfer.sol",
+    "lines": [
+      71,
+      84
+    ],
+    "description": "batchSend authorises operators[tx.origin] (L72) and compares the spending limit with the current call's total only (L78-79), so an attacker contract called once by an operator loops batchSend inside that transaction.\n\nImpact: A single operator transaction that touches an attacker contract moves the vault's whole main-token balance to the attacker. finding #0 alone is capped at one per-batch limit per operator interaction; with finding #4 the cap is gone. Severity stays high, the same as finding #0 (theft by an unprivileged attacker who needs an operator to call their contract once);"
+  },
+  {
+    "title": "batchSend, batchSendToken, deposit and withdraw ignore ERC20 return values, so a false-returning token records payments that never happened",
+    "severity": "medium",
+    "file": "src/BatchTransfer.sol",
+    "lines": [
+      71,
+      115
+    ],
+    "description": "transfer and transferFrom results are dropped (L81, L102, L108, L113), so a token that returns false instead of reverting leaves the call successful.\n\nImpact: BatchSent, Deposited and Withdrawn events and the operator's accounting report payments that did not move tokens; recipients are unpaid while the batch is marked done."
+  },
+  {
+    "title": "OperatorRegistry.deregister leaves the address in _operatorList, so re-registering duplicates it and operatorCount and getOperators double count",
+    "severity": "low",
+    "file": "src/OperatorRegistry.sol",
+    "lines": [
+      34,
+      71
+    ],
+    "description": "deregister only clears the mapping (L43-47); register pushes to _operatorList again (L39) with no uniqueness check against the list.\n\nImpact: After deregister then register, operatorCount() is 2 for one operator and getOperators() returns it twice. No funds depend on it; BatchTransfer does not read the registry."
+  },
+  {
+    "title": "The spending limit caps one batch only, so an operator splits any amount into many batches",
+    "severity": "low",
+    "file": "src/BatchTransfer.sol",
+    "lines": [
+      78,
+      104
+    ],
+    "description": "spendingLimit is checked against one call's total (L78-79, L98-99); nothing accumulates, and 0 means unlimited.\n\nImpact: The cap does not bound what an operator, or the tx.origin relay of the first finding, can take in total; repeated batches move the whole vault."
+  },
+  {
+    "title": "batchSend still pays the main token after the owner removes it from supportedTokens",
+    "severity": "low",
+    "file": "src/BatchTransfer.sol",
+    "lines": [
+      61,
+      84
+    ],
+    "description": "removeSupportedToken sets the flag (L62) but batchSend never reads supportedTokens; only batchSendToken does (L91).\n\nImpact: Delisting the main token does not stop its payouts; operators keep paying until each operator is removed or the limit is changed. No new loss route beyond operator power."
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Curve Tracks No Holder Balances, Anyone Sells Entire Supply",
+    "severity": "Critical",
+    "file": "BondingCurve.sol",
+    "lines": "53-79",
+    "function": "sell",
+    "description": "`buy` only increments `totalSupply` (L64) and `sell` only checks `tokenAmount <= totalSupply` (L69); no balance mapping or token contract records who owns supply."
+  },
+  {
+    "title": "Sqrt Scaling Error Makes Every Later Buy Revert",
+    "severity": "High",
+    "file": "BondingCurve.sol",
+    "lines": "59-61",
+    "function": "buy",
+    "description": "the ratio is scaled by `SCALE` once before the square root (L60), so its root is scaled by `sqrt(SCALE) = 1e3`, yet `SCALE` (1e6) is subtracted; the argument must be scaled by `SCALE * SCALE`."
+  },
+  {
+    "title": "Buy, Sell And Quote Functions Use Inconsistent Prices",
+    "severity": "Low",
+    "file": "BondingCurve.sol",
+    "lines": "70,86-90",
+    "function": "spotBuyPrice",
+    "description": "`spotBuyPrice` (L86-90) has the same scaling error as `buy`, and `sell` (L70) ignores the curve."
+  },
+  {
+    "title": "Anyone Can Trigger Another Trader's Cooldown",
+    "severity": "Low",
+    "file": "CurveConfig.sol",
+    "lines": "33-41",
+    "function": "checkAndRecordTrade",
+    "description": "`checkAndRecordTrade` (L33-41) is unrestricted and takes the trader as a parameter."
+  },
+  {
+    "title": "Unchecked transferFrom In buy Credits Unpaid Supply",
+    "severity": "Low",
+    "file": "BondingCurve.sol",
+    "lines": "54",
+    "function": "buy",
+    "description": "the return value at L54 is ignored, unlike `sell` and `collectFees`."
+  },
+  {
+    "title": "Unbounded Constructor feeBps Bricks sell",
+    "severity": "Low",
+    "file": "BondingCurve.sol",
+    "lines": "47-51",
+    "function": "constructor",
+    "description": "`setFeeBps` caps at 500 (L105) but the constructor (L47-51) does not."
+  }
+]

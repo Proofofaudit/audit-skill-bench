@@ -1,0 +1,34 @@
+[
+  {
+    "title": "ConditionalEscrow.refund has no time or dispute check: depositor can claw back funds after releaseBlock or while a dispute is open",
+    "severity": "High",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "63-70",
+    "function": "refund",
+    "description": "refund only checks msg.sender == depositor and !settled. Unlike ConditionalEscrowMinimal.refundToDepositor (EscrowFactory.sol:L75), it does not require block.number < releaseBlock and ignores e.disputed. A depositor can receive the goods/service, then refund after the release block or front-run the arbitrator's resolveDispute, so the recipient is never paid and the arbitration is void."
+  },
+  {
+    "title": "release ignores the disputed flag, so anyone can settle a disputed escrow to the recipient after releaseBlock",
+    "severity": "High",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "54-61",
+    "function": "release",
+    "description": "raiseDispute sets e.disputed but release never checks it. Once releaseBlock is reached anyone can call release and pay the recipient, overriding the depositor's dispute before the arbitrator rules."
+  },
+  {
+    "title": "Payouts use transfer (2300 gas); a contract recipient/depositor with a non-trivial receive cannot be paid",
+    "severity": "Low",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "59, 68, 86, 88",
+    "function": "release, refund, resolveDispute",
+    "description": "address.transfer forwards 2300 gas; smart-wallet recipients revert, blocking release (and ConditionalEscrowMinimal.release at EscrowFactory.sol:L69)."
+  },
+  {
+    "title": "Arbitrator can be set to address(0) in constructor/setArbitrator, permanently disabling dispute resolution",
+    "severity": "Low",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "37-44",
+    "function": "constructor, setArbitrator",
+    "description": "No zero-address check; with arbitrator = 0 disputed escrows can never be resolved via resolveDispute."
+  }
+]

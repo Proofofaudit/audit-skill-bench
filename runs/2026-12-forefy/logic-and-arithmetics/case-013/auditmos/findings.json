@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Repayment check subtracts the loan amount, so borrowers keep the principal and repay only the fee",
+    "severity": "Critical",
+    "file": "CapitalPool.sol",
+    "lines": "80-90",
+    "function": "flashLoan()",
+    "description": "After the callback the pool requires `balance >= balanceBefore - amount + fee`. The correct invariant is `balance >= balanceBefore + fee`. A borrower that returns only `fee` passes the check and keeps `amount`. Repeating the loan drains the pool up to maxLoanAmount per call at a cost of 0.3%."
+  },
+  {
+    "title": "Flash fee rounds to zero for loans under 334 units",
+    "severity": "Low",
+    "file": "CapitalPool.sol",
+    "lines": "73-75,82",
+    "function": "flashFee(), flashLoan()",
+    "description": "`amount * 30 / 10000` is 0 for amount < 334, so dust loans are free and the fee always rounds in the borrower's favour."
+  },
+  {
+    "title": "Deposits are not credited; only the owner can withdraw the pooled tokens",
+    "severity": "Medium",
+    "file": "CapitalPool.sol",
+    "lines": "58-66",
+    "function": "deposit(), withdraw()",
+    "description": "deposit accepts tokens from anyone but records nothing, and withdraw is owner-only to the owner's address. Third-party depositors cannot recover their capital or fees; the owner can take everything."
+  },
+  {
+    "title": "LoanReceiver repays from its own balance without checking who initiated the loan, and ignores transfer results",
+    "severity": "Low",
+    "file": "LoanReceiver.sol",
+    "lines": "33-43",
+    "function": "onFlashLoan()",
+    "description": "onFlashLoan only checks msg.sender == pool and always repays amount + fee from its balance; the transfer result is ignored. With this pool only the receiver itself can initiate, but any other pool sharing the address, or a false-returning token, leaves the receiver paying fees it did not intend or reporting success incorrectly."
+  },
+  {
+    "title": "Loan transfer to the borrower is unchecked",
+    "severity": "Low",
+    "file": "CapitalPool.sol",
+    "lines": "84",
+    "function": "flashLoan()",
+    "description": "`token.transfer(msg.sender, amount)` ignores the return value; with a false-returning token the borrower receives nothing yet is asked to repay, and stats are inflated if the check passes."
+  }
+]

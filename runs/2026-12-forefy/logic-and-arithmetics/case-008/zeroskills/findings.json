@@ -1,0 +1,42 @@
+[
+  {
+    "title": "swapWithPermit inverts the deadline check",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "90-102",
+    "function": "swapWithPermit",
+    "description": "require(block.timestamp >= deadline) only allows execution after the deadline, defeating deadline protection; other variants use <=."
+  },
+  {
+    "title": "swapExactTokensForTokens moves no tokens but increments accumulatedFees; collectFees pays a single counter in any token",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "74-143",
+    "function": "swapExactTokensForTokens, collectFees",
+    "description": "Anyone can inflate accumulatedFees for free; fees are not tracked per token, so collectFees reverts or withdraws unrelated tokens."
+  },
+  {
+    "title": "swapWithPermitAndSig returns tokenIn to recipient, ignores path, and does not account the fee",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "104-124",
+    "function": "swapWithPermitAndSig",
+    "description": "No swap occurs: amountOut of tokenIn is sent to 'to'; tokenIn is not checked against path[0]; the retained fee is not added to accumulatedFees."
+  },
+  {
+    "title": "Front-run permit makes swapWithPermitAndSig revert",
+    "severity": "Medium",
+    "file": "DEXRouter.sol",
+    "lines": "118",
+    "function": "swapWithPermitAndSig",
+    "description": "permit is called without try/catch; anyone can submit the permit first, consuming the nonce and causing the swap to revert."
+  },
+  {
+    "title": "swapWithPermit hardcodes 3% fee and ignores feeBps",
+    "severity": "Low",
+    "file": "DEXRouter.sol",
+    "lines": "99",
+    "function": "swapWithPermit",
+    "description": "amountOut = amountIn*97/100 regardless of configured feeBps."
+  }
+]

@@ -1,0 +1,7 @@
+[
+  {"title": "createSchedule creates unfunded address(0) schedules; claims transfer nothing", "severity": "Medium", "file": "VestingFactory.sol", "lines": "54-62, 86-88, 119-130", "function": "createSchedule, claim", "description": "The interface entry point passes token = address(0); no tokens are pulled and claim skips the transfer while incrementing claimed and emitting Claimed."},
+  {"title": "Schedule start not validated, past start skips cliff", "severity": "Low", "file": "VestingFactory.sol", "lines": "75-103", "function": "_createSchedule", "description": "Any start accepted; back-dated schedules vest instantly and far-future ones lock funds."},
+  {"title": "totalClaimable omits terminated schedules with claimable tokens", "severity": "Low", "file": "VestingFactory.sol", "lines": "150-157", "function": "totalClaimable", "description": "Terminated schedules keep terminatedVested claimable but the view skips them."},
+  {"title": "Fee-on-transfer tokens credited with nominal total", "severity": "Low", "file": "VestingFactory.sol", "lines": "87", "function": "_createSchedule", "description": "No balance delta check; later claims of that token revert."},
+  {"title": "No zero-address checks for beneficiary and admin", "severity": "Low", "file": "VestingFactory.sol", "lines": "75-101, 159-162", "function": "_createSchedule, transferAdmin", "description": "Zero beneficiary locks funds; zero admin disables admin functions."}
+]

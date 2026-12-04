@@ -1,0 +1,42 @@
+[
+  {
+    "title": "`BatchTransfer::batchSend()` authorizes on `tx.origin`, letting a phishing contract drain the vault",
+    "severity": "High",
+    "file": "BatchTransfer.sol",
+    "lines": "71",
+    "function": "batchSend",
+    "description": "batchSend gates access with require(operators[tx.origin], \"not operator\") instead of msg.sender. Any contract an operator is induced to call can, in the same transaction, call batchSend with attacker-chosen recipients and amounts; the check passes because tx.origin is still the operator, draining the vault balance. The sibling batchSendToken uses msg.sender correctly."
+  },
+  {
+    "title": "Outbound ERC20 `transfer` return values are ignored on every path",
+    "severity": "Medium",
+    "file": "BatchTransfer.sol",
+    "lines": "81,100,116",
+    "function": "batchSend/batchSendToken/withdraw",
+    "description": "token.transfer is called without checking the boolean return and without SafeERC20. For no-revert-on-failure tokens (USDT-style), a failed transfer is treated as success: the BatchSent/Withdrawn event is emitted and the loop proceeds, so consumers that trust events over-credit recipients that were not actually paid."
+  },
+  {
+    "title": "`OperatorRegistry` active-set loops grow unbounded and are never pruned",
+    "severity": "Low",
+    "file": "OperatorRegistry.sol",
+    "lines": "40,52-70",
+    "function": "operatorCount/getOperators",
+    "description": "register() pushes into _operatorList but deregister() only flips the boolean, never shortening the array. operatorCount() and getOperators() loop over every address ever registered, so with churn these views become too gas-heavy for on-chain consumers. Impact limited: both are view functions."
+  },
+  {
+    "title": "`OperatorRegistry` is never used by `BatchTransfer`",
+    "severity": "Info",
+    "file": "BatchTransfer.sol",
+    "lines": "11-14",
+    "function": "batchSend/batchSendToken",
+    "description": "BatchTransfer authorizes operators from its own local operators mapping and never calls OperatorRegistry.isAuthorized. The two operator sources can diverge and the registry has no effect on fund movement; the intended wiring is missing."
+  },
+  {
+    "title": "Per-batch `spendingLimit` does not bound cumulative outflow",
+    "severity": "Info",
+    "file": "BatchTransfer.sol",
+    "lines": "78,99",
+    "function": "batchSend/batchSendToken",
+    "description": "spendingLimit caps a single batch only. An operator can call batchSend repeatedly to move any total, so the limit is per-call, not a cumulative spend cap."
+  }
+]

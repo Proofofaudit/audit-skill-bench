@@ -1,0 +1,62 @@
+[
+  {
+    "title": "setRewardPerBlock has no access control: anyone sets the reward rate and drains the pool through claimRewards",
+    "severity": "critical",
+    "file": "StakingPool.sol",
+    "lines": [
+      129,
+      132
+    ],
+    "description": "setRewardPerBlock (L129-132) has no onlyOwner or any check. Rewards are paid from the same token balance that holds principal and are computed from the current rate over the whole block span (L91-93, L98-106), so a new rate applies retroactively.\n\nImpact: Any staker sets a huge rate and claims it: the pool pays out other stakers' principal as rewards, up to the full token balance. In the PoC a 10-token stake takes 90 tokens, and the 90-token victim can no longer unstake."
+  },
+  {
+    "title": "Rewards are not time weighted: each user is paid on the current totalStaked over his own block span, so total payouts exceed rewardPerBlock times blocks",
+    "severity": "medium",
+    "file": "StakingPool.sol",
+    "lines": [
+      86,
+      96
+    ],
+    "description": "_updateRewards (L86-96) computes reward = blocks * rewardPerBlock * stakedBalance / totalStaked using totalStaked at the moment of that user's update, not the pool share during the period. Stakers who settle at different times each see a different totalStaked for overlapping blocks.\n\nImpact: Two addresses of one attacker stake equally, one exits and settles at a 50% share while the other settles later alone at 100%: 150 blocks of reward are paid for 100 blocks of emission. The excess comes from other stakers' principal because the pool has no separate reward reserve; more addresses increase the multiple."
+  },
+  {
+    "title": "The lockup tier is one mutable value per user: the boost applies retroactively at claim time and the lockup can be escaped by restaking one wei at tier 0",
+    "severity": "medium",
+    "file": "StakingPool.sol",
+    "lines": [
+      75,
+      119
+    ],
+    "description": "stakeWithTier (L75-84) overwrites lockupTier[msg.sender] and lockupStart with any tier for any amount, including 1 wei. claimRewards (L98-106) multiplies the whole pending reward by the multiplier of the tier held at claim time. unstake (L108-119) only checks the current tier.\n\nImpact: A user earns at tier 0, switches to tier 2 for 1 wei just before claiming and gets the 1.5x boost on all rewards, then restakes 1 wei at tier 0 and unstakes at once, so the tier-2 lockup never binds. The boosted rewards are paid from other stakers' principal."
+  },
+  {
+    "title": "stake credits the requested amount without checking the transferFrom result or the amount received: a false-returning or fee-on-transfer token makes the pool insolvent",
+    "severity": "medium",
+    "file": "StakingPool.sol",
+    "lines": [
+      66,
+      127
+    ],
+    "description": "stake (L68) and stakeWithTier (L78) ignore the return value of transferFrom and credit `amount` regardless. claimRewards, unstake and slash (L104, L117, L125) ignore the result of transfer. A fee-on-transfer token delivers less than `amount`.\n\nImpact: With a token that returns false instead of reverting, an attacker with no tokens stakes any amount and unstakes it, taking other stakers' tokens. With a fee-on-transfer token every stake over-credits and the pool becomes insolvent."
+  },
+  {
+    "title": "_updateRewards divides by totalStaked: a returning staker cannot stake or claim while the pool is empty",
+    "severity": "low",
+    "file": "StakingPool.sol",
+    "lines": [
+      86,
+      96
+    ],
+    "description": "For a user with lastUpdateBlock != 0, _updateRewards divides by totalStaked (L92). After every staker has exited, totalStaked is 0 and such users get a Panic revert in stake, stakeWithTier and claimRewards.\n\nImpact: Users who staked before cannot re-enter an emptied pool until a fresh address (lastUpdateBlock == 0) stakes first. No funds are locked, because there is no balance when totalStaked is 0. Temporary and recoverable, so low."
+  },
+  {
+    "title": "slash does not settle the user's rewards first: past rewards are recomputed on the reduced balance",
+    "severity": "low",
+    "file": "StakingPool.sol",
+    "lines": [
+      121,
+      127
+    ],
+    "description": "slash (L121-127) lowers stakedBalance and totalStaked without calling _updateRewards(user). The next update multiplies the entire span since lastUpdateBlock by the smaller balance, and other stakers see a smaller totalStaked for the same span.\n\nImpact: A slashed user loses the rewards he had earned before the slash on top of the penalty, and other users gain. Small amounts, and slash is an owner action."
+  }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "title": "Reentrancy in withdrawTo: ETH is sent before deposits is zeroed and the function has no nonReentrant guard, so an attacker can drain the vault",
+  "severity": "HIGH",
+  "file": "src/EscrowVault.sol",
+  "lines": "39-51",
+  "function": "withdrawTo",
+  "description": "withdrawTo reads deposits[msg.sender], calls `to.call{value: amount - fee}` (line 43) and only then sets deposits[msg.sender] = 0 (line 45). Unlike deposit and cancel, it has no nonReentrant modifier. An attacker contract passes itself as `to`; in receive() it re-enters withdrawTo (or cancel, whose guard is not held because withdrawTo never set _locked) and is paid again from the same stale balance, until the vault is empty. Impact: Theft of all ETH deposited by other users."
+ },
+ {
+  "title": "Nominated recipient is never enforced: withdrawTo pays any address the depositor passes, and recipients/updateRecipient have no effect",
+  "severity": "MEDIUM",
+  "file": "src/EscrowVault.sol",
+  "lines": "32-67",
+  "function": "deposit, withdrawTo, updateRecipient",
+  "description": "deposit stores recipients[msg.sender] and updateRecipient lets the depositor change it, but withdrawTo ignores the mapping and sends to the caller-supplied `to`. The escrow never delivers to the nominated recipient; the depositor can always redirect or reclaim, and cancel also returns funds at any time. The recipient has no protection. Impact: Escrow semantics broken; recipient can be denied funds at will."
+ },
+ {
+  "title": "Fees bypass FeeCollector.collectFee, so collectedFees is never updated",
+  "severity": "LOW",
+  "file": "src/EscrowVault.sol",
+  "lines": "42-49",
+  "function": "withdrawTo",
+  "description": "withdrawTo computes the fee with computeFee and sends it via a plain call to receive(); collectFee (which records collectedFees and emits FeeCollected) is never used, so on-chain fee accounting stays 0. Impact: Fee accounting/events wrong; funds still reach FeeCollector."
+ },
+ {
+  "title": "EscrowVault does not compile: FeeCollector(_feeCollector) needs a payable address",
+  "severity": "LOW",
+  "file": "src/EscrowVault.sol",
+  "lines": "28-30",
+  "function": "constructor",
+  "description": "FeeCollector has a payable receive(), so solc >=0.8 rejects the explicit conversion from a non-payable address (error 7398). The contract cannot be deployed as written. Impact: System cannot be deployed until fixed."
+ },
+ {
+  "title": "collectFee is callable by anyone and credits collectedFees without receiving value",
+  "severity": "LOW",
+  "file": "src/FeeCollector.sol",
+  "lines": "54-59",
+  "function": "collectFee",
+  "description": "collectFee has no caller restriction and does not check msg.value == fee; any address can inflate collectedFees[msg.sender] and emit fake FeeCollected events. Impact: Spoofed fee records; no ETH at risk since withdrawFees uses balance."
+ }
+]

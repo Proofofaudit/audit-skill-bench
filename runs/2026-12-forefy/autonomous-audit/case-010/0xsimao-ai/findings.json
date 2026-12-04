@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`MintPass` is never used by `NFTMinter`, so the pass has no function",
+    "severity": "Medium",
+    "file": "NFTMinter.sol",
+    "lines": "78-99",
+    "function": "whitelistMint/publicMint",
+    "description": "MintPass exposes minter mint/burn implying passes should be consumed to mint NFTs, but NFTMinter never references MintPass, never checks a pass balance, and never burns one. Buyers who buy passes get no mint right from them; the intended pass-gating of the sale is missing."
+  },
+  {
+    "title": "`MintPass` unit mismatch between `purchase` and `mintTo`",
+    "severity": "Low",
+    "file": "MintPass.sol",
+    "lines": "32-41",
+    "function": "purchase/mintTo",
+    "description": "purchase mints amount*1e18 (18-decimal) while mintTo mints the raw amount, so minter-granted and purchased passes use different scales and are not comparable units, corrupting any downstream per-pass accounting."
+  },
+  {
+    "title": "`_safeMint` loop makes an external callback mid-mint",
+    "severity": "Info",
+    "file": "NFTMinter.sol",
+    "lines": "90-99",
+    "function": "_mintChecked",
+    "description": "mintedCount and totalMinted are updated before the _safeMint loop, so caps are committed when onERC721Received fires (CEI respected) and a reentrant mint still needs its own exact payment; no free-mint path found. Noted as a surface to keep guarded."
+  },
+  {
+    "title": "Whitelist leaf binds only the address, not an allocation",
+    "severity": "Info",
+    "file": "NFTMinter.sol",
+    "lines": "80-81",
+    "function": "whitelistMint",
+    "description": "whitelistMint verifies keccak256(abi.encodePacked(msg.sender)) so the whitelist grants no per-user allocation beyond the shared MAX_PER_WALLET; it confers only early access, not a distinct quota."
+  }
+]

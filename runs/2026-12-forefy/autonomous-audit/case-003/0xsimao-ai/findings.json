@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`purchase()` effective price can round to zero, minting bonds for free",
+    "severity": "Medium",
+    "file": "BondMarket.sol",
+    "lines": "78-79",
+    "function": "purchase",
+    "description": "ep = price * (10000 - discountBps) / 10000 truncates to 0 for small price and large discountBps (e.g. price=1, discountBps=9999). The buyer then passes msg.value=0 and mints amount bonds up to capacity for free, while sold/proceeds record the sale. Per-bond truncation also lets buyers underpay the rounded remainder. Bounded by the absence of an on-chain redemption path."
+  },
+  {
+    "title": "`createMarket()` does not bound `discountBps`, bricking the market via underflow",
+    "severity": "Medium",
+    "file": "BondMarket.sol",
+    "lines": "58-73",
+    "function": "createMarket",
+    "description": "createMarket validates price>0 and capacity>0 but not discountBps<=10000. A market with discountBps>10000 makes 10000-discountBps underflow and revert in purchase and effectivePrice, permanently bricking the market with no recovery."
+  },
+  {
+    "title": "`purchase()` keeps buyer overpayment with no refund",
+    "severity": "Low",
+    "file": "BondMarket.sol",
+    "lines": "81",
+    "function": "purchase",
+    "description": "purchase adds the entire msg.value to m.proceeds regardless of the required ep*amount and never refunds the excess, so an overpaying buyer loses the surplus to the issuer. Buyer controls msg.value."
+  },
+  {
+    "title": "Bonds have no redemption or burn path in scope",
+    "severity": "Info",
+    "file": "BondToken.sol",
+    "lines": "34-41",
+    "function": "burn/setRedeemable",
+    "description": "BondMarket never calls BondToken.burn and exposes no redeem function; setRedeemable is onlyOwner (owner is BondMarket, which never calls it). Buyers' ETH goes to the issuer while minted bonds carry no on-chain claim. Missing redemption path, or primary-only sale that should be documented."
+  }
+]

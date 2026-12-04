@@ -1,0 +1,52 @@
+[
+  {
+    "title": "getPrice returns the cumulative sum of spot prices divided by 10 instead of a time-weighted average; anyone can move it by calling update() once per block",
+    "severity": "critical",
+    "file": "src/PriceAccumulator.sol",
+    "lines": [
+      48,
+      61
+    ],
+    "description": "_cumulativePrice adds one spot sample per block and getPrice divides it by the constant TWAP_WINDOW=10 without dividing by the number of samples or elapsed blocks. The price is spot/10 after one update and grows by spot/10 for every later block in which update() is called.\n\nImpact: After one update every position is priced at 10% of market value, so healthy borrowers become liquidatable; after N updates the price is N/10 times market, so borrow and withdraw limits are exceeded. update() is permissionless."
+  },
+  {
+    "title": "liquidate seizes the whole collateral balance and zeroes the debt while the liquidator pays nothing",
+    "severity": "high",
+    "file": "src/LendingCore.sol",
+    "lines": [
+      100,
+      111
+    ],
+    "description": "liquidate transfers collateralBalances[borrower] in full to msg.sender and sets borrowedAmounts[borrower]=0 without pulling any repayment or limiting the seizure to debt plus a bonus.\n\nImpact: Any liquidator takes 100% of an unhealthy borrower collateral for free; the borrower loses all surplus value above the debt, and the protocol receives no repayment."
+  },
+  {
+    "title": "Debt is bookkeeping only: repay lowers borrowedAmounts without pulling any token, and borrow sends no asset",
+    "severity": "high",
+    "file": "src/LendingCore.sol",
+    "lines": [
+      71,
+      86
+    ],
+    "description": "repay reduces borrowedAmounts[msg.sender] and emits Repaid without any transferFrom; borrow records debt without any transfer. The \"debt cleared only by payment\" property is not enforced by any token flow.\n\nImpact: A borrower clears any debt for free, then withdrawCollateral passes the health check; any asset the protocol is meant to lend out is never recovered. Without a borrowed-asset flow, debt carries no cost, so collateral limits protect nothing."
+  },
+  {
+    "title": "Spot price is read from the oracle contract's own token balances; a donation moves it and first use returns raw spot",
+    "severity": "high",
+    "file": "src/PriceAccumulator.sol",
+    "lines": [
+      29,
+      61
+    ],
+    "description": "_spotPrice is wethBal*1e18/tokenBal using balanceOf(address(this)); getPrice returns this raw spot until the first update, and update() snapshots it.\n\nImpact: Anyone can donate WETH (or remove tokens) to move the price used by borrow, withdrawCollateral and liquidate within a block, and sample the manipulated value with update()."
+  },
+  {
+    "title": "healthFactor uses the 75% borrow factor while liquidation uses 85%: it reports unhealthy positions that cannot be liquidated",
+    "severity": "low",
+    "file": "src/LendingCore.sol",
+    "lines": [
+      100,
+      119
+    ],
+    "description": "healthFactor multiplies by COLLATERAL_FACTOR_BPS (7500) while liquidate () compares debt to LIQUIDATION_BPS (8500).\n\nImpact: The view reports a health factor below 1 for positions between 75% and 85% LTV that liquidate() rejects; integrators acting on the view are misled. No funds move."
+  }
+]

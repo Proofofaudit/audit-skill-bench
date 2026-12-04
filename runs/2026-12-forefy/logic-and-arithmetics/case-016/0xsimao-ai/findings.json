@@ -1,0 +1,34 @@
+[
+  {
+    "title": "`cancel` refunds at the current tier rate for all remaining time, enabling over-refund",
+    "severity": "High",
+    "file": "SubscriptionManager.sol",
+    "lines": "? cancel",
+    "function": "cancel",
+    "description": "cancel computes refund = (remaining * tierConfigs[sub.tier].weeklyRate) / 1 weeks using the current tier rate and full remaining duration, without recording what was actually paid. Since subscribe overwrites tier and extends expiry, a user can accumulate cheap low-tier time then buy one high-tier week to revalue all remaining time at the high rate on cancel (or benefit from an admin rate increase), refunding far more than paid and draining other subscribers' funds."
+  },
+  {
+    "title": "`withdraw`/`withdrawAll` can strand refunds (no reserve segregation)",
+    "severity": "Medium",
+    "file": "SubscriptionManager.sol",
+    "lines": "? withdrawAll",
+    "function": "withdraw/withdrawAll",
+    "description": "withdrawAll lets the owner pull the entire paymentToken balance including prepaid amounts backing active subscribers' refunds; after withdrawal cancel reverts for lack of balance. No separation between withdrawable revenue and refundable subscription float."
+  },
+  {
+    "title": "Tier is overwritten for the whole subscription on re-subscribe",
+    "severity": "Low",
+    "file": "SubscriptionManager.sol",
+    "lines": "? _subscribeWithTier",
+    "function": "_subscribeWithTier",
+    "description": "_subscribeWithTier sets subscriptions[msg.sender] = Subscription(newExpiry, tier), replacing the tier for all remaining time rather than tracking per-period tiers; this is the mechanism H-1 exploits and also devalues already-paid premium time on downgrade."
+  },
+  {
+    "title": "`cancel` refund truncates",
+    "severity": "Info",
+    "file": "SubscriptionManager.sol",
+    "lines": "? cancel",
+    "function": "cancel",
+    "description": "refund = remaining * weeklyRate / 1 weeks rounds down, so a canceller loses sub-week dust. Minor and in the protocol's favor."
+  }
+]

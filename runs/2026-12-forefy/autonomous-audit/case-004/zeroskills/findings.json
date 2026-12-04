@@ -1,0 +1,42 @@
+[
+  {
+    "title": "withdrawTo is reentrant and zeroes the deposit after the external call",
+    "severity": "High",
+    "file": "EscrowVault.sol",
+    "lines": "39-51",
+    "function": "withdrawTo",
+    "description": "withdrawTo lacks nonReentrant and sends amount-fee to an attacker-chosen address before setting deposits[msg.sender]=0. A receiving contract re-enters withdrawTo repeatedly and drains other depositors' ETH."
+  },
+  {
+    "title": "cancel returns funds without the fee charged by withdrawTo",
+    "severity": "Medium",
+    "file": "EscrowVault.sol",
+    "lines": "39-60",
+    "function": "cancel",
+    "description": "cancel and withdrawTo both return the full balance to the depositor's control, but only withdrawTo charges computeFee. Users can always cancel and forward funds to avoid fees."
+  },
+  {
+    "title": "withdrawTo ignores the stored recipient",
+    "severity": "Medium",
+    "file": "EscrowVault.sol",
+    "lines": "32-67",
+    "function": "withdrawTo",
+    "description": "deposit/updateRecipient record recipients[msg.sender], but withdrawTo pays an arbitrary 'to' and never reads recipients, so the designated recipient has no assurance."
+  },
+  {
+    "title": "FeeCollector.collectFee is unrestricted and collectedFees is never fed by the vault",
+    "severity": "Low",
+    "file": "FeeCollector.sol",
+    "lines": "54-59",
+    "function": "collectFee",
+    "description": "Anyone can call collectFee to increase collectedFees[msg.sender] without paying; the vault pays fees via receive(), so the ledger never reflects real fees."
+  },
+  {
+    "title": "EscrowVault constructor conversion FeeCollector(_feeCollector) does not compile",
+    "severity": "Low",
+    "file": "EscrowVault.sol",
+    "lines": "29",
+    "function": "constructor",
+    "description": "FeeCollector has a payable receive, so converting a non-payable address requires payable(_feeCollector); the contract cannot be deployed as written."
+  }
+]

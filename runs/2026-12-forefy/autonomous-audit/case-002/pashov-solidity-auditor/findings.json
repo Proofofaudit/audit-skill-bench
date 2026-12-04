@@ -1,0 +1,34 @@
+[
+  {
+    "title": "release ignores an open dispute",
+    "severity": "FINDING, confidence 95",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "54-61",
+    "function": "ConditionalEscrow.release",
+    "description": "Any caller can call release on a disputed escrow after releaseBlock, because release never reads e.disputed, so the recipient gets the funds before the arbitrator decides."
+  },
+  {
+    "title": "The depositor can refund at any time, also after release time and during a dispute",
+    "severity": "FINDING, confidence 90",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "63-70",
+    "function": "ConditionalEscrow.refund",
+    "description": "The depositor calls refund after releaseBlock or during a dispute, because refund checks neither, so the depositor takes back funds the recipient earned."
+  },
+  {
+    "title": "transfer with a 2300 gas limit blocks payment to contract wallets",
+    "severity": "FINDING, confidence 65",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "59, 68, 86, 88; src/EscrowFactory.sol:69, 77",
+    "function": "ConditionalEscrow.release",
+    "description": "A recipient that is a contract wallet with a receive hook cannot get its funds, because transfer forwards only 2300 gas and release reverts."
+  },
+  {
+    "title": "A zero arbitrator leaves disputes with no resolver",
+    "severity": "LEAD (not scored)",
+    "file": "src/ConditionalEscrow.sol",
+    "lines": "37-44",
+    "function": "ConditionalEscrow.setArbitrator",
+    "description": "A zero arbitrator means no caller can run resolveDispute. Only a deployer error reaches this state, so the impact is unverified."
+  }
+]
