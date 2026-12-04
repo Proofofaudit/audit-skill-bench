@@ -1,0 +1,26 @@
+[
+  {
+    "title": "RentalOrder hash omits rentalWallet, enabling wallet substitution on stop/accounting",
+    "severity": "High",
+    "file": "src/packages/Signer.sol",
+    "lines": "182-194",
+    "function": "_deriveRentalOrderHash",
+    "description": "_deriveRentalOrderHash abi.encodes only 8 fields (seaportOrderHash, items, hooks, orderType, lender, renter, startTimestamp, endTimestamp) and omits order.rentalWallet, although the EIP-712 RentalOrder type string declares `address rentalWallet` (RentalStructs.sol struct has 9 fields). The hash is the STORE.orders key set on create and checked on stop, so two orders differing only in rentalWallet collide (PoC: identical hash). Stop.stopRent reads order.rentalWallet from the caller-supplied struct for _reclaimRentedItems and toRentalId, so reclaim and rented-asset bookkeeping can be driven against a substituted wallet without failing the hash check. PoC test/gebug_RentalWalletHash.t.sol PASSING (hash collision)."
+  },
+  {
+    "title": "Active hook path bypasses the Guard's rented-asset transfer checks",
+    "severity": "Medium",
+    "file": "src/policies/Guard.sol",
+    "lines": "333-344",
+    "function": "checkTransaction",
+    "description": "When a hook is registered and active for the target contract, checkTransaction forwards to the hook via _forwardToHook and returns without running _checkTransaction, which is the function that blocks transferFrom/safeTransferFrom/approve/setApprovalForAll/safeBatchTransferFrom and module/guard changes on actively-rented assets. The two branches are mutually exclusive, so a hook attached to a rented collection replaces the core transfer-block protection instead of supplementing it; a permissive hook lets a renter move or re-approve an actively-rented NFT out of the rental wallet. Conditioned on admin hook configuration. Reasoned from control flow; no end-to-end PoC built."
+  },
+  {
+    "title": "EIP-712 typehash derivation is non-compliant (encoding and nested-type order)",
+    "severity": "Low",
+    "file": "src/packages/Signer.sol",
+    "lines": "335-401",
+    "function": "_deriveRentalTypehashes",
+    "description": "rentalOrderTypeHash is keccak256(abi.encode(rentalOrderTypeString, hookTypeString, itemTypeString)) instead of a concatenation of the encodeType strings, and rentPayloadTypeHash appends OrderMetadata before OrderFulfillment rather than in alphabetical order. The protocol's own digests stay internally consistent, but standard off-chain EIP-712 signers compute different type hashes and cannot interoperate, contradicting the stated EIP-712 compliance. No direct fund loss (Low)."
+  }
+]

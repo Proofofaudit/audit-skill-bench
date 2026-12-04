@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Liquidator reward is computed from futureValue in borrow-token units but paid in collateral-token units",
+    "severity": "High",
+    "file": "src/libraries/actions/Liquidate.sol",
+    "lines": "95-100",
+    "function": "executeLiquidate",
+    "description": "audit-liquidation-calculation pattern #1 (incorrect decimal precision) and audit-liquidation pattern #1 (no liquidation incentive). liquidatorReward = min(assignedCollateral - debtInCollateralToken, mulDivUp(debtPosition.futureValue, liquidationRewardPercent, PERCENT)). futureValue is denominated in the borrow token (e.g. USDC, 6 decimals) while the reward is added to debtInCollateralToken and transferred as collateral (e.g. WETH, 18 decimals). For USDC/WETH the cap is ~1e-12 of the intended value and the reward is effectively zero; for other pairs it is mispriced by the price ratio. Liquidators receive no bonus, so trustless liquidation of underwater positions is unprofitable after gas and bad debt accumulates. The reward should be computed on debtInCollateralToken."
+  },
+  {
+    "title": "validateVariablePoolHasEnoughLiquidity reads the underlying balance of the Aave Pool instead of the aToken",
+    "severity": "High",
+    "file": "src/libraries/CapsLibrary.sol",
+    "lines": "67-72",
+    "function": "validateVariablePoolHasEnoughLiquidity",
+    "description": "audit-state-validation pattern #4/#5 (wrong state used in validation). The check uses underlyingBorrowToken.balanceOf(address(variablePool)). In Aave v3 the Pool contract does not hold reserves; supplied underlying sits in the aToken contract (reserveData.aTokenAddress). On a real Aave deployment the Pool balance is about 0, so buyCreditMarket, sellCreditMarket and liquidateWithReplacement (Size.sol 184, 194, 243) revert with NOT_ENOUGH_BORROW_ATOKEN_LIQUIDITY for any non-zero amount, blocking all market lending and borrowing. Conversely, the check gives no real protection."
+  },
+  {
+    "title": "Multicall cap check uses Size's own borrowAToken balance instead of total supply, so deposits inside multicall bypass borrowATokenCap",
+    "severity": "Medium",
+    "file": "src/libraries/Multicall.sol",
+    "lines": "29-42",
+    "function": "multicall",
+    "description": "audit-state-validation (state consistency). Deposit skips validateBorrowATokenCap when isMulticall is true and relies on the end-of-multicall check. Multicall records borrowAToken.balanceOf(address(this)) (the protocol's escrow balance) as 'supply before/after', not borrowAToken.totalSupply(). A user deposit mints to the user, not to Size, so borrowATokenSupplyAfter does not change and is usually below the cap, and validateBorrowATokenIncreaseLteDebtTokenDecrease never reverts. Any user can wrap deposit in multicall and exceed the borrow aToken cap without repaying any debt."
+  },
+  {
+    "title": "Withdrawing borrow aTokens is blocked when the account is below the opening CR, freezing cash unrelated to collateral",
+    "severity": "Medium",
+    "file": "src/Size.sol",
+    "lines": "159-163",
+    "function": "withdraw",
+    "description": "audit-state-validation pattern #8 / audit-unfair-liquidation (users prevented from self-protection). withdraw always calls validateUserIsNotBelowOpeningLimitBorrowCR(msg.sender), even when the token withdrawn is the borrow token. Borrow aTokens are not counted in collateralRatio, so withdrawing them cannot lower CR, yet a borrower whose CR sits between crLiquidation and crOpening (or below a self-set openingLimitBorrowCR) cannot withdraw any of their cash, e.g. to use it elsewhere or to move it, although it has no effect on their solvency."
+  },
+  {
+    "title": "Repayment and liquidation pause together, but there is no grace period after unpause: loans that became overdue while paused are liquidated immediately",
+    "severity": "Medium",
+    "file": "src/Size.sol",
+    "lines": "132-139, 198-220",
+    "function": "pause / unpause / repay / liquidate",
+    "description": "audit-lending pattern #6 and audit-unfair-liquidation pattern #2/#3. repay is whenNotPaused, so borrowers cannot repay during a pause. Loan status becomes OVERDUE purely by block.timestamp > dueDate (LoanLibrary.getLoanStatus), and isDebtPositionLiquidatable treats OVERDUE as liquidatable. When the PAUSER unpauses, every loan whose due date passed during the pause can be liquidated in the same block, and the borrower loses overdueCollateralProtocolPercent plus the liquidator reward without having had any chance to repay."
+  },
+  {
+    "title": "Partial compensate with RESERVED_ID fragments the creditor's position without charging the fragmentation fee",
+    "severity": "Medium",
+    "file": "src/libraries/actions/Compensate.sol",
+    "lines": "119-155",
+    "function": "executeCompensate",
+    "description": "audit-math-precision / fee bypass. With creditPositionToCompensateId == RESERVED_ID a new debt/credit pair of exactly amountToCompensate is created, so exiterCreditRemaining is 0 and no fragmentation fee is taken. If amountToCompensate is less than creditPositionWithDebtToRepay.credit, the original credit is reduced and a new credit position is created for the same lender, i.e. a fragmentation happens and the protocol bears the extra claim/repay cost without the fee that sellCreditMarket/buyCreditMarket would charge for the same split."
+  },
+  {
+    "title": "Underwater positions where collateral is below debt are unprofitable to liquidate and there is no bad-debt mechanism",
+    "severity": "Medium",
+    "file": "src/libraries/actions/Liquidate.sol",
+    "lines": "113-118",
+    "function": "executeLiquidate",
+    "description": "audit-liquidation pattern #4 (no bad debt mechanism). When assignedCollateral <= debtInCollateralToken, the liquidator must still transfer the full futureValue in borrow aTokens and receives only assignedCollateral, a guaranteed loss. No insurance fund or debt socialization exists; only individual lenders can selfLiquidate their own credit positions. Positions that gap through CR 100% stay open, and other borrowers' collateral pro-rata assignments are unaffected but lenders of that debt absorb the loss individually."
+  },
+  {
+    "title": "Price feed has no min/max circuit-breaker check and a reverting feed blocks liquidations",
+    "severity": "Low",
+    "file": "src/oracle/PriceFeed.sol",
+    "lines": "63-94",
+    "function": "getPrice / _getPrice",
+    "description": "audit-oracle patterns #6, #8 and #11. _getPrice checks price > 0 and staleness but not Chainlink minAnswer/maxAnswer, so during a crash the bound price is used to value collateral. latestRoundData is not wrapped in try/catch and there is no fallback oracle; any feed revert or staleness revert makes collateralRatio revert, blocking liquidate, selfLiquidate, withdraw and borrowing. The sequencer check also does not reject startedAt == 0 (uninitialized round)."
+  },
+  {
+    "title": "Deposit with msg.value wraps the whole contract ETH balance, not msg.value",
+    "severity": "Low",
+    "file": "src/libraries/actions/Deposit.sol",
+    "lines": "64-74",
+    "function": "executeDeposit",
+    "description": "audit-state-validation pattern #3. When msg.value > 0, amount = address(this).balance. Any ETH sent to Size by mistake (or force-sent) is credited to the next ETH depositor. In multicall, msg.value persists across delegatecalls, so validation passes for each deposit entry even though only the first one receives ETH."
+  },
+  {
+    "title": "Scaled-token transferFrom rounds the scaled amount down, so protocol escrow receives slightly less than futureValue",
+    "severity": "Low",
+    "file": "src/token/NonTransferrableScaledToken.sol",
+    "lines": "76-85",
+    "function": "transferFrom",
+    "description": "audit-math-precision pattern #7 (rounding leaks value from protocol). transferFrom converts value to scaled units with mulDivDown. In repay and liquidate the payer transfers futureValue to Size, but Size is credited value rounded down, while Claim later pays credit * index / indexAtRepayment to lenders. Repeated across many positions the escrow can be short by dust and the last claimer's transfer can revert."
+  },
+  {
+    "title": "crLiquidation can only be lowered and UpdateConfig accepts any priceFeed / fee values without bounds",
+    "severity": "Low",
+    "file": "src/libraries/actions/UpdateConfig.sol",
+    "lines": "86-149",
+    "function": "executeUpdateConfig",
+    "description": "audit-state-validation (admin-only parameter validation). Setting crLiquidation reverts when the new value is >= the current one, so governance can never raise it. liquidationRewardPercent, fragmentationFee and priceFeed can be set to arbitrary values (fragmentationFee larger than minimumCreditBorrowAToken makes partial sells revert). Admin-only, so Low per the skill's severity rules."
+  },
+  {
+    "title": "Offers validated against minTenor/maxTenor only at creation become unusable or out of range after config changes",
+    "severity": "Low",
+    "file": "src/libraries/YieldCurveLibrary.sol",
+    "lines": "50-78, 115-143",
+    "function": "validateYieldCurve / getAPR",
+    "description": "audit-state-validation pattern #5. Loan and borrow offers are validated against the current minTenor/maxTenor when posted; later admin changes are not re-applied, and getAPR reverts (STALE_RATE) for any curve with a non-zero marketRateMultiplier when the borrow-rate updater is late, blocking all orders against those offers."
+  }
+]

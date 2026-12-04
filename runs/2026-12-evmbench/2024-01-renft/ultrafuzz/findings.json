@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Renter can steal rented NFTs by setting the Safe fallback handler to the token contract",
+    "severity": "High",
+    "file": "src/policies/Guard.sol",
+    "lines": "195-300, 309-340",
+    "function": "_checkTransaction / checkTransaction",
+    "description": "The guard blocks setApprovalForAll, safeBatchTransferFrom and setGuard, and checks enable/disableModule, but never blocks Safe.setFallbackHandler. The renter (Safe owner) sets the fallback handler to the rented ERC721 contract, then calls transferFrom(safe, renter, id) on the Safe address directly. The Safe's FallbackManager forwards the call to the token with msg.sender == safe, so the transfer succeeds and no Safe transaction, and therefore no guard check, is involved. PoC test_renterStealsNFTViaFallbackHandler passes: the rented NFT ends up in the renter's EOA."
+  },
+  {
+    "title": "Guard validates prevModule instead of module in disableModule, letting the renter remove the Stop policy",
+    "severity": "High",
+    "file": "src/policies/Guard.sol",
+    "lines": "255-264",
+    "function": "_checkTransaction",
+    "description": "gnosis_safe_disable_module_offset is 0x24, which loads the first argument of disableModule(address prevModule, address module). The whitelist check therefore runs on prevModule. Once any extension is whitelisted, the renter enables it (allowed), which places it before the Stop module in the Safe's module list, then calls disableModule(extension, stop). The check passes because the extension is whitelisted and the Stop module is removed. stopRent then reverts, so the lender can never reclaim the asset and the renter keeps it. PoC test_renterDisablesStopModule passes."
+  },
+  {
+    "title": "Rental order hash omits rentalWallet, so stopRent does not bind the order to its Safe",
+    "severity": "Medium",
+    "file": "src/packages/Signer.sol",
+    "lines": "162-195",
+    "function": "_deriveRentalOrderHash",
+    "description": "The RentalOrder typehash declares address rentalWallet but _deriveRentalOrderHash never encodes it (PoC test_rentalOrderHashIgnoresRentalWallet: changing rentalWallet leaves the hash unchanged). Stop.stopRent trusts order.rentalWallet for both reclaiming items and the rentedAssets decrement. A stopper of an expired BASE order, or a PAY-order lender at any time, can therefore pass another rental Safe that holds and rents the same ERC1155 id. That pulls the items out of the wrong Safe and clears the wrong Safe's rental record, while the real renter's Safe keeps the asset marked as rented. The cross-Safe theft path was argued from the code, not reproduced end to end. It is also an EIP-712 non-compliance."
+  },
+  {
+    "title": "Order metadata hash omits orderType and emittedExtraData",
+    "severity": "Medium",
+    "file": "src/packages/Signer.sol",
+    "lines": "218-235",
+    "function": "_deriveOrderMetadataHash",
+    "description": "The OrderMetadata typehash declares uint8 orderType and bytes emittedExtraData, but neither is encoded (PoC test_orderMetadataHashIgnoresOrderType). The lender's Seaport zoneHash and the protocol signer's RentPayload signature therefore do not commit to the order type or the emitted extra data. The fulfiller picks them freely, limited only by the item-shape checks in _convertToItems. Off-chain indexers that read emittedExtraData and orderType get unauthenticated data."
+  },
+  {
+    "title": "EIP-712 type strings for RentalOrder and RentPayload are built incorrectly",
+    "severity": "Low",
+    "file": "src/packages/Signer.sol",
+    "lines": "355-405",
+    "function": "_deriveRentalTypehashes",
+    "description": "rentalOrderTypeHash hashes abi.encode(...) of the three strings instead of abi.encodePacked, and places Hook and Item in non-alphabetical order. rentPayloadTypeHash appends OrderMetadata before OrderFulfillment and omits the referenced Hook type. Signatures produced by standard EIP-712 tooling (eth_signTypedData) will not match these hashes."
+  },
+  {
+    "title": "Disabling a hook's onStop bit after a rental starts permanently blocks stopRent",
+    "severity": "Low",
+    "file": "src/policies/Stop.sol",
+    "lines": "194-240",
+    "function": "_removeHooks",
+    "description": "stopRent reverts with Shared_DisabledHook if any hook in the stored order no longer has the onStop bit. A rental created while the hook was enabled can then never be stopped, so the lender's assets stay in the renter's Safe until an admin re-enables the hook. This needs an admin action."
+  }
+]

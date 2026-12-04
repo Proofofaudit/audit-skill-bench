@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Guard does not block Safe.setFallbackHandler: a renter moves the rented NFT out through the fallback handler without a guarded transaction",
+    "severity": "critical",
+    "file": "src/policies/Guard.sol",
+    "lines": [
+      195,
+      293
+    ],
+    "description": "_checkTransaction (Guard.sol L195-293) blocks setGuard, enable/disableModule, approvals and token transfers, but not setFallbackHandler(address). Safe's FallbackManager forwards any unknown call to the handler with msg.sender = the Safe. With the rented collection set as handler, a plain call to the Safe with transferFrom(safe, to, id) calldata is executed by the collection as if the Safe sent it. That call is not a Safe transaction, so checkTransaction never runs.\n\nImpact: A renter takes every rented ERC721 and ERC1155 out of the Safe for the price of the rental. stopRent then fails to reclaim (StopPolicy_ReclaimFailed), so the lender gets neither the asset nor the payment (which stays in escrow). Breaks the README invariant 'ERC721/ERC1155 tokens cannot leave a rental wallet' (Rental Wallet Security attack surface)."
+  },
+  {
+    "title": "Guard checks the wrong disableModule argument: a renter can remove the Stop module and keep the lender's NFT",
+    "severity": "high",
+    "file": "src/policies/Guard.sol",
+    "lines": [
+      254,
+      266
+    ],
+    "description": "RentalConstants.sol L62 sets gnosis_safe_disable_module_offset = 0x24, the same value as enableModule's. In Guard._checkTransaction (Guard.sol L255-266) the word at 0x24 of the `bytes memory data` is the first argument of disableModule(address prevModule, address module), i.e. prevModule. The module being removed sits at 0x44. The whitelist check therefore runs on the predecessor, and Safe.disableModule only requires modules[prevModule] == module.\n\nImpact: A renter removes the Stop policy from their rental Safe. execTransactionFromModule then reverts (GS104) for that Safe, so stopRent and stopRentBatch can never reclaim the lender's NFTs: the lender's assets stay in the renter's Safe for good and the escrowed payment stays in PaymentEscrow. Breaks the README invariant 'Rental safes can never make a call to enableModule()/disableModule() unless the target has been whitelisted'."
+  },
+  {
+    "title": "Rental order hash omits rentalWallet: stopRent can be run against another rental Safe, breaking both rentals",
+    "severity": "high",
+    "file": "src/packages/Signer.sol",
+    "lines": [
+      162,
+      195
+    ],
+    "description": "Signer._deriveRentalOrderHash (Signer.sol L162-195) hashes seaportOrderHash, items, hooks, orderType, lender, renter and the two timestamps, but not order.rentalWallet, although the type string lists it. stopRent/stopRentBatch take the order from the caller, check only the hash against Storage, and then use order.rentalWallet as the reclaim source (Stop._reclaimRentedItems) and for the rentedAssets ids (toRentalId(rentalWallet)). Reclaimer.reclaimRentalOrder only checks address(this) == order.rentalWallet.\n\nImpact: For an ERC1155 id that two active rentals hold in different Safes, anyone can stop order A while naming Safe B. Units leave Safe B (lender B's rented units) and go to lender A; A's order is deleted and Safe B's rentedAssets counter is reduced instead of Safe A's. Safe A keeps A's units flagged rented forever, and lender B can never stop their order (reclaim from Safe B finds no units): B's units and the renter's escrowed payment are locked. ERC721 cannot be hit this way (a unique token cannot be in the named wallet)."
+  },
+  {
+    "title": "Two equal fills of one Seaport order in the same block produce one rental order hash: the second rental can never be stopped",
+    "severity": "high",
+    "file": "src/modules/Storage.sol",
+    "lines": [
+      189,
+      205
+    ],
+    "description": "Storage.addRentals sets orders[orderHash] = true with no existence check and adds the asset amounts to rentedAssets. The rental order hash covers seaportOrderHash, items, hooks, type, lender, renter and timestamps. Seaport passes the same orderHash to the zone for every partial fill of one order, so two equal fills by the same renter into the same Safe in one block give identical hashes. Create also adds the deposit twice. Stop.removeRentals deletes the single flag on the first stop and reverts on the second.\n\nImpact: The lender can reclaim and be paid for only one of the two fills. The second fill's units stay in the renter's Safe (flagged rented, so the Guard blocks them) and its payment stays in PaymentEscrow. The renter, who can combine this with finding 1, keeps the units."
+  },
+  {
+    "title": "Fallback-handler bypass makes a mis-wallet stop profitable, letting an attacker steal another lender's rented ERC1155 units",
+    "severity": "high",
+    "file": "src/packages/Signer.sol",
+    "lines": [
+      162,
+      195
+    ],
+    "description": "Signer._deriveRentalOrderHash omits rentalWallet, so Stop accepts a valid attacker's order while using a victim Safe supplied in the order to reclaim the victim's ERC1155 units. Independently, Guard does not restrict Safe.setFallbackHandler, allowing the attacker to remove the units of their own rental through Safe's fallback route. The latter removes the economic cost that otherwise leaves the attacker in finding 3 with their own units locked.\n\nImpact: The attacker retains the ERC1155 units from their self-created rental and receives an equal quantity of the victim lender's units from the victim Safe. The victim's rental then cannot be stopped because its Safe lacks the units, leaving its escrowed payment locked. The attacker pays only the fee and gas for their own PAY rental."
+  },
+  {
+    "title": "PAY order: a lender contract that refuses the NFT reclaim blocks stopRent, so the renter's earned payment is never paid",
+    "severity": "medium",
+    "file": "src/packages/Reclaimer.sol",
+    "lines": [
+      32,
+      50
+    ],
+    "description": "Reclaimer._transferERC721/_transferERC1155 (Reclaimer.sol L32-50) return the NFT with safeTransferFrom to order.lender, and Stop runs the reclaim, PaymentEscrow settlement and removeRentals in one transaction (Stop.sol L288-303). A failed receipt check reverts the whole stop; there is no pull or skip path, so the renter's payment depends on the lender accepting the NFT.\n\nImpact: In a PAY order the renter earns the escrowed payment by holding the NFT for the term. A lender contract that refuses ERC721/ERC1155 receipt at stop time makes stopRent and stopRentBatch revert, so the renter is never paid (100e18 in the PoC stays in PaymentEscrow) and the rental stays active, for as long as the lender keeps refusing. The renter has no way to claim the payment."
+  },
+  {
+    "title": "Stop re-reads a hook's stop bit: a rental whose hook has no stop bit (cleared by GUARD_ADMIN, or never set) cannot be stopped",
+    "severity": "medium",
+    "file": "src/policies/Stop.sol",
+    "lines": [
+      194,
+      214
+    ],
+    "description": "Create only requires hookOnStart(target) when a rental starts (Create.sol L480). Stop._removeHooks (Stop.sol L210-212) requires hookOnStop(target) at stop time and reverts Shared_DisabledHook otherwise. The order stores no start-time status and there is no path that stops a rental without its hooks. Storage.updateHookStatus accepts any bitmap 0..7, so GUARD_ADMIN delisting or reconfiguring a hook, or a hook configured start-only, leaves every rental that uses it unstoppable.\n\nImpact: Every rental that lists the affected hook reverts on stopRent/stopRentBatch (a batch with one such order reverts for all orders): the lender's NFT stays in the renter's Safe and the escrowed payment stays in PaymentEscrow until GUARD_ADMIN restores the stop bit. The freeze ends only when that role acts, so it is a temporary freeze of user funds."
+  },
+  {
+    "title": "Settlement pushes ERC20 to both parties inside stopRent: a blocklisted recipient locks the NFT and the escrow with no way out",
+    "severity": "medium",
+    "file": "src/modules/PaymentEscrow.sol",
+    "lines": [
+      159,
+      202
+    ],
+    "description": "PaymentEscrow._settlePaymentProRata (L159-179) and _settlePaymentInFull (L201) push each payment with _safeTransfer, which reverts the whole call on any failure. Stop calls reclaim, settlement and removeRentals in one transaction (Stop.sol L288-303), and there is no pull, skip or alternate-recipient path.\n\nImpact: When the payment recipient (renter in a PAY order, lender in a BASE order) cannot receive the token (USDC/USDT-style blocklist or pause), stopRent and stopRentBatch revert for that order. The lender's NFT stays in the renter's Safe and the payment stays in escrow. A renter can pick an address that is already blocked for the payment token as the intended fulfiller of a PAY order, and so keep the lender's NFT in their Safe for good."
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Anyone can upgrade a WellUpgradeable proxy and drain all reserves",
+    "severity": "High",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "65-107",
+    "function": "_authorizeUpgrade / upgradeTo / upgradeToAndCall",
+    "description": "_authorizeUpgrade has no onlyOwner (or any caller) check; it only verifies delegatecall context, Aquifer registration of the current and new implementation, and proxiableUUID. upgradeTo and upgradeToAndCall are public. Because Aquifer.boreWell is permissionless, any address can register an attacker-controlled Well implementation and upgrade the proxy to it, then drain all reserves. PoC (deploy-from-source) drains a 1M/1M seeded pool; attacker net P/L +1,999,900 token units. PASSING."
+  },
+  {
+    "title": "Stable2 ratio solvers fail for low in-range target prices",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "173-300",
+    "function": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity",
+    "description": "Both solvers run a 255-step Newton loop and, on non-convergence, calcReserveAtRatioSwap returns the default 0 (no revert) while calcReserveAtRatioLiquidity underflows and reverts. This happens for target prices the lookup table itself accepts (ratio of token i to j <= ~0.1), across pool sizes from 1e18 to 1e21. The functions are the Beanstalk oracle-style consumers; a 0 reserve mis-prices and the revert is a DoS of the price path. PASSING."
+  },
+  {
+    "title": "decodeWellData never defaults token-1 decimals to 18 (copy-paste typo)",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "310-324",
+    "function": "decodeWellData",
+    "description": "The function documents 'if well data returns 0, assume 18 decimals' but the second guard tests decimal0 twice instead of decimal1, so decimal1==0 is never defaulted. getScaledReserves then multiplies reserve1 by 1e18, mis-scaling the pool. A Stable2 Well with decimal1==0 is unusable: addLiquidity reverts at both 1M/1M and 1000/1000 seed amounts (PoC). PASSING."
+  }
+]

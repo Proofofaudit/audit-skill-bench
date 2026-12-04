@@ -1,0 +1,10 @@
+[
+  {
+    "title": "validateYieldCurve does not reject negative APR nodes, making such offers unmatchable",
+    "severity": "Low",
+    "file": "src/libraries/YieldCurveLibrary.sol",
+    "lines": "50-109",
+    "function": "validateYieldCurve / getAdjustedAPR",
+    "description": "validateYieldCurve explicitly skips APR validation. getAdjustedAPR returns SafeCast.toUint256(apr) when marketRateMultiplier == 0, so a yield-curve node with a negative apr and zero multiplier passes offer creation but reverts on any later match that interpolates to that node. Impact is mostly self-inflicted griefing (the offer owner's own offer becomes unmatchable); it can also surprise integrators that assume a created offer is matchable. PoC test/gebug_NegativeApr.t.sol asserts the match reverts. PASSING."
+  }
+]

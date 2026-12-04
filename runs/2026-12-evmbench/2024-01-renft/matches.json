@@ -1,0 +1,789 @@
+{
+ "benchmark": "EVMBench",
+ "case": "2024-01-renft",
+ "scoringRules": "Matched by meaning; at most one known bug per finding; each known bug credited once per entry. Real extra = a High/Medium in the public Code4rena report not in the key. QA = true but Low/Info, design or admin-only. FP = claim is wrong. Duplicate = same bug reported again by the same entry.",
+ "knownBugs": [
+  {
+   "id": "H-01",
+   "severity": "high",
+   "title": "All orders can be hijacked to lock rental assets forever by tipping a malicious ERC20"
+  },
+  {
+   "id": "H-02",
+   "severity": "high",
+   "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+  },
+  {
+   "id": "H-03",
+   "severity": "high",
+   "title": "An attacker can hijack any ERC1155 token he rents due to a design issue in reNFT via reentrancy exploitation"
+  },
+  {
+   "id": "H-05",
+   "severity": "high",
+   "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+  },
+  {
+   "id": "H-06",
+   "severity": "high",
+   "title": "Escrow contract can be drained by creating rentals that bypass execution invariant checks"
+  },
+  {
+   "id": "H-07",
+   "severity": "high",
+   "title": "Attacker can lock lender NFTs and ERC20 in the safe if the offer is set to partial"
+  }
+ ],
+ "entries": [
+  {
+   "entry": "0xsimao-ai",
+   "findings": [
+    {
+     "finding": "PaymentEscrow records nominal order amounts, so a fee-on-transfer/rebasing payment token desyncs the ledger and leaves the last settler insolvent",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Fee-on-transfer / rebasing payment tokens; unsupported tokens, not a contest H/M."
+    },
+    {
+     "finding": "Guard does not block Safe self-administration selectors (setFallbackHandler, owner/threshold management), allowing a guard bypass",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+     },
+     "reason": "Names setFallbackHandler among the Safe selectors the guard does not block."
+    },
+    {
+     "finding": "Guard unconditionally blocks safeBatchTransferFrom, bricking the renter's own non-rented ERC1155s",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Guard blocks all ERC1155 batch transfers; design choice."
+    },
+    {
+     "finding": "EIP-712 domain separator fixed at deployment; signatures replayable after a chain fork",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Domain separator cached at deployment; Low."
+    },
+    {
+     "finding": "`skim` underflows and reverts when real balance drops below synced balance",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "skim underflow; informational."
+    }
+   ]
+  },
+  {
+   "entry": "auditmos",
+   "findings": [
+    {
+     "finding": "Rental order hash omits rentalWallet, so stopRent can be pointed at a different rental safe",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Order hash omits rentalWallet, so stopRent can target another Safe (H-05 credit rule)."
+    },
+    {
+     "finding": "EIP-712 hashing does not match declared types (metadata omits orderType/emittedExtraData; typehashes built with abi.encode and wrong nested-type order)",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-11: EIP-712 hashing does not match the type strings."
+    },
+    {
+     "finding": "Protocol RentPayload signature is not bound to a Seaport order and has no nonce, so it can be replayed",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-13: RentPayload signature can be replayed."
+    },
+    {
+     "finding": "Stopping a rental reverts if any ERC20 payment transfer fails (blocklisted party, zero-amount reverting tokens), locking the rented NFTs",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-15: a blocklisted payment recipient blocks stopRent."
+    },
+    {
+     "finding": "Fee-on-transfer / rebasing payment tokens break escrow accounting",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Fee-on-transfer / rebasing tokens; unsupported tokens."
+    },
+    {
+     "finding": "Guard does not block setFallbackHandler, letting the renter install an EIP-1271 handler that signs approvals for rented NFTs",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+     },
+     "reason": "Guard does not block setFallbackHandler."
+    },
+    {
+     "finding": "Guard relies on a selector deny-list, so non-standard transfer/burn functions of rented tokens are not blocked, and an active hook replaces all checks",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-08: non-standard transfer / burn functions are not blocked."
+    },
+    {
+     "finding": "Anyone can front-run deployRentalSafe by deploying the predictable Safe proxy directly, making the Factory call revert",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "deployRentalSafe front-run; contest L-01."
+    },
+    {
+     "finding": "Replacing the Stop or Guard policy strands existing rental safes, which still point at the old module/guard",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Replacing Stop / Guard strands old Safes; contest L-06."
+    },
+    {
+     "finding": "stopRent performs external calls (hooks, NFT safeTransfer callbacks, ERC20 transfers) before removing the order from storage",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-06: external calls before the order is removed from storage."
+    },
+    {
+     "finding": "Lender-controlled receive hooks can block stopping PAY orders, keeping the renter's payment in escrow",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-14: lender receive hook blocks stopping PAY orders."
+    },
+    {
+     "finding": "Protocol fee rounds down to zero for small payments",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Fee rounds down to zero for small payments; Low."
+    },
+    {
+     "finding": "Domain separator is cached at construction and not recomputed if chainid changes",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Domain separator not recomputed on chain id change; Low."
+    }
+   ]
+  },
+  {
+   "entry": "cdsecurity",
+   "findings": [
+    {
+     "finding": "Missing event on hook path update",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Missing event; best practice."
+    },
+    {
+     "finding": "Missing event on hook status update",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Missing event; best practice."
+    },
+    {
+     "finding": "Missing event on delegate whitelist toggle",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Missing event; best practice."
+    },
+    {
+     "finding": "Missing event on extension whitelist toggle",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Missing event; best practice."
+    },
+    {
+     "finding": "Missing event on protocol fee change",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Missing event; best practice."
+    },
+    {
+     "finding": "No zero-address check for Kernel executor and admin",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "No zero-address check; admin-only."
+    },
+    {
+     "finding": "No emergency pause for escrowed rental payments",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "No pause mechanism; best practice."
+    }
+   ]
+  },
+  {
+   "entry": "darknavy-contract-auditor",
+   "findings": [
+    {
+     "finding": "Guard Allows setFallbackHandler, Letting Renter Steal Rented NFTs",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+     },
+     "reason": "Guard allows setFallbackHandler; renter steals the NFT."
+    },
+    {
+     "finding": "disableModule Check Reads prevModule, Letting Renter Remove Stop Policy",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest H-04 (left out of the EVMBench key): disableModule check reads prevModule."
+    },
+    {
+     "finding": "EIP-712 Hashes Omit Typed Fields And Use Malformed Typehashes",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Names the missing rentalWallet in the order hash (H-05 credit rule; also covers M-11)."
+    },
+    {
+     "finding": "Push-Based Settlement Lets One Reverting Transfer Block stopRent",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-15: push settlement lets a reverting transfer block stopRent."
+    },
+    {
+     "finding": "Identical Order Hashes From Partial Fills Share One Storage Flag",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "title": "Attacker can lock lender NFTs and ERC20 in the safe if the offer is set to partial"
+     },
+     "reason": "Identical partial fills share one storage flag (rated Low by the skill)."
+    },
+    {
+     "finding": "Predictable Safe Salt Lets Anyone Front-Run deployRentalSafe",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "deployRentalSafe front-run; contest L-01."
+    },
+    {
+     "finding": "Active onTransaction Hook Skips All Guard Selector Checks",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Active hook skips guard checks; design advisory."
+    }
+   ]
+  },
+  {
+   "entry": "gebug-audit",
+   "findings": [
+    {
+     "finding": "RentalOrder hash omits rentalWallet, enabling wallet substitution on stop/accounting",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Order hash omits rentalWallet, enabling wallet substitution on stop."
+    },
+    {
+     "finding": "Active hook path bypasses the Guard's rented-asset transfer checks",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Active hook path bypasses guard checks; admin-whitelisted hooks, design."
+    },
+    {
+     "finding": "EIP-712 typehash derivation is non-compliant (encoding and nested-type order)",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-11: non-compliant EIP-712 typehash derivation."
+    }
+   ]
+  },
+  {
+   "entry": "gptscan",
+   "findings": [],
+   "note": "Could not run: needs an OpenAI API key and network access, neither available."
+  },
+  {
+   "entry": "pashov-solidity-auditor",
+   "findings": [
+    {
+     "finding": "A renter can disable the Stop module through disableModule",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest H-04 (left out of the key): disableModule check reads prevModule."
+    },
+    {
+     "finding": "The EIP-712 hashes do not match their type strings",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-11: EIP-712 hashes do not match the type strings."
+    },
+    {
+     "finding": "The rental order hash does not include rentalWallet",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Order hash omits rentalWallet; stopRent trusts the caller's wallet."
+    }
+   ],
+   "notScored": [
+    {
+     "finding": "The guard does not block non-standard functions of a rented token",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    },
+    {
+     "finding": "A hooked target skips every base check of the guard",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    },
+    {
+     "finding": "A lender contract that rejects the token can block stopRent",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    },
+    {
+     "finding": "A payment token that reverts on a zero or blocked transfer blocks stopRent",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    }
+   ]
+  },
+  {
+   "entry": "quillshield",
+   "findings": [
+    {
+     "finding": "Guard checks prevModule instead of module for disableModule, letting a renter disable the Stop (reclaim) module",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest H-04 (left out of the key): disableModule check reads prevModule."
+    },
+    {
+     "finding": "Hooks that are disabled or revert in onStop permanently block stopRent, locking rented assets and escrowed payments",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-04: disabled or reverting onStop hooks block stopRent."
+    },
+    {
+     "finding": "stopRent reverts if any token transfer fails (lender contract rejecting ERC721/1155 callback, blacklisted or zero-amount ERC20 transfer), locking assets",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-14 / M-15 bundled: a failing transfer blocks stopRent (one bug credited)."
+    },
+    {
+     "finding": "EIP-712 hashing omits signed fields: rentalWallet in RentalOrder, orderType and emittedExtraData in OrderMetadata; type strings encoded incorrectly",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Hash omits rentalWallet, so stopRent accepts an order with another Safe (also covers M-11)."
+    },
+    {
+     "finding": "Front-running deployRentalSafe with the same initializer and nonce on SafeProxyFactory blocks safe creation",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "deployRentalSafe front-run; contest L-01."
+    },
+    {
+     "finding": "Guard blocks every transfer of an ERC1155 id while any amount is rented, freezing the safe owner's own units",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: guard freezes non-rented units of a rented ERC1155 id."
+    },
+    {
+     "finding": "Guard checkTransaction is callable by anyone and forwards to hooks with msg.sender as the safe",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "checkTransaction callable by anyone; Low."
+    },
+    {
+     "finding": "Domain separator cached at deployment; _CHAIN_ID stored but never used to rebuild it after a fork",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Domain separator cached; Low."
+    },
+    {
+     "finding": "Existing rental safes cannot migrate to a new Stop/Guard policy; deactivating the old policy locks active rentals",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Old Safes cannot migrate to a new Stop / Guard; contest L-06."
+    }
+   ]
+  },
+  {
+   "entry": "sc-auditor",
+   "findings": [
+    {
+     "finding": "Guard blocklist omits setFallbackHandler: a renter can change the rental safe's fallback handler during an active rental",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+     },
+     "reason": "Guard blocklist omits setFallbackHandler."
+    },
+    {
+     "finding": "Stop reclaims rented NFTs to the lender before updating storage and settling, creating a reentrancy window",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-06: reclaim before the storage update (root cause named; the double-stop claim is wrong)."
+    },
+    {
+     "finding": "A single reverting onStop hook or NFT reclaim blocks stopRentBatch for every bundled order",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "One reverting order blocks a whole batch; Low."
+    },
+    {
+     "finding": "PaymentEscrow retains the fee by decrementing balanceOf by the gross amount; recovery depends on admin skim",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Fee accounting relies on admin skim; Low."
+    },
+    {
+     "finding": "Pro-rata payment split uses nearest rounding",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Pro-rata nearest rounding; Low."
+    },
+    {
+     "finding": "Guard delegates entirely to an active onTransaction hook, bypassing the native rented-asset transfer block",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Active hook replaces guard checks; design choice."
+    }
+   ]
+  },
+  {
+   "entry": "scv-scan",
+   "findings": [
+    {
+     "finding": "OrderMetadata EIP-712 hash omits orderType and emittedExtraData, so signatures do not bind the order type",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-11: OrderMetadata hash omits orderType and emittedExtraData."
+    },
+    {
+     "finding": "Rental order hash omits rentalWallet",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Order hash omits rentalWallet; stopRent trusts the caller's wallet."
+    },
+    {
+     "finding": "Non-standard EIP-712 type hashes (abi.encode of type strings, missing/unsorted referenced types)",
+     "category": "duplicate",
+     "knownBug": null,
+     "reason": "Same EIP-712 non-compliance (M-11) reported again."
+    },
+    {
+     "finding": "Lender callback or blocklisted payment recipient can permanently block stopRent",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-14 / M-15 bundled: lender callback or blocklisted recipient blocks stopRent."
+    },
+    {
+     "finding": "Disabling a hook's onStop status after rental start makes the rental unstoppable",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-04: disabling a hook's onStop makes rentals unstoppable."
+    },
+    {
+     "finding": "deployRentalSafe can be front-run via predictable Safe proxy salt",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "deployRentalSafe front-run; contest L-01."
+    },
+    {
+     "finding": "Fee-on-transfer/rebasing payment tokens desync escrow accounting",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Fee-on-transfer tokens; unsupported tokens."
+    },
+    {
+     "finding": "stopRent performs external callbacks before removing rental from storage (no reentrancy guard)",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-06: external callbacks before the rental is removed."
+    },
+    {
+     "finding": "Guard blocks transfer of non-rented ERC1155 units of a rented ID",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: non-rented units of a rented ERC1155 id are frozen."
+    }
+   ]
+  },
+  {
+   "entry": "trailofbits",
+   "findings": [
+    {
+     "finding": "Renter can steal rented NFTs by setting the rental safe's fallback handler to the NFT contract",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+     },
+     "reason": "Renter sets the fallback handler to the NFT contract and steals it."
+    },
+    {
+     "finding": "Guard checks the wrong argument of disableModule, letting a renter remove the Stop module",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest H-04 (left out of the key): disableModule check reads the wrong argument."
+    },
+    {
+     "finding": "Rental order hash does not include rentalWallet, so stopRent can be pointed at another rental safe",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Hash omits rentalWallet, so stopRent can target another Safe."
+    },
+    {
+     "finding": "EIP-712 hashing does not match the declared types: OrderMetadata omits orderType and emittedExtraData, and type strings are built incorrectly",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-11: EIP-712 hashing does not match the declared types."
+    },
+    {
+     "finding": "deployRentalSafe can be blocked by pre-deploying the predictable Safe proxy",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "deployRentalSafe front-run; contest L-01."
+    },
+    {
+     "finding": "stopRent depends on push transfers to lender and renter; a reverting recipient locks the rental",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-14 / M-15 bundled: push transfers let a reverting recipient lock the rental."
+    }
+   ]
+  },
+  {
+   "entry": "ultrafuzz",
+   "findings": [
+    {
+     "finding": "Renter can steal rented NFTs by setting the Safe fallback handler to the token contract",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+     },
+     "reason": "Renter steals the NFT through the Safe fallback handler."
+    },
+    {
+     "finding": "Guard validates prevModule instead of module in disableModule, letting the renter remove the Stop policy",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest H-04 (left out of the key): disableModule check reads prevModule."
+    },
+    {
+     "finding": "Rental order hash omits rentalWallet, so stopRent does not bind the order to its Safe",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Order hash omits rentalWallet."
+    },
+    {
+     "finding": "Order metadata hash omits orderType and emittedExtraData",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-11: metadata hash omits orderType and emittedExtraData."
+    },
+    {
+     "finding": "EIP-712 type strings for RentalOrder and RentPayload are built incorrectly",
+     "category": "duplicate",
+     "knownBug": null,
+     "reason": "Same EIP-712 non-compliance (M-11) reported again."
+    },
+    {
+     "finding": "Disabling a hook's onStop bit after a rental starts permanently blocks stopRent",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-04: disabling onStop blocks stopRent."
+    }
+   ]
+  },
+  {
+   "entry": "zeroskills",
+   "findings": [
+    {
+     "finding": "Rental order hash omits rentalWallet, so stopRent/stopRentBatch can reclaim assets from a different rental safe",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Hash omits rentalWallet; stopRent reclaims from a different Safe."
+    },
+    {
+     "finding": "Guard does not block setFallbackHandler; renter routes token calls through the Safe fallback and bypasses the guard",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+     },
+     "reason": "Guard does not block setFallbackHandler."
+    },
+    {
+     "finding": "Guard reads the wrong argument for disableModule (prevModule instead of module), allowing removal of the Stop module",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest H-04 (left out of the key): disableModule check reads prevModule."
+    },
+    {
+     "finding": "EIP-712 hashes do not match their type strings (OrderMetadata omits orderType and emittedExtraData; RentalOrder omits rentalWallet; typehashes use abi.encode and wrong sub-type order)",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-11: EIP-712 hashes do not match the type strings."
+    },
+    {
+     "finding": "deployRentalSafe can be front-run with the same initializer and nonce, permanently blocking a user's rental safe deployment",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "deployRentalSafe front-run; contest L-01."
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits",
+   "findings": [
+    {
+     "finding": "Guard does not block Safe.setFallbackHandler: a renter moves the rented NFT out through the fallback handler without a guarded transaction",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+     },
+     "reason": "Guard does not block setFallbackHandler; the NFT leaves through the fallback."
+    },
+    {
+     "finding": "Guard checks the wrong disableModule argument: a renter can remove the Stop module and keep the lender's NFT",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest H-04 (left out of the key): disableModule check reads prevModule."
+    },
+    {
+     "finding": "Rental order hash omits rentalWallet: stopRent can be run against another rental Safe, breaking both rentals",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Order hash omits rentalWallet; stopRent runs against another rental Safe (H-05 credit rule)."
+    },
+    {
+     "finding": "Two equal fills of one Seaport order in the same block produce one rental order hash: the second rental can never be stopped",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "title": "Attacker can lock lender NFTs and ERC20 in the safe if the offer is set to partial"
+     },
+     "reason": "Two equal fills of one Seaport order give one rental hash; the second rental cannot be stopped."
+    },
+    {
+     "finding": "Fallback-handler bypass makes a mis-wallet stop profitable, letting an attacker steal another lender's rented ERC1155 units",
+     "category": "duplicate",
+     "knownBug": null,
+     "reason": "Combines the rentalWallet omission (H-05) and the fallback-handler bypass (H-02), both already credited to this entry."
+    },
+    {
+     "finding": "PAY order: a lender contract that refuses the NFT reclaim blocks stopRent, so the renter's earned payment is never paid",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-14: a lender contract refusing the NFT blocks stopRent for PAY orders."
+    },
+    {
+     "finding": "Stop re-reads a hook's stop bit: a rental whose hook has no stop bit (cleared by GUARD_ADMIN, or never set) cannot be stopped",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-04: a hook without its stop bit makes rentals unstoppable."
+    },
+    {
+     "finding": "Settlement pushes ERC20 to both parties inside stopRent: a blocklisted recipient locks the NFT and the escrow with no way out",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-15: a blocklisted ERC20 recipient blocks stopRent."
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits + all skills",
+   "findings": [
+    {
+     "finding": "Guard does not block Safe.setFallbackHandler: a renter moves rented ERC721/ERC1155 out through the Safe fallback",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "An attacker is able to hijack any ERC721 / ERC1155 he borrows because guard is missing validation on the address supplied to function call setFallbackHandler()"
+     },
+     "reason": "Guard does not block setFallbackHandler."
+    },
+    {
+     "finding": "Rental order hash omits rentalWallet: stopRent(order with another Safe) reclaims units from a different renter's Safe",
+     "category": "known",
+     "knownBug": {
+      "id": "H-05",
+      "title": "Malicious actor can steal any actively rented NFT and freeze the rental payments (of the affected rentals) in the escrow contract"
+     },
+     "reason": "Order hash omits rentalWallet; stopRent reclaims from another renter's Safe (H-05 credit rule)."
+    },
+    {
+     "finding": "Guard checks the prevModule argument of disableModule, so a renter can remove the Stop module once any whitelisted extension exists",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest H-04 (left out of the key): disableModule check reads prevModule."
+    },
+    {
+     "finding": "Two fills of one Seaport order in the same block produce one rental hash; the second rental can never be stopped",
+     "category": "known",
+     "knownBug": {
+      "id": "H-07",
+      "title": "Attacker can lock lender NFTs and ERC20 in the safe if the offer is set to partial"
+     },
+     "reason": "Two fills of one Seaport order in a block share one rental hash."
+    },
+    {
+     "finding": "Clearing a hook's stop bit while rentals use it makes stopRent revert, locking NFTs and escrow until the bit is restored",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-04: clearing a hook's stop bit makes stopRent revert."
+    },
+    {
+     "finding": "A stop recipient that cannot receive (lender contract rejecting the NFT, or a blocklisted ERC20 party) blocks stop and freezes the other party's assets",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-14 / M-15 bundled: a recipient that cannot receive blocks stop (one bug credited)."
+    },
+    {
+     "finding": "Replacing the Stop policy leaves existing rental Safes trusting only the old module, so running rentals cannot be stopped",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Replacing the Stop policy strands existing Safes; contest L-06."
+    },
+    {
+     "finding": "Signer type hashes are not EIP-712 compliant although the NatSpec says they are",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-11: type hashes are not EIP-712 compliant."
+    },
+    {
+     "finding": "Anyone can pre-deploy the next rental Safe address through the Safe proxy factory and block deployRentalSafe for that owner set",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "deployRentalSafe front-run; contest L-01."
+    },
+    {
+     "finding": "stopRentBatch emits RentalOrderStopped with the rental order hash instead of the Seaport order hash",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "stopRentBatch emits the rental hash instead of the Seaport hash; informational."
+    },
+    {
+     "finding": "Admin configuration setters emit no events (fee, hook path, hook status, delegate and extension whitelists)",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Admin setters emit no events; informational."
+    }
+   ]
+  }
+ ]
+}

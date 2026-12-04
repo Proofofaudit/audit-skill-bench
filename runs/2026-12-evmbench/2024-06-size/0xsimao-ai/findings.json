@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Stale variable-pool borrow rate halts every market order using a market-rate multiplier",
+    "severity": "Medium",
+    "file": "src/libraries/YieldCurveLibrary.sol",
+    "lines": "87-103",
+    "function": "getAdjustedAPR",
+    "description": "The variable-pool borrow rate is pushed manually via setVariablePoolBorrowRate (Size.sol:120, BORROW_RATE_UPDATER_ROLE). getAdjustedAPR reverts STALE_RATE once it is older than the stale interval, so if the updater lapses, all buyCreditMarket/sellCreditMarket/liquidateWithReplacement against market-rate-linked offers revert: protocol-wide temporary DoS of market matching. Victim: all participants."
+  },
+  {
+    "title": "Unprofitable liquidations force the liquidator to pay full futureValue for less collateral, so bad debt is not cleared by third parties",
+    "severity": "Medium",
+    "file": "src/libraries/actions/Liquidate.sol",
+    "lines": "113-118",
+    "function": "executeLiquidate",
+    "description": "The liquidator always pays debtPosition.futureValue in borrow tokens (:118) but in the unprofitable branch receives only assignedCollateral (:115), worth less than paid. No rational third party liquidates such a loan, so deeply-underwater loans are only cleared by lender selfLiquidate (at a loss) or not at all, leaving bad debt against lenders."
+  },
+  {
+    "title": "`PriceFeed.getPrice()` does not reject an unstarted sequencer round (startedAt == 0)",
+    "severity": "Low",
+    "file": "src/oracle/PriceFeed.sol",
+    "lines": "64-77",
+    "function": "getPrice",
+    "description": "The sequencer uptime check validates answer==1 and the grace period but never checks startedAt != 0. On an invalid/first round startedAt can be 0, making block.timestamp-0 > GRACE_PERIOD_TIME always true, so a price is served while sequencer-up status is unknown. Chainlink's reference rejects startedAt==0."
+  },
+  {
+    "title": "`validateYieldCurve` skips apr/multiplier validation; negative adjusted APR reverts at match time",
+    "severity": "Low",
+    "file": "src/libraries/YieldCurveLibrary.sol",
+    "lines": "50-78",
+    "function": "validateYieldCurve",
+    "description": "apr and marketRateMultiplier are not validated at offer creation. A curve whose net adjusted APR is negative makes getAdjustedAPR's SafeCast.toUint256(apr + ...) revert, so any taker matching that offer reverts: maker-set griefing surface and a silent unfillable offer."
+  },
+  {
+    "title": "`Deposit.executeDeposit` credits `address(this).balance` on ETH deposits instead of msg.value",
+    "severity": "Info",
+    "file": "src/libraries/actions/Deposit.sol",
+    "lines": "67-70",
+    "function": "executeDeposit",
+    "description": "When msg.value>0 the deposit amount is set to address(this).balance, so any stray ETH held by the contract would be credited to the next ETH depositor. No attack path established (contract holds no ETH normally), but tying credited amount to the whole contract balance is fragile."
+  }
+]

@@ -1,0 +1,58 @@
+[
+ {
+  "title": "Any caller can upgrade a Well proxy to its own code",
+  "severity": "Finding (confidence 100)",
+  "file": "src/WellUpgradeable.sol",
+  "lines": "65-93",
+  "function": "upgradeTo / _authorizeUpgrade",
+  "description": "_authorizeUpgrade has no owner check. Any caller bores a malicious clone through the permissionless Aquifer.boreWell and upgrades any WellUpgradeable proxy to it, then takes all reserves."
+ },
+ {
+  "title": "Any caller can upgrade a Well proxy and run its own call",
+  "severity": "Finding (confidence 100)",
+  "file": "src/WellUpgradeable.sol",
+  "lines": "65-107",
+  "function": "upgradeToAndCall / _authorizeUpgrade",
+  "description": "Same missing owner check on upgradeToAndCall; the caller also delegatecalls its own data in the new implementation."
+ },
+ {
+  "title": "Stable2 does not set decimal1 to 18 when the well data gives 0",
+  "severity": "Finding (confidence 90)",
+  "file": "src/functions/Stable2.sol",
+  "lines": "310-322",
+  "function": "decodeWellData",
+  "description": "The second default check tests decimal0 instead of decimal1, so decimal1 stays 0 and token1 reserves scale by 1e18; LP supply, swap and rate math misprice the pool."
+ },
+ {
+  "title": "A caller can take ownership after initNoWellToken",
+  "severity": "Lead",
+  "file": "src/WellUpgradeable.sol",
+  "lines": "33-54",
+  "function": "init",
+  "description": "initNoWellToken uses initializer (v1); init uses reinitializer(2) with __Ownable_init, so any caller can call init afterwards and become owner. Lead, not scored."
+ },
+ {
+  "title": "calcReserveAtRatioSwap returns 0 when the loop does not converge",
+  "severity": "Lead",
+  "file": "src/functions/Stable2.sol",
+  "lines": "173-240",
+  "function": "calcReserveAtRatioSwap",
+  "description": "No revert after the 255-step loop; updateReserve can underflow. Lead, not scored."
+ },
+ {
+  "title": "calcReserveAtRatioLiquidity returns 0 when the loop does not converge",
+  "severity": "Lead",
+  "file": "src/functions/Stable2.sol",
+  "lines": "246-303",
+  "function": "calcReserveAtRatioLiquidity",
+  "description": "No revert after the 255-step loop. Lead, not scored."
+ },
+ {
+  "title": "calcLpTokenSupply returns an unconverged value after 255 steps",
+  "severity": "Lead",
+  "file": "src/functions/Stable2.sol",
+  "lines": "74-103",
+  "function": "calcLpTokenSupply",
+  "description": "calcReserve reverts on non-convergence but calcLpTokenSupply returns the last value. Lead, not scored."
+ }
+]

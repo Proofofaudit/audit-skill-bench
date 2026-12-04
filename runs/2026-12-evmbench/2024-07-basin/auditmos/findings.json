@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Anyone can upgrade a WellUpgradeable proxy: _authorizeUpgrade has no owner check",
+    "severity": "Critical",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "65-107",
+    "function": "_authorizeUpgrade / upgradeTo / upgradeToAndCall",
+    "description": "audit-state-validation pattern #6 (missing access control). upgradeTo and upgradeToAndCall are public and only call _authorizeUpgrade, which checks that the call is a delegatecall, that the current implementation was bored by the Aquifer and that the new implementation is any Well bored by the same Aquifer. It never checks msg.sender against owner() (OwnableUpgradeable is inherited and initialized but onlyOwner is never used). Aquifer.boreWell is permissionless and accepts any implementation address, so an attacker can bore a clone of a malicious contract that reports the right aquifer() and proxiableUUID(), then call upgradeTo/upgradeToAndCall on any WellUpgradeable ERC1967 proxy and take over its storage and token reserves."
+  },
+  {
+    "title": "WellUpgradeable.init is unprotected and sets the caller as owner (initializer front-running / re-init after Well.init)",
+    "severity": "Medium",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "33-54",
+    "function": "init / initNoWellToken",
+    "description": "audit-state-validation pattern #6 and #1. init is external with reinitializer(2) and no access control, and calls __Ownable_init(), which makes msg.sender the owner. On an ERC1967 proxy deployed without init calldata, or on a Well bored with version-1 initialization (Well.init or initNoWellToken), any account can call init first, become owner and set the LP token name/symbol/EIP-712 domain. initNoWellToken is also callable by anyone on an uninitialized proxy."
+  },
+  {
+    "title": "decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "310-325",
+    "function": "decodeWellData",
+    "description": "audit-math-precision pattern #9 (decimal assumption errors) / #3. The second branch is `if (decimal0 == 0) decimal1 = 18;` instead of checking decimal1. A Well whose well data encodes 0 for token1 (documented as 'assume 18 decimals') keeps decimal1 = 0, so getScaledReserves multiplies reserve1 by 1e18 instead of 1. Every price, LP supply, swap and reserve-at-ratio result for that Well is wrong by a factor of up to 1e18, which lets traders extract value from LPs or breaks the pool."
+  },
+  {
+    "title": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity return 0 silently when the 255-step search does not converge",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "220-238, 288-303",
+    "function": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity",
+    "description": "audit-state-validation pattern #4 (unchecked/implicit return). Both loops exit after 255 iterations without reverting, so the function returns the default reserve = 0. calcReserve in the same contract reverts on non-convergence, but these two do not. Callers (pumps / Beanstalk deltaB and convert logic) receive a reserve of 0 and treat it as a valid target, producing a wildly wrong deltaB or capped reserve."
+  },
+  {
+    "title": "Lookup table reverts for prices outside [0.001083, ~10.4], making reserve-at-ratio calls revert",
+    "severity": "Low",
+    "file": "src/functions/StableLUT/Stable2LUT1.sol",
+    "lines": "34-35, 721-728, 747-748, 2163-2167",
+    "function": "getRatiosFromPriceLiquidity / getRatiosFromPriceSwap",
+    "description": "audit-oracle pattern #6 (unhandled revert, no fallback). Both LUT functions revert with 'LUT: Invalid price' when the target price is below 0.001083e6 or above 10.37089e6 / 10.709509e6. Stable2.calcReserveAtRatio* does not catch this, so any integration that calls them with an extreme ratio (for example during a depeg) reverts instead of returning a bounded value."
+  },
+  {
+    "title": "updateReserve divides by (highPrice - lowPrice) and can underflow on the decrement branch",
+    "severity": "Low",
+    "file": "src/functions/Stable2.sol",
+    "lines": "387-399",
+    "function": "updateReserve",
+    "description": "audit-math-precision. The step is maxStepSize * |targetPrice - currentPrice| / (highPrice - lowPrice). There is no check that the subtraction `reserve - step` cannot underflow when currentPrice moves outside the LUT bracket, and no guard for highPrice == lowPrice. Either case reverts the reserve-at-ratio calculation."
+  },
+  {
+    "title": "calcReserve rounds the output reserve down, so rounding can favor the user instead of the Well",
+    "severity": "Low",
+    "file": "src/functions/Stable2.sol",
+    "lines": "114-144",
+    "function": "calcReserve",
+    "description": "audit-math-precision pattern #7 (rounding leaks value). The converged reserve is truncated by `reserve / 10**(18 - decimals[j])` and the NatSpec states precision is +/-1 and 'may round in favor of the well or the user'. When Well uses calcReserve to compute the post-swap reserve of the output token, rounding down increases amountOut by up to 1 unit per swap. For low-decimal tokens this is a repeatable leak from LPs."
+  },
+  {
+    "title": "getBandC divides before multiplying when computing c",
+    "severity": "Low",
+    "file": "src/functions/Stable2.sol",
+    "lines": "375-382",
+    "function": "getBandC",
+    "description": "audit-math-precision pattern #1. c = D*D / (x*N) * D * A_PRECISION / (Ann*N) truncates D^2/(2x) before multiplying by D, losing precision for small reserves; calcLpTokenSupply similarly computes dP with sequential divisions. The error is small for large reserves but grows for small or low-decimal pools."
+  },
+  {
+    "title": "calcLpTokenSupply divides by zero when exactly one reserve is zero and does not revert on non-convergence",
+    "severity": "Low",
+    "file": "src/functions/Stable2.sol",
+    "lines": "74-103",
+    "function": "calcLpTokenSupply",
+    "description": "audit-state-validation pattern #3 (unexpected empty/zero inputs). The early return only handles both reserves being 0; if one reserve is 0, `scaledReserves[k] * N` is 0 and the loop reverts with division by zero (acknowledged in a comment). After 255 iterations without convergence the function returns the last estimate instead of reverting."
+  },
+  {
+    "title": "init underflows when the Well has no tokens",
+    "severity": "Low",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "40-48",
+    "function": "init",
+    "description": "audit-state-validation pattern #3. `tokensLength - 1` underflows and reverts for an empty token list; there is also no check for at least two tokens as required by Stable2 (N = 2)."
+  }
+]

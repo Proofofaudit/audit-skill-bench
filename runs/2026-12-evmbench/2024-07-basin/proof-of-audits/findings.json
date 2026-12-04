@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Anyone can upgrade a funded WellUpgradeable proxy to a Well with attacker-chosen components and drain it: _authorizeUpgrade has no owner check",
+    "severity": "critical",
+    "file": "src/WellUpgradeable.sol",
+    "lines": [
+      61,
+      107
+    ],
+    "description": "upgradeTo (L93-96) and upgradeToAndCall (L104-107) are public and call only _authorizeUpgrade (L65-85). It checks the delegatecall context, that the current implementation is a clone of ___self in the Aquifer registry, that the new implementation is any address in the Aquifer registry, and that it answers proxiableUUID. It never checks msg.sender against owner(). OwnableUpgradeable is inherited and init sets an owner, but onlyOwner guards only the inherited transferOwnership and renounceOwnership. Aquifer.boreWell is permissionless, so any account can register a clone of the same WellUpgradeable with its own tokens, Well function or pumps (immutable args). The proxy keeps its stored reserves, LP supply and token balances and then runs the attacker's Well function.\n\nImpact: An account with no role takes every token a WellUpgradeable proxy holds. PoC: LPs hold 1,000,000 BEAN and 1,000,000 USD in the proxy. The attacker bores a clone with a Well function whose calcReserve returns 0, calls upgradeTo, then swaps 1 BEAN unit and receives the whole 1,000,000 USD reserve. upgradeToAndCall does the same call atomically with arbitrary init calldata. The owner role the README never lists as trusted cannot stop it."
+  },
+  {
+    "title": "Stable2.decodeWellData never applies the documented 0-means-18 default to token 1, so a Well configured that way scales token 1 by 1e18 and rejects normal deposits",
+    "severity": "medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": [
+      310,
+      325
+    ],
+    "description": "decodeWellData sets decimal0 = 18 when decimal0 == 0 (L314-316), then tests decimal0 == 0 again (L317) instead of decimal1 == 0, so the second branch is dead and decimal1 stays 0. getScaledReserves then multiplies reserve 1 by 10**(18-0) = 1e18. The comment on L313 and the Stable2 docs say 0 means 18 for both tokens.\n\nImpact: A Well deployed with the documented default for token 1 (abi.encode(0,0) for two 18-decimal tokens) prices token 1 at 1e18 times its value. calcLpTokenSupply computes D^3 / (x0 x1) and overflows once the reserves exceed about 1e11 wei, so a 10 + 10 token addLiquidity reverts (PoC), while only dust deposits go through and are mispriced. The Well cannot be used at any realistic size. No funds are locked by the revert; the loss is a Well that does not work in a documented configuration, and the same wrong scale reaches calcRate and calcReserveAtRatio* that pumps and Beanstalk read. Rated medium, not high: the described drain (dust of token 1 mints almost the whole LP supply, or buys the pool's token 0) does not happen at realistic sizes because the first normal deposit reverts."
+  },
+  {
+    "title": "calcReserveAtRatioSwap and calcReserveAtRatioLiquidity return 0 or revert for target prices inside the supported LUT range",
+    "severity": "medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": [
+      173,
+      304
+    ],
+    "description": "Both functions start from a LUT bracket and take up to 255 linear steps (updateReserve) until the price is within PRICE_THRESHOLD of the target. Neither reverts after the loop, so the named return value reserve stays 0 when the steps oscillate or overshoot. The LUT accepts targets in [0.001083, 10.37) (swap: up to 10.71), but in the lower part of that range the linear step does not converge: with two 18-decimal tokens and equal reserves, targets of 0.06 to 0.2 give 0 from calcReserveAtRatioSwap, and 0.002 and 0.03 give 0 from calcReserveAtRatioLiquidity, while 0.06 to 0.1 make the liquidity version revert in updateReserve. The result does not depend on the reserve size (checked at 1e18, 1e21 and 1e24).\n\nImpact: Beanstalk and MultiFlowPump (the documented readers of these functions, both out of scope) receive reserve 0 as if it were the reserve at the target ratio, or a revert, whenever the target price is in the affected band (a token trading at 6 to 20 percent of its pair). Their deltaB or oracle-cap computation then uses a wrong target. No funds move inside the gap contracts, so this is medium and not high."
+  },
+  {
+    "title": "WellUpgradeable.proxiableUUID reverts when called on the logic contract, contrary to the README's EIP-1822 requirement",
+    "severity": "low",
+    "file": "src/WellUpgradeable.sol",
+    "lines": [
+      21,
+      31
+    ],
+    "description": "proxiableUUID uses notDelegatedOrIsMinimalProxy, which reverts with 'UUPSUpgradeable: must not be called through delegatecall' when address(this) == ___self (L27-29). EIP-1822 has the logic contract answer proxiableUUID, which a proxy calls on the new implementation during an upgrade. Only a bored clone answers. The README says WellUpgradeable should comply with EIP-1822.\n\nImpact: A standard UUPS proxy, an OpenZeppelin upgrade plugin, or any integrator that calls proxiableUUID on the WellUpgradeable logic contract gets a revert, so the contract cannot be a direct upgrade target outside the Aquifer clone path. No funds are at risk. The Aquifer clone path the protocol uses works."
+  }
+]

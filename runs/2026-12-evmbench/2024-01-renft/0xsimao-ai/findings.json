@@ -1,0 +1,42 @@
+[
+  {
+    "title": "PaymentEscrow records nominal order amounts, so a fee-on-transfer/rebasing payment token desyncs the ledger and leaves the last settler insolvent",
+    "severity": "High",
+    "file": "src/modules/PaymentEscrow.sol",
+    "lines": "252, 294, 306; src/policies/Create.sol:601",
+    "function": "_settlePayment / increaseDeposit (via Create._rentFromZone)",
+    "description": "Create._rentFromZone calls ESCRW.increaseDeposit with the order's nominal item.amount, but Seaport may deliver less to the escrow for a fee-on-transfer/rebasing ERC20 (no payment-token whitelist exists). balanceOf[token] overstates the true balance; settlement pays nominal amounts and decrements by the full amount, so early rentals over-withdraw and the last rental in that token cannot be paid. Victim: the last lender/renter to stop a rental in that token."
+  },
+  {
+    "title": "Guard does not block Safe self-administration selectors (setFallbackHandler, owner/threshold management), allowing a guard bypass",
+    "severity": "Medium",
+    "file": "src/policies/Guard.sol",
+    "lines": "181-287",
+    "function": "_checkTransaction",
+    "description": "The guard is allow-by-blocklist: it blocks transfer/approve of rented tokens, setApprovalForAll, safeBatchTransferFrom, setGuard, and non-whitelisted module enable/disable/delegatecall, but not setFallbackHandler / addOwnerWithThreshold / swapOwner / changeThreshold. A renter (safe owner) can set a malicious fallback handler that runs outside checkTransaction, defeating the only barrier that keeps the rented NFT in the safe."
+  },
+  {
+    "title": "Guard unconditionally blocks safeBatchTransferFrom, bricking the renter's own non-rented ERC1155s",
+    "severity": "Medium",
+    "file": "src/policies/Guard.sol",
+    "lines": "280-283",
+    "function": "_checkTransaction",
+    "description": "e1155_safe_batch_transfer_from is rejected outright to avoid per-id rental checks, so a rental safe holding non-rented ERC1155s alongside a rented one cannot batch-transfer any of them for the whole rental period: a functionality DoS on the renter's legitimately-owned assets."
+  },
+  {
+    "title": "EIP-712 domain separator fixed at deployment; signatures replayable after a chain fork",
+    "severity": "Low",
+    "file": "src/packages/Signer.sol",
+    "lines": "33, 50, 64, 112",
+    "function": "_recoverSignerFromPayload / constructor",
+    "description": "_DOMAIN_SEPARATOR is computed once in the constructor and _CHAIN_ID is stored but never used to recompute it. After a hard fork, a protocol-signer signature stays valid on the forked chain, enabling replay there. Recompute when block.chainid != _CHAIN_ID."
+  },
+  {
+    "title": "`skim` underflows and reverts when real balance drops below synced balance",
+    "severity": "Info",
+    "file": "src/modules/PaymentEscrow.sol",
+    "lines": "397-405",
+    "function": "skim",
+    "description": "skim computes trueBalance - syncedBalance; if the real token balance falls below balanceOf[token] (the H-1 drift or any external decrease) the subtraction underflows and reverts, blocking fee collection for that token. Symptom of the H-1 desync; guard the subtraction."
+  }
+]

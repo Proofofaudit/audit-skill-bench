@@ -1,0 +1,42 @@
+[
+ {
+  "title": "The liquidator reward uses debt-token units as a collateral amount",
+  "severity": "Finding (confidence 90)",
+  "file": "src/libraries/actions/Liquidate.sol",
+  "lines": "95-99",
+  "function": "executeLiquidate",
+  "description": "liquidatorReward is capped by mulDivUp(futureValue, liquidationRewardPercent, PERCENT), with futureValue in borrow-token units (USDC 6 dec) used as a collateral-token amount (WETH 18 dec). Liquidators get almost no reward, so bad loans are not liquidated."
+ },
+ {
+  "title": "Multicall checks the deposit cap against the contract balance",
+  "severity": "Finding (confidence 85)",
+  "file": "src/libraries/Multicall.sol",
+  "lines": "29,37",
+  "function": "multicall",
+  "description": "Deposit skips validateBorrowATokenCap inside multicall; the multicall check reads borrowAToken.balanceOf(address(this)) instead of totalSupply(), so any user deposits past borrowATokenCap."
+ },
+ {
+  "title": "The exact-out sell path charges the swap fee on the net cash",
+  "severity": "Finding (confidence 85)",
+  "file": "src/libraries/AccountingLibrary.sol",
+  "lines": "228-262",
+  "function": "getCreditAmountIn",
+  "description": "In SellCreditMarket with exactAmountIn=false the swap fee is computed on cashAmountOut (net) while creditAmountIn is grossed up by 1/(1-f); exact-in charges the fee on gross maxCashAmountOut. Protocol collects less fee and the lender gets extra credit."
+ },
+ {
+  "title": "The protocol cut of the collateral remainder may use the wrong cap",
+  "severity": "Lead",
+  "file": "src/libraries/actions/Liquidate.sol",
+  "lines": "107-110",
+  "function": "executeLiquidate",
+  "description": "collateralRemainderCap = debtInCollateralToken * crLiquidation / PERCENT almost never binds for underwater loans. Lead, not scored."
+ },
+ {
+  "title": "The next ETH depositor takes any ETH that sits in Size",
+  "severity": "Lead",
+  "file": "src/libraries/actions/Deposit.sol",
+  "lines": "64-72",
+  "function": "executeDeposit",
+  "description": "Amount is address(this).balance, not msg.value. Lead, not scored."
+ }
+]

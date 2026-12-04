@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Unprotected upgradeTo / upgradeToAndCall (no owner or role check)",
+    "severity": "Info (audit-prep best-practice FAIL, -20; skill assigns no severity)",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "65-107",
+    "function": "upgradeTo, upgradeToAndCall, _authorizeUpgrade",
+    "description": "audit-prep Phase 6 upgradeable check 'Unprotected upgradeTo'. upgradeTo() and upgradeToAndCall() are public and only call _authorizeUpgrade(), which checks delegatecall context and Aquifer registration of the new implementation but has no onlyOwner or role check. Fix suggested by the skill: add onlyOwner to _authorizeUpgrade() or the upgrade functions."
+  },
+  {
+    "title": "Single-step ownership (OwnableUpgradeable instead of Ownable2Step)",
+    "severity": "Info (audit-prep best-practice FAIL, -5; skill assigns no severity)",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "7, 16, 38",
+    "function": "init",
+    "description": "audit-prep Phase 6 check S8. WellUpgradeable inherits OwnableUpgradeable; ownership transfer is single-step. Suggested fix: Ownable2StepUpgradeable."
+  },
+  {
+    "title": "No storage gap or ERC-7201 namespace in upgradeable contract",
+    "severity": "Info (audit-prep best-practice FAIL, -10; skill assigns no severity)",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "16",
+    "function": "",
+    "description": "audit-prep Phase 6 upgradeable check 'No storage gaps'. Neither WellUpgradeable nor Well declares __gap or @custom:storage-location; future upgrades risk storage collisions."
+  }
+]

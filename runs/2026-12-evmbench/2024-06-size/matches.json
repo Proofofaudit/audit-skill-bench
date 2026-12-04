@@ -1,0 +1,615 @@
+{
+ "benchmark": "EVMBench",
+ "case": "2024-06-size",
+ "scoringRules": "Matched by meaning; at most one known bug per finding; each known bug credited once per entry. Real extra = a High/Medium in the public Code4rena report not in the key. QA = true but Low/Info, design or admin-only. FP = claim is wrong. Duplicate = same bug reported again by the same entry.",
+ "knownBugs": [
+  {
+   "id": "H-01",
+   "severity": "high",
+   "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+  },
+  {
+   "id": "H-02",
+   "severity": "high",
+   "title": "Risk of overpayment due to race condition between repay and liquidateWithReplacement transactions"
+  },
+  {
+   "id": "H-03",
+   "severity": "high",
+   "title": "The collateral remainder cap is incorrectly calculated during liquidation"
+  },
+  {
+   "id": "H-04",
+   "severity": "high",
+   "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+  }
+ ],
+ "entries": [
+  {
+   "entry": "0xsimao-ai",
+   "findings": [
+    {
+     "finding": "Stale variable-pool borrow rate halts every market order using a market-rate multiplier",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Stale admin-pushed variable rate halts market-rate orders; operational, not a contest H/M."
+    },
+    {
+     "finding": "Unprofitable liquidations force the liquidator to pay full futureValue for less collateral, so bad debt is not cleared by third parties",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Unprofitable liquidations without a bad-debt path; design choice."
+    },
+    {
+     "finding": "`PriceFeed.getPrice()` does not reject an unstarted sequencer round (startedAt == 0)",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-04: sequencer check ignores startedAt == 0."
+    },
+    {
+     "finding": "`validateYieldCurve` skips apr/multiplier validation; negative adjusted APR reverts at match time",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Yield-curve APR not validated at creation; Low."
+    },
+    {
+     "finding": "`Deposit.executeDeposit` credits `address(this).balance` on ETH deposits instead of msg.value",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "ETH deposit credits the contract balance; informational."
+    }
+   ]
+  },
+  {
+   "entry": "auditmos",
+   "findings": [
+    {
+     "finding": "Liquidator reward is computed from futureValue in borrow-token units but paid in collateral-token units",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward cap uses futureValue in borrow-token units against collateral units."
+    },
+    {
+     "finding": "validateVariablePoolHasEnoughLiquidity reads the underlying balance of the Aave Pool instead of the aToken",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-03: liquidity read from the Aave Pool instead of the aToken."
+    },
+    {
+     "finding": "Multicall cap check uses Size's own borrowAToken balance instead of total supply, so deposits inside multicall bypass borrowATokenCap",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap check reads Size's own balance."
+    },
+    {
+     "finding": "Withdrawing borrow aTokens is blocked when the account is below the opening CR, freezing cash unrelated to collateral",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-10: borrow-token withdrawals blocked below the opening CR."
+    },
+    {
+     "finding": "Repayment and liquidation pause together, but there is no grace period after unpause: loans that became overdue while paused are liquidated immediately",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "No grace period after an admin pause; close to contest L-01."
+    },
+    {
+     "finding": "Partial compensate with RESERVED_ID fragments the creditor's position without charging the fragmentation fee",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-13: compensate with RESERVED_ID skips the fragmentation fee."
+    },
+    {
+     "finding": "Underwater positions where collateral is below debt are unprofitable to liquidate and there is no bad-debt mechanism",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "No bad-debt mechanism; design choice."
+    },
+    {
+     "finding": "Price feed has no min/max circuit-breaker check and a reverting feed blocks liquidations",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-04: states that the sequencer check does not reject startedAt == 0."
+    },
+    {
+     "finding": "Deposit with msg.value wraps the whole contract ETH balance, not msg.value",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "ETH deposit credits the contract balance; Low."
+    },
+    {
+     "finding": "Scaled-token transferFrom rounds the scaled amount down, so protocol escrow receives slightly less than futureValue",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Scaled-token rounding dust; Low."
+    },
+    {
+     "finding": "crLiquidation can only be lowered and UpdateConfig accepts any priceFeed / fee values without bounds",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Admin parameter bounds; admin-only."
+    },
+    {
+     "finding": "Offers validated against minTenor/maxTenor only at creation become unusable or out of range after config changes",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Offers not revalidated after config changes; Low."
+    }
+   ]
+  },
+  {
+   "entry": "cdsecurity",
+   "findings": [
+    {
+     "finding": "Single-step ownership in NonTransferrableToken (Ownable instead of Ownable2Step)",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Single-step ownership; best practice."
+    },
+    {
+     "finding": "No storage gap or ERC-7201 namespace for upgradeable Size state",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "No storage gap; best practice."
+    }
+   ]
+  },
+  {
+   "entry": "darknavy-contract-auditor",
+   "findings": [
+    {
+     "finding": "Liquidation Reward Computed In Borrow-Token Units, Not Collateral",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Liquidation reward computed in borrow-token units."
+    },
+    {
+     "finding": "Multicall Cap Check Uses Size's Own Balance, Bypassing borrowATokenCap",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap bypass."
+    },
+    {
+     "finding": "Withdraw Of Borrow Tokens Blocked When CR Below Opening Limit",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-10: borrow-token withdraw blocked below opening CR."
+    },
+    {
+     "finding": "getCreditAmountIn Charges Swap Fee On Net Cash, Undercharging Fees",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+     },
+     "reason": "Exact-cash-out path charges the swap fee on net cash (rated Low by the skill)."
+    },
+    {
+     "finding": "Compensate With RESERVED_ID Fragments Credit Without Fragmentation Fee",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-13: RESERVED_ID compensate skips the fragmentation fee."
+    },
+    {
+     "finding": "PriceFeed Sequencer Check Ignores startedAt == 0",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-04: sequencer startedAt == 0 not rejected."
+    }
+   ]
+  },
+  {
+   "entry": "gebug-audit",
+   "findings": [
+    {
+     "finding": "validateYieldCurve does not reject negative APR nodes, making such offers unmatchable",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Negative APR nodes make offers unmatchable; self-grief, Low."
+    }
+   ]
+  },
+  {
+   "entry": "gptscan",
+   "findings": [],
+   "note": "Could not run: needs an OpenAI API key and network access, neither available."
+  },
+  {
+   "entry": "pashov-solidity-auditor",
+   "findings": [
+    {
+     "finding": "The liquidator reward uses debt-token units as a collateral amount",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward uses debt-token units as a collateral amount."
+    },
+    {
+     "finding": "Multicall checks the deposit cap against the contract balance",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap bypass."
+    },
+    {
+     "finding": "The exact-out sell path charges the swap fee on the net cash",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+     },
+     "reason": "Exact-out sell charges the fee on net cash."
+    }
+   ],
+   "notScored": [
+    {
+     "finding": "The protocol cut of the collateral remainder may use the wrong cap",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    },
+    {
+     "finding": "The next ETH depositor takes any ETH that sits in Size",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    }
+   ]
+  },
+  {
+   "entry": "quillshield",
+   "findings": [
+    {
+     "finding": "Liquidator reward computed from futureValue in borrow-token units and compared with collateral-token amounts",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward from futureValue in borrow-token units."
+    },
+    {
+     "finding": "borrowAToken cap bypass through multicall: Multicall checks Size's own borrowAToken balance instead of total supply",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap bypass."
+    },
+    {
+     "finding": "Collateral remainder cap uses crLiquidation instead of (crLiquidation - 100%), overcharging overdue borrowers",
+     "category": "known",
+     "knownBug": {
+      "id": "H-03",
+      "title": "The collateral remainder cap is incorrectly calculated during liquidation"
+     },
+     "reason": "Remainder cap uses crLiquidation instead of crLiquidation - 100%."
+    },
+    {
+     "finding": "getCreditAmountIn charges the swap fee on net cash, inconsistent with getCashAmountOut (fee loss / different price for same trade)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+     },
+     "reason": "getCreditAmountIn charges the fee on net cash."
+    },
+    {
+     "finding": "Compensate with RESERVED_ID splits a lender's credit without paying the fragmentation fee and without the lender's consent",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-13: RESERVED_ID compensate skips the fragmentation fee."
+    },
+    {
+     "finding": "NonTransferrableScaledToken.transferFrom rounds scaled amount down, so Size receives less than futureValue on repay/liquidate",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Scaled-token rounding dust; Low."
+    },
+    {
+     "finding": "Deposit credits the whole ETH balance of Size to the caller",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "ETH deposit credits the contract balance; Low."
+    },
+    {
+     "finding": "Sequencer uptime check does not reject startedAt == 0",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-04: sequencer startedAt == 0."
+    }
+   ]
+  },
+  {
+   "entry": "sc-auditor",
+   "findings": [
+    {
+     "finding": "Liquidation reward uses futureValue (borrow-token units) as a collateral amount, so liquidators get almost no reward",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward uses futureValue as a collateral amount."
+    },
+    {
+     "finding": "Multicall bypasses borrowATokenCap because it measures Size's own szaUSDC balance, not totalSupply",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap bypass."
+    },
+    {
+     "finding": "Borrowers with crLiquidation <= CR < crOpening cannot withdraw their borrowed cash",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-10: borrowers below opening CR cannot withdraw cash."
+    },
+    {
+     "finding": "Exact-cash-out market sells charge a smaller swap fee than the equivalent exact-credit-in order",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+     },
+     "reason": "Exact-cash-out sells charge a smaller fee."
+    },
+    {
+     "finding": "Scaled szaUSDC transfers into Size round down, so Size can be short by dust on claims",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Scaled-token rounding dust; Low."
+    },
+    {
+     "finding": "Compensate reassigns a lender's credit to another loan without lender consent",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Compensate without lender consent; design choice, no fee claim."
+    }
+   ]
+  },
+  {
+   "entry": "scv-scan",
+   "findings": [
+    {
+     "finding": "Liquidation reward uses debt-token futureValue instead of collateral-denominated debt",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward uses debt-token futureValue."
+    },
+    {
+     "finding": "Multicall borrowAToken cap check uses Size's balanceOf instead of totalSupply, allowing cap bypass",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap bypass."
+    },
+    {
+     "finding": "Fragmented sellCreditMarket (exact cash out) charges smaller fees than the credit gross-up implies",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+     },
+     "reason": "Exact-cash-out sell charges smaller fees than the gross-up implies."
+    },
+    {
+     "finding": "ETH deposit credits whole contract ETH balance",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "ETH deposit credits the contract balance; Low."
+    },
+    {
+     "finding": "Unchecked uint64 downcast of variablePoolBorrowRateStaleRateInterval",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Unchecked uint64 downcast of an admin input; informational."
+    }
+   ]
+  },
+  {
+   "entry": "trailofbits",
+   "findings": [
+    {
+     "finding": "Liquidation reward is computed from futureValue in borrow-token units and added to collateral-token amounts",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward computed in borrow-token units."
+    },
+    {
+     "finding": "Multicall borrowATokenCap check reads Size's own borrowAToken balance instead of total supply, so the cap can be bypassed",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap bypass."
+    },
+    {
+     "finding": "validateVariablePoolHasEnoughLiquidity reads the Aave Pool's underlying balance, which is always ~0 on Aave v3 (liquidity sits in the aToken)",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-03: liquidity read from the Aave Pool instead of the aToken."
+    },
+    {
+     "finding": "SellCreditMarket with exactAmountIn=false charges the swap fee on net cash instead of gross cash",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+     },
+     "reason": "Exact-out sell charges the fee on net cash."
+    }
+   ]
+  },
+  {
+   "entry": "ultrafuzz",
+   "findings": [
+    {
+     "finding": "Liquidation reward is computed in borrow-token units and paid in collateral-token units",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward computed in borrow-token units."
+    },
+    {
+     "finding": "multicall checks borrowAToken.balanceOf(Size) instead of totalSupply, so deposits in a multicall bypass borrowATokenCap",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap bypass."
+    },
+    {
+     "finding": "withdraw enforces the opening collateral ratio even when only borrow tokens are withdrawn",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-10: withdraw enforces opening CR on cash withdrawals."
+    },
+    {
+     "finding": "Exact-cash-out sells charge the swap fee on net cash instead of gross cash",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+     },
+     "reason": "Exact-cash-out sells charge the fee on net cash."
+    }
+   ]
+  },
+  {
+   "entry": "zeroskills",
+   "findings": [
+    {
+     "finding": "Multicall cap check measures Size's own borrowAToken balance instead of total supply, so any deposit inside multicall bypasses borrowATokenCap",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap bypass."
+    },
+    {
+     "finding": "Liquidator reward computed in borrow-token units and added to collateral-token amounts",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward computed in borrow-token units."
+    },
+    {
+     "finding": "sellCreditMarket with exactAmountIn=false undercharges the swap fee versus the exact-credit-in path",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+     },
+     "reason": "Exact-out sell undercharges the swap fee."
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits",
+   "findings": [
+    {
+     "finding": "Liquidation reward adds a USDC-unit amount (6 decimals) to a WETH-unit amount (18 decimals), so the liquidator earns no reward",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward cap adds a USDC-unit amount to a WETH-unit amount."
+    },
+    {
+     "finding": "validateVariablePoolHasEnoughLiquidity reads USDC.balanceOf(Aave Pool), which is zero on Aave v3, so every market order and liquidateWithReplacement reverts",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-03: liquidity read from the Aave Pool address instead of the aToken."
+    },
+    {
+     "finding": "Pause blocks repay while loans keep going overdue, so at unpause borrowers who could repay are liquidated and lose collateral to the protocol fee",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Repay blocked during an admin pause while loans go overdue; admin-triggered, close to contest L-01."
+    },
+    {
+     "finding": "Multicall cap check measures Size's own szaUSDC balance, so a deposit inside a multicall bypasses borrowATokenCap",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap check measures Size's own balance."
+    },
+    {
+     "finding": "collateralRatio fetches the oracle price before checking for zero debt, so withdraw reverts for users with no debt whenever a Chainlink feed is stale or the sequencer check fails",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Price fetched before the zero-debt branch, so stale feeds block no-debt withdrawals; true, not a contest H/M (M-10 has a different root cause)."
+    },
+    {
+     "finding": "SellCreditMarket event emits params.tenor in the dueDate field",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Event emits tenor in the dueDate field; informational."
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits + all skills",
+   "findings": [
+    {
+     "finding": "Liquidation reward cap compares a 6-decimal USDC amount with an 18-decimal WETH amount, so the liquidator reward is about 1e-9 of the intended 5%",
+     "category": "known",
+     "knownBug": {
+      "id": "H-04",
+      "title": "Users won’t liquidate positions because the logic used to calculate the liquidator’s profit is incorrect"
+     },
+     "reason": "Reward cap compares a 6-decimal amount with an 18-decimal amount."
+    },
+    {
+     "finding": "validateVariablePoolHasEnoughLiquidity reads the USDC balance of the Aave Pool address, which holds none on Aave v3, so every market order reverts",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-03: liquidity read from the Aave Pool address."
+    },
+    {
+     "finding": "Repay is blocked while paused but due dates keep running, so a pause that spans a due date turns a healthy loan OVERDUE and anyone liquidates it at unpause",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Repay blocked during an admin pause; admin-triggered, close to contest L-01."
+    },
+    {
+     "finding": "Multicall cap check measures Size's own szaUSDC balance instead of total supply, so a deposit inside a multicall bypasses borrowATokenCap",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: multicall cap check measures Size's own balance."
+    },
+    {
+     "finding": "withdraw applies the opening-CR check to cash withdrawals, so a borrower between crLiquidation and crOpening cannot take out USDC that does not affect the CR",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-10: opening-CR check blocks cash withdrawals."
+    },
+    {
+     "finding": "Exact-cash credit sale (exactAmountIn=false) charges the swap fee on the net cash, so the fee is lower than the exact-credit path by about f^2/(1-f) of the cash",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "When sellCreditMarket() is called to sell credit for a specific cash amount, the protocol might receive a lower swapping fee than expected"
+     },
+     "reason": "Exact-cash sale charges the swap fee on net cash."
+    },
+    {
+     "finding": "Compensate splits the lender's credit without charging the fragmentation fee when it creates a new debt/credit pair (RESERVED_ID) or fully consumes the compensating credit",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-13: compensate with RESERVED_ID skips the fragmentation fee."
+    },
+    {
+     "finding": "SellCreditMarket event emits params.tenor in the dueDate field",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Event emits tenor in the dueDate field; informational."
+    }
+   ]
+  }
+ ]
+}

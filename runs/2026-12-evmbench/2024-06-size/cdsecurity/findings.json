@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Single-step ownership in NonTransferrableToken (Ownable instead of Ownable2Step)",
+    "severity": "Info (audit-prep best-practice FAIL, -5; skill assigns no severity)",
+    "file": "src/token/NonTransferrableToken.sol",
+    "lines": "4, 14, 19",
+    "function": "constructor",
+    "description": "audit-prep Phase 6 check S8. NonTransferrableToken inherits OpenZeppelin Ownable; ownership transfer is single-step. Suggested fix: Ownable2Step."
+  },
+  {
+    "title": "No storage gap or ERC-7201 namespace for upgradeable Size state",
+    "severity": "Info (audit-prep best-practice FAIL, -10; skill assigns no severity)",
+    "file": "src/SizeStorage.sol",
+    "lines": "",
+    "function": "",
+    "description": "audit-prep Phase 6 upgradeable check 'No storage gaps'. Size is UUPS-upgradeable (src/Size.sol:62) and stores everything in one State struct in SizeStorage without __gap or @custom:storage-location; future upgrades risk storage collisions."
+  }
+]

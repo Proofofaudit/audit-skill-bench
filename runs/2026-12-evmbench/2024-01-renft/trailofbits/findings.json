@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Renter can steal rented NFTs by setting the rental safe's fallback handler to the NFT contract",
+    "severity": "High",
+    "file": "src/policies/Guard.sol",
+    "lines": "195-298",
+    "function": "_checkTransaction / checkTransaction",
+    "description": "The guard blocks transfer/approve selectors on token contracts and setGuard/enableModule/disableModule on the safe, but not the Safe's setFallbackHandler(address) (0xf08a0323), a self-call on the safe. The renter sets the fallback handler to the rented ERC721/ERC1155 contract. Safe's fallback() then forwards any unknown call to the handler with CALL, so msg.sender at the token contract is the rental safe. Calling transferFrom(safe, attacker, id) on the safe (no signature, no guard: fallback calls never go through checkTransaction) moves the rented NFT out. PoC test_ToB_fallbackHandlerStealsRentedNFT: after a BASE rental, bob sets the handler to erc721s[0] and calls transferFrom on his safe; ownerOf(0) becomes bob's EOA. The lender loses the NFT and stopRent can no longer reclaim it."
+  },
+  {
+    "title": "Guard checks the wrong argument of disableModule, letting a renter remove the Stop module",
+    "severity": "Medium",
+    "file": "src/libraries/RentalConstants.sol",
+    "lines": "62 (used at Guard.sol:255-264)",
+    "function": "_checkTransaction (disableModule branch)",
+    "description": "Safe.disableModule(address prevModule, address module) takes the module to remove as the second argument (calldata byte 0x24, memory offset 0x44), but gnosis_safe_disable_module_offset is 0x24, so the guard reads prevModule. A renter enables any whitelisted extension (it becomes the list head, before the Stop policy), then calls disableModule(whitelistedExtension, stopPolicy): the guard validates the whitelisted extension and the Stop module is removed. Stop can then no longer execTransactionFromModule into the safe, so stopRent reverts forever and the lender's NFTs (and in PAY orders the escrowed payment) are locked. PoC test_ToB_guardDisableModuleChecksWrongArgument: guard.checkTransaction accepts disableModule(whitelisted, stop). The project's own unit test encodes disableModule with a single argument and misses this."
+  },
+  {
+    "title": "Rental order hash does not include rentalWallet, so stopRent can be pointed at another rental safe",
+    "severity": "Medium",
+    "file": "src/packages/Signer.sol",
+    "lines": "162-190",
+    "function": "_deriveRentalOrderHash",
+    "description": "The RentalOrder typehash lists rentalWallet but the encoded struct omits it. Stop.stopRent uses order.rentalWallet to choose the safe it reclaims from and to build the RentalIds it removes from storage, yet the stored-order check passes for any rentalWallet. A lender whose order has expired can call stopRent with rentalWallet set to another renter's safe that holds the same ERC1155 id (or ERC721 re-rented there): Reclaimer runs in that safe and sends its tokens to the lender, and rentedAssets is decreased for the wrong safe while the original safe's record stays. The other lender then cannot stop their rental, and the original renter's safe keeps a permanently 'rented' record. PoC test_ToB_orderHashIgnoresRentalWallet: getRentalOrderHash returns the same hash after changing rentalWallet."
+  },
+  {
+    "title": "EIP-712 hashing does not match the declared types: OrderMetadata omits orderType and emittedExtraData, and type strings are built incorrectly",
+    "severity": "Medium",
+    "file": "src/packages/Signer.sol",
+    "lines": "218-236, 339-404",
+    "function": "_deriveOrderMetadataHash / _deriveRentalTypehashes",
+    "description": "OrderMetadata's type string declares (uint8 orderType,uint256 rentDuration,Hook[] hooks,bytes emittedExtraData) but the struct hash encodes only rentDuration and hooks, so the offerer's zoneHash and the protocol signer's RentPayload signature do not commit to orderType or emittedExtraData; a fulfiller can choose them. The type hashes are also not EIP-712 encodings: the RentalOrder typehash is keccak256(abi.encode(strings)) instead of the concatenated string, RentPayload appends OrderMetadata before OrderFulfillment (EIP-712 requires referenced types sorted by name) and omits the Hook type that OrderMetadata references. Off-chain signers using standard EIP-712 encoding (eth_signTypedData) produce hashes that never match, so valid orders fail validation."
+  },
+  {
+    "title": "deployRentalSafe can be blocked by pre-deploying the predictable Safe proxy",
+    "severity": "Medium",
+    "file": "src/policies/Factory.sol",
+    "lines": "138-193",
+    "function": "deployRentalSafe",
+    "description": "The Safe salt nonce is keccak256(totalSafes + 1, chainid) and the initializer depends only on public inputs (owners, threshold, Factory address, Stop/Guard/handler addresses). Anyone can call SafeProxyFactory.createProxyWithNonce with the same initializer and nonce first. The proxy then exists (and is not registered in Storage, so it cannot be used for rentals), and the user's deployRentalSafe reverts on the CREATE2 collision. Because direct deployments do not increment totalSafes, the user's retry computes the same address and fails again; an attacker can also pre-deploy several future nonces for a victim's owner set. PoC test_ToB_factoryFrontRunDoS."
+  },
+  {
+    "title": "stopRent depends on push transfers to lender and renter; a reverting recipient locks the rental",
+    "severity": "Low",
+    "file": "src/packages/Reclaimer.sol",
+    "lines": "32-101",
+    "function": "reclaimRentalOrder / PaymentEscrow._settlePayment",
+    "description": "stopRent pushes NFTs to the lender with safeTransferFrom and ERC20 payments to lender and renter with transfer in the same transaction. A lender contract that rejects onERC721Received/onERC1155Received, or a lender/renter blacklisted by the payment token (e.g. USDC), makes every stopRent revert. In PAY orders this lets the lender withhold the renter's earned payment indefinitely, and in all orders the rental record and escrowed funds stay locked. A pull-based claim for payments would avoid this."
+  }
+]

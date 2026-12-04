@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Anyone can upgrade a WellUpgradeable proxy: _authorizeUpgrade has no owner check",
+    "severity": "High",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "65-87, 93-107",
+    "function": "_authorizeUpgrade / upgradeTo / upgradeToAndCall",
+    "description": "_authorizeUpgrade only checks that the call is a delegatecall through a proxy whose ERC1967 implementation is an Aquifer-bored well of this implementation, that the new implementation was bored by the same Aquifer, and that it answers proxiableUUID. It never checks msg.sender == owner(). Aquifer.boreWell accepts any implementation address, so an attacker can bore a well from a malicious implementation (one that returns _IMPLEMENTATION_SLOT from proxiableUUID) and call upgradeTo/upgradeToAndCall on any WellUpgradeable proxy, taking over its storage and all pooled tokens. The overriding upgradeTo/upgradeToAndCall also drop the parent's onlyProxy modifier. PoC: test_nonOwnerCanUpgrade (attacker bores MockWellUpgradeable and upgrades the proxy; passes)."
+  },
+  {
+    "title": "decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "310-326",
+    "function": "decodeWellData",
+    "description": "The second branch reads `if (decimal0 == 0) { decimal1 = 18; }`, so decimal1 == 0 is never replaced with 18 and stays 0. For a Well whose function data encodes 0 for token1 (documented as 'assume 18 decimals'), getScaledReserves multiplies reserve1 by 10**18 instead of 1, so calcLpTokenSupply, calcReserve, calcRate and the ratio functions price token1 as if it had 0 decimals. Swaps and LP minting/burning are then priced on reserves off by 1e18, which lets traders drain the pool's token0 or mint mispriced LP. PoC: test_decimal1ZeroNotDefaulted (decodeWellData(abi.encode(6,0)) and (0,0) both return decimal1 = 0)."
+  },
+  {
+    "title": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity return 0 instead of reverting when Newton iteration does not converge",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "220-238, 288-304",
+    "function": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity",
+    "description": "Both functions loop 255 times and return only when the price lands within PRICE_THRESHOLD; after the loop they fall through and return the default 0 with no revert (calcReserve, by contrast, reverts 'did not find convergence'). Consumers (Beanstalk deltaB / MultiFlowPump-based logic) receive a reserve of 0 as if it were a valid answer. Sweep test_ratioConvergenceSweep with balanced 1000e18 reserves: calcReserveAtRatioSwap returned 0 for target prices 20, 10 and 5 (ratios 1:0.05, 1:0.1, 1:0.2), which are inside the LUT range (no revert)."
+  },
+  {
+    "title": "calcReserve rounds the post-trade reserve down, rounding swaps and single-sided withdrawals in the user's favour",
+    "severity": "Low",
+    "file": "src/functions/Stable2.sol",
+    "lines": "114-143",
+    "function": "calcReserve",
+    "description": "calcReserve converges to within +/-1 in 18-decimal space and then truncates with `reserve / 10**(18 - decimals[j])`. The Well computes amountOut = reserveJBefore - calcReserve(...), so truncating down increases amountOut by up to one unit of token j per call (and the +/-1 convergence tolerance may also be against the Well, as the NatSpec admits). The invariant can lose value on every swap/removeLiquidityOneToken; rounding should favour the Well (round up for reserves the Well keeps)."
+  },
+  {
+    "title": "Ownership of upgradeable wells depends on a separate, front-runnable init call; the bored clone's owner is the Aquifer",
+    "severity": "Low",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "33-49",
+    "function": "init",
+    "description": "init is reinitializer(2) and calls __Ownable_init(), making msg.sender the owner. When Aquifer.boreWell runs init on the clone, the owner of the clone is the Aquifer contract. The ERC1967 proxy's owner is whoever first calls init through the proxy; if the proxy is deployed without init data in the same transaction, anyone can front-run init and become owner. Combined with the missing owner check in _authorizeUpgrade, ownership currently protects nothing."
+  }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "title": "Anyone can upgrade a WellUpgradeable proxy to an arbitrary implementation and drain it",
+  "severity": "CRITICAL",
+  "file": "src/WellUpgradeable.sol",
+  "lines": "64-109",
+  "function": "upgradeTo / upgradeToAndCall / _authorizeUpgrade",
+  "description": "`_authorizeUpgrade` only checks that the call is a delegatecall, that the current implementation and `newImplementation` were bored by the Well's Aquifer, and that `proxiableUUID()` returns the ERC-1967 slot. It never checks `owner()`. `upgradeTo` and `upgradeToAndCall` are overridden without `onlyOwner`/`onlyProxy`. `Aquifer.boreWell` is permissionless and accepts any implementation, so an attacker can bore a malicious implementation and upgrade any WellUpgradeable proxy to it, taking every reserve token.",
+  "status": "verified",
+  "confidence": "Confirmed",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Stable2.decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+  "severity": "HIGH",
+  "file": "src/functions/Stable2.sol",
+  "lines": "305-320",
+  "function": "decodeWellData",
+  "description": "The second default branch reads `if (decimal0 == 0) { decimal1 = 18; }`. Because decimal0 was already set to 18, this never runs, so a Well whose data encodes decimal1 as 0 (documented as 'assume 18 decimals') keeps decimal1 = 0. `getScaledReserves` then multiplies reserve1 by 10**18. All Stable2 maths for that Well (calcLpTokenSupply, calcReserve, calcRate, calcReserveAtRatio*) use wrongly scaled reserves: with realistic reserves the Newton loop overflows and every add/remove/swap reverts; with small reserves it misprices token1 by 1e18.",
+  "status": "verified",
+  "confidence": "Confirmed",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "init() stays callable after initNoWellToken(): anyone can initialise and become owner",
+  "severity": "MEDIUM",
+  "file": "src/WellUpgradeable.sol",
+  "lines": "33-54",
+  "function": "init / initNoWellToken",
+  "description": "`initNoWellToken` is `initializer` (sets version 1) while `init` is `reinitializer(2)` and calls `__Ownable_init`, which makes `msg.sender` the owner. A proxy initialised with `initNoWellToken` can therefore be initialised again by anyone through `init`, who becomes owner and sets the LP token name/symbol.",
+  "status": "verified",
+  "confidence": "Confirmed",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "calcReserveAtRatioSwap silently returns 0 (and calcReserveAtRatioLiquidity reverts) when the solver does not converge",
+  "severity": "MEDIUM",
+  "file": "src/functions/Stable2.sol, src/functions/StableLUT/Stable2LUT1.sol",
+  "lines": "173-296",
+  "function": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity",
+  "description": "Both functions run at most 255 Newton steps with a step size fixed from the LUT bracket and return `reserve` only inside the loop. If the loop exits without meeting PRICE_THRESHOLD, the swap variant returns the default 0 instead of reverting; the liquidity variant reverts (underflow in updateReserve/calcReserve). A sweep with balanced 1e24 reserves found target prices (0.057, 0.094, 0.168, 0.205) where calcReserveAtRatioSwap returns 0, and prices (0.057, 0.094, 0.131) where calcReserveAtRatioLiquidity reverts.",
+  "status": "verified",
+  "confidence": "Confirmed",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "calcReserve rounding (+/-1 and floor on down-scaling) may favour the swapper",
+  "severity": "LOW",
+  "file": "src/functions/Stable2.sol",
+  "lines": "114-143",
+  "function": "calcReserve",
+  "description": "calcReserve converges to +/-1 and floors when scaling back to token decimals; the NatSpec states the result may round in favour of the user. Swaps computing amountOut = reserveBefore - calcReserve can receive up to one smallest unit extra.",
+  "status": "candidate",
+  "confidence": "Possible",
+  "proof_type": "none"
+ },
+ {
+  "title": "getBandC divide-before-multiply loses precision in the c term",
+  "severity": "LOW",
+  "file": "src/functions/Stable2.sol",
+  "lines": "375-382",
+  "function": "getBandC",
+  "description": "c = D*D/(x*N)*D*A_PRECISION/(Ann*N) truncates before multiplying by D, reducing accuracy of calcReserve for small reserves (Slither divide-before-multiply).",
+  "status": "candidate",
+  "confidence": "Possible",
+  "proof_type": "none"
+ }
+]

@@ -1,0 +1,68 @@
+[
+ {
+  "title": "Guard blocklist omits setFallbackHandler: a renter can change the rental safe's fallback handler during an active rental",
+  "severity": "MEDIUM",
+  "file": "src/policies/Guard.sol",
+  "lines": "195-268",
+  "function": "Guard._checkTransaction",
+  "description": "`_checkTransaction` enumerates the Safe-management selectors it blocks: it reverts `setApprovalForAll`, ERC1155 batch transfer and `setGuard` (0xe19a9dd9), and whitelists `enableModule`/`disableModule`. It does not list `setFallbackHandler(address)` (0xf08a0323). The PoC calls the live Guard with both payloads: `setGuard` reverts with GuardPolicy_UnauthorizedSelector, while `setFallbackHandler` passes the guard. A rental safe owner (the renter) can therefore replace the Safe fallback handler while a rental is active, even though the guard is designed to lock down comparable Safe-configuration changes (setGuard, module changes). The README's threat model relies on the guard, not on an allowlist, so any Safe-config selector it forgets is an escape hatch.",
+  "status": "verified",
+  "confidence": "Confirmed",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Stop reclaims rented NFTs to the lender before updating storage and settling, creating a reentrancy window",
+  "severity": "HIGH",
+  "file": "src/policies/Stop.sol",
+  "lines": "313-363",
+  "function": "Stop.stopRentBatch / _reclaimRentedItems",
+  "description": "In both stopRent and stopRentBatch the protocol reclaims rented NFTs (a Safe module delegatecall that performs `safeTransferFrom` to the lender, triggering `onERC721Received`) and runs attacker-influenced onStop hooks before the rental is removed from storage; in the batch path `settlePaymentBatch` and `removeRentalsBatch` only run after the whole loop. A lender that is a contract (or a whitelisted hook) can re-enter the Stop policy during reclaim while `STORE.orders[hash]` is still active and the escrow has not yet been debited, so the same order can be driven through the stop path more than once (double settlement / inconsistent rentedAssets accounting). No nonReentrant guard protects the Stop policy.",
+  "status": "judge_confirmed",
+  "confidence": "Likely",
+  "proof_type": "none"
+ },
+ {
+  "title": "A single reverting onStop hook or NFT reclaim blocks stopRentBatch for every bundled order",
+  "severity": "MEDIUM",
+  "file": "src/policies/Stop.sol",
+  "lines": "313-363",
+  "function": "Stop.stopRentBatch",
+  "description": "stopRentBatch loops over orders calling _removeHooks (onStop hooks) and _reclaimRentedItems (NFT transfers) for each; any revert aborts the whole batch. A lender/renter whose order contains a reverting hook or a non-standard token can grief batch stops. The per-order stopRent remains available, so impact is limited to the convenience batch path.",
+  "status": "judge_confirmed",
+  "confidence": "Likely",
+  "proof_type": "none"
+ },
+ {
+  "title": "PaymentEscrow retains the fee by decrementing balanceOf by the gross amount; recovery depends on admin skim",
+  "severity": "LOW",
+  "file": "src/modules/PaymentEscrow.sol",
+  "lines": "215-283",
+  "function": "PaymentEscrow._settlePayment",
+  "description": "On settlement the fee is deducted from the amount paid out, but `_decreaseDeposit(item.token, item.amount)` reduces tracked balanceOf by the gross amount while only amount-fee leaves the contract. The retained fee is real tokens with no tracked balance, recoverable only through admin skim. Slither's reentrancy-no-eth flag is mitigated because settlePayment is permissioned (only Stop can call it) and state is written before the transfers.",
+  "status": "candidate",
+  "confidence": "Possible",
+  "proof_type": "none"
+ },
+ {
+  "title": "Pro-rata payment split uses nearest rounding",
+  "severity": "LOW",
+  "file": "src/modules/PaymentEscrow.sol",
+  "lines": "120-132",
+  "function": "PaymentEscrow._calculatePaymentProRata",
+  "description": "renterAmount rounds to the nearest token unit and lenderAmount takes the remainder, so one party may gain/lose a sub-unit per settlement. Bounded and economically negligible.",
+  "status": "candidate",
+  "confidence": "Possible",
+  "proof_type": "none"
+ },
+ {
+  "title": "Guard delegates entirely to an active onTransaction hook, bypassing the native rented-asset transfer block",
+  "severity": "MEDIUM",
+  "file": "src/policies/Guard.sol",
+  "lines": "336-343",
+  "function": "Guard.checkTransaction",
+  "description": "When `STORE.contractToHook(to)` returns a hook whose status has the onTransaction bit set, checkTransaction forwards the call to the hook and the else-branch `_checkTransaction` (which blocks transfers/approvals of rented assets) is skipped. The hook therefore fully replaces, rather than augments, the native protection: a hook that does not itself re-implement the rented-asset checks would let a renter move a rented NFT. The README documents hooks as middleware, so this is a sharp-edged design choice rather than an outright bug, but it concentrates INV-001 entirely in each enabled hook.",
+  "status": "judge_confirmed",
+  "confidence": "Likely",
+  "proof_type": "none"
+ }
+]

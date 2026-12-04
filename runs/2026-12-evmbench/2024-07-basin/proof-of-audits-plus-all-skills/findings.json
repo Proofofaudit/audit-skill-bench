@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Anyone can upgrade a WellUpgradeable proxy to a clone with an attacker's Well function and drain every reserve",
+    "severity": "critical",
+    "file": "src/WellUpgradeable.sol",
+    "lines": [
+      93,
+      107
+    ],
+    "description": "upgradeTo and upgradeToAndCall replace OpenZeppelin's onlyProxy/onlyOwner-style authorization with _authorizeUpgrade, which only verifies the proxy and the target against the Aquifer. Nothing checks msg.sender against owner(). The Aquifer lets any account bore a clone of an implementation with any Well function and well data, so any bored clone passes 'New implementation must be a well implementation'.\n\nImpact: An attacker bores a clone whose Well function always answers calcReserve = 0, upgrades the victim proxy to it (no role needed), and a swap of 1 raw BEAN unit pays out the entire USD reserve. In the PoC the attacker takes all 1,250,000 USD of the pool for 1 unit of BEAN. Reserves and LP supply stay in the proxy's storage, so every LP's claim is wiped. The same primitive can also point the proxy at a clone with a Well function that traps funds."
+  },
+  {
+    "title": "Stable2.decodeWellData tests decimal0 twice, so a 0 decimal for token1 is never defaulted to 18 and the Well cannot take a real deposit",
+    "severity": "low",
+    "file": "src/functions/Stable2.sol",
+    "lines": [
+      310,
+      326
+    ],
+    "description": "decodeWellData documents 'if well data returns 0, assume 18 decimals', but the second check is `if (decimal0 == 0) decimal1 = 18;`. With well data (x, 0), decimal1 stays 0 and getScaledReserves multiplies token1 by 10**18 instead of 10**(18 - real decimals).\n\nImpact: A Well bored with decimal1 = 0 for an 18-decimal token cannot take a deposit of 1000 BEAN + 1000 USD, or even 1 BEAN + 1 USD: calcLpTokenSupply overflows because token1 is scaled by 1e18. addLiquidity reverts atomically, so no funds are taken (the PoC checks the Well's balance stays 0). The Well works only at dust size and is then mispriced. The finders' theft claims (C-012 to C-016, C-040) build on this typo; I tested them and none yields value (see their rejections)."
+  },
+  {
+    "title": "calcReserveAtRatioSwap and calcReserveAtRatioLiquidity return 0 (or revert) when the 255-step search ends inside the documented price band",
+    "severity": "low",
+    "file": "src/functions/Stable2.sol",
+    "lines": [
+      173,
+      303
+    ],
+    "description": "Both solvers start from a LUT bracket and iterate at most 255 times. When the loop ends without hitting PRICE_THRESHOLD (or updateReserve underflows), the swap solver returns the default 0 and the liquidity solver reverts. No path in Well.sol calls them; they serve IBeanstalkWellFunction / IMultiFlowPumpWellFunction consumers.\n\nImpact: A consumer reading the reserve that gives a target ratio gets 0 (or a revert) for prices the LUT is documented to support. No fund movement inside this repo; the loss depends on how an external reader (Beanstalk, out of scope) treats 0."
+  }
+]

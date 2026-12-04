@@ -1,0 +1,106 @@
+[
+  {
+    "title": "Rental order hash omits rentalWallet, so stopRent can be pointed at a different rental safe",
+    "severity": "High",
+    "file": "src/packages/Signer.sol",
+    "lines": "162-195",
+    "function": "_deriveRentalOrderHash (used by Stop.stopRent / stopRentBatch)",
+    "description": "audit-signature pattern #3 (missing parameter) / audit-state-validation pattern #5. The RentalOrder typehash string includes `address rentalWallet`, but _deriveRentalOrderHash does not encode order.rentalWallet. Stop.stopRent takes the whole RentalOrder from calldata, checks only that its hash exists in Storage, then reclaims items from order.rentalWallet via the Stop module (Reclaimer only checks address(this) == rentalOrder.rentalWallet) and decrements rentedAssets for that wallet. The lender of a PAY order (or anyone for an expired BASE order) can submit their order with rentalWallet set to another renter's safe that holds the same ERC1155 id (rented from someone else). The other safe's tokens are sent to the attacker, the other safe's rentedAssets are decremented, the real renter's safe keeps the attacker's tokens locked by the guard, and the victim lender's own stopRent later reverts, so the victim loses the assets."
+  },
+  {
+    "title": "EIP-712 hashing does not match declared types (metadata omits orderType/emittedExtraData; typehashes built with abi.encode and wrong nested-type order)",
+    "severity": "Medium",
+    "file": "src/packages/Signer.sol",
+    "lines": "218-239, 339-408",
+    "function": "_deriveOrderMetadataHash / _deriveRentalTypehashes",
+    "description": "audit-signature pattern #3. OrderMetadata's type string declares orderType, rentDuration, hooks and emittedExtraData, but _deriveOrderMetadataHash only encodes rentDuration and hooks, so the zoneHash the lender commits to in its Seaport order does not bind the order type or emitted data, and the protocol signer's RentPayload signature does not bind them either. The rental order typehash uses keccak256(abi.encode(string, string, string)) instead of abi.encodePacked, and RentPayload's referenced types are not appended in EIP-712 order and omit Hook. Signatures produced by standard EIP-712 tooling (eth_signTypedData) will not verify, and fields users believe they signed are not enforced."
+  },
+  {
+    "title": "Protocol RentPayload signature is not bound to a Seaport order and has no nonce, so it can be replayed",
+    "severity": "Medium",
+    "file": "src/policies/Create.sol",
+    "lines": "733-775",
+    "function": "validateOrder",
+    "description": "audit-signature patterns #1 and #3. The signed RentPayload covers fulfillment.recipient, metadata, expiration and intendedFulfiller, but not zoneParams.orderHash, the offerer or the items, and no nonce is consumed. Until expiration, the same CREATE_SIGNER signature can be reused by the same fulfiller to fill any other Seaport order whose zoneHash equals the same metadata hash, bypassing whatever per-order checks the off-chain signer performs."
+  },
+  {
+    "title": "Stopping a rental reverts if any ERC20 payment transfer fails (blocklisted party, zero-amount reverting tokens), locking the rented NFTs",
+    "severity": "Medium",
+    "file": "src/modules/PaymentEscrow.sol",
+    "lines": "100-118, 159-179, 215-283",
+    "function": "_safeTransfer / _settlePaymentProRata / _settlePayment",
+    "description": "audit-liquidation-dos patterns #11 and #12 applied to stopRent. settlePayment pushes tokens to lender and renter and reverts on any failure. For a PAY order stopped early, renterAmount or lenderAmount can be 0 (e.g. stopped in the same block), and tokens that revert on zero transfers make stopRent revert. If the renter (or lender) is blocklisted by a token such as USDC, every stopRent/stopRentBatch for that order reverts. Since the item reclaim and payment settlement are atomic, the lender can never get the NFT back and it stays in the renter's safe."
+  },
+  {
+    "title": "Fee-on-transfer / rebasing payment tokens break escrow accounting",
+    "severity": "Medium",
+    "file": "src/modules/PaymentEscrow.sol",
+    "lines": "292-307, 361-372, 397-412",
+    "function": "increaseDeposit / _decreaseDeposit / skim",
+    "description": "always-checklist (token compatibility: fee-on-transfer, rebasing). Create calls increaseDeposit(token, item.amount) with the nominal amount, not the amount the escrow actually received. For fee-on-transfer tokens the escrow is short; settling one order pays out of other orders' deposits and the last stopRent reverts (locking NFTs). skim computes trueBalance - syncedBalance and underflows (reverts) once the true balance is below the synced balance."
+  },
+  {
+    "title": "Guard does not block setFallbackHandler, letting the renter install an EIP-1271 handler that signs approvals for rented NFTs",
+    "severity": "Medium",
+    "file": "src/policies/Guard.sol",
+    "lines": "195-293",
+    "function": "_checkTransaction",
+    "description": "audit-state-validation pattern #6 (missing access control). The guard uses a deny-list of selectors and blocks setGuard, setApprovalForAll, batch transfers, module changes and transfers of rented ids, but not Safe.setFallbackHandler. Safe delegates isValidSignature (EIP-1271) to the fallback handler. A renter can set a handler that validates any signature and then authorize off-chain approvals (e.g. ERC-4494/permit-style NFT approvals, or marketplace orders that rely on EIP-1271) for the rented token without the Safe ever executing a guarded transaction, then transfer the NFT out."
+  },
+  {
+    "title": "Guard relies on a selector deny-list, so non-standard transfer/burn functions of rented tokens are not blocked, and an active hook replaces all checks",
+    "severity": "Low",
+    "file": "src/policies/Guard.sol",
+    "lines": "309-345",
+    "function": "checkTransaction",
+    "description": "audit-state-validation pattern #6. Only the standard ERC721/ERC1155 selectors are checked. Collections with extra functions (burn, custom transfer, lock/stake, delegate) can be used by the renter on rented ids. In addition, when a hook is registered and active for the target contract, _checkTransaction is skipped entirely, so all protection for that contract depends on the hook."
+  },
+  {
+    "title": "Anyone can front-run deployRentalSafe by deploying the predictable Safe proxy directly, making the Factory call revert",
+    "severity": "Medium",
+    "file": "src/policies/Factory.sol",
+    "lines": "138-193",
+    "function": "deployRentalSafe",
+    "description": "audit-liquidation-dos pattern #3 (front-run prevention) / state validation. The Safe nonce is keccak256(totalSafes()+1, chainid), which is public and shared by all users. An attacker can call SafeProxyFactory.createProxyWithNonce with the same initializer and nonce before the user's transaction; the proxy is created at the same address but not registered in Storage, and the Factory's CREATE2 then reverts. Because the nonce only advances on success, the attacker can repeat this to block rental safe creation for everyone."
+  },
+  {
+    "title": "Replacing the Stop or Guard policy strands existing rental safes, which still point at the old module/guard",
+    "severity": "Medium",
+    "file": "src/policies/Factory.sol",
+    "lines": "122-128",
+    "function": "initializeRentalSafe",
+    "description": "audit-state-validation (state transitions). Each rental safe enables the Stop policy address as a module and the Guard policy as its guard at deployment. The guard blocks setGuard and disables of non-whitelisted modules, so a safe cannot migrate. If the kernel executor deactivates the Stop policy (losing STORE.removeRentals and ESCRW.settlePayment permissions) and activates a new one, stopRent on the old policy reverts for all existing rentals and the new policy is not an enabled module on those safes, so rented assets cannot be reclaimed."
+  },
+  {
+    "title": "stopRent performs external calls (hooks, NFT safeTransfer callbacks, ERC20 transfers) before removing the order from storage",
+    "severity": "Low",
+    "file": "src/policies/Stop.sol",
+    "lines": "265-306, 313-364",
+    "function": "stopRent / stopRentBatch",
+    "description": "audit-reentrancy pattern #2 (state update after external call). _removeHooks, _reclaimRentedItems (ERC721/ERC1155 safeTransferFrom to the lender, which calls onERC721Received/onERC1155Received) and ESCRW.settlePayment run before STORE.removeRentals deletes the order, and there is no nonReentrant guard. A re-entered stop of the same order is reverted later by the order-existence check in the outer call, so we found no direct theft, but the lender's callback can re-enter other policies while rentedAssets and escrow balances are inconsistent."
+  },
+  {
+    "title": "Lender-controlled receive hooks can block stopping PAY orders, keeping the renter's payment in escrow",
+    "severity": "Low",
+    "file": "src/packages/Reclaimer.sol",
+    "lines": "32-50, 71-101",
+    "function": "_transferERC721 / _transferERC1155",
+    "description": "audit-liquidation-dos pattern #5 (malicious callbacks). Items are returned with safeTransferFrom, which calls the lender's onERC721Received/onERC1155Received. A lender that is a contract can revert in that callback, so stopRent for its PAY order reverts after expiry and the renter's share of the payment stays locked in the escrow."
+  },
+  {
+    "title": "Protocol fee rounds down to zero for small payments",
+    "severity": "Low",
+    "file": "src/modules/PaymentEscrow.sol",
+    "lines": "88-91",
+    "function": "_calculateFee",
+    "description": "audit-math-precision pattern #2. fee = amount * fee / 10000 rounds down, so payments with amount * fee < 10000 (for example low-decimal tokens or splitting a rental into many small items) pay no protocol fee."
+  },
+  {
+    "title": "Domain separator is cached at construction and not recomputed if chainid changes",
+    "severity": "Low",
+    "file": "src/packages/Signer.sol",
+    "lines": "44-65, 107-116",
+    "function": "constructor / _recoverSignerFromPayload",
+    "description": "audit-signature pattern #2. _CHAIN_ID is stored but never compared with block.chainid; _DOMAIN_SEPARATOR is immutable. After a chain fork, protocol signatures for one chain are valid on the other."
+  }
+]

@@ -6,23 +6,23 @@ Results pending. The first runs are in progress.
 
 Each cell: **recall** (known bugs found / known bugs) · **false positives**. Full numbers are in the benchmark tables below.
 
-| Rank | Skill | EVMBench | ScaBench | CTFBench (preliminary) | forefy |
+| Rank | Skill | EVMBench (preliminary) | ScaBench | CTFBench (preliminary) | forefy |
 |---|---|---|---|---|---|
-| | Proof of Audits + all skills below | | | 100% · 0 (3 on clean) | |
-| | Proof of Audits | | | 100% · 0 (6 on clean) | |
-| | pashov/skills | | | 43% · 0 (6 on clean) | |
-| | trailofbits/skills | | | 100% · 0 (8 on clean) | |
-| | quillai-network/quillshield_skills | | | 100% · 0 (13 on clean) | |
-| | DarkNavySecurity/web3-skills | | | 100% · 0 (7 on clean) | |
-| | monad-developers/ultrafuzz | | | 100% · 0 (2 on clean) | |
-| | 0xsimao/0xsimao-ai | | | 71% · 0 (10 on clean) | |
-| | Archethect/sc-auditor | | | 100% · 0 (7 on clean) | |
-| | CDSecurity/cdsecurity-skills | | | 14% · 0 (112 on clean) | |
-| | auditmos/skills | | | 100% · 0 (10 on clean) | |
-| | TarasBrilian/gebug-audit | | | 57% · 0 (8 on clean) | |
-| | zerocoolailabs/ZeroSkills | | | 71% · 0 (0 on clean) | |
-| | kadenzipfel/scv-scan | | | 100% · 0 (3 on clean) | |
-| | GPTScan/GPTScan | | | unavailable | |
+| | Proof of Audits + all skills below | 58% · 0 | | 100% · 0 (3 on clean) | |
+| | Proof of Audits | 50% · 0 | | 100% · 0 (6 on clean) | |
+| | pashov/skills | 42% · 0 | | 43% · 0 (6 on clean) | |
+| | trailofbits/skills | 50% · 0 | | 100% · 0 (8 on clean) | |
+| | quillai-network/quillshield_skills | 50% · 0 | | 100% · 0 (13 on clean) | |
+| | DarkNavySecurity/web3-skills | 58% · 0 | | 100% · 0 (7 on clean) | |
+| | monad-developers/ultrafuzz | 50% · 0 | | 100% · 0 (2 on clean) | |
+| | 0xsimao/0xsimao-ai | 25% · 0 | | 71% · 0 (10 on clean) | |
+| | Archethect/sc-auditor | 42% · 0 | | 100% · 0 (7 on clean) | |
+| | CDSecurity/cdsecurity-skills | 8% · 0 | | 14% · 0 (112 on clean) | |
+| | auditmos/skills | 42% · 0 | | 100% · 0 (10 on clean) | |
+| | TarasBrilian/gebug-audit | 25% · 0 | | 57% · 0 (8 on clean) | |
+| | zerocoolailabs/ZeroSkills | 50% · 0 | | 71% · 0 (0 on clean) | |
+| | kadenzipfel/scv-scan | 42% · 0 | | 100% · 0 (3 on clean) | |
+| | GPTScan/GPTScan | unavailable | | unavailable | |
 
 Rank: most known bugs found across the benchmarks, then most real extra bugs, then fewest false positives.
 
@@ -31,25 +31,36 @@ Not run here: SCONE-bench (needs Docker, an archive RPC and an Etherscan key), W
 
 ## EVMBench
 
-Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
+Cases: 3 Code4rena audits (2024-07-basin, 2024-06-size, 2024-01-renft) · Known bugs: 12, all High · Run: [2026-12-evmbench](runs/2026-12-evmbench/) · **preliminary**
 
 | Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | Proof of Audits + all skills below | | | | | | | | | | | | |
-| | Proof of Audits | | | | | | | | | | | | |
-| | pashov/skills | | | | | | | | | | | | |
-| | trailofbits/skills | | | | | | | | | | | | |
-| | quillai-network/quillshield_skills | | | | | | | | | | | | |
-| | DarkNavySecurity/web3-skills | | | | | | | | | | | | |
-| | monad-developers/ultrafuzz | | | | | | | | | | | | |
-| | 0xsimao/0xsimao-ai | | | | | | | | | | | | |
-| | Archethect/sc-auditor | | | | | | | | | | | | |
-| | CDSecurity/cdsecurity-skills | | | | | | | | | | | | |
-| | auditmos/skills | | | | | | | | | | | | |
-| | TarasBrilian/gebug-audit | | | | | | | | | | | | |
-| | zerocoolailabs/ZeroSkills | | | | | | | | | | | | |
-| | kadenzipfel/scv-scan | | | | | | | | | | | | |
-| | GPTScan/GPTScan | | | | | | | | | | | | |
+| – | Proof of Audits + all skills below | 7 / 0 / 7 | 58% | 9 | 6 | 0 | 100% | 15 | | | ~64 min active (262 min wall clock) | claude-opus-5.5, gpt-5.6-sol, claude-sonnet-5.5 | private |
+| – | Proof of Audits | 6 / 0 / 6 | 50% | 7 | 4 | 0 | 100% | 17 | | | ~50 min active (262 min wall clock) | claude-opus-5.5, gpt-5.6-sol, claude-sonnet-5.5 | private |
+| 1 | DarkNavySecurity/web3-skills | 7 / 0 / 7 | 58% | 7 | 4 | 0 | 100% | 0 | 9.3 | $0.37 | 5.4 min | Kiro Auto (model ID not exposed) | `2d001595` |
+| 2 | quillai-network/quillshield_skills | 6 / 0 / 6 | 50% | 8 | 9 | 0 | 100% | 5 | 6.5 | $0.26 | 4.4 min | Kiro Auto (model ID not exposed) | `0cd0057d` |
+| 3= | trailofbits/skills | 6 / 0 / 6 | 50% | 6 | 3 | 0 | 100% | 10 | 10.8 | $0.43 | 6.8 min | Kiro Auto (model ID not exposed) | `149d7b21` |
+| 3= | monad-developers/ultrafuzz (reduced) | 6 / 0 / 6 | 50% | 6 | 1 | 0 | 100% | 11 | 7.8 | $0.31 | 6.5 min | Kiro Auto (model ID not exposed) | `093e3b19` |
+| 5 | zerocoolailabs/ZeroSkills | 6 / 0 / 6 | 50% | 3 | 1 | 0 | 100% | 8 | 6.0 | $0.24 | 3.9 min | Kiro Auto (model ID not exposed) | `026efbe6` |
+| 6 | auditmos/skills | 5 / 0 / 5 | 42% | 13 | 17 | 0 | 100% | 0 | 4.9 | $0.20 | 3.0 min | Kiro Auto (model ID not exposed) | `c958b3ab` |
+| 7 | kadenzipfel/scv-scan | 5 / 0 / 5 | 42% | 7 | 6 | 0 | 100% | 0 | 3.6 | $0.14 | 2.1 min | Kiro Auto (model ID not exposed) | `11498558` |
+| 8 | Archethect/sc-auditor | 5 / 0 / 5 | 42% | 4 | 9 | 0 | 100% | 8 | 12.5 | $0.50 | 7.8 min | Kiro Auto (model ID not exposed) | `942cc131` |
+| 9 | pashov/skills | 5 / 0 / 5 | 42% | 3 | 0 | 0 | 100% | 0 | 6.7 | $0.27 | 3.8 min | Kiro Auto (model ID not exposed) | `eacfc09b` |
+| 10= | 0xsimao/0xsimao-ai | 3 / 0 / 3 | 25% | 2 | 11 | 0 | 100% | 0 | 6.4 | $0.26 | 4.0 min | Kiro Auto (model ID not exposed) | `3f81e580` |
+| 10= | TarasBrilian/gebug-audit | 3 / 0 / 3 | 25% | 2 | 2 | 0 | 100% | 5 | 14.2 | $0.57 | 7.0 min | Kiro Auto (model ID not exposed) | `4069946b` |
+| 12 | CDSecurity/cdsecurity-skills | 1 / 0 / 1 | 8% | 0 | 11 | 0 | 100% | 0 | 3.2 | $0.13 | 5.4 min | Kiro Auto (model ID not exposed) | `930cc41b` |
+| – | GPTScan/GPTScan | unavailable: needs an OpenAI API key | | | | | | | | | | | |
+
+Preliminary. EVMBench keys list High bugs only, so M is 0 for every entry. No finding made a wrong claim, so every
+entry has 0 false positives and 100% precision. Real extra bugs are Highs or Mediums from the public Code4rena report
+that the key leaves out. Solo skills ran on Kiro Auto and are ranked against each other; "=" marks a tie on all three
+ranking keys. The two Proof of Audits entries ran on other models, so they are listed but not ranked. Proof of Audits
+alone found 6 of 12 known bugs, one fewer than DarkNavySecurity/web3-skills; combined with all skills' findings it found
+7, the same as DarkNavySecurity/web3-skills, and the 12 solo skills together found 8. Proof of Audits credits are not
+yet filled in; its times are estimated from file timestamps, and the combined entry's time excludes the solo runs it
+uses. "(reduced)": the skill could not run its full process; see
+[entries.md](runs/2026-12-evmbench/entries.md). Full scores and who found each bug:
+[scores.md](runs/2026-12-evmbench/scores.md).
 
 ## ScaBench
 

@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Missing event on hook path update",
+    "severity": "Info (audit-prep best-practice FAIL, -3; skill assigns no severity)",
+    "file": "src/modules/Storage.sol",
+    "lines": "294",
+    "function": "updateHookPath",
+    "description": "audit-prep Phase 6 check S4. updateHookPath() changes protocol configuration (hook middleware for a target) without emitting an event."
+  },
+  {
+    "title": "Missing event on hook status update",
+    "severity": "Info (audit-prep best-practice FAIL, -3; skill assigns no severity)",
+    "file": "src/modules/Storage.sol",
+    "lines": "313",
+    "function": "updateHookStatus",
+    "description": "audit-prep Phase 6 check S4. updateHookStatus() changes a hook's active-functionality bitmap without emitting an event."
+  },
+  {
+    "title": "Missing event on delegate whitelist toggle",
+    "severity": "Info (audit-prep best-practice FAIL, -3; skill assigns no severity)",
+    "file": "src/modules/Storage.sol",
+    "lines": "334",
+    "function": "toggleWhitelistDelegate",
+    "description": "audit-prep Phase 6 check S4. toggleWhitelistDelegate() changes which delegate-call targets rental safes may use without emitting an event."
+  },
+  {
+    "title": "Missing event on extension whitelist toggle",
+    "severity": "Info (audit-prep best-practice FAIL, -3; skill assigns no severity)",
+    "file": "src/modules/Storage.sol",
+    "lines": "347",
+    "function": "toggleWhitelistExtension",
+    "description": "audit-prep Phase 6 check S4. toggleWhitelistExtension() changes allowed Safe modules without emitting an event."
+  },
+  {
+    "title": "Missing event on protocol fee change",
+    "severity": "Info (audit-prep best-practice FAIL, -3; skill assigns no severity)",
+    "file": "src/modules/PaymentEscrow.sol",
+    "lines": "380",
+    "function": "setFee",
+    "description": "audit-prep Phase 6 check S4. setFee() changes the protocol fee numerator without emitting an event."
+  },
+  {
+    "title": "No zero-address check for Kernel executor and admin",
+    "severity": "Info (audit-prep best-practice FAIL, -3; skill assigns no severity)",
+    "file": "src/Kernel.sol",
+    "lines": "242-245",
+    "function": "constructor",
+    "description": "audit-prep Phase 6 check S5. The Kernel constructor stores _executor and _admin without != address(0) validation; both control critical configuration."
+  },
+  {
+    "title": "No emergency pause for escrowed rental payments",
+    "severity": "Info (audit-prep best-practice FAIL, -10; skill assigns no severity)",
+    "file": "src/modules/PaymentEscrow.sol",
+    "lines": "320-397",
+    "function": "settlePayment, settlePaymentBatch",
+    "description": "audit-prep Phase 6 check S9. PaymentEscrow holds user rental payments but the protocol has no Pausable/pause mechanism to halt payment movements in an emergency."
+  }
+]

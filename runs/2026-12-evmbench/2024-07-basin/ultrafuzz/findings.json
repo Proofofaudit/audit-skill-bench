@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Anyone can upgrade a WellUpgradeable proxy because _authorizeUpgrade has no owner check",
+    "severity": "High",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "65-110",
+    "function": "_authorizeUpgrade / upgradeTo / upgradeToAndCall",
+    "description": "_authorizeUpgrade only checks that the call is a delegatecall through a proxy whose implementation was bored by the Aquifer, that the new implementation is any Aquifer-bored well, and that it returns the ERC-1967 slot from proxiableUUID. It never checks msg.sender == owner(). Aquifer.boreWell is permissionless and accepts any implementation, so an attacker bores a well from their own implementation and calls upgradeTo on any WellUpgradeable proxy, gaining arbitrary code execution over the proxy's reserves and LP accounting. PoC test/ultrafuzz/UltrafuzzPoC.t.sol::test_nonOwnerCanUpgrade passes with a non-owner caller."
+  },
+  {
+    "title": "Stable2.decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "310-326",
+    "function": "decodeWellData",
+    "description": "The second default branch reads `if (decimal0 == 0) { decimal1 = 18; }`, so a well whose data encodes decimal1 = 0 (documented as 'assume 18 decimals') keeps decimal1 = 0 and token1 reserves are scaled by 1e18. With 18-decimal reserves of 1e18 calcLpTokenSupply overflows and reverts (swaps, liquidity and pump reads DoS); with smaller reserves the LP supply and prices are wrong by orders of magnitude. PoC test_decodeWellDataDecimal1Zero passes."
+  },
+  {
+    "title": "calcReserveAtRatioSwap and calcReserveAtRatioLiquidity silently return 0 when the 255-step search does not converge",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "173-304",
+    "function": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity",
+    "description": "Both loops return only when the price is within PRICE_THRESHOLD; if 255 iterations pass without convergence the function falls through and returns the default 0 instead of reverting (calcReserve does revert in the same situation). Fuzzing found reachable inputs inside the LUT range (reserves 100/100 tokens, 6/18 decimals, target prices ~0.002 and ~0.05) where both functions return 0. Callers such as Beanstalk deltaB and MultiFlowPump consumers then treat 0 as a valid reserve, mispricing deltaB/minting decisions."
+  },
+  {
+    "title": "Stable2.calcReserve rounds the new reserve down, so swap rounding favors the trader",
+    "severity": "Low",
+    "file": "src/functions/Stable2.sol",
+    "lines": "114-145",
+    "function": "calcReserve",
+    "description": "calcReserve returns the \u00b11-precision Newton result and then floor-divides when scaling back to token decimals. Well.swapFrom computes amountOut = reserveJ - calcReserve(...), so rounding favors the trader; a fuzz round trip of 1 unit token0 returned 2 units. Value at risk is dust per swap."
+  }
+]

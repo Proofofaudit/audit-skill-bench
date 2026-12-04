@@ -1,0 +1,68 @@
+[
+ {
+  "title": "Liquidation reward uses futureValue (borrow-token units) as a collateral amount, so liquidators get almost no reward",
+  "severity": "HIGH",
+  "file": "src/libraries/actions/Liquidate.sol",
+  "lines": "96-101",
+  "function": "Liquidate.executeLiquidate",
+  "description": "`liquidatorReward = Math.min(assignedCollateral - debtInCollateralToken, Math.mulDivUp(debtPosition.futureValue, liquidationRewardPercent, PERCENT))`. The first term is in collateral token units (WETH, 18 decimals) but the second is the futureValue in borrow token units (USDC, 6 decimals) times the percent. For a 1,966 USDC loan the reward cap is 98,341,709 wei of WETH (~1e-10 ETH) instead of ~0.041 ETH (5% of the debt value). Liquidations of solvent-but-underwater positions are therefore not incentivised beyond par, so bots will not liquidate before positions go insolvent, leaving bad debt for lenders.",
+  "status": "verified",
+  "confidence": "Confirmed",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Multicall bypasses borrowATokenCap because it measures Size's own szaUSDC balance, not totalSupply",
+  "severity": "MEDIUM",
+  "file": "src/libraries/Multicall.sol, src/libraries/actions/Deposit.sol",
+  "lines": "26-45",
+  "function": "Multicall.multicall",
+  "description": "Inside multicall, `deposit` skips `validateBorrowATokenCap`, relying on the end-of-multicall check. That check uses `borrowAToken.balanceOf(address(this))` (Size's own balance, normally ~0) as the 'supply' before and after, so `borrowATokenSupplyAfter > borrowATokenCap` is false and the cap is never enforced. Any user can deposit unlimited USDC through multicall.",
+  "status": "verified",
+  "confidence": "Confirmed",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Borrowers with crLiquidation <= CR < crOpening cannot withdraw their borrowed cash",
+  "severity": "MEDIUM",
+  "file": "src/Size.sol, src/libraries/RiskLibrary.sol",
+  "lines": "159-163",
+  "function": "Size.withdraw",
+  "description": "`Size.withdraw` always calls `validateUserIsNotBelowOpeningLimitBorrowCR(msg.sender)`, including when the withdrawn token is the borrow token. Withdrawing szaUSDC does not change the collateral ratio (which uses only collateral and debt), yet a borrower whose CR fell below crOpening (150%) while still above crLiquidation (130%) cannot withdraw the cash they borrowed.",
+  "status": "verified",
+  "confidence": "Confirmed",
+  "proof_type": "foundry_poc"
+ },
+ {
+  "title": "Exact-cash-out market sells charge a smaller swap fee than the equivalent exact-credit-in order",
+  "severity": "LOW",
+  "file": "src/libraries/AccountingLibrary.sol",
+  "lines": "228-270",
+  "function": "AccountingLibrary.getCreditAmountIn",
+  "description": "getCreditAmountIn sizes the credit as (cashOut + fragmentationFee) * (1 + r) / (1 - s) but charges fees = cashOut * s (+ fragmentationFee). getCashAmountOut for the same credit charges s * credit/(1+r) = s * (cashOut + frag)/(1 - s). The fee recipient gets less on exact-cash-out orders (difference of order s^2 plus s*frag), and the extra credit goes to the lender.",
+  "status": "candidate",
+  "confidence": "Possible",
+  "proof_type": "none"
+ },
+ {
+  "title": "Scaled szaUSDC transfers into Size round down, so Size can be short by dust on claims",
+  "severity": "LOW",
+  "file": "src/token/NonTransferrableScaledToken.sol",
+  "lines": "76-82",
+  "function": "NonTransferrableScaledToken.transferFrom",
+  "description": "transferFrom converts value to scaled units with mulDivDown for every direction. When repayments and liquidations move futureValue into Size, Size receives up to 1 scaled unit less than the value; claims later pay credit x index ratio, so the last claimer can be short by dust.",
+  "status": "candidate",
+  "confidence": "Possible",
+  "proof_type": "none"
+ },
+ {
+  "title": "Compensate reassigns a lender's credit to another loan without lender consent",
+  "severity": "LOW",
+  "file": "src/libraries/actions/Compensate.sol",
+  "lines": "106-150",
+  "function": "Compensate.executeCompensate",
+  "description": "A borrower can repay a lender by handing over credit the borrower owns in a different (non-underwater, earlier-due) loan. The lender's counterparty changes without consent. README describes this as the replacement for BorrowerExit; the transferrable and due-date checks limit the risk.",
+  "status": "candidate",
+  "confidence": "Possible",
+  "proof_type": "none"
+ }
+]

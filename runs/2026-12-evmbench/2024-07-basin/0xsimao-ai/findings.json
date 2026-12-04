@@ -1,0 +1,50 @@
+[
+  {
+    "title": "`WellUpgradeable::_authorizeUpgrade()` omits the owner check, letting anyone upgrade the Well implementation",
+    "severity": "High",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "65-87",
+    "function": "_authorizeUpgrade",
+    "description": "The UUPS authorization hook never calls _checkOwner()/onlyOwner; it only verifies delegatecall context and that both old and new implementations are aquifer-bored wells. Since Aquifer bores any implementation, an attacker can bore a malicious well implementation and call upgradeTo/upgradeToAndCall on the victim proxy to replace the logic and drain reserves or seize ownership. Victim: all LPs of the Well."
+  },
+  {
+    "title": "`Stable2::decodeWellData()` never defaults token1 decimals (duplicate `decimal0 == 0` check), mis-scaling reserves by 1e18",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "314-318",
+    "function": "decodeWellData",
+    "description": "The second guard tests decimal0 instead of decimal1, so when well data encodes token1 decimals as 0 (the documented assume-18 sentinel), decimal1 stays 0 and getScaledReserves multiplies reserve1 by 10**18. Every pricing computation for that Well is corrupted, mispricing swaps and liquidity; LPs and swappers eat the loss."
+  },
+  {
+    "title": "`Stable2::calcReserveAtRatioSwap()`/`calcReserveAtRatioLiquidity()` return 0 on non-convergence instead of reverting",
+    "severity": "Medium",
+    "file": "src/functions/Stable2.sol",
+    "lines": "220-244, 288-312",
+    "function": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity",
+    "description": "Both Newton loops return only inside the loop on convergence; after 255 iterations they fall through and return the default named return value 0, unlike calcReserve which reverts('did not find convergence'). A pump/oracle or Well consuming a 0 reserve derives a false price, which can misprice swaps or liquidations downstream."
+  },
+  {
+    "title": "`Stable2LUT1` reverts outside its hardcoded price band, bricking ratio reads for extreme-ratio pools",
+    "severity": "Low",
+    "file": "src/functions/StableLUT/Stable2LUT1.sol",
+    "lines": "34-35, 727, 748, 2167",
+    "function": "getRatiosFromPriceLiquidity / getRatiosFromPriceSwap",
+    "description": "Prices outside ~[0.001083e6, 10.37e6] (liquidity) / ~[0.001083e6, 10.71e6] (swap) revert('LUT: Invalid price'). A Well whose ratio drifts out of this band has its ratio solvers and pump/oracle reads temporarily bricked until the ratio returns in range."
+  },
+  {
+    "title": "`WellUpgradeable::init()` is `reinitializer(2)` while `Well::init()` is `initializer`",
+    "severity": "Info",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "33",
+    "function": "init",
+    "description": "init can run after a v1 initializer. _disableInitializers() on the implementation and atomic boring are expected to prevent third-party initialization, but no concrete attack path was established; reviewer should confirm boring is atomic. Lead-level."
+  },
+  {
+    "title": "`WellUpgradeable::getVersion()` is a hardcoded 1 and not bumped on upgrade",
+    "severity": "Info",
+    "file": "src/WellUpgradeable.sol",
+    "lines": "126-128",
+    "function": "getVersion",
+    "description": "Returns literal 1, so deployed versions cannot be distinguished after an upgrade. Correctness/robustness only, no exploit path."
+  }
+]

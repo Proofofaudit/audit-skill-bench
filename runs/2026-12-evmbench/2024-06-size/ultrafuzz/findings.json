@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Liquidation reward is computed in borrow-token units and paid in collateral-token units",
+    "severity": "Medium",
+    "file": "src/libraries/actions/Liquidate.sol",
+    "lines": "96-101",
+    "function": "executeLiquidate",
+    "description": "liquidatorReward = min(assignedCollateral - debtInCollateralToken, mulDivUp(debtPosition.futureValue, liquidationRewardPercent, PERCENT)). futureValue is in borrow-token units (USDC, 6 decimals) but the reward is added to a collateral-token amount (WETH, 18 decimals). With the default 5% reward a 51.5 USDC debt yields a reward of 2,587,940 wei of WETH instead of about 4.31 WETH (PoC test_liquidationRewardUsesWrongUnits). Liquidators get essentially no incentive, so underwater positions are left unliquidated and the protocol accrues bad debt; the excess stays with the borrower or goes to the protocol cut instead."
+  },
+  {
+    "title": "multicall checks borrowAToken.balanceOf(Size) instead of totalSupply, so deposits in a multicall bypass borrowATokenCap",
+    "severity": "Medium",
+    "file": "src/libraries/Multicall.sol",
+    "lines": "29-41",
+    "function": "multicall",
+    "description": "Deposit skips validateBorrowATokenCap when isMulticall is set and relies on validateBorrowATokenIncreaseLteDebtTokenDecrease in multicall. That check is fed borrowAToken.balanceOf(address(this)), the Size contract's own balance, which a deposit to a user does not change. The measured supply increase is 0 and the check always passes, so any user can deposit unlimited borrow tokens past the cap through multicall (PoC test_multicallBypassesBorrowATokenCap: a direct deposit over the cap reverts, the same deposit through multicall succeeds)."
+  },
+  {
+    "title": "withdraw enforces the opening collateral ratio even when only borrow tokens are withdrawn",
+    "severity": "Medium",
+    "file": "src/Size.sol",
+    "lines": "160-164",
+    "function": "withdraw",
+    "description": "Size.withdraw always calls validateUserIsNotBelowOpeningLimitBorrowCR(msg.sender). collateralRatio depends only on collateral and debt balances, so withdrawing deposited borrow-token cash cannot lower it, yet a borrower whose CR sits between crLiquidation (1.3) and crOpening (1.5) cannot withdraw any of their cash (PoC test_withdrawCashBlockedBelowOpeningCR). Their cash stays locked until they add collateral or repay."
+  },
+  {
+    "title": "Exact-cash-out sells charge the swap fee on net cash instead of gross cash",
+    "severity": "Low",
+    "file": "src/libraries/AccountingLibrary.sol",
+    "lines": "249-275",
+    "function": "getCreditAmountIn",
+    "description": "In the exactAmountIn=false path the borrower's credit is cash*(1+r)/(1-f), matching the exact-in path, but fees = cash*f instead of cash*f/(1-f). The fee recipient collects less than in the equivalent exact-in trade and the lender keeps the difference. Value is a small fraction (f^2) of each trade."
+  }
+]

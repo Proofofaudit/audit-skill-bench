@@ -1,0 +1,58 @@
+[
+ {
+  "title": "A renter can disable the Stop module through disableModule",
+  "severity": "Finding (confidence 90)",
+  "file": "src/policies/Guard.sol (+ src/libraries/RentalConstants.sol:62)",
+  "lines": "254-265",
+  "function": "_checkTransaction",
+  "description": "gnosis_safe_disable_module_offset is 0x24, so the guard checks disableModule's prevModule argument instead of module. A renter enables a whitelisted extension, then calls disableModule(extension, Stop); the Stop module is removed and the lender can never reclaim the rented item."
+ },
+ {
+  "title": "The EIP-712 hashes do not match their type strings",
+  "severity": "Finding (confidence 75)",
+  "file": "src/packages/Signer.sol",
+  "lines": "218-240, 339-400",
+  "function": "_deriveOrderMetadataHash",
+  "description": "OrderMetadata is hashed without orderType and emittedExtraData although the type string lists them; RentPayload/RentalOrder typehashes append referenced types out of EIP-712 order. Standard EIP-712 signatures fail and those fields are unsigned."
+ },
+ {
+  "title": "The rental order hash does not include rentalWallet",
+  "severity": "Finding (confidence 70)",
+  "file": "src/packages/Signer.sol",
+  "lines": "162-195",
+  "function": "_deriveRentalOrderHash",
+  "description": "The type string lists rentalWallet but the encoder omits it, so stopRent trusts the caller's rentalWallet; any caller stops an ended order against another rental safe and moves/strands another lender's tokens."
+ },
+ {
+  "title": "The guard does not block non-standard functions of a rented token",
+  "severity": "Lead",
+  "file": "src/policies/Guard.sol",
+  "lines": "195-290",
+  "function": "_checkTransaction",
+  "description": "Only standard transfer/approval selectors are blocked (e.g. burn is allowed). Lead, not scored."
+ },
+ {
+  "title": "A hooked target skips every base check of the guard",
+  "severity": "Lead",
+  "file": "src/policies/Guard.sol",
+  "lines": "309-345",
+  "function": "checkTransaction",
+  "description": "An active hook replaces _checkTransaction entirely. Lead, not scored."
+ },
+ {
+  "title": "A lender contract that rejects the token can block stopRent",
+  "severity": "Lead",
+  "file": "src/packages/Reclaimer.sol",
+  "lines": "32-100",
+  "function": "reclaimRentalOrder",
+  "description": "safeTransferFrom to a rejecting lender reverts stopRent and blocks the renter's PAY-order payment. Lead, not scored."
+ },
+ {
+  "title": "A payment token that reverts on a zero or blocked transfer blocks stopRent",
+  "severity": "Lead",
+  "file": "src/modules/PaymentEscrow.sol",
+  "lines": "100-185",
+  "function": "_settlePaymentProRata",
+  "description": "_safeTransfer reverts on any failure; zero-amount or blacklist reverts lock the rental. Lead, not scored."
+ }
+]

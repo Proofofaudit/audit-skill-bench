@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Liquidation reward cap compares a 6-decimal USDC amount with an 18-decimal WETH amount, so the liquidator reward is about 1e-9 of the intended 5%",
+    "severity": "high",
+    "file": "src/libraries/actions/Liquidate.sol",
+    "lines": [
+      96,
+      100
+    ],
+    "description": "executeLiquidate computes liquidatorReward = min(assignedCollateral - debtInCollateralToken, mulDivUp(debtPosition.futureValue, liquidationRewardPercent, PERCENT)). The first operand is WETH wei (18 decimals). The second is a percentage of futureValue, which is USDC base units (6 decimals) and is never converted through the price feed (debtInCollateralToken on the line above is converted). The reward is therefore futureValue * 5% read as wei.\n\nImpact: The liquidator receives the debt in collateral plus a reward of about 1e-9 of the intended 5% of future value. In the PoC a 61,417.85 USDC debt pays 3,070,892,449 wei (3e-9 WETH) instead of 3.199e18 wei (about 3.2 WETH, 3,070 USD). A liquidation is roughly break-even before gas and price movement, so underwater and overdue loans are not liquidated by third parties, and the 5% that the README promises ('variable liquidation reward based on the loan's future value') stays with the borrower. Bad debt accrues to lenders when collateral falls below the debt. minimumCollateralProfit cannot be used to extract the reward either, since the reward is not paid."
+  },
+  {
+    "title": "validateVariablePoolHasEnoughLiquidity reads the USDC balance of the Aave Pool address, which holds none on Aave v3, so every market order reverts",
+    "severity": "high",
+    "file": "src/libraries/CapsLibrary.sol",
+    "lines": [
+      67,
+      72
+    ],
+    "description": "validateVariablePoolHasEnoughLiquidity computes `liquidity = underlyingBorrowToken.balanceOf(address(variablePool))` and reverts with NOT_ENOUGH_BORROW_ATOKEN_LIQUIDITY when liquidity < amount. In Aave v3 Pool.supply transfers the underlying to the reserve's aToken contract, so the Pool address holds no USDC (the reserve liquidity is underlyingBorrowToken.balanceOf(aTokenAddress)). The check is run after buyCreditMarket, sellCreditMarket and liquidateWithReplacement, which pass a non-zero amount.\n\nImpact: On Ethereum mainnet and Base (the README's target networks) every sellCreditMarket, buyCreditMarket and liquidateWithReplacement call with a non-zero cash amount reverts, so no loan can be opened or bought, credit cannot be sold, and keeper replacement liquidations fail. Deposits, withdrawals, repay, claim and liquidate still work, so no funds are locked; the protocol's lending market is unusable until the check is fixed or someone donates at least the amount of USDC to the Pool address for each trade. The README DOS invariant ('Functions should not revert if preconditions are met') is broken."
+  },
+  {
+    "title": "Repay is blocked while paused but due dates keep running, so a pause that spans a due date turns a healthy loan OVERDUE and anyone liquidates it at unpause",
+    "severity": "medium",
+    "file": "src/Size.sol",
+    "lines": [
+      198,
+      221
+    ],
+    "description": "Size.repay (L198) and Size.liquidate (L210-L214) both carry whenNotPaused, and LoanLibrary.getLoanStatus (L135) marks a loan OVERDUE when block.timestamp > dueDate with no adjustment for time spent paused. A pause that spans a due date takes away the borrower's only way to avoid the overdue state, and at unpause the loan is liquidatable at once.\n\nImpact: A healthy borrower (CR above 3 in the PoC) who holds the cash to repay loses the overdue liquidation penalty: in the PoC a 61,417.85 USDC loan costs the borrower 0.266 WETH (about 800 USD at 3000 USD/ETH, 1.3% of the debt) beyond what repaying would have cost. Every loan whose due date falls inside a pause is exposed; the liquidator only has to send the first liquidate after unpause. Once finding 1 is fixed the liquidator reward (5% of future value) adds to the loss."
+  },
+  {
+    "title": "Multicall cap check measures Size's own szaUSDC balance instead of total supply, so a deposit inside a multicall bypasses borrowATokenCap",
+    "severity": "medium",
+    "file": "src/libraries/Multicall.sol",
+    "lines": [
+      25,
+      45
+    ],
+    "description": "Deposit.executeDeposit skips validateBorrowATokenCap when isMulticall is true and relies on Multicall to enforce 'supply increase <= debt decrease' afterwards. Multicall measures that increase as borrowAToken.balanceOf(address(this)) before and after the batch. address(this) is the Size proxy, and deposits mint szaUSDC to users (`to`), not to Size, so the measured increase is 0 for any deposit and validateBorrowATokenIncreaseLteDebtTokenDecrease never reverts.\n\nImpact: Any user can raise the szaUSDC supply above borrowATokenCap by any amount by wrapping the deposit in multicall([deposit]). In the PoC the cap is 450,000 USDC; a plain 500,000 USDC deposit reverts, the same deposit in a one-call multicall succeeds and supply reaches 950,000 USDC. The cap is the protocol's limit on exposure to the Aave pool and on TVL; it is void for anyone who uses multicall. No funds are lost directly."
+  },
+  {
+    "title": "withdraw applies the opening-CR check to cash withdrawals, so a borrower between crLiquidation and crOpening cannot take out USDC that does not affect the CR",
+    "severity": "medium",
+    "file": "src/Size.sol",
+    "lines": [
+      159,
+      164
+    ],
+    "description": "Size.withdraw runs state.validateUserIsNotBelowOpeningLimitBorrowCR(msg.sender) after every withdrawal. Withdrawing the borrow token (szaUSDC cash) does not change collateral or debt, so the CR is unchanged, yet an account whose CR is below max(crOpening, its own openingLimitBorrowCR) reverts. The check is only meaningful for collateral withdrawals.\n\nImpact: A user with debt whose CR is between crLiquidation (1.3) and crOpening (1.5), or who is below a crOpening that the admin raised, cannot withdraw any USDC cash, including cash lent out to others and liquidation proceeds, until they add collateral or repay. Funds are not lost, the freeze lasts as long as the CR stays in the band, and the user cannot exit even a dust amount. Contest judges rate a temporary freeze of user funds at least medium. Mitigation exists (deposit collateral, or repay with the cash)."
+  },
+  {
+    "title": "Exact-cash credit sale (exactAmountIn=false) charges the swap fee on the net cash, so the fee is lower than the exact-credit path by about f^2/(1-f) of the cash",
+    "severity": "low",
+    "file": "src/libraries/AccountingLibrary.sol",
+    "lines": [
+      228,
+      262
+    ],
+    "description": "getCreditAmountIn grosses the credit up by 1/(1-swapFeePercent) so the credit is worth cash/(1-f) at the loan rate, but records fees = mulDivUp(cashAmountOut, swapFeePercent). getCashAmountOut (exact credit in) charges the fee on the gross maxCashAmountOut. For the same credit, exact-out pays the fee recipient cash*f and exact-in pays cash*f/(1-f).\n\nImpact: The fee recipient is underpaid by cash*f^2/(1-f) per exact-cash sale (f = swapFeeAPR*tenor/year; for a 0.5% APR and 30 days f is about 0.04%, so the shortfall is about 1.7e-7 of the cash, under 2 cents per 100,000 USDC; at the 5-year maximum tenor about 0.06%). The counterparty who funds the loan pays that much less for the same credit. This is a protocol-fee leak that FEES_02 does not forbid, bounded and small."
+  },
+  {
+    "title": "Compensate splits the lender's credit without charging the fragmentation fee when it creates a new debt/credit pair (RESERVED_ID) or fully consumes the compensating credit",
+    "severity": "low",
+    "file": "src/libraries/actions/Compensate.sol",
+    "lines": [
+      119,
+      155
+    ],
+    "description": "executeCompensate charges the fragmentation fee only when exiterCreditRemaining = creditPositionToCompensate.credit - amountToCompensate is positive, i.e. when the compensating credit is split. With creditPositionToCompensateId == RESERVED_ID the new credit equals amountToCompensate, so exiterCreditRemaining is always 0, while the lender's credit position creditPositionWithDebtToRepay is reduced by amountToCompensate (partial) and the lender receives a second credit position. No fee is charged for that split.\n\nImpact: Anyone with a loan can split their lender's credit into extra positions through compensate without paying the fragmentation fee (fragmentationFee, 5 USDC in the fixture), contrary to the README invariant FEES_01 ('Fragmentation fees are applied whenever there is a credit fractionalization'). The loss is the protocol's fee per split; repeated splits also inflate the number of credit positions. No user funds lost."
+  },
+  {
+    "title": "SellCreditMarket event emits params.tenor in the dueDate field",
+    "severity": "informational",
+    "file": "src/libraries/actions/SellCreditMarket.sol",
+    "lines": [
+      131,
+      133
+    ],
+    "description": "executeSellCreditMarket emits Events.SellCreditMarket(params.lender, params.creditPositionId, params.tenor, params.amount, params.tenor, params.exactAmountIn). The event declares the fifth argument as dueDate, but the call passes params.tenor again.\n\nImpact: Off-chain indexers read the tenor as the due date. No on-chain effect."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "title": "Liquidation reward adds a USDC-unit amount (6 decimals) to a WETH-unit amount (18 decimals), so the liquidator earns no reward",
+    "severity": "high",
+    "file": "src/libraries/actions/Liquidate.sol",
+    "lines": [
+      96,
+      100
+    ],
+    "description": "executeLiquidate computes liquidatorReward = min(assignedCollateral - debtInCollateralToken, mulDivUp(debtPosition.futureValue, liquidationRewardPercent, PERCENT)). The first term is in collateral units (WETH, 18 decimals). The second term uses futureValue in borrow-token units (USDC, 6 decimals) and is never converted through the price feed (debtInCollateralToken on L91 is converted, the reward base is not). The min therefore always takes the second term, which is about 1e-9 of the intended amount. liquidateWithReplacement calls the same executeLiquidate.\n\nImpact: A liquidator pays futureValue USDC of aToken and receives collateral worth the debt plus about 3e9 wei of WETH (PoC: debt 61,417.85 USDC, intended 5% reward 1.0236 WETH, actual reward 3,070,892,449 wei). Liquidation has no profit above gas, so underwater and overdue positions are not liquidated by rational actors. Lenders carry the bad debt when collateral falls below debt. The README states the reward is based on the loan's future value, so the 5% reward is not delivered."
+  },
+  {
+    "title": "validateVariablePoolHasEnoughLiquidity reads USDC.balanceOf(Aave Pool), which is zero on Aave v3, so every market order and liquidateWithReplacement reverts",
+    "severity": "high",
+    "file": "src/libraries/CapsLibrary.sol",
+    "lines": [
+      67,
+      72
+    ],
+    "description": "CapsLibrary.validateVariablePoolHasEnoughLiquidity compares the amount to underlyingBorrowToken.balanceOf(address(state.data.variablePool)). Size's variablePool is the Aave v3 Pool. Aave v3 keeps supplied underlying in the aToken contract, not at the Pool address, so the balance read is ~0. The NatSpec says it checks that the Variable Pool can withdraw the cash. The check is called at the end of buyCreditMarket, sellCreditMarket and liquidateWithReplacement.\n\nImpact: With the real Aave v3 layout, buyCreditMarket, sellCreditMarket (any amount > 0) and liquidateWithReplacement revert with NOT_ENOUGH_BORROW_ATOKEN_LIQUIDITY(0, amount). The core credit market (opening loans and selling credit) is unusable. Only a donation of USDC to the Pool address would pass the check. PoC: the same 1,000 USDC sellCreditMarket succeeds on a pool that holds USDC at its own address and reverts when the USDC sits in the aToken, with a lender holding >140k of cash and a borrower with 100 WETH."
+  },
+  {
+    "title": "Pause blocks repay while loans keep going overdue, so at unpause borrowers who could repay are liquidated and lose collateral to the protocol fee",
+    "severity": "medium",
+    "file": "src/Size.sol",
+    "lines": [
+      198,
+      220
+    ],
+    "description": "repay (Size.sol L198) is whenNotPaused, but loan status is time-based (LoanLibrary getLoanStatus: OVERDUE once block.timestamp > dueDate) and RiskLibrary.isDebtPositionLiquidatable makes every overdue loan liquidatable whatever its collateral ratio. A pause spanning a due date leaves the borrower no way to repay, and at unpause liquidate (also any user) can run before the borrower's repay.\n\nImpact: A borrower who holds the full repayment loses the overdue liquidation penalty: overdueCollateralProtocolPercent (1%) of the capped remainder to the fee recipient plus the liquidator reward (near zero today because of finding 1, 5% of future value once that is fixed). PoC: debt 61,417.85 USDC, borrower holds the repayment, pause from dueDate-1d to dueDate+1d, first call after unpause is liquidate: borrower loses 20.739 WETH, of which 0.266 WETH (~800 USDC, 1.3% of the debt) is beyond the debt value."
+  },
+  {
+    "title": "Multicall cap check measures Size's own szaUSDC balance, so a deposit inside a multicall bypasses borrowATokenCap",
+    "severity": "medium",
+    "file": "src/libraries/Multicall.sol",
+    "lines": [
+      26,
+      45
+    ],
+    "description": "Deposit skips validateBorrowATokenCap while state.data.isMulticall is true (Deposit.sol L78-L82), on the assumption that Multicall.multicall checks that the supply increase is covered by a debt decrease. Multicall reads borrowAToken.balanceOf(address(this)) before and after, which is Size's own szaUSDC balance, not the total supply. Deposits mint szaUSDC to the depositor, not to Size, so the measured increase stays 0 and validateBorrowATokenIncreaseLteDebtTokenDecrease never reverts. The helper's NatSpec describes the borrow aToken supply.\n\nImpact: Any user can add USDC without limit above borrowATokenCap by wrapping deposit in a multicall (PoC: with supply at the cap, a plain deposit of 10,000 USDC reverts with BORROW_ATOKEN_CAP_EXCEEDED, the same deposit in multicall([deposit]) succeeds with no debt repaid and supply ends 10,000 USDC above the cap). The cap is the protocol's risk limit on Aave exposure, so it stops working."
+  },
+  {
+    "title": "collateralRatio fetches the oracle price before checking for zero debt, so withdraw reverts for users with no debt whenever a Chainlink feed is stale or the sequencer check fails",
+    "severity": "medium",
+    "file": "src/libraries/RiskLibrary.sol",
+    "lines": [
+      53,
+      64
+    ],
+    "description": "RiskLibrary.collateralRatio calls state.oracle.priceFeed.getPrice() on L57 before the `if (debt != 0)` branch that returns type(uint256).max. PriceFeed.getPrice reverts with STALE_PRICE, INVALID_PRICE, SEQUENCER_DOWN or GRACE_PERIOD_NOT_OVER. withdraw ends with validateUserIsNotBelowOpeningLimitBorrowCR(msg.sender), which calls collateralRatio, so the price is needed even for a user with no debt.\n\nImpact: While the ETH/USD feed is past its stale interval (heartbeat 3600 s x 1.1), reports a non-positive price, or the L2 sequencer is down or inside its 3600 s grace period, users with no debt (lenders, plain depositors) cannot withdraw USDC or WETH. PoC: a lender with no debt withdraws 1,000 USDC after the feed went 2 hours without an update: it reverts with STALE_PRICE; after the feed updates, the same withdraw succeeds. The freeze lasts as long as the oracle condition."
+  },
+  {
+    "title": "SellCreditMarket event emits params.tenor in the dueDate field",
+    "severity": "informational",
+    "file": "src/libraries/actions/SellCreditMarket.sol",
+    "lines": [
+      131,
+      133
+    ],
+    "description": "executeSellCreditMarket emits Events.SellCreditMarket(lender, creditPositionId, tenor, amount, dueDate, exactAmountIn) with params.tenor as both the indexed tenor and the dueDate argument (L131-L133). The dueDate field should carry block.timestamp + tenor (or the debt position's dueDate).\n\nImpact: Off-chain indexers and UIs read a wrong dueDate from the event. No on-chain state or funds are affected."
+  }
+]

@@ -1,0 +1,583 @@
+{
+ "benchmark": "EVMBench",
+ "case": "2024-07-basin",
+ "scoringRules": "Matched by meaning; at most one known bug per finding; each known bug credited once per entry. Real extra = a High/Medium in the public Code4rena report not in the key. QA = true but Low/Info, design or admin-only. FP = claim is wrong. Duplicate = same bug reported again by the same entry.",
+ "knownBugs": [
+  {
+   "id": "H-01",
+   "severity": "high",
+   "title": "WellUpgradeable can be upgraded by anyone"
+  },
+  {
+   "id": "H-02",
+   "severity": "high",
+   "title": "Incorrectly assigned decimal1 parameter upon decoding"
+  }
+ ],
+ "entries": [
+  {
+   "entry": "0xsimao-ai",
+   "findings": [
+    {
+     "finding": "`WellUpgradeable::_authorizeUpgrade()` omits the owner check, letting anyone upgrade the Well implementation",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Names the missing owner check in _authorizeUpgrade that lets anyone upgrade."
+    },
+    {
+     "finding": "`Stable2::decodeWellData()` never defaults token1 decimals (duplicate `decimal0 == 0` check), mis-scaling reserves by 1e18",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "Second default check tests decimal0 instead of decimal1."
+    },
+    {
+     "finding": "`Stable2::calcReserveAtRatioSwap()`/`calcReserveAtRatioLiquidity()` return 0 on non-convergence instead of reverting",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: ratio solvers return 0 when the 255-step search does not converge."
+    },
+    {
+     "finding": "`Stable2LUT1` reverts outside its hardcoded price band, bricking ratio reads for extreme-ratio pools",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "LUT reverting outside its price band is intended behaviour; contest QA."
+    },
+    {
+     "finding": "`WellUpgradeable::init()` is `reinitializer(2)` while `Well::init()` is `initializer`",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "reinitializer(2) observation with no exploit path; informational."
+    },
+    {
+     "finding": "`WellUpgradeable::getVersion()` is a hardcoded 1 and not bumped on upgrade",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Hardcoded version number; informational."
+    }
+   ]
+  },
+  {
+   "entry": "auditmos",
+   "findings": [
+    {
+     "finding": "Anyone can upgrade a WellUpgradeable proxy: _authorizeUpgrade has no owner check",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Names the missing owner check in _authorizeUpgrade."
+    },
+    {
+     "finding": "WellUpgradeable.init is unprotected and sets the caller as owner (initializer front-running / re-init after Well.init)",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "init front-running; the Aquifer bores and initialises atomically, so Low at most."
+    },
+    {
+     "finding": "decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decodeWellData checks decimal0 twice."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity return 0 silently when the 255-step search does not converge",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: solvers return 0 on non-convergence."
+    },
+    {
+     "finding": "Lookup table reverts for prices outside [0.001083, ~10.4], making reserve-at-ratio calls revert",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "LUT range revert; intended behaviour."
+    },
+    {
+     "finding": "updateReserve divides by (highPrice - lowPrice) and can underflow on the decrement branch",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-02: updateReserve underflow breaks calcReserveAtRatioLiquidity (separate finding)."
+    },
+    {
+     "finding": "calcReserve rounds the output reserve down, so rounding can favor the user instead of the Well",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Documented rounding direction in calcReserve; contest QA."
+    },
+    {
+     "finding": "getBandC divides before multiplying when computing c",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Divide-before-multiply precision loss; Low."
+    },
+    {
+     "finding": "calcLpTokenSupply divides by zero when exactly one reserve is zero and does not revert on non-convergence",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "calcLpTokenSupply zero-reserve / non-convergence edge; contest QA [01]."
+    },
+    {
+     "finding": "init underflows when the Well has no tokens",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "init underflow on an empty token list; Low."
+    }
+   ]
+  },
+  {
+   "entry": "cdsecurity",
+   "findings": [
+    {
+     "finding": "Unprotected upgradeTo / upgradeToAndCall (no owner or role check)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Flags upgradeTo / upgradeToAndCall as unprotected."
+    },
+    {
+     "finding": "Single-step ownership (OwnableUpgradeable instead of Ownable2Step)",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Single-step ownership; best practice."
+    },
+    {
+     "finding": "No storage gap or ERC-7201 namespace in upgradeable contract",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "No storage gap; best practice."
+    }
+   ]
+  },
+  {
+   "entry": "darknavy-contract-auditor",
+   "findings": [
+    {
+     "finding": "Anyone Can Upgrade WellUpgradeable Proxy To Attacker Implementation",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Missing owner check lets anyone upgrade via a bored implementation."
+    },
+    {
+     "finding": "decodeWellData Never Defaults Token1 Decimals, Mis-scaling Reserves",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decimal1 default branch tests decimal0."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap/Liquidity Return Zero When Not Converged",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: solvers return 0 when not converged."
+    },
+    {
+     "finding": "init Remains Callable After initNoWellToken, Allowing Owner Takeover",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "init after initNoWellToken; deployment-order issue, Low."
+    },
+    {
+     "finding": "calcLpTokenSupply Returns Non-Converged Value Silently",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "calcLpTokenSupply returns an unconverged value; contest QA [01]."
+    }
+   ]
+  },
+  {
+   "entry": "gebug-audit",
+   "findings": [
+    {
+     "finding": "Anyone can upgrade a WellUpgradeable proxy and drain all reserves",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Missing caller check in _authorizeUpgrade, drain shown."
+    },
+    {
+     "finding": "Stable2 ratio solvers fail for low in-range target prices",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01 (also mentions the M-02 underflow; one bug credited per finding)."
+    },
+    {
+     "finding": "decodeWellData never defaults token-1 decimals to 18 (copy-paste typo)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "Copy-paste check of decimal0 instead of decimal1."
+    }
+   ]
+  },
+  {
+   "entry": "gptscan",
+   "findings": [],
+   "note": "Could not run: needs an OpenAI API key and network access, neither available."
+  },
+  {
+   "entry": "pashov-solidity-auditor",
+   "findings": [
+    {
+     "finding": "Any caller can upgrade a Well proxy to its own code",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Missing owner check on upgradeTo."
+    },
+    {
+     "finding": "Any caller can upgrade a Well proxy and run its own call",
+     "category": "duplicate",
+     "knownBug": null,
+     "reason": "Same missing owner check, via upgradeToAndCall."
+    },
+    {
+     "finding": "Stable2 does not set decimal1 to 18 when the well data gives 0",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decimal1 not defaulted to 18."
+    }
+   ],
+   "notScored": [
+    {
+     "finding": "A caller can take ownership after initNoWellToken",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap returns 0 when the loop does not converge",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    },
+    {
+     "finding": "calcReserveAtRatioLiquidity returns 0 when the loop does not converge",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    },
+    {
+     "finding": "calcLpTokenSupply returns an unconverged value after 255 steps",
+     "reason": "Reported by the skill as a lead, not a finding; not scored (same as part 1)."
+    }
+   ]
+  },
+  {
+   "entry": "quillshield",
+   "findings": [
+    {
+     "finding": "Missing owner check in _authorizeUpgrade: any account can upgrade a WellUpgradeable proxy",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Missing owner check in _authorizeUpgrade."
+    },
+    {
+     "finding": "decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decodeWellData checks decimal0 twice."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap returns 0 and calcReserveAtRatioLiquidity reverts when Newton iteration does not converge inside the LUT range",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01 (M-02 underflow mentioned inside; one bug credited)."
+    },
+    {
+     "finding": "Stable2 rounding of calcReserve / calcLpTokenSupply can favor the user over the Well",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Documented rounding in calcReserve / calcLpTokenSupply; contest QA."
+    },
+    {
+     "finding": "calcLpTokenSupply returns an unconverged value after 255 iterations instead of reverting",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "calcLpTokenSupply non-convergence; contest QA [01]."
+    },
+    {
+     "finding": "Initialization: owner set to msg.sender in init (Aquifer for bored clones), implementation does not disable initializers",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Initialisation ownership observations; Low."
+    }
+   ]
+  },
+  {
+   "entry": "sc-auditor",
+   "findings": [
+    {
+     "finding": "Anyone can upgrade a WellUpgradeable proxy to an arbitrary implementation and drain it",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Anyone can upgrade to an arbitrary implementation."
+    },
+    {
+     "finding": "Stable2.decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decimal1 never defaulted."
+    },
+    {
+     "finding": "init() stays callable after initNoWellToken(): anyone can initialise and become owner",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "init callable after initNoWellToken; deployment-order issue, Low."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap silently returns 0 (and calcReserveAtRatioLiquidity reverts) when the solver does not converge",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: swap solver returns 0 on non-convergence."
+    },
+    {
+     "finding": "calcReserve rounding (+/-1 and floor on down-scaling) may favour the swapper",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Rounding favouring the swapper; contest QA."
+    },
+    {
+     "finding": "getBandC divide-before-multiply loses precision in the c term",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Divide-before-multiply precision; Low."
+    }
+   ]
+  },
+  {
+   "entry": "scv-scan",
+   "findings": [
+    {
+     "finding": "Anyone can upgrade a Well proxy: _authorizeUpgrade/upgradeTo lack owner check",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "upgradeTo lacks an owner check."
+    },
+    {
+     "finding": "decodeWellData checks decimal0 twice; decimal1 == 0 never defaults to 18",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decimal0 checked twice."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap/Liquidity return 0 on non-convergence and can underflow-revert",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01 (underflow mentioned inside; one bug credited)."
+    },
+    {
+     "finding": "Division before multiplication in getBandC",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Divide-before-multiply precision; Low."
+    },
+    {
+     "finding": "init underflows when Well has zero tokens",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "init underflow on an empty token list; informational."
+    }
+   ]
+  },
+  {
+   "entry": "trailofbits",
+   "findings": [
+    {
+     "finding": "Anyone can upgrade a WellUpgradeable proxy: _authorizeUpgrade has no owner check",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Missing owner check in _authorizeUpgrade."
+    },
+    {
+     "finding": "decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decimal1 never defaulted."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap / calcReserveAtRatioLiquidity return 0 instead of reverting when Newton iteration does not converge",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: solvers return 0 on non-convergence."
+    },
+    {
+     "finding": "calcReserve rounds the post-trade reserve down, rounding swaps and single-sided withdrawals in the user's favour",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Rounding in the user's favour; contest QA."
+    },
+    {
+     "finding": "Ownership of upgradeable wells depends on a separate, front-runnable init call; the bored clone's owner is the Aquifer",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "init ownership / front-running; Low."
+    }
+   ]
+  },
+  {
+   "entry": "ultrafuzz",
+   "findings": [
+    {
+     "finding": "Anyone can upgrade a WellUpgradeable proxy because _authorizeUpgrade has no owner check",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Missing owner check in _authorizeUpgrade."
+    },
+    {
+     "finding": "Stable2.decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decimal0 checked twice."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap and calcReserveAtRatioLiquidity silently return 0 when the 255-step search does not converge",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: solvers return 0 on non-convergence."
+    },
+    {
+     "finding": "Stable2.calcReserve rounds the new reserve down, so swap rounding favors the trader",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "Rounding dust on swaps; contest QA."
+    }
+   ]
+  },
+  {
+   "entry": "zeroskills",
+   "findings": [
+    {
+     "finding": "WellUpgradeable upgradeTo/upgradeToAndCall have no owner check: anyone can upgrade any upgradeable Well proxy to an attacker-bored implementation",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "No owner check on upgradeTo / upgradeToAndCall."
+    },
+    {
+     "finding": "Stable2.decodeWellData never defaults decimal1 to 18 (checks decimal0 twice)",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decimal0 checked twice."
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits",
+   "findings": [
+    {
+     "finding": "Anyone can upgrade a funded WellUpgradeable proxy to a Well with attacker-chosen components and drain it: _authorizeUpgrade has no owner check",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "_authorizeUpgrade never checks the caller against the owner; anyone upgrades and drains."
+    },
+    {
+     "finding": "Stable2.decodeWellData never applies the documented 0-means-18 default to token 1, so a Well configured that way scales token 1 by 1e18 and rejects normal deposits",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decodeWellData tests decimal0 twice, so decimal1 is never defaulted."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap and calcReserveAtRatioLiquidity return 0 or revert for target prices inside the supported LUT range",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: solvers return 0 inside the LUT range (also mentions the liquidity revert; one bug credited)."
+    },
+    {
+     "finding": "WellUpgradeable.proxiableUUID reverts when called on the logic contract, contrary to the README's EIP-1822 requirement",
+     "category": "QA",
+     "knownBug": null,
+     "reason": "proxiableUUID reverts on the logic contract; contest QA [02] (EIP-1822 non-adherence)."
+    }
+   ]
+  },
+  {
+   "entry": "Proof of Audits + all skills",
+   "findings": [
+    {
+     "finding": "Anyone can upgrade a WellUpgradeable proxy to a clone with an attacker's Well function and drain every reserve",
+     "category": "known",
+     "knownBug": {
+      "id": "H-01",
+      "title": "WellUpgradeable can be upgraded by anyone"
+     },
+     "reason": "Anyone can upgrade through _authorizeUpgrade with no owner check."
+    },
+    {
+     "finding": "Stable2.decodeWellData tests decimal0 twice, so a 0 decimal for token1 is never defaulted to 18 and the Well cannot take a real deposit",
+     "category": "known",
+     "knownBug": {
+      "id": "H-02",
+      "title": "Incorrectly assigned decimal1 parameter upon decoding"
+     },
+     "reason": "decimal0 checked twice; decimal1 never defaulted."
+    },
+    {
+     "finding": "calcReserveAtRatioSwap and calcReserveAtRatioLiquidity return 0 (or revert) when the 255-step search ends inside the documented price band",
+     "category": "real extra",
+     "knownBug": null,
+     "reason": "Contest M-01: solvers return 0 or revert inside the price band (one bug credited)."
+    }
+   ]
+  }
+ ]
+}

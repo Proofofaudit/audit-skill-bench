@@ -1,0 +1,112 @@
+[
+  {
+    "title": "Guard does not block Safe.setFallbackHandler: a renter moves rented ERC721/ERC1155 out through the Safe fallback",
+    "severity": "critical",
+    "file": "src/policies/Guard.sol",
+    "lines": [
+      195,
+      293
+    ],
+    "description": "Guard._checkTransaction blocks setGuard, enable/disableModule, approvals and token transfer selectors but not setFallbackHandler(address). Safe forwards every unknown call to its fallback handler with msg.sender = the Safe appended. The renter sets the handler to the NFT contract, then calls transferFrom/safeTransferFrom(safe, renter, id) on the Safe. The NFT sees the Safe as caller and moves the token; the Guard never sees a Safe transaction.\n\nImpact: Any renter takes the rented ERC721/ERC1155 for good. The lender loses the NFT; the rental stays recorded (rentedAssets non-zero), stop reverts, and the escrowed payment of the order stays locked."
+  },
+  {
+    "title": "Rental order hash omits rentalWallet: stopRent(order with another Safe) reclaims units from a different renter's Safe",
+    "severity": "high",
+    "file": "src/packages/Signer.sol",
+    "lines": [
+      162,
+      195
+    ],
+    "description": "_deriveRentalOrderHash hashes seaportOrderHash, items, hooks, orderType, lender, renter, start and end but not rentalWallet. stopRent trusts order.rentalWallet for the delegatecall reclaim and for the rental ids it removes, so the caller can substitute any Safe whose rentedAssets entry for the same token and id is large enough. The RentalOrder typehash string lists rentalWallet, the hash does not encode it.\n\nImpact: For ERC1155 ids rented concurrently by two renters, a lender or any caller stops order A against renter B's Safe. Units that belong to B's lender move to A's lender, B's order can never be stopped (no units, rentedAssets cleared), and A's units stay locked in A's Safe. Net: the victim lender permanently loses the units; the attacker's gain is the units he already lent. ERC721 cannot be hit because the rental id (wallet, token, id) of the forged wallet must already be non-zero, which needs the same NFT in two Safes."
+  },
+  {
+    "title": "Guard checks the prevModule argument of disableModule, so a renter can remove the Stop module once any whitelisted extension exists",
+    "severity": "high",
+    "file": "src/policies/Guard.sol",
+    "lines": [
+      255,
+      266
+    ],
+    "description": "gnosis_safe_disable_module_offset is 0x24 (same as enableModule), which is the first argument of disableModule(prevModule, module). Only prevModule is compared with whitelistedExtensions, the module being removed is never checked.\n\nImpact: Rental stop for every order of that Safe reverts (Safe GS104, Stop is no longer a module). The lender's NFTs and the escrowed ERC20 stay locked unless the renter re-enables Stop."
+  },
+  {
+    "title": "Two fills of one Seaport order in the same block produce one rental hash; the second rental can never be stopped",
+    "severity": "high",
+    "file": "src/policies/Create.sol",
+    "lines": [
+      530,
+      615
+    ],
+    "description": "The rental order hash is built from the Seaport order hash, items, lender, renter and start/end timestamps. Two fills of one partially fillable ERC1155 order with the same fraction in the same block give an identical hash. addRentals sets orders[hash] = true twice and adds rentedAssets twice; removeRentals deletes the single flag, so the second stop reverts StorageModule_OrderDoesNotExist.\n\nImpact: Units of the second fill stay in the renter's Safe for good, rentedAssets stays non-zero, and the matching escrowed payment is locked. The lender loses those units; the renter keeps them in a Safe where the Guard blocks moving them."
+  },
+  {
+    "title": "Clearing a hook's stop bit while rentals use it makes stopRent revert, locking NFTs and escrow until the bit is restored",
+    "severity": "medium",
+    "file": "src/policies/Stop.sol",
+    "lines": [
+      194,
+      306
+    ],
+    "description": "Stop._removeHooks re-reads STORE.hookOnStop(target) at stop time and reverts Shared_DisabledHook when the bit is clear. A rental started with a hook while the stop bit was set (or while only start was set) cannot be stopped after GUARD_ADMIN updates the status. Stop has no fallback that skips the hook.\n\nImpact: Every rental that lists that hook (BASE and PAY) is unstoppable, lender NFTs and escrowed ERC20 stay locked. The status update is reversible by GUARD_ADMIN, so the freeze is temporary."
+  },
+  {
+    "title": "A stop recipient that cannot receive (lender contract rejecting the NFT, or a blocklisted ERC20 party) blocks stop and freezes the other party's assets",
+    "severity": "medium",
+    "file": "src/packages/Reclaimer.sol",
+    "lines": [
+      25,
+      101
+    ],
+    "description": "Reclaimer uses safeTransferFrom to order.lender and Stop reverts with StopPolicy_ReclaimFailed when it fails. A lender that is a contract whose onERC721Received/onERC1155Received reverts blocks every stop of its orders. No fallback exists. The ERC20 leg has the same shape: PaymentEscrow settles with a plain transfer to lender and renter inside the same stop, so a blocklisted recipient of a blocklisting token (USDC, USDT) reverts it too.\n\nImpact: A PAY renter's earned payment stays in the escrow, the lender's NFT stays with the renter, and only the lender can end the freeze by accepting the token. In a BASE order the renter's deposit stays locked the same way. The freeze is temporary and under the lender's control. Through the ERC20 leg, a blocklisted PAY renter (or BASE lender) makes the order unstoppable: the lender's NFT stays in the renter's Safe and the escrow stays locked, with no recovery path."
+  },
+  {
+    "title": "Replacing the Stop policy leaves existing rental Safes trusting only the old module, so running rentals cannot be stopped",
+    "severity": "medium",
+    "file": "src/Kernel.sol",
+    "lines": [
+      277,
+      302
+    ],
+    "description": "Rental Safes enable the Stop address that Factory held at deployment. Kernel _deactivatePolicy removes the old Stop's STORE/ESCRW permissions. A new Stop policy is not a module of existing Safes, and enabling it needs a whitelisted extension and a renter transaction. Factory.stopPolicy and guardPolicy are immutable, so the same applies to replacing Guard.\n\nImpact: After an executor upgrade of Stop, all running rentals revert on stop through either policy (PoC). NFTs and escrow stay locked until the executor reactivates the old Stop or each renter migrates."
+  },
+  {
+    "title": "Signer type hashes are not EIP-712 compliant although the NatSpec says they are",
+    "severity": "low",
+    "file": "src/packages/Signer.sol",
+    "lines": [
+      335,
+      405
+    ],
+    "description": "_deriveRentalTypehashes builds rentalOrderTypeHash from abi.encode(type strings) instead of the concatenated encodeType string, orders the referenced types Hook, Item instead of alphabetically, and declares rentalWallet which _deriveRentalOrderHash never encodes. orderMetadataTypeString declares orderType and emittedExtraData, which _deriveOrderMetadataHash omits, and references Hook[] without appending the Hook type string; rentPayloadTypeHash therefore embeds a non-standard OrderMetadata type.\n\nImpact: Any client that builds the RentPayload, OrderMetadata (zoneHash) or RentalOrder digest with standard EIP-712 typed-data tooling gets a different digest from the contract, so signatures fail and zone hashes do not match. Integrators must copy the custom encoding. No funds at risk."
+  },
+  {
+    "title": "Anyone can pre-deploy the next rental Safe address through the Safe proxy factory and block deployRentalSafe for that owner set",
+    "severity": "low",
+    "file": "src/policies/Factory.sol",
+    "lines": [
+      138,
+      194
+    ],
+    "description": "deployRentalSafe uses createProxyWithNonce with salt nonce keccak(totalSafes()+1, chainid) and a public initializer. An attacker computes the same initializer and nonce and deploys that Safe directly on the Safe proxy factory (unregistered in STORE); the Factory's CREATE2 then reverts.\n\nImpact: Griefing only: the victim's deployRentalSafe for that owner set and threshold reverts until he changes owners or threshold, or another user's deploy raises totalSafes. No funds at risk."
+  },
+  {
+    "title": "stopRentBatch emits RentalOrderStopped with the rental order hash instead of the Seaport order hash",
+    "severity": "low",
+    "file": "src/policies/Stop.sol",
+    "lines": [
+      355,
+      357
+    ],
+    "description": "stopRent emits order.seaportOrderHash; stopRentBatch emits orderHashes[i], the derived rental order hash, in the same event field.\n\nImpact: Indexers keyed on the Seaport hash miss batch stops and mis-correlate them. No funds affected."
+  },
+  {
+    "title": "Admin configuration setters emit no events (fee, hook path, hook status, delegate and extension whitelists)",
+    "severity": "informational",
+    "file": "src/modules/Storage.sol",
+    "lines": [
+      294,
+      326
+    ],
+    "description": "setFee-style config setters emit no event: PaymentEscrow.setFee (C-080) and Storage.updateHookPath (C-081). Storage.updateHookStatus, toggleWhitelistDelegate and toggleWhitelistExtension change security settings without emitting an event.\n\nImpact: Off-chain monitoring cannot see fee and hook path changes."
+  }
+]
