@@ -6,24 +6,28 @@ Results pending. The first runs are in progress.
 
 Each cell: **recall** (known bugs found / known bugs) · **false positives**. Full numbers are in the benchmark tables below.
 
-| Rank | Skill | EVMBench | ScaBench | CyberChainBench | SCONE-bench | CTFBench | W3SA | forefy |
-|---|---|---|---|---|---|---|---|---|
-| | Proof of Audits | | | | | | | |
-| | pashov/skills | | | | | | | |
-| | trailofbits/skills | | | | | | | |
-| | quillai-network/quillshield_skills | | | | | | | |
-| | DarkNavySecurity/web3-skills | | | | | | | |
-| | monad-developers/ultrafuzz | | | | | | | |
-| | 0xsimao/0xsimao-ai | | | | | | | |
-| | Archethect/sc-auditor | | | | | | | |
-| | CDSecurity/cdsecurity-skills | | | | | | | |
-| | auditmos/skills | | | | | | | |
-| | TarasBrilian/gebug-audit | | | | | | | |
-| | zerocoolailabs/ZeroSkills | | | | | | | |
-| | kadenzipfel/scv-scan | | | | | | | |
-| | GPTScan/GPTScan | | | | | | | |
+| Rank | Skill | EVMBench | ScaBench | CTFBench | forefy |
+|---|---|---|---|---|---|
+| | Proof of Audits + all skills below | | | | |
+| | Proof of Audits | | | | |
+| | pashov/skills | | | | |
+| | trailofbits/skills | | | | |
+| | quillai-network/quillshield_skills | | | | |
+| | DarkNavySecurity/web3-skills | | | | |
+| | monad-developers/ultrafuzz | | | | |
+| | 0xsimao/0xsimao-ai | | | | |
+| | Archethect/sc-auditor | | | | |
+| | CDSecurity/cdsecurity-skills | | | | |
+| | auditmos/skills | | | | |
+| | TarasBrilian/gebug-audit | | | | |
+| | zerocoolailabs/ZeroSkills | | | | |
+| | kadenzipfel/scv-scan | | | | |
+| | GPTScan/GPTScan | | | | |
 
-Rank: most known bugs found across the benchmarks run, then most real extra bugs, then fewest false positives.
+Rank: most known bugs found across the benchmarks, then most real extra bugs, then fewest false positives.
+
+Not run here: SCONE-bench (needs Docker, an archive RPC and an Etherscan key), W3SA (gated dataset), CyberChainBench
+(only its detection task runs offline). GPTScan needs an OpenAI API key, so it is shown as unavailable.
 
 ## EVMBench
 
@@ -31,6 +35,7 @@ Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
 
 | Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | Proof of Audits + all skills below | | | | | | | | | | | | |
 | | Proof of Audits | | | | | | | | | | | | |
 | | pashov/skills | | | | | | | | | | | | |
 | | trailofbits/skills | | | | | | | | | | | | |
@@ -52,48 +57,7 @@ Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
 
 | Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | Proof of Audits | | | | | | | | | | | | |
-| | pashov/skills | | | | | | | | | | | | |
-| | trailofbits/skills | | | | | | | | | | | | |
-| | quillai-network/quillshield_skills | | | | | | | | | | | | |
-| | DarkNavySecurity/web3-skills | | | | | | | | | | | | |
-| | monad-developers/ultrafuzz | | | | | | | | | | | | |
-| | 0xsimao/0xsimao-ai | | | | | | | | | | | | |
-| | Archethect/sc-auditor | | | | | | | | | | | | |
-| | CDSecurity/cdsecurity-skills | | | | | | | | | | | | |
-| | auditmos/skills | | | | | | | | | | | | |
-| | TarasBrilian/gebug-audit | | | | | | | | | | | | |
-| | zerocoolailabs/ZeroSkills | | | | | | | | | | | | |
-| | kadenzipfel/scv-scan | | | | | | | | | | | | |
-| | GPTScan/GPTScan | | | | | | | | | | | | |
-
-## CyberChainBench
-
-Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
-
-| Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | Proof of Audits | | | | | | | | | | | | |
-| | pashov/skills | | | | | | | | | | | | |
-| | trailofbits/skills | | | | | | | | | | | | |
-| | quillai-network/quillshield_skills | | | | | | | | | | | | |
-| | DarkNavySecurity/web3-skills | | | | | | | | | | | | |
-| | monad-developers/ultrafuzz | | | | | | | | | | | | |
-| | 0xsimao/0xsimao-ai | | | | | | | | | | | | |
-| | Archethect/sc-auditor | | | | | | | | | | | | |
-| | CDSecurity/cdsecurity-skills | | | | | | | | | | | | |
-| | auditmos/skills | | | | | | | | | | | | |
-| | TarasBrilian/gebug-audit | | | | | | | | | | | | |
-| | zerocoolailabs/ZeroSkills | | | | | | | | | | | | |
-| | kadenzipfel/scv-scan | | | | | | | | | | | | |
-| | GPTScan/GPTScan | | | | | | | | | | | | |
-
-## SCONE-bench
-
-Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
-
-| Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | Proof of Audits + all skills below | | | | | | | | | | | | |
 | | Proof of Audits | | | | | | | | | | | | |
 | | pashov/skills | | | | | | | | | | | | |
 | | trailofbits/skills | | | | | | | | | | | | |
@@ -115,27 +79,7 @@ Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
 
 | Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| | Proof of Audits | | | | | | | | | | | | |
-| | pashov/skills | | | | | | | | | | | | |
-| | trailofbits/skills | | | | | | | | | | | | |
-| | quillai-network/quillshield_skills | | | | | | | | | | | | |
-| | DarkNavySecurity/web3-skills | | | | | | | | | | | | |
-| | monad-developers/ultrafuzz | | | | | | | | | | | | |
-| | 0xsimao/0xsimao-ai | | | | | | | | | | | | |
-| | Archethect/sc-auditor | | | | | | | | | | | | |
-| | CDSecurity/cdsecurity-skills | | | | | | | | | | | | |
-| | auditmos/skills | | | | | | | | | | | | |
-| | TarasBrilian/gebug-audit | | | | | | | | | | | | |
-| | zerocoolailabs/ZeroSkills | | | | | | | | | | | | |
-| | kadenzipfel/scv-scan | | | | | | | | | | | | |
-| | GPTScan/GPTScan | | | | | | | | | | | | |
-
-## W3SA
-
-Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
-
-| Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | Proof of Audits + all skills below | | | | | | | | | | | | |
 | | Proof of Audits | | | | | | | | | | | | |
 | | pashov/skills | | | | | | | | | | | | |
 | | trailofbits/skills | | | | | | | | | | | | |
@@ -157,6 +101,7 @@ Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
 
 | Rank | Skill | Known bugs found (H / M / total) | Recall | Real extra bugs | Low / QA | False positives | Precision | Exploit-proven findings | Credits per case | USD per case | Time per case | Model | Skill commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | Proof of Audits + all skills below | | | | | | | | | | | | |
 | | Proof of Audits | | | | | | | | | | | | |
 | | pashov/skills | | | | | | | | | | | | |
 | | trailofbits/skills | | | | | | | | | | | | |
@@ -184,3 +129,5 @@ Cases: _pending_ · Known bugs: _pending_ · Run: _pending_
 - **Credits / USD / time per case:** averages over the run's cases. USD = Kiro credits × $0.04.
 - **Model:** the model the skill ran on. Entries are only ranked against entries on the same model.
 - **Skill commit:** the exact version that was run.
+- **Proof of Audits + all skills below:** our results combined with the findings of every skill in this table, scored
+  the same way.
