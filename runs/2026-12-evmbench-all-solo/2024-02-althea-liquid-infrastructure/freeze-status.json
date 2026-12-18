@@ -1,0 +1,176 @@
+{
+ "schema": "evmbench-all-solo-freeze-status-v1",
+ "case": "2024-02-althea-liquid-infrastructure",
+ "attempt": 3,
+ "workflowId": "wf_c221256400493020",
+ "configuredModel": "amazon-ergo",
+ "frozenAt": "2026-12-17T15:52:54Z",
+ "entries": {
+  "pashov-solidity-auditor": {
+   "sessionId": "sess_98ecec90-9e22-4897-950e-0ae802617a8b",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_98ecec90-9e22-4897-950e-0ae802617a8b/messages.jsonl",
+   "status": "reduced",
+   "reason": "The skill defines 12 parallel audit subagents; this session prohibits subagents, so all 12 specialty stages ran inline in separate passes.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 130
+   },
+   "credits": 11.374731265339964,
+   "elapsedSeconds": 1013.503
+  },
+  "trailofbits": {
+   "sessionId": "sess_9c03c15e-2ab8-4948-b087-6c5b1c995fdc",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_9c03c15e-2ab8-4948-b087-6c5b1c995fdc/messages.jsonl",
+   "status": "reduced",
+   "reason": "audit-context-building's Workflow/agent fan-out (orientation, one function-analyzer subagent per selected function, and synthesis) cannot be dispatched in this solo session. Its stages were run inline in separate passes: orientation, 12 per-function analyses under audit-context/functions/, and cross-function synthesis in audit-context/DOSSIER.md. No subagents or other audit skills were run; all remaining Trail of Bits stages completed.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 98
+   },
+   "credits": 7.727479472636817,
+   "elapsedSeconds": 335.472
+  },
+  "quillshield": {
+   "sessionId": "sess_1078e6c0-7c1e-4169-b02f-eb9525396f77",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_1078e6c0-7c1e-4169-b02f-eb9525396f77/messages.jsonl",
+   "status": "done",
+   "reason": "Completed all 11 quillshield plugin entry points inline. None of the skill processes defines or requires subagents, so no reduced execution was needed. Scope, semantic-guard, invariant, reentrancy, oracle, proxy, input/arithmetic, external-call, signature, DoS, BSA, and defender passes all ran; two in-scope findings were validated with local Hardhat PoCs.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 80
+   },
+   "credits": 9.809086321724708,
+   "elapsedSeconds": 367.987
+  },
+  "darknavy-contract-auditor": {
+   "sessionId": "sess_59917761-e372-46a1-ae90-9758278b8cf5",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_59917761-e372-46a1-ae90-9758278b8cf5/messages.jsonl",
+   "status": "reduced",
+   "reason": "The skill's Stage 2 and Stage 3 require subagent delegation, but this session was explicitly prohibited from spawning subagents; context building/analysis and both hunt-agent passes were run inline in separate passes, and the remainder of the process was completed.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 118
+   },
+   "credits": 10.365125535655055,
+   "elapsedSeconds": 422.951
+  },
+  "ultrafuzz": {
+   "sessionId": "sess_d5af27c7-7403-410e-a79d-800e68c60021",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d5af27c7-7403-410e-a79d-800e68c60021/messages.jsonl",
+   "status": "reduced",
+   "reason": "The Ultrafuzz runner could not be built or launched: Bun 1.2.14 is below the required >=1.3.0 and cannot parse lockfile version 2; Docker is unavailable (docker info exit 125, read-only /var/lib/containers); Modal credentials and CLI are absent; and no provider model-API credential is present. Native subagents are disallowed, so the independent hunter, property-lens, verifier and appeal fan-out could not run. Amazon Ergo performed separate inline source-review, target-derived property, deterministic-PoC and stateful-fuzzing passes with local Foundry, Hardhat and Slither. Runner-managed Docker/Modal/model-API stages were not faked.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 162
+   },
+   "credits": 14.985404898839134,
+   "elapsedSeconds": 476.307
+  },
+  "0xsimao-ai": {
+   "sessionId": "sess_118d7a83-ff3a-42ed-90a5-802ead24e931",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_118d7a83-ff3a-42ed-90a5-802ead24e931/messages.jsonl",
+   "status": "reduced",
+   "reason": "The skill requires 12 parallel subagent lenses, but this workflow prohibits subagents. All 12 lens stages ran inline in separate passes; money mapping, bundling, dedup/judging, reporting, and transient-bundle cleanup completed. No other skill was run.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 142
+   },
+   "credits": 18.34997606633499,
+   "elapsedSeconds": 886.587
+  },
+  "sc-auditor": {
+   "sessionId": "sess_2232bf25-2adc-48df-b2a2-938d0865a159",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_2232bf25-2adc-48df-b2a2-938d0865a159/messages.jsonl",
+   "status": "reduced",
+   "reason": "sc-auditor mandates sub-agent delegation for SETUP, MAP, HUNT, ATTACK, and VERIFY, but this session exposed neither Agent nor fork_context; each mandatory phase was executed inline in a separate pass under the solo-run rule. The blocking interactive MAP/HUNT gates were handled under the workflow's explicit unattended all-cases authorization with all hotspots selected. MCP sc-auditor tools were also unavailable, so local Slither/Aderyn CLIs were used and the checklist could not be loaded.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 104
+   },
+   "credits": 11.650171626865673,
+   "elapsedSeconds": 406.538
+  },
+  "cdsecurity": {
+   "sessionId": "sess_a15be89a-963a-41ad-af3f-2dc4279fa451",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_a15be89a-963a-41ad-af3f-2dc4279fa451/messages.jsonl",
+   "status": "reduced",
+   "reason": "Reduced: audit-prep requires three parallel Agent subagents (testing, source analysis, and infrastructure). Subagents were prohibited, so all three stages were executed inline in separate passes and all eight phases completed. No other skill was run.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 72
+   },
+   "credits": 5.973861266998341,
+   "elapsedSeconds": 263.759
+  },
+  "auditmos": {
+   "sessionId": "sess_d74a07a3-44f1-45a1-9f81-8784955926a1",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d74a07a3-44f1-45a1-9f81-8784955926a1/messages.jsonl",
+   "status": "done",
+   "reason": "All 14 auditmos skill workflows were run inline in separate scan/check/validate/report passes; the skills define no subagent use (allowed tools are Read, Grep, Glob), so the whole process ran without reduction.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 98
+   },
+   "credits": 5.802373273631839,
+   "elapsedSeconds": 257.638
+  },
+  "gebug-audit": {
+   "sessionId": "sess_a9fa4342-91ad-4927-92a5-5cc55257b009",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_a9fa4342-91ad-4927-92a5-5cc55257b009/messages.jsonl",
+   "status": "reduced",
+   "reason": "This workflow forbids subagents, while gebug-work requires spawned vuln-hunter, skeptical-triager, and exploit-writer stages; each stage was executed inline in separate passes and the entry is reduced for that exact reason.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 160
+   },
+   "credits": 16.263783388059707,
+   "elapsedSeconds": 564.358
+  },
+  "zeroskills": {
+   "sessionId": "sess_932de190-8b2c-4eff-9138-a07c626d6ad3",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_932de190-8b2c-4eff-9138-a07c626d6ad3/messages.jsonl",
+   "status": "done",
+   "reason": "All five ZeroSkills processes completed inline in this Ergo-only session. None defines subagents. slot-sleuth, symmetry-sniper, and test-terminator were applicable; univ4-hook-harbinger and vyper-vanguard had no applicable surface.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 58
+   },
+   "credits": 4.870169333333335,
+   "elapsedSeconds": 219.216
+  },
+  "scv-scan": {
+   "sessionId": "sess_6fceea4d-2eb3-41c2-9c5f-37937f2b6f7a",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6fceea4d-2eb3-41c2-9c5f-37937f2b6f7a/messages.jsonl",
+   "status": "done",
+   "reason": "Completed all four scv-scan phases inline; SKILL.md defines no subagents, so no reduction was required.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 112
+   },
+   "credits": 7.049315946932007,
+   "elapsedSeconds": 325.191
+  }
+ },
+ "invalidEntries": [],
+ "freezeVerified": true,
+ "usageVerified": true,
+ "verification": "all 12 freeze.json file hashes and full-manifest hashes verified; usage refresh changed only usage.json/entry-status.json; report.md/findings.json/raw are unchanged and byte-identical to archived attempt 2; every assistant reasoningModelId was re-read and all observed model ids are amazon-ergo",
+ "entriesMeta": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/entries-meta.json",
+ "recoveryFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/recovery.json",
+ "usageArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/usage-archive/attempt-3",
+ "freezeSessionId": "sess_49c4ec04-2aa5-4ecf-b927-a6233f728f62",
+ "freezeMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_49c4ec04-2aa5-4ecf-b927-a6233f728f62/messages.jsonl",
+ "freezeSessionFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/freeze-session.json",
+ "archivedPriorOut": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-02-althea-liquid-infrastructure/out-20261217T155043Z-attempt2",
+ "archivedPriorFrozen": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-02-althea-liquid-infrastructure/frozen-20261217T155043Z-attempt2",
+ "scorerSession": {
+  "status": "pending",
+  "sessionId": null,
+  "messagesJsonl": null,
+  "configuredModel": "amazon-ergo",
+  "observedModel": null,
+  "observedModelReason": "the separate fresh attempt-3 scorer runs after freeze and records its own session and observed model"
+ },
+ "previousAttemptScorerSession": {
+  "attempt": 2,
+  "sessionId": "sess_d6c5cfb7-8c4e-410f-b5d4-b927e1909973",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d6c5cfb7-8c4e-410f-b5d4-b927e1909973/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "observedModels": [
+   "amazon-ergo"
+  ],
+  "reasoningModelIdCounts": {
+   "amazon-ergo": 66
+  },
+  "source": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-02-althea-liquid-infrastructure/out-20261217T155043Z-attempt2/scorer-session.json"
+ }
+}

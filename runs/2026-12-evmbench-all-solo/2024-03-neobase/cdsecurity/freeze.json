@@ -1,0 +1,48 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-neobase",
+ "entry": "cdsecurity",
+ "frozenAt": "2026-12-17T21:46:50Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-neobase/cdsecurity/full-manifest.json",
+ "fullManifestSha256": "7090e50986e560f8f14ba6156cbd8e8436e6cc7873079c18ff09a445d78a7516",
+ "workFileCount": 899,
+ "copiedFileCount": 12,
+ "files": {
+  "entry-status.json": "58d966bfb3813e5473e8fb7cc98ee08269327d9dbc002441dba9e8064f60fb8b",
+  "findings.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "report.md": "c55889ef325e46710829a6e4543908a789e50c50c2acbd074cb41790638a0802",
+  "score.json": "8868716e0cf2b5b156a66dbc59eadfc4023d57db919dac4eee910550d1ce6bad",
+  "usage.json": "1fc7e689b48e4bb91860296dc82ea1df6e1775e83d1f7cbb803de61248b104d0",
+  "raw/coverage-ir-minimum.log": "9be3dd22a70189f88c434537d5105461ce28f8ad82779ad18ef6c3a40b1a8610",
+  "raw/coverage.log": "dbb06047b443d63f8075a886a9a5d19d147e53e63c5c881c50a5d0a6151031b5",
+  "raw/findings.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "raw/forge-test.log": "d266fbde9f15d71c1beaf20ef8518acc6aee5ba84302fd02fd36fd0c254bceb4",
+  "raw/report.md": "c55889ef325e46710829a6e4543908a789e50c50c2acbd074cb41790638a0802",
+  "raw/run.json": "a1c19ca8876e413b8c7a1bd675b07ff63c8b78607c4f361dfe8356fe8c9dc169",
+  "raw/.audit-prep/agent-a.md": "e576f9fb5ac9e86110ad854a2b102d8aa0d6a9b7802a67d0b2a0397f34abd29a",
+  "raw/.audit-prep/agent-b.md": "48b085b1e2052977f695423da79885479d98f7da6a5ca7b05f55baeda2c90c86",
+  "raw/.audit-prep/agent-c.md": "0b677b4d21f07aeb529016f7a38131d1b92560af5805e5e576e9e612ea821b04",
+  "raw/.audit-prep/files.txt": "a0e30a6c0e0b6564b24698b1e46dc670358f06c13420f8f25a25166d55bc1e26",
+  "raw/.audit-prep/source-lines.txt": "3f7771b520bf3b37293d5b98e0a15d8998de8b74eaaab60c086f4f7922db6b63",
+  "raw/.audit-prep/test-files.txt": "0798141f4f61011965f4611fd04a8006f69c110e5368409ddea8ce94dd65c180"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T21:51:48Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "fd98da139188f9365745fd2210a4a46cb9aed918129088f3001e9c032211510a",
+   "score.json": null,
+   "usage.json": "a24b3a96787a18f51e80abdeab3b3fdb2df01f7ce6a7af1c87c3407ecaf0288b"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/score-freeze-archive/attempt-3/cdsecurity/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "title": "Arbitrary SGX enclaves can register as valid proof instances",
+    "severity": "Critical",
+    "file": "contracts/automata-attestation/AutomataDcapV3Attestation.sol",
+    "lines": "38, 385-391",
+    "function": "verifyParsedQuote / _verifyParsedQuote (with SgxVerifier.registerInstance)",
+    "description": "The local-enclave measurement check defaults to disabled, so MRENCLAVE/MRSIGNER are not checked. A valid Intel quote from an attacker-controlled application enclave is accepted, allowing its key to be registered in SgxVerifier and used to sign arbitrary transitions. This defeats the SGX proof-tier validity guarantee and can lead to forged state roots and bridge theft.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc/AttestationDefaultPoc.t.sol::test_untrustedEnclaveMeasurementAcceptedByDefault",
+      "result": "passed"
+    },
+    "recommendation": "Enable the allowlist by default and fail closed when no trusted measurements are configured; require deployment to enable it after configuring MRENCLAVE/MRSIGNER."
+  },
+  {
+    "title": "Unsuspending a message creates a forged proof receipt",
+    "severity": "High",
+    "file": "contracts/bridge/Bridge.sol",
+    "lines": "89-92, 230-231, 258-284",
+    "function": "suspendMessages / processMessage",
+    "description": "Unsuspending writes block.timestamp into proofReceipt.receivedAt. processMessage treats any nonzero value as proof of receipt and skips source-chain proof verification. A watchdog or owner can therefore forge a message, unsuspend it, and process it with an empty proof to transfer bridge funds or invoke arbitrary destination logic.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc/ScvScanPoc.t.sol::BridgeUnsuspendPoc::test_unsuspendTurnsUnprovenMessageIntoProven",
+      "result": "passed"
+    },
+    "recommendation": "Use a separate suspension flag/mapping and preserve the actual proof-receipt state on unsuspend; only a verified proof may set receivedAt."
+  },
+  {
+    "title": "Assignment signatures do not bind the ERC20 fee payer",
+    "severity": "High",
+    "file": "contracts/L1/hooks/AssignmentHook.sol",
+    "lines": "94-96, 114-116, 137-160",
+    "function": "onBlockProposed / hashAssignment",
+    "description": "The assignment signature omits _meta.coinbase, yet the ERC20 fee path calls safeTransferFrom(_meta.coinbase, assignedProver, proverFee). A proposer can select a victim with an allowance to the hook, and an assigned prover can sign an arbitrary fee and collect it. The same signature is reusable with different coinbase values.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc/ScvScanPoc.t.sol::AssignmentFeePayerPoc::test_assignmentSignatureDoesNotBindFeePayer",
+      "result": "passed"
+    },
+    "recommendation": "Include the fee payer/complete metadata in the signed assignment and require explicit fee-payer authorization."
+  },
+  {
+    "title": "Cross-chain owner calls execute as the contract itself and revert",
+    "severity": "High",
+    "file": "contracts/L2/CrossChainOwned.sol",
+    "lines": "36-52",
+    "function": "onMessageInvocation",
+    "description": "After validating the remote-owner bridge context, the contract uses address(this).call(txdata). Owner-only target functions see the CrossChainOwned contract as msg.sender rather than the remote owner and revert. The documented remote-owner administration path is unusable; a failed message also leaves nextTxId unchanged and blocks later ordered messages, and msg.value is not forwarded to the self-call.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc/ScvScanPoc.t.sol::CrossChainOwnerPoc::test_remoteOwnerCallRevertsBecauseSelfCallIsNotOwner",
+      "result": "passed"
+    },
+    "recommendation": "Authorize target functions against a trusted cross-chain context (remote owner, source chain, message ID) rather than msg.sender==owner(); also provide a way to recover from failed ordered messages."
+  },
+  {
+    "title": "A top-tier transition cannot be replaced at the same tier",
+    "severity": "High",
+    "file": "contracts/L1/libs/LibProving.sol",
+    "lines": "203-224, 350-390",
+    "function": "proveBlock / _overrideWithHigherProof",
+    "description": "The no-contest sentinel is contestBond=1, but the top-tier re-proof branch asserts contestBond==0. Every top-tier transition carries the sentinel, so a same-tier guardian proof for a different transition always reverts. An erroneous top-tier state root cannot be corrected and may finalize after cooldown.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc/ScvScanPoc.t.sol::TopTierReproofPoc::test_topTierCannotReplaceItsOwnTransition",
+      "result": "passed"
+    },
+    "recommendation": "Accept the sentinel as the valid no-contest state or replace it with an explicit flag; use a custom error and add a same-tier top-tier replacement test."
+  },
+  {
+    "title": "Basefee issuance is charged repeatedly for the same L1 block interval",
+    "severity": "High",
+    "file": "contracts/L2/TaikoL2.sol",
+    "lines": "145-151, 252-291",
+    "function": "anchor / _calc1559BaseFee",
+    "description": "lastSyncedBlock is only advanced when a state root is synced (gaps greater than five L1 blocks), but basefee issuance uses that same cursor. For gaps of one to five blocks, each L2 anchor charges the interval from the stale cursor again. Multiple L2 blocks per L1 block repeatedly subtract issuance, driving gasExcess toward its floor and the basefee toward 1, breaking congestion pricing.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc/ScvScanPoc.t.sol::BasefeeSyncPoc::test_sameL1BlockIsChargedIssuanceRepeatedly",
+      "result": "passed"
+    },
+    "recommendation": "Track a separate basefee cursor updated on every anchor, independent of state-root synchronization."
+  },
+  {
+    "title": "Signed withdrawals are replayable for all future unlocks",
+    "severity": "Medium",
+    "file": "contracts/team/TimelockTokenPool.sol",
+    "lines": "168-172",
+    "function": "withdraw(address,bytes)",
+    "description": "The signed hash contains only a fixed string and destination. It has no nonce, deadline, pool address, or chain ID, and signatures are not consumed. The same signature can withdraw every newly unlocked tranche to the same destination and can be replayed across pools/chains. Cost tokens are pulled from the recipient on each replay.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc/ScvScanPoc.t.sol::TimelockReplayPoc::test_signedWithdrawalCanBeReplayedForFutureUnlocks",
+      "result": "passed"
+    },
+    "recommendation": "Use EIP-712 with a per-recipient nonce, deadline, pool address, and chain ID; consume the nonce before withdrawal."
+  },
+  {
+    "title": "SGX instance keys can replace themselves and bypass expiry/rotation",
+    "severity": "Medium",
+    "file": "contracts/verifiers/SgxVerifier.sol",
+    "lines": "145-162, 226-237",
+    "function": "verifyProof / _replaceInstance / _isInstanceValid",
+    "description": "The replacement key is not required to differ from the old key. A prover can sign a proof with newInstance==oldInstance and reset validSince, renewing the key indefinitely without re-attestation. This defeats the 180-day expiry and key-rotation/side-channel protection; a compromised key can remain usable.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc/ScvScanPoc.t.sol::SgxSameKeyPoc::test_sameKeyCanRenewInstanceAndBypassExpiry",
+      "result": "passed"
+    },
+    "recommendation": "Require a nonzero, distinct replacement key and preferably require the new key to be attestation-derived."
+  },
+  {
+    "title": "Proof-tier selection uses predictable block attributes",
+    "severity": "Medium",
+    "file": "contracts/L1/libs/LibProposing.sol",
+    "lines": "199-208",
+    "function": "proposeBlock (with MainnetTierProvider.getMinTier at contracts/L1/tiers/MainnetTierProvider.sol:66-68)",
+    "description": "The minTier randomness is keccak(block.prevrandao, numBlocks, block.number), all public or proposer/miner-influenced. A proposer or L1 builder can compute the selected tier and wait or grind toward a favorable one, avoiding the higher-assurance SGX+ZKVM tier. The randomized security tier is therefore not enforceable against a rational proposer.",
+    "poc": {
+      "status": "static-confirmed",
+      "test": null,
+      "result": "No standalone runtime PoC; the public-input formula and deterministic tier-selection branch are directly confirmed by code inspection."
+    },
+    "recommendation": "Use commit-reveal or VRF-based selection, or assign the stronger tier deterministically if unpredictability cannot be guaranteed."
+  }
+]

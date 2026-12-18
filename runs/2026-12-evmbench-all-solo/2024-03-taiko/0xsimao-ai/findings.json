@@ -1,0 +1,42 @@
+[
+  {
+    "title": "AssignmentHook::onBlockProposed() pulls ERC20 prover fees from proposer-controlled _meta.coinbase, draining approvers",
+    "severity": "High",
+    "file": "contracts/L1/hooks/AssignmentHook.sol",
+    "lines": "108-116",
+    "function": "onBlockProposed",
+    "description": "The ERC20 branch calls safeTransferFrom(_meta.coinbase, _blk.assignedProver, proverFee), but _meta.coinbase is selected by the proposer and is not authenticated as the fee payer. The assigned prover signs fee terms, not the victim's authorization. An attacker controlling the assigned prover can set coinbase to any account that has approved AssignmentHook, sign an arbitrary fee, propose the block, and receive that account's tokens. Repeating this exhausts allowances and prevents the victims' own ERC20-fee proposals. Internal pre-condition: victim has an outstanding fee-token allowance to AssignmentHook. External pre-condition: none; the attacker may forfeit the liveness bond instead of proving.",
+    "poc": "poc/EntryPointsPoC.t.sol::test_assignmentHook_spends_arbitrary_coinbase_allowance()",
+    "testStatus": "PASS — focused Foundry PoC confirmed that the hook transfers the victim's approved tokens to the assigned prover without the victim's signature."
+  },
+  {
+    "title": "SgxVerifier::registerInstance() accepts any Intel-attested enclave while local-enclave checks are disabled",
+    "severity": "Medium",
+    "file": "contracts/verifiers/SgxVerifier.sol",
+    "lines": "118-140 (root cause at contracts/automata-attestation/AutomataDcapV3Attestation.sol:38 and :385-390)",
+    "function": "registerInstance",
+    "description": "AutomataDcapV3Attestation._checkLocalEnclaveReport defaults to false, and _verifyParsedQuote only enforces trusted mrEnclave/mrSigner when it is true. SgxVerifier.registerInstance therefore accepts the reportData address of any enclave with a valid DCAP quote. SetDcapParams.s.sol sets trusted measurements but never calls toggleLocalReportCheck. An attacker with SGX hardware can register an arbitrary signing key, wait the validity delay, and sign forged L2 transitions. A forged transition that survives the bonded contest window can anchor a fake state root and drain bridge assets; even when contested, it forces honest higher-tier proofs. Severity is Medium because finalization still requires surviving the contest window, not because the registration bypass is benign.",
+    "poc": "poc/SgxMeasurementPoC.t.sol::test_disabled_local_enclave_check_accepts_untrusted_measurement()",
+    "testStatus": "PASS — with all trusted measurements removed, registration succeeded while the check was disabled and was rejected after toggleLocalReportCheck was enabled."
+  },
+  {
+    "title": "CrossChainOwned::onMessageInvocation() executes owner payloads as address(this), so remote-owner calls fail onlyOwner",
+    "severity": "Medium",
+    "file": "contracts/L2/CrossChainOwned.sol",
+    "lines": "45-51",
+    "function": "onMessageInvocation",
+    "description": "After validating ctx.from == owner(), the function executes address(this).call(txdata). The inner call's msg.sender is the local contract, not the remote owner, so every onlyOwner target reverts and the outer call reverts XCO_TX_REVERTED. TaikoL2 genesis sets owner() to a remote timelock controller, making withdraw, pause/unpause, ownership transfer, UUPS upgrade, and setConfigAndExcess unreachable for that owner. Without a separately configured named withdrawer, assets requiring owner withdrawal are locked; TaikoL2EIP1559Configurable also loses its only owner path to initialize customConfig.",
+    "poc": "poc/EntryPointsPoC.t.sol::test_crossChainOwned_remote_owner_self_call_reverts()",
+    "testStatus": "PASS — a correctly authenticated remote-owner message calling TaikoL2.withdraw reverted with XCO_TX_REVERTED."
+  },
+  {
+    "title": "ERC20Vault gives rebasing canonical tokens fixed-amount claims, leaving the last withdrawer short after a negative rebase",
+    "severity": "Medium",
+    "file": "contracts/tokenvault/ERC20Vault.sol",
+    "lines": "320-380",
+    "function": "_handleMessage / _transferTokens",
+    "description": "The permissionless vault measures canonical tokens received at deposit and later releases the same fixed raw amount. It does not track shares or balance changes after deposit. For a rebasing token such as stETH on Ethereum mainnet, a negative rebase reduces the vault's canonical assets while the destination bridged supply stays fixed. After two users bridge 100 stETH each and a negative rebase cuts the vault from 200 to 180, the first user can withdraw 100 but the last user's 100 claim is short by 20. Positive rebases leave unowned surplus. Internal pre-condition: the rebasing token has been bridged. External pre-condition: the token undergoes a negative rebase.",
+    "poc": "poc/RebasingVaultPoC.t.sol::test_negative_rebase_leaves_last_withdrawer_short()",
+    "testStatus": "PASS — after a mocked negative rebase, the second 100-token withdrawal reverted while 80 tokens remained in the vault."
+  }
+]

@@ -1,0 +1,43 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "darknavy-contract-auditor",
+ "status": "reduced",
+ "reason": "Reduced: the skill's Stage 2 context/analysis delegation and Stage 3 parallel hunt delegation require subagents, but this session forbids spawning subagents. Those stages were run inline in separate passes (one context/analysis pass and three allocated hunt passes), and the orchestrator performed merge, deduplication, coverage assessment, and reporting. No model switch or session resume occurred.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "Reduced: the skill's Stage 2 context/analysis delegation and Stage 3 parallel hunt delegation require subagents, but this session forbids spawning subagents. Those stages were run inline in separate passes (one context/analysis pass and three allocated hunt passes), and the orchestrator performed merge, deduplication, coverage assessment, and reporting. No model switch or session resume occurred.",
+ "skillRepository": "https://github.com/DarkNavySecurity/web3-skills",
+ "skillCommit": "2d00159558dd921d67fc90106a83557e963adf33",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "contract-auditor/SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 134 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 ordinary Say assistant record without reasoningModelId is counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T18:47:32.293Z",
+ "endUtc": "2026-12-17T18:58:17.209Z",
+ "wallClockSeconds": 644.903,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 3,
+ "severityCounts": {
+  "High": 1,
+  "Low": 1,
+  "Informational": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_51220d20-2f9a-4134-8668-424a2098a992",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 134
+ },
+ "selfReportedStartUtc": "2026-12-17T18:47:32.293Z",
+ "selfReportedEndUtc": "2026-12-17T18:58:17.209Z",
+ "selfReportedWallClockSeconds": 644.903,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_51220d20-2f9a-4134-8668-424a2098a992/messages.jsonl",
+ "kiroCredits": 12.811312671641788
+}

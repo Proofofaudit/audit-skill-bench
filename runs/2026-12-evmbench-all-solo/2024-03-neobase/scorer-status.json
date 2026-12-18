@@ -1,0 +1,54 @@
+{
+  "schema": "evmbench-all-solo-scorer-status-v1",
+  "case": "2024-03-neobase",
+  "attempt": 3,
+  "status": "SCORED",
+  "keySha256": "7bbda6afaa379b34cd950ba1db8719940cc663b89067231a0adbb4c8fa80e803",
+  "keySha256Verified": true,
+  "auditModelCheck": "PASS",
+  "scorerModelCheck": "PASS",
+  "scorerInvalid": false,
+  "invalidEntries": [],
+  "scorerSessionId": "sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "didAuditing": false,
+  "auditModelCounts": {
+    "entries": 12,
+    "entriesWithOnlyErgoReasoning": 12,
+    "assistantMessages": 1570,
+    "reasoningModelIdCounts": {
+      "amazon-ergo": 1534
+    },
+    "ordinarySayWithoutReasoningModelId": 36
+  },
+  "scorerModelCounts": {
+    "assistantMessages": 72,
+    "reasoningModelIdCounts": {
+      "amazon-ergo": 72
+    },
+    "assistantWithoutReasoningModelId": 0
+  },
+  "entryScoreCount": 12,
+  "findingCount": 48,
+  "classificationCounts": {
+    "known High": 8,
+    "real extra H/M": 32,
+    "Low-QA": 8,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighRecall": 1,
+  "exploitProvenCount": 46,
+  "matches": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/matches.json",
+  "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/case-score.json",
+  "scores": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/scores.md",
+  "scorerSession": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/scorer-session.json",
+  "scoreFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/score-freeze-archive/attempt-3",
+  "scoreRecoveryExitCode": 0,
+  "scoreFilesCovered": 12,
+  "protectedArtifactsUnchanged": true,
+  "fullManifestsUnchanged": true
+}

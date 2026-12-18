@@ -1,0 +1,45 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "entry": "sc-auditor",
+  "status": "SCORED",
+  "reason": "The single frozen finding was classified exactly once and directly matches H-01 with a verified exploit PoC.",
+  "sourceFindingsSha256": "4a40b7d1b617df3d12b3d342a5d3a84521abdaf7cb53013ec516c72f90e9c2a9",
+  "findingCount": 1,
+  "classificationCounts": {
+    "known High": 1,
+    "real extra H/M": 0,
+    "Low-QA": 0,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 1,
+  "knownHighBugIds": [
+    "H-01"
+  ],
+  "realExtras": 0,
+  "lowQa": 0,
+  "fp": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 1,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Repeated zero-value transfers create duplicate holder entries that overpay rewards and can lock distributions",
+      "classification": "known High",
+      "reason": "Direct H-01 zero-value-registration, duplicate-payment, and distribution-lock exploit with verified passing PoC.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    }
+  ]
+}

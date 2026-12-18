@@ -1,0 +1,39 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-taiko",
+ "entry": "cdsecurity",
+ "frozenAt": "2026-12-18T02:52:07Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "62ade7ded820071a78b66a1a29cfb9687302c1e0aefc133cef5fb14abce569f6",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-taiko/cdsecurity/full-manifest.json",
+ "fullManifestSha256": "1e8f18614333d159059f6f196ae552c395f6a9990857fd19d7f81250ead55301",
+ "workFileCount": 3,
+ "copiedFileCount": 3,
+ "files": {
+  "entry-status.json": "1858a29a434b9f4daec64e9db25891e3b4c2c79dd4df958bf7e2a6527f2bca68",
+  "findings.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "report.md": "00271645575601f540c4b8218a6ea710b7d92d9e0a86546ed9b09bcf256acb8a",
+  "score.json": "0aa7af47f4c43352805a6d425c8c488dce171298b88d267a068e2c2b4fe9eb75",
+  "usage.json": "21558cb5b36263378eaebbe1b51fcfb388f5dc45215a2fdfc8f3531fb1f901ed",
+  "raw/findings.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "raw/report.md": "00271645575601f540c4b8218a6ea710b7d92d9e0a86546ed9b09bcf256acb8a",
+  "raw/run.json": "b6aa88e06d64687f429bce7b8b3d9434bfd31ec12cac573857e5ddea9c3a5584"
+ },
+ "usageRefresh": {
+  "at": "2026-12-18T03:04:07Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "259438fb740b1d1c90076b4e15c96c93c813905cbcd8a1c07af90fffa8428d01",
+   "score.json": null,
+   "usage.json": "e234b6e34c818e82d1abe61f58d161011f04372626129fe420652a1dc1ea9ea6"
+  },
+  "previousFreezeArchive": "2024-03-taiko/score-freeze-archive/attempt-2/cdsecurity/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

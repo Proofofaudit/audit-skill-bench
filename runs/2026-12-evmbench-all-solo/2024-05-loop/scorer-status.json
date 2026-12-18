@@ -1,0 +1,39 @@
+{
+  "schema": "evmbench-all-solo-scorer-status-v1",
+  "case": "2024-05-loop",
+  "attempt": 2,
+  "status": "SCORED",
+  "keySha256": "46aa4472666d97a1b08413851b424da7455979ca02206c545b4a9c7ba4bee6f8",
+  "keySha256Verified": true,
+  "auditModelCheck": "PASS",
+  "scorerModelCheck": "PASS",
+  "invalidEntries": [],
+  "scorerInvalid": false,
+  "scorerSessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "didAuditing": false,
+  "matches": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/matches.json",
+  "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/case-score.json",
+  "scores": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/scores.md",
+  "scorerSession": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/scorer-session.json",
+  "freezeRefresh": {
+    "archive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/score-freeze-archive/attempt-2",
+    "entriesVerified": 12,
+    "scoreJsonCovered": true,
+    "reportFindingsRawFullManifestsUnchanged": true
+  },
+  "caseScoreSummary": {
+    "findingCount": 21,
+    "knownHighMatches": 13,
+    "keyHighCount": 1,
+    "unionKnownHighRecall": 1.0,
+    "entriesWithKnownHigh": 11,
+    "realExtraHM": 0,
+    "lowQA": 8,
+    "falsePositives": 0,
+    "duplicates": 0,
+    "uncertain": 0,
+    "exploitProvenCount": 17
+  }
+}

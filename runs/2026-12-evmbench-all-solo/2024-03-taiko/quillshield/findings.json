@@ -1,0 +1,42 @@
+[
+  {
+    "id": "F-1",
+    "title": "Arbitrary coinbase can be charged through AssignmentHook allowance",
+    "severity": "High",
+    "confidence": "95%",
+    "file": "contracts/L1/hooks/AssignmentHook.sol",
+    "lines": "83-85,109-116",
+    "function": "onBlockProposed()",
+    "description": "The proposer controls BlockParams.coinbase, which becomes _meta.coinbase, while the assignment signature does not bind coinbase and metaHash == 0 is accepted. The hook nevertheless calls safeTransferFrom(_meta.coinbase, _blk.assignedProver, proverFee). A proposer can therefore designate any account with an outstanding AssignmentHook allowance as the fee payer. Using an attacker-controlled assigned prover turns this into direct theft of the victim's approved tokens.",
+    "impact": "Direct ERC20 loss for any account that has approved AssignmentHook; no authorization from the victim is required for the malicious proposal.",
+    "recommendation": "Include the fee payer/coinbase in the signed ProverAssignment and enforce equality with _meta.coinbase, or preferably charge msg.sender/the proposer directly.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc-project/test/quillshield/AssignmentHookFeePayerPoC.t.sol",
+      "testFunction": "test_proposer_spends_arbitrary_coinbase_allowance",
+      "result": "PASS",
+      "log": "poc-assignment-test.log",
+      "summary": "A proposer sets Bob as coinbase and uses an open assignment; the hook transfers 10 TKO from Bob to the assigned prover without Bob signing or submitting the proposal."
+    }
+  },
+  {
+    "id": "F-2",
+    "title": "Signed withdrawals can be replayed later and across pools",
+    "severity": "Medium",
+    "confidence": "95%",
+    "file": "contracts/team/TimelockTokenPool.sol",
+    "lines": "168-172",
+    "function": "withdraw(address,bytes)",
+    "description": "The signed payload commits only to a fixed string and _to. It has no amount, nonce, deadline, chain ID, or verifying-contract binding, and the contract stores no nonce or revocation state. Consequently anyone who observes a signature can call withdraw repeatedly as more tokens unlock, and can submit it to other TimelockTokenPool deployments (or chains) where the recovered recipient has a grant. Each replay also pulls the associated costToken payment from the recipient.",
+    "impact": "Forced/early exercise and cost-token spending, loss of control over withdrawal timing, and unauthorized repeated or cross-domain withdrawals to the signed destination.",
+    "recommendation": "Use EIP-712 with chain ID and address(this), and sign recipient, amount, nonce, and deadline. Consume nonces on use and support revocation.",
+    "poc": {
+      "status": "confirmed",
+      "test": "poc-project/test/quillshield/TimelockTokenPoolReplayPoC.t.sol",
+      "testFunction": "test_signature_replayed_to_force_later_withdrawal; test_signature_replayed_across_pools",
+      "result": "PASS",
+      "log": "poc-test.log",
+      "summary": "One signature withdraws 50 TKO at t=50 and another 50 TKO at t=100 without fresh authorization; the same signature is accepted by two independently deployed pools and pulls 100 USDC for each pool's grant."
+    }
+  }
+]

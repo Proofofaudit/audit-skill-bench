@@ -1,0 +1,74 @@
+[
+  {
+    "id": "HS-011",
+    "title": "Historical emissions use the current week's gauge weight",
+    "severity": "HIGH",
+    "confidence": "Likely",
+    "file": "src/LendingLedger.sol",
+    "lines": {"start": 71, "end": 84},
+    "function": "update_market(address)",
+    "description": "update_market iterates over elapsed block epochs but computes epochTime from the current block.number on every iteration. Each epoch is therefore priced with the current week's GaugeController relative weight instead of the weight effective during that epoch. A lender can vote for the next weekly checkpoint and then trigger an update or claim that retroactively applies the new weight to earlier blocks.",
+    "impact": "CANTO emissions are misallocated across markets. The Foundry integration test accrued 1e21 accCantoPerShare and claimed 100,000 CANTO for a period whose historical gauge weight was zero.",
+    "remediation": "Derive a timestamp from the loop epoch or block position (for example i or the epoch start) and pass that epoch-specific time to gauge_relative_weight_write.",
+    "status": "verified",
+    "proofType": "foundry_poc",
+    "pocTestStatus": "passed",
+    "poc": {
+      "path": ".sc-auditor-work/pocs/ScAuditorPoC.t.sol",
+      "test": "test_exploit_HS_011_current_weight_claims_zero_weight_historical_epoch",
+      "result": "pass",
+      "command": "FOUNDRY_TEST=.sc-auditor-work/pocs forge test --match-path .sc-auditor-work/pocs/ScAuditorPoC.t.sol -vvv"
+    },
+    "rootCauseKey": "LendingLedger:current-time-used-for-all-epochs"
+  },
+  {
+    "id": "HS-001",
+    "title": "Voting power cannot be released from a removed gauge",
+    "severity": "HIGH",
+    "confidence": "Likely",
+    "file": "src/GaugeController.sol",
+    "lines": {"start": 385, "end": 420},
+    "function": "vote_for_gauge_weights(address,uint256)",
+    "relatedLocations": [
+      {"file": "src/GaugeController.sol", "lines": {"start": 224, "end": 227}, "function": "remove_gauge(address)"}
+    ],
+    "description": "A removed gauge's stored VotedSlope.power continues to count against vote_user_power. The intended zero-weight exit for non-gauges is unreachable because the function computes gauge_type from the now-zero registry entry and then requires gauge_type >= 0. A user can reassign only the power not attached to the removed gauge unless governance re-adds that exact address.",
+    "impact": "Affected users lose the removed gauge's share of voting power for the remainder of their locks unless governance intervenes, reducing their influence over CANTO emissions.",
+    "remediation": "Allow zero-weight votes for removed gauges to release stored per-gauge power without requiring a current valid gauge type, or clear allocations during removal using historic type data.",
+    "status": "verified",
+    "proofType": "foundry_poc",
+    "pocTestStatus": "passed",
+    "poc": {
+      "path": ".sc-auditor-work/pocs/ScAuditorPoC.t.sol",
+      "test": "test_exploit_HS_001_removed_gauge_vote_power_is_stuck",
+      "result": "pass",
+      "command": "FOUNDRY_TEST=.sc-auditor-work/pocs forge test --match-path .sc-auditor-work/pocs/ScAuditorPoC.t.sol -vvv"
+    },
+    "rootCauseKey": "GaugeController:removed-gauge-power-release"
+  },
+  {
+    "id": "HS-010",
+    "title": "Weighted gauges cannot be removed through remove_gauge",
+    "severity": "MEDIUM",
+    "confidence": "Likely",
+    "file": "src/GaugeController.sol",
+    "lines": {"start": 224, "end": 227},
+    "function": "remove_gauge(address)",
+    "relatedLocations": [
+      {"file": "src/GaugeController.sol", "lines": {"start": 350, "end": 363}, "function": "_remove_gauge_weight(address)"}
+    ],
+    "description": "remove_gauge clears gauge_types_[_gauge] before calling _remove_gauge_weight, which then reads the deleted type as -1. For a gauge with nonzero weight, the helper subtracts that weight from the empty type -1 aggregate and reverts with an underflow. Zero-weight removals can succeed while updating type -1 records rather than the real type aggregate.",
+    "impact": "Governance cannot delist a weighted gauge through the intended one-call API. The gauge remains registered and continues affecting emission weights until the separate remove_gauge_weight workaround is used.",
+    "remediation": "Capture the original type before clearing gauge_types_, or clear the registry entry only after _remove_gauge_weight has updated the real type aggregate.",
+    "status": "verified",
+    "proofType": "foundry_poc",
+    "pocTestStatus": "passed",
+    "poc": {
+      "path": ".sc-auditor-work/pocs/ScAuditorPoC.t.sol",
+      "test": "test_exploit_HS_010_weighted_gauge_removal_reverts",
+      "result": "pass",
+      "command": "FOUNDRY_TEST=.sc-auditor-work/pocs forge test --match-path .sc-auditor-work/pocs/ScAuditorPoC.t.sol -vvv"
+    },
+    "rootCauseKey": "GaugeController:remove-gauge-clears-type-first"
+  }
+]

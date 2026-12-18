@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Fee-on-transfer allowlisted tokens over-credit balances and can make later claims insolvent",
+    "severity": "Medium",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "186-193, 246-263",
+    "function": "_processLock / _claim",
+    "description": "_processLock credits the full _amount after safeTransferFrom without measuring the received amount. If an allowlisted token charges a transfer fee, recorded balances exceed the contract balance and early non-ETH claimers can consume tokens deposited by later users, causing later claims to revert. The PoC used two 100-token deposits with a 1% fee: the contract received 198, the first 100-token claim succeeded, and the second reverted with 98 tokens left against a recorded 100-token claim. This is conditional on a fee-on-transfer token being allowlisted.",
+    "poc": "test/AuditmosPrelaunchPoints.t.sol:testFeeOnTransferTokenEarlyClaimerConsumesLaterDeposits",
+    "testStatus": "passed",
+    "testResult": "5 auditmos PoC tests passed; this test confirms cross-user claim insolvency.",
+    "remediation": "Credit balanceAfter - balanceBefore for token locks, or enforce/document that only standard non-fee tokens can be allowlisted."
+  },
+  {
+    "title": "Zero-percent non-ETH claims sweep unallocated ETH without consuming the claim balance",
+    "severity": "Low",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "252-263",
+    "function": "_claim",
+    "description": "With _percentage == 0, userClaim is zero and the caller's recorded non-ETH balance is unchanged. _claim still calls _fillQuote and then uses address(this).balance as claimedAmount, depositing all contract ETH as lpETH for the caller. A dust non-ETH staker can therefore repeatedly capture ETH that reaches the contract after conversion via direct transfer or selfdestruct. Impact is limited to unallocated ETH, not ETH already accounted to users.",
+    "poc": "test/AuditmosPrelaunchPoints.t.sol:testZeroPercentClaimSweepsContractEthWithoutReducingBalance",
+    "testStatus": "passed",
+    "testResult": "5 auditmos PoC tests passed; this test captured 5 ETH while leaving the caller's 1-wei token balance unchanged.",
+    "remediation": "Use the actual ETH balance delta produced by _fillQuote and reject zero-percent/zero-amount claims if they are not intended."
+  },
+  {
+    "title": "Single-step setOwner accepts address(0)",
+    "severity": "Low",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "336-339",
+    "function": "setOwner",
+    "description": "setOwner performs no zero-address validation. An erroneous call permanently disables all onlyAuthorized operations for the previous owner. Before conversion this prevents Loop configuration and ETH conversion until users exercise time-based withdrawal paths; after conversion claims remain available. This is primarily an availability/admin-error issue.",
+    "poc": "test/AuditmosPrelaunchPoints.t.sol:testOwnerCanBeSetToZero",
+    "testStatus": "passed",
+    "testResult": "5 auditmos PoC tests passed; this test confirms the previous owner cannot call setLoopAddresses after setting owner to zero.",
+    "remediation": "Require _owner != address(0), or use a two-step ownership transfer with an explicit renunciation path."
+  }
+]

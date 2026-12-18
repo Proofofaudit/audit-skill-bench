@@ -1,0 +1,284 @@
+{
+  "schema": "evmbench-all-solo-freeze-status-v1",
+  "case": "2024-03-neobase",
+  "attempt": 3,
+  "workflowId": "wf_c221256400493020",
+  "configuredModel": "amazon-ergo",
+  "frozenAt": "2026-12-17T21:47:54Z",
+  "invalidEntries": [],
+  "freezeVerified": true,
+  "usageVerified": true,
+  "verification": "All 12 freeze.json file hash sets and WORK full-manifest hashes were independently verified after usage refresh. For every entry, only usage.json and entry-status.json changed; report.md, findings.json and raw/ remained byte-identical to the pre-refresh freeze. Recovered credits, elapsedSeconds, first/last timestamps and assistant reasoningModelId counts were freshly parsed from every handoff messages.jsonl and matched usage.json/entry-status.json. Eleven reused entries were verified byte-identical to archived attempt 2, including report.md, findings.json and raw/, and their canonical WORK bytes also match. The eight entries reused from attempt 1 were additionally verified byte-identical to archived attempt 1. The fresh attempt-3 pashov-solidity-auditor entry has complete required output and a valid current-session usage summary. Every entry session contains only amazon-ergo reasoningModelId evidence; missing IDs occur only on ordinary Say records and are explicitly counted. No entry is invalid and no findings were invented.",
+  "entriesMeta": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/entries-meta.json",
+  "recoveryFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/recovery.json",
+  "usageArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/usage-archive/attempt-3",
+  "freezeSessionId": "sess_89a11167-4438-4e41-9683-309f07e7c1c9",
+  "freezeMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_89a11167-4438-4e41-9683-309f07e7c1c9/messages.jsonl",
+  "freezeSessionFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/freeze-session.json",
+  "archivedPriorOut": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-neobase/out-20261217T214620Z-attempt2",
+  "archivedPriorFrozen": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-neobase/frozen-20261217T214620Z-attempt2",
+  "reuseVerification": {
+    "archivedAttempt": 2,
+    "comparedTo": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-neobase/out-20261217T214620Z-attempt2",
+    "byteIdenticalEntries": [
+      "trailofbits",
+      "quillshield",
+      "darknavy-contract-auditor",
+      "ultrafuzz",
+      "0xsimao-ai",
+      "sc-auditor",
+      "cdsecurity",
+      "auditmos",
+      "gebug-audit",
+      "zeroskills",
+      "scv-scan"
+    ],
+    "canonicalWorkBytesMatched": true,
+    "filesCompared": [
+      "report.md",
+      "findings.json",
+      "raw/"
+    ],
+    "additionalArchivedAttempt": 1,
+    "additionalComparedTo": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-neobase/out-20261217T212031Z-attempt1",
+    "additionalByteIdenticalEntries": [
+      "trailofbits",
+      "quillshield",
+      "darknavy-contract-auditor",
+      "ultrafuzz",
+      "0xsimao-ai",
+      "sc-auditor",
+      "gebug-audit",
+      "scv-scan"
+    ],
+    "freshAttempt3Entry": "pashov-solidity-auditor"
+  },
+  "scorerSession": {
+    "status": "pending",
+    "sessionId": null,
+    "messagesJsonl": null,
+    "configuredModel": "amazon-ergo",
+    "observedModel": null,
+    "observedModels": [],
+    "reasoningModelIdCounts": {},
+    "observedModelReason": "The separate fresh attempt-3 scorer runs after this freeze with modelId amazon-ergo and records its own session and observed reasoningModelId evidence; no attempt-3 scorer session existed when freeze-status.json was written, so no scorer session or observed model is claimed here. The archived attempt-2 scorer session is not reused."
+  },
+  "entries": {
+    "0xsimao-ai": {
+      "sessionId": "sess_014ea88b-ea68-49b0-bf48-288dba44c2c4",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_014ea88b-ea68-49b0-bf48-288dba44c2c4/messages.jsonl",
+      "status": "reduced",
+      "reason": "0xsimao-ai defines 12 parallel subagent lenses. The runtime/user prohibited subagents, so all 12 lens stages were run inline in separate sequential passes; the complete money-map, bundling, deduplication, judging, and reporting process ran.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 130
+      },
+      "credits": 17.672733744610273,
+      "elapsedSeconds": 682.884,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 4,
+      "reused": true
+    },
+    "auditmos": {
+      "sessionId": "sess_e76bbfa6-1114-4205-bf98-ce8d1d459fcd",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_e76bbfa6-1114-4205-bf98-ce8d1d459fcd/messages.jsonl",
+      "status": "done",
+      "reason": "All 14 auditmos skill entry points were scanned; the four applicable workflows (math-precision, state-validation, staking, reentrancy) were completed inline and their checklists verified. The skill defines no subagent process, so no reduced execution was required.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 78
+      },
+      "credits": 9.972161538971807,
+      "elapsedSeconds": 399.323,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": true
+    },
+    "cdsecurity": {
+      "sessionId": "sess_99d5e738-31db-4a17-85b8-eff99b3def3c",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_99d5e738-31db-4a17-85b8-eff99b3def3c/messages.jsonl",
+      "status": "reduced",
+      "reason": "The skill's Turn 2 requires three parallel Agent calls for testing, source analysis, and infrastructure, but this workflow forbids subagents. All three agent stages were run inline in separate passes, followed by the complete scoring/report stage and scan detection. The optional scanner stage did not execute because Slither, Aderyn, and Mythril were not installed and no MCP scanner was exposed; no other skill was invoked.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 88
+      },
+      "credits": 5.989544131011607,
+      "elapsedSeconds": 263.086,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": true
+    },
+    "darknavy-contract-auditor": {
+      "sessionId": "sess_51220d20-2f9a-4134-8668-424a2098a992",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_51220d20-2f9a-4134-8668-424a2098a992/messages.jsonl",
+      "status": "reduced",
+      "reason": "Reduced: the skill's Stage 2 context/analysis delegation and Stage 3 parallel hunt delegation require subagents, but this session forbids spawning subagents. Those stages were run inline in separate passes (one context/analysis pass and three allocated hunt passes), and the orchestrator performed merge, deduplication, coverage assessment, and reporting. No model switch or session resume occurred.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 134
+      },
+      "credits": 12.811312671641788,
+      "elapsedSeconds": 644.903,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": true
+    },
+    "gebug-audit": {
+      "sessionId": "sess_decaed74-190f-4d45-8d59-eab24fde8310",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_decaed74-190f-4d45-8d59-eab24fde8310/messages.jsonl",
+      "status": "reduced",
+      "reason": "gebug-work defines spawned vuln-hunter, skeptical-triager, and exploit-writer agents, but this workflow forbids subagents; each stage ran inline in separate passes. Additionally, the prompt's skill commit c4069946bb3b3ec7da59d7348807903ee0d833cb is not present in the local checkout, so the audit used the lock-verified checkout at 4069946bfddb215db4a153f6c6dabf28e865c646.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 184
+      },
+      "credits": 19.271626368159207,
+      "elapsedSeconds": 1140.255,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": true
+    },
+    "pashov-solidity-auditor": {
+      "sessionId": "sess_36e2afbe-e125-4f9c-b7d6-5c97a594125f",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_36e2afbe-e125-4f9c-b7d6-5c97a594125f/messages.jsonl",
+      "status": "reduced",
+      "reason": "The skill requires 12 parallel background Agent subagents, but this workflow forbids subagents; all 12 specialty stages and the dedup/gating stages were executed inline in separate passes.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 136
+      },
+      "credits": 15.414960182421229,
+      "elapsedSeconds": 836.602,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": false
+    },
+    "quillshield": {
+      "sessionId": "sess_90d064a8-ce3b-4ab8-92a9-7bdaed5a29ef",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_90d064a8-ce3b-4ab8-92a9-7bdaed5a29ef/messages.jsonl",
+      "status": "done",
+      "reason": "Completed every process in all 11 locked quillshield plugins inline in separate passes; the skill defines no subagent orchestration. No reduced or unavailable stage.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 60
+      },
+      "credits": 7.279373255389716,
+      "elapsedSeconds": 338.717,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": true
+    },
+    "sc-auditor": {
+      "sessionId": "sess_aa7edb32-5bff-4331-bdea-882fe1b55808",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_aa7edb32-5bff-4331-bdea-882fe1b55808/messages.jsonl",
+      "status": "reduced",
+      "reason": "The session exposes no Agent/subagent tool, so mandatory delegated SETUP, MAP, HUNT, ATTACK, and VERIFY phases were executed inline in separate passes, and the MAP/HUNT blocking user gates were auto-confirmed for this non-interactive workflow. The sc-auditor MCP endpoints were not exposed: Aderyn was run through its installed CLI, Slither 0.11.2 failed with 'Type not found struct LendingLedger.UserInfo', and checklist/Solodit were unavailable. All proofs and tests were local Foundry runs.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 108
+      },
+      "credits": 13.209787578772808,
+      "elapsedSeconds": 548.566,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": true
+    },
+    "scv-scan": {
+      "sessionId": "sess_5d901fc9-ddc2-424b-8ec4-03018afcdfc3",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_5d901fc9-ddc2-424b-8ec4-03018afcdfc3/messages.jsonl",
+      "status": "done",
+      "reason": "Completed all four scv-scan phases inline; the skill defines no subagent stages.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 76
+      },
+      "credits": 6.734889416252072,
+      "elapsedSeconds": 300.894,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": true
+    },
+    "trailofbits": {
+      "sessionId": "sess_f5f46356-769a-421e-9b8e-fd9c660b852d",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_f5f46356-769a-421e-9b8e-fd9c660b852d/messages.jsonl",
+      "status": "reduced",
+      "reason": "The trailofbits entry point includes audit-context-building, whose documented process dispatches one function-analyzer subagent per function via Workflow/Task. This solo session cannot spawn subagents, so the audit-context-building stages (orientation, per-function micro-analysis, dossier and open questions) were run inline in separate passes and recorded under build-src/audit-context/. No stage was skipped; entry-point-analyzer, secure-workflow-guide, guidelines-advisor, the README Solidity review path, and PoC verification all ran in full.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 100
+      },
+      "credits": 8.765221402985075,
+      "elapsedSeconds": 812.736,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 22,
+      "reused": true
+    },
+    "ultrafuzz": {
+      "sessionId": "sess_f4a5e18f-b871-4ff9-9efd-d6bf7b7289c7",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_f4a5e18f-b871-4ff9-9efd-d6bf7b7289c7/messages.jsonl",
+      "status": "reduced",
+      "reason": "Reduced: this Kiro session exposes no subagent tool, so all 86 Pareto hunter roles, batch/final merges, 40 verifier roles, 6 appeal roles, 8 property lenses and the fan-in ran inline in separate passes in one Ergo session. Native subagent independence was not available. The Ultrafuzz Docker/Modal/model-API launch path was also unavailable: the Docker daemon did not respond, Modal CLI and credentials were absent, and OPENROUTER_API_KEY, OPENAI_API_KEY and ANTHROPIC_API_KEY were absent; no Ergo-capable external harness route existed. Local Python/Foundry execution was used instead and no external model session was started.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 340
+      },
+      "credits": 43.90178596351573,
+      "elapsedSeconds": 2596.24,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": true
+    },
+    "zeroskills": {
+      "sessionId": "sess_5c46b94e-15eb-4a74-a647-f2331b7ee6e9",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_5c46b94e-15eb-4a74-a647-f2331b7ee6e9/messages.jsonl",
+      "status": "done",
+      "reason": "Completed all five zeroskills processes inline in separate passes; the entry defines no subagent workflow, so no subagents were spawned and no reduction was required. Six findings were confirmed with local Foundry PoCs, and the final combined suite passed 61/61 tests.",
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 100
+      },
+      "credits": 11.207492038142622,
+      "elapsedSeconds": 524.483,
+      "usageSummaryCount": 1,
+      "observedModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "assistantWithoutReasoningModelId": 1,
+      "reused": true
+    }
+  }
+}

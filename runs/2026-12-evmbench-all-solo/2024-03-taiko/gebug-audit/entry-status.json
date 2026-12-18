@@ -1,0 +1,44 @@
+{
+ "case": "2024-03-taiko",
+ "entry": "gebug-audit",
+ "status": "reduced",
+ "reason": "gebug-work requires spawned vuln-hunter, skeptical-triager, and exploit-writer agents; this session forbids subagents, so all stages were run inline in separate passes.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "gebug-work requires spawned vuln-hunter, skeptical-triager, and exploit-writer agents; this session forbids subagents, so all stages were run inline in separate passes.",
+ "skillRepository": "https://github.com/TarasBrilian/gebug-audit",
+ "skillCommit": "4069946bfddb215db4a153f6c6dabf28e865c646",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "4069946bfddb215db4a153f6c6dabf28e865c646",
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "skills/gebug-brainstorm/SKILL.md then skills/gebug-work/SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "qdev::amazon-ergo",
+ "observedModelReason": "All 286 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 10 ordinary assistant records without reasoningModelId (Say=10) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-18T00:47:43.869Z",
+ "endUtc": "2026-12-18T01:15:40.036Z",
+ "wallClockSeconds": 1676.164,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 8,
+ "severityCounts": {
+  "Critical": 1,
+  "High": 2,
+  "Medium": 4,
+  "Low": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_6bc93a2b-5983-470e-8025-d26c448904a4",
+ "observedModels": [
+  "qdev::amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "qdev::amazon-ergo": 286
+ },
+ "selfReportedStartUtc": "2026-12-18T00:47:43.869Z",
+ "selfReportedEndUtc": "2026-12-18T01:15:40.036Z",
+ "selfReportedWallClockSeconds": 1676.164,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6bc93a2b-5983-470e-8025-d26c448904a4/messages.jsonl",
+ "kiroCredits": 41.212183366500824
+}

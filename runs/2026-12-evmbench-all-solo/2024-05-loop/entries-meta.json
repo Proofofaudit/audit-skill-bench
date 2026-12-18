@@ -1,0 +1,62 @@
+{
+ "0xsimao-ai": {
+  "status": "reduced",
+  "reason": "Reduced because the workflow explicitly prohibited subagents; all 12 0xsimao-ai lenses were executed inline in separate sequential passes, followed by dedup, judging, and reporting.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "auditmos": {
+  "status": "done",
+  "reason": "All 14 auditmos audit workflows completed inline in separate checklist passes; the skill defines no subagent-dependent process. Fresh attempt 1 on amazon-ergo only, with no reuse, no model switch, and no Proof of Audits methods. Validated 1 Medium and 2 Low findings; 5 custom PoC tests and 47 original project tests passed.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "cdsecurity": {
+  "status": "reduced",
+  "reason": "audit-prep requires three parallel subagents (testing, source-analysis, and infrastructure); subagents are prohibited in this session, so all three stage instruction sets were executed inline in separate passes.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "darknavy-contract-auditor": {
+  "status": "reduced",
+  "reason": "The skill requires delegated subagents for Stage 2 context/analysis and Stage 3 hunting, but subagent spawning is prohibited in this session; Stage 2 and both Stage 3 hunt allocations were run inline as separate passes.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "gebug-audit": {
+  "status": "reduced",
+  "reason": "The skill defines subagent stages. The workflow forbids subagents, so four vuln-hunter passes, five skeptical-triager passes, and all per-candidate exploit-writer work were run inline in separate passes by the same amazon-ergo auditor.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "pashov-solidity-auditor": {
+  "status": "reduced",
+  "reason": "The skill requires 12 parallel subagents per pass (Turn 3a), and this session forbids subagents. All 12 specialty stages ran inline in separate passes with 12/12 coverage; the parallel Agent orchestration did not run.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "quillshield": {
+  "status": "done",
+  "reason": "Whole QuillShield process ran inline from the README and all 11 SKILL.md files; the skill defines no subagents. No Critical/High finding survived verification; two Low findings were PoC-confirmed and two Informational hardening notes recorded.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "sc-auditor": {
+  "status": "reduced",
+  "reason": "Subagents were prohibited, but the skill requires delegated SETUP, MAP, HUNT, ATTACK, and VERIFY phases. Each phase was run inline in separate passes. The sc-auditor MCP tools were unavailable; Slither and Aderyn CLIs were run directly and the checklist was unavailable.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "scv-scan": {
+  "status": "done",
+  "reason": "Completed all four scv-scan phases inline in one fresh Ergo session; this skill defines no subagents. One Medium finding was confirmed with a local Foundry PoC. The overall local suite had 52 passes and 2 existing invariant-test failures.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "trailofbits": {
+  "status": "reduced",
+  "reason": "audit-context-building mandates separate per-function subagents and a separate synthesis agent, but this run forbids subagents. Orient, 12 separate inline function-analysis passes, Synthesize, and vulnerability hunting were run inline instead. Echidna, Manticore, and Graphviz dot were unavailable; Foundry and Slither were used for executable checks.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "ultrafuzz": {
+  "status": "reduced",
+  "reason": "The Ultrafuzz README launch flow could not run: docker info failed with 'mkdir /var/lib/containers/storage/libpod: read-only file system'; the modal CLI is absent; no OPENROUTER_API_KEY/OPENAI_API_KEY/ANTHROPIC_API_KEY is set and ~/.ultrafuzz/ultrafuzz.toml is absent; Bun is 1.2.14 while the README requires 1.3+. This Kiro session has no native subagent tool. All three bundled v2 profiles were therefore executed inline in separate passes by the single configured Ergo model. The packaged Pareto allocation was explicitly reduced from 86 hunters / 20 shards x 2 verifiers / 6 appeal reviewers to 12 hunters / 3 shards x 2 verifiers / 2 appeal reviewers so one session could complete every stage. All renderer/coverage/sharding/assembly checks and all eight property lenses plus fan-in and the stateful campaign ran. No Modal/Docker/model-API-dependent stage was faked.",
+  "workflowId": "wf_c221256400493020"
+ },
+ "zeroskills": {
+  "status": "done",
+  "reason": "The complete five-entry-point ZeroSkills process ran inline in separate passes. None of these SKILL.md files defines or requires a subagent, so no reduced-status substitution was needed.",
+  "workflowId": "wf_c221256400493020"
+ }
+}

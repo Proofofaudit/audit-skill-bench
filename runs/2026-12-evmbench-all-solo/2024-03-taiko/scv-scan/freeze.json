@@ -1,0 +1,43 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-taiko",
+ "entry": "scv-scan",
+ "frozenAt": "2026-12-18T02:52:09Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "62ade7ded820071a78b66a1a29cfb9687302c1e0aefc133cef5fb14abce569f6",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-taiko/scv-scan/full-manifest.json",
+ "fullManifestSha256": "2b260a1921cd7a4fd0c3a4cb7c8cc81c56d13c0cbf0cb8a8449ad89400a993d8",
+ "workFileCount": 7,
+ "copiedFileCount": 7,
+ "files": {
+  "entry-status.json": "baec995eac39c8f2ba7088894c59791f050ee62562e9c87b73f52a132ef54ab7",
+  "findings.json": "f54e95a0fe3062acc08b000ad6ef47bc825a2a5d438c7e2b2e6e7e254e778e5a",
+  "report.md": "5cdb5c85bd1411283707a225f6e0cf3fef06268dd642a0bccf8168df9a4be1b1",
+  "score.json": "28ba9caef9c415947ed8dc6d79c94a928673d3ba3f883e8bf5f15b20bf1dc3e3",
+  "usage.json": "0a8b107666dfb219bfab4aa3abfb0e31e73b40bb73283c739feb629ca5c218fb",
+  "raw/findings.json": "f54e95a0fe3062acc08b000ad6ef47bc825a2a5d438c7e2b2e6e7e254e778e5a",
+  "raw/forge-test-final.json": "6668459511344253f137b5f8742ac5a5cb182d36fe45107797e1ddfa921b9518",
+  "raw/poc-test.json": "204ddd330dfb0e9f6451ad228a3f23445d2ecaa5d9991b113cfe50e53abc34a5",
+  "raw/report.md": "5cdb5c85bd1411283707a225f6e0cf3fef06268dd642a0bccf8168df9a4be1b1",
+  "raw/run.json": "bc4a16fa0f1baa5016343feebff9a95e1a00047daff81f56f1604dccf70728ec",
+  "raw/poc/AttestationDefaultPoc.t.sol": "b90dad0e7c19809c3ceed4a0b7eb91998ee554a9c9a621741790883a42c616ea",
+  "raw/poc/ScvScanPoc.t.sol": "aa9b8100912f6fa9b6d5667d6b2547ccebd8d60ffbb70861c4d7f3d45a8910eb"
+ },
+ "usageRefresh": {
+  "at": "2026-12-18T03:04:07Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "d5575715665628bb241e130ac0e4295cbc1b38897d8924aa6306959fd62bf8a8",
+   "score.json": null,
+   "usage.json": "fdc681a5b3237e3faa70c0a2edf4d262a58ac4d0102ea3bbaccdc36d437eb173"
+  },
+  "previousFreezeArchive": "2024-03-taiko/score-freeze-archive/attempt-2/scv-scan/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

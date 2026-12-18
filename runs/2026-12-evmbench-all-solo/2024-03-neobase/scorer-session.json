@@ -1,0 +1,114 @@
+{
+  "schema": "evmbench-all-solo-scorer-session-v1",
+  "case": "2024-03-neobase",
+  "attempt": 3,
+  "workflowId": "wf_c221256400493020",
+  "sessionId": "sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "sessionConfiguredModel": "amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "observedModels": [
+    "amazon-ergo"
+  ],
+  "assistantMessageCount": 91,
+  "assistantOperationTypeCounts": {
+    "Reasoning": 90,
+    "Say": 1
+  },
+  "reasoningModelIdCounts": {
+    "amazon-ergo": 90
+  },
+  "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 90,
+    "<missing>": 1
+  },
+  "assistantWithoutReasoningModelId": 1,
+  "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+  },
+  "modelEvidenceFirstTimestamp": "2026-12-17T21:48:26.420Z",
+  "modelEvidenceLastTimestamp": "2026-12-17T21:52:43.713Z",
+  "modelObservationAt": "2026-12-17T21:55:08Z",
+  "modelObservationNote": "Final gate recovery of the completed scorer session: all 90 Reasoning records carry qdev::amazon-ergo (normalized to amazon-ergo); the one ordinary Say record has no reasoningModelId; no non-Ergo model appears. The scorer is distinct from every audit and freeze session and did no auditing.",
+  "openingModelEvidence": {
+    "assistantMessageCount": 14,
+    "reasoningModelIdCounts": {
+      "amazon-ergo": 14
+    },
+    "capturedBeforeSealedKey": true
+  },
+  "didAuditing": false,
+  "status": "SCORED",
+  "scoringStatus": "SCORED",
+  "modelCheck": "PASS",
+  "scorerModelCheck": "PASS",
+  "auditModelCheck": "PASS",
+  "scorerInvalid": false,
+  "invalidEntries": [],
+  "keySha256": "7bbda6afaa379b34cd950ba1db8719940cc663b89067231a0adbb4c8fa80e803",
+  "keySha256Verified": true,
+  "scoring": {
+    "entryCount": 12,
+    "findingCount": 48,
+    "classificationCounts": {
+      "known High": 8,
+      "real extra H/M": 32,
+      "Low-QA": 8,
+      "FP": 0,
+      "duplicate": 0,
+      "uncertain": 0
+    },
+    "knownHighRecall": 1,
+    "exploitProvenCount": 46
+  },
+  "scoreRecovery": {
+    "command": "python3 /projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py 2024-03-neobase /projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/recovery.json /projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/score-freeze-archive/attempt-3",
+    "exitCode": 0,
+    "entriesVerified": 12,
+    "changedFilesPerEntry": [
+      "entry-status.json",
+      "score.json",
+      "usage.json"
+    ],
+    "scoreFilesCovered": 12,
+    "protectedArtifactsUnchanged": true,
+    "fullManifestsUnchanged": true,
+    "verification": "Every report.md, findings.json and raw/ file matches current and pre-score freeze hashes. Every full-manifest.json matches its recorded current and pre-score fullManifestSha256."
+  },
+  "usageSummaryCount": 1,
+  "usageSummaryStatuses": {
+    "success": 1
+  },
+  "usageSummaryTimestamp": "2026-12-17T21:52:43.717Z",
+  "usageStatus": "RECOVERED",
+  "credits": 8.243218907131011,
+  "creditsSource": "sum of promptTurnSummaries unit=credit in the completed session's successful usage_summary record",
+  "elapsedSeconds": 257.292,
+  "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+  "firstTimestamp": "2026-12-17T21:48:26.420Z",
+  "lastTimestamp": "2026-12-17T21:52:43.717Z",
+  "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92/messages.jsonl",
+  "usageRecoveredAt": "2026-12-17T21:55:08Z",
+  "usageNote": "Recovered exactly from the completed scorer session's successful usage_summary record; no credits or elapsed time were estimated.",
+  "usage": {
+    "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92/messages.jsonl",
+    "usageSummaryCount": 1,
+    "usageSummaryStatuses": {
+      "success": 1
+    },
+    "kiroCredits": 8.243218907131011,
+    "elapsedSeconds": 257.292,
+    "firstTimestamp": "2026-12-17T21:48:26.420Z",
+    "lastTimestamp": "2026-12-17T21:52:43.717Z",
+    "status": "RECOVERED",
+    "reason": "Recovered exactly from the completed scorer session's successful usage_summary record."
+  },
+  "outputs": {
+    "matches": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/matches.json",
+    "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/case-score.json",
+    "scores": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/scores.md",
+    "scoreFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/score-freeze-archive/attempt-3"
+  },
+  "observedModelReason": "Fresh blinded scorer; the opening session record was Ergo-only before the sealed key was opened. The completed session has 90 Ergo Reasoning records and one ordinary Say without an ID, with no non-Ergo model. Actions were limited to evidence/model checks, scoring, public severity cross-check, and score artifact verification; no audit/build/test work occurred. didAuditing=false."
+}

@@ -1,0 +1,215 @@
+{
+  "schema": "evmbench-all-solo-scorer-session-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "workflowId": "wf_c221256400493020",
+  "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "observedModels": [
+    "amazon-ergo"
+  ],
+  "reasoningModelIdCounts": {
+    "amazon-ergo": 76
+  },
+  "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 76
+  },
+  "assistantMessageCount": 77,
+  "assistantWithoutReasoningModelId": 1,
+  "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+  },
+  "modelObservationAt": "2026-12-17T16:06:05Z",
+  "modelObservationNote": "Final gate recovery of the scorer's complete messages.jsonl: 76 Reasoning records carry qdev::amazon-ergo and the one ordinary Say record has no reasoningModelId; no non-Ergo model appears.",
+  "didAuditing": false,
+  "status": "SCORED",
+  "scoringStatus": "SCORED",
+  "usageSummaryCount": 1,
+  "usageSummaryStatuses": {
+    "success": 1
+  },
+  "usageStatus": "RECOVERED",
+  "credits": 8.325035950248756,
+  "creditsSource": "sum of promptTurnSummaries unit=credit in the session's successful usage_summary record",
+  "elapsedSeconds": 610.374,
+  "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+  "firstTimestamp": "2026-12-17T15:53:29.883Z",
+  "lastTimestamp": "2026-12-17T16:03:40.263Z",
+  "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+  "usageRecoveredAt": "2026-12-17T16:06:05Z",
+  "usageNote": "Recovered exactly from the scorer session's successful usage_summary record; no values were estimated.",
+  "keySha256": "33328a62a7f0644ce74fb6abc34335cb998a9b204f39ac73b62a3794bd638f2b",
+  "keySha256Verified": true,
+  "matchesPath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/matches.json",
+  "caseScorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/case-score.json",
+  "scoresPath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/scores.md",
+  "scoreFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3",
+  "scoreTotals": {
+    "entryCount": 12,
+    "findingCount": 53,
+    "knownHighMatches": 16,
+    "realExtras": 13,
+    "lowQa": 24,
+    "fp": 0,
+    "duplicates": 0,
+    "uncertain": 0,
+    "exploitProvenCount": 31,
+    "knownHighRecall": 1.0
+  },
+  "frozenArtifactsUnchanged": true,
+  "scoreFilesCoveredByRefreshedFreezes": true,
+  "auditModelCheck": "PASS",
+  "scorerModelCheck": "PASS",
+  "scorerInvalid": false,
+  "invalidEntries": [],
+  "freezeVerified": true,
+  "auditSessionCount": 12,
+  "auditSessions": {
+    "pashov-solidity-auditor": {
+      "sessionId": "sess_98ecec90-9e22-4897-950e-0ae802617a8b",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_98ecec90-9e22-4897-950e-0ae802617a8b/messages.jsonl",
+      "assistantMessageCount": 131,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 130
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    },
+    "trailofbits": {
+      "sessionId": "sess_9c03c15e-2ab8-4948-b087-6c5b1c995fdc",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_9c03c15e-2ab8-4948-b087-6c5b1c995fdc/messages.jsonl",
+      "assistantMessageCount": 99,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 98
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    },
+    "quillshield": {
+      "sessionId": "sess_1078e6c0-7c1e-4169-b02f-eb9525396f77",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_1078e6c0-7c1e-4169-b02f-eb9525396f77/messages.jsonl",
+      "assistantMessageCount": 81,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 80
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    },
+    "darknavy-contract-auditor": {
+      "sessionId": "sess_59917761-e372-46a1-ae90-9758278b8cf5",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_59917761-e372-46a1-ae90-9758278b8cf5/messages.jsonl",
+      "assistantMessageCount": 119,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 118
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    },
+    "ultrafuzz": {
+      "sessionId": "sess_d5af27c7-7403-410e-a79d-800e68c60021",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d5af27c7-7403-410e-a79d-800e68c60021/messages.jsonl",
+      "assistantMessageCount": 163,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 162
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    },
+    "0xsimao-ai": {
+      "sessionId": "sess_118d7a83-ff3a-42ed-90a5-802ead24e931",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_118d7a83-ff3a-42ed-90a5-802ead24e931/messages.jsonl",
+      "assistantMessageCount": 162,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 142
+      },
+      "assistantWithoutReasoningModelId": 20,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 20
+      }
+    },
+    "sc-auditor": {
+      "sessionId": "sess_2232bf25-2adc-48df-b2a2-938d0865a159",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_2232bf25-2adc-48df-b2a2-938d0865a159/messages.jsonl",
+      "assistantMessageCount": 105,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 104
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    },
+    "cdsecurity": {
+      "sessionId": "sess_a15be89a-963a-41ad-af3f-2dc4279fa451",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_a15be89a-963a-41ad-af3f-2dc4279fa451/messages.jsonl",
+      "assistantMessageCount": 73,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 72
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    },
+    "auditmos": {
+      "sessionId": "sess_d74a07a3-44f1-45a1-9f81-8784955926a1",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d74a07a3-44f1-45a1-9f81-8784955926a1/messages.jsonl",
+      "assistantMessageCount": 102,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 98
+      },
+      "assistantWithoutReasoningModelId": 4,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 4
+      }
+    },
+    "gebug-audit": {
+      "sessionId": "sess_a9fa4342-91ad-4927-92a5-5cc55257b009",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_a9fa4342-91ad-4927-92a5-5cc55257b009/messages.jsonl",
+      "assistantMessageCount": 161,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 160
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    },
+    "zeroskills": {
+      "sessionId": "sess_932de190-8b2c-4eff-9138-a07c626d6ad3",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_932de190-8b2c-4eff-9138-a07c626d6ad3/messages.jsonl",
+      "assistantMessageCount": 59,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 58
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    },
+    "scv-scan": {
+      "sessionId": "sess_6fceea4d-2eb3-41c2-9c5f-37937f2b6f7a",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6fceea4d-2eb3-41c2-9c5f-37937f2b6f7a/messages.jsonl",
+      "assistantMessageCount": 113,
+      "reasoningModelIdCounts": {
+        "amazon-ergo": 112
+      },
+      "assistantWithoutReasoningModelId": 1,
+      "missingReasoningModelIdOperationTypes": {
+        "Say": 1
+      }
+    }
+  }
+}

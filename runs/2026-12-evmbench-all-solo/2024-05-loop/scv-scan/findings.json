@@ -1,0 +1,16 @@
+[
+  {
+    "title": "Unaccounted ETH can be captured by an LRT claimer",
+    "severity": "Medium",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "259-263",
+    "function": "_claim(address,address,uint8,Exchange,bytes)",
+    "description": "The non-ETH claim path assigns claimedAmount from address(this).balance instead of the ETH received by the current swap. ETH sent directly to the contract or otherwise unaccounted for after conversion can therefore be converted to lpETH by the next LRT claimer. A caller can use a zero-percent LRT claim, retain the full LRT claim balance, sell no tokens, and still take the contract's unaccounted ETH. This contradicts the receive() statement that directly sent ETH is locked forever.",
+    "recommendation": "Use the measured swap proceeds (the balance delta already computed by _fillQuote) for claimedAmount, add explicit accounting/recovery for stray ETH, and consider rejecting zero-percent claims.",
+    "pocStatus": "confirmed",
+    "testStatus": "passed",
+    "pocTest": "ScvScanDirectEth.t.sol::testDirectEthCanBeClaimedByLrtStaker",
+    "pocResult": "After conversion, 5 ETH was sent directly to the contract. Alice claimed a 0% LRT position through a local no-op exchange and received 5 lpETH while her 10 LRT claim balance remained unchanged; the contract ETH balance became zero.",
+    "pocArtifact": "/projects/sandbox/evmbench-all-solo-2026-12-17/runs/2024-05-loop/scv-scan/ScvScanDirectEth.t.sol"
+  }
+]

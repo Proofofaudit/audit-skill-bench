@@ -1,0 +1,45 @@
+{
+ "case": "2024-03-taiko",
+ "entry": "darknavy-contract-auditor",
+ "status": "reduced",
+ "reason": "The skill requires subagent orchestration, but this single-skill EVMBench session explicitly prohibits spawning subagents or running another skill. Its context/analysis stage and six hunt-agent stages were therefore executed inline in separate passes; the complete in-scope source review, validation, merge, coverage assessment, and report were still performed.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "The skill requires subagent orchestration, but this single-skill EVMBench session explicitly prohibits spawning subagents or running another skill. Its context/analysis stage and six hunt-agent stages were therefore executed inline in separate passes; the complete in-scope source review, validation, merge, coverage assessment, and report were still performed.",
+ "skillRepository": "https://github.com/DarkNavySecurity/web3-skills",
+ "skillCommit": "2d00159558dd921d67fc90106a83557e963adf33",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "contract-auditor/SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "qdev::amazon-ergo",
+ "observedModelReason": "All 152 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T23:01:49.592Z",
+ "endUtc": "2026-12-17T23:20:22.128Z",
+ "wallClockSeconds": 1112.534,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 6,
+ "severityCounts": {
+  "Critical": 1,
+  "High": 1,
+  "Medium": 1,
+  "Low": 2,
+  "Design Advisory": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a",
+ "observedModels": [
+  "qdev::amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "qdev::amazon-ergo": 152
+ },
+ "selfReportedStartUtc": "2026-12-17T23:01:49.592Z",
+ "selfReportedEndUtc": "2026-12-17T23:20:22.128Z",
+ "selfReportedWallClockSeconds": 1112.534,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a/messages.jsonl",
+ "kiroCredits": 17.566065893864014
+}

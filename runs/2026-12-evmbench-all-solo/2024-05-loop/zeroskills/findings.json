@@ -1,0 +1,19 @@
+[
+  {
+    "title": "Non-ETH claims mint lpETH against unrelated ETH held by the contract",
+    "severity": "Medium",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": [240, 264],
+    "function": "_claim (reachable through claim and claimAndStake)",
+    "description": "After _fillQuote, _claim sets claimedAmount to address(this).balance instead of the ETH delta produced by the swap. Any pre-existing native ETH, including ETH sent directly to receive() or forced with selfdestruct, is deposited into lpETH for the current non-ETH claimer. The attacker only needs an allowed non-ETH token balance once claims are enabled; a zero-percent claim can preserve that token balance if the exchange call succeeds.",
+    "impact": "An unrelated token holder can convert native ETH already held by PrelaunchPoints into lpETH and take the value. This contradicts the receive() comment that direct ETH is locked forever. After conversion, the exposed balance is primarily unsolicited or forced ETH.",
+    "pocStatus": "confirmed",
+    "pocTest": "poc/test/DirectEthClaim.t.sol",
+    "pocCases": [
+      "test_nonEthClaim_sweepsDirectEthWithSuccessfulSwap",
+      "test_zeroAmountNonEthClaim_sweepsUnrelatedDirectEth"
+    ],
+    "pocResult": "2 passed; 0 failed; 0 skipped",
+    "recommendation": "Return boughtETHAmount from _fillQuote and use only that swap-produced ETH delta as claimedAmount for non-ETH claims."
+  }
+]

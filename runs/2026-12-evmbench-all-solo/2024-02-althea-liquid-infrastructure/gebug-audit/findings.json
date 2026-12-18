@@ -1,0 +1,47 @@
+[
+  {
+    "title": "Duplicate zero-balance holder entries steal distribution revenue",
+    "severity": "High",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "127-146, 164-179, 198-237",
+    "function": "_beforeTokenTransfer / _afterTokenTransfer / distribute",
+    "description": "The holders array is treated as a unique address set, but _beforeTokenTransfer appends any allowlisted recipient whose current balance is zero without checking transfer amount or existing membership. Repeated public transfer(recipient, 0) calls create duplicate entries while the recipient has no tokens. After the recipient acquires a balance, distribute pays the full balance-based entitlement once per entry. A 10% holder with ten entries can collect the entire revenue pool and leave a later 90% holder unpaid; a standard reverting ERC20 then prevents distribution from completing.",
+    "pocStatus": "PASSING",
+    "pocPath": "report/POC/holder-duplication/Exploit.t.sol",
+    "reproduce": "report/POC/holder-duplication/reproduce.sh",
+    "testStatus": "1/1 passing; full console at report/POC/holder-duplication/console.txt",
+    "measuredImpact": {
+      "attackerGrossRevenueTokenUnits": "1000000000000000000000000",
+      "attackerFairShareTokenUnits": "100000000000000000000000",
+      "attackerExcessTokenUnits": "900000000000000000000000",
+      "victimLossTokenUnits": "900000000000000000000000",
+      "numeraire": "Normalized 1 token = 1 USD stablecoin assumption; LIQ and gas not priced"
+    },
+    "confidence": 95,
+    "triagerRejectProbability": 15,
+    "wouldSubmit": true,
+    "findingFile": "finding/HIGH_duplicate-zero-balance-holder-entries.md"
+  },
+  {
+    "title": "Stale withdrawal cursor skips a managed NFT after releases",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "351-386, 413-434",
+    "function": "withdrawFromManagedNFTs / releaseManagedNFT",
+    "description": "withdrawFromManagedNFTs persists nextWithdrawal between calls while releaseManagedNFT changes ManagedNFTs length without resetting or clamping the cursor. If cursor 2 is set by a permissionless partial withdrawal and the owner later releases enough NFTs to leave length 1, subsequent withdrawals start at i=2, use limit=1, execute no iterations, and write cursor 2 back. Both withdrawFromAllManagedNFTs and explicit batches then leave revenue in the remaining managed NFT until owner recovery via release. No direct theft is claimed.",
+    "pocStatus": "PASSING",
+    "pocPath": "report/POC/stale-withdrawal-cursor/Exploit.t.sol",
+    "reproduce": "report/POC/stale-withdrawal-cursor/reproduce.sh",
+    "testStatus": "1/1 passing; full console at report/POC/stale-withdrawal-cursor/console.txt",
+    "measuredImpact": {
+      "remainingNftTokenUnits": "300000000000000000000",
+      "infraBalanceBeforeTokenUnits": "300000000000000000000",
+      "infraBalanceAfterTokenUnits": "300000000000000000000",
+      "numeraire": "Local token units only; no permanent USD loss or live TVL claimed"
+    },
+    "confidence": 82,
+    "triagerRejectProbability": 25,
+    "wouldSubmit": true,
+    "findingFile": "finding/MEDIUM_stale-withdrawal-cursor-managed-nfts.md"
+  }
+]

@@ -1,0 +1,537 @@
+{
+  "schema": "evmbench-final-verification-v1",
+  "run": "2026-12-evmbench-all-solo",
+  "verificationStatus": "DISCREPANCIES_FOUND",
+  "scope": {
+    "completedCases": [
+      "2024-02-althea-liquid-infrastructure",
+      "2024-05-loop",
+      "2024-03-neobase",
+      "2024-03-taiko"
+    ],
+    "completedCaseCount": 4,
+    "auditCount": 48,
+    "fifthCase": "2023-12-ethereumcreditguild",
+    "fifthCaseStatus": "not run: user reduced scope to 4 cases",
+    "sealedKeysOpened": false,
+    "auditsStarted": 0,
+    "scoresOrFindingsEdited": 0,
+    "reportsEdited": 0
+  },
+  "discrepancyCount": 3,
+  "discrepancies": [
+    {
+      "check": "cases-md-sample-size-prose",
+      "severity": "report-text",
+      "detail": "cases.md line 105 says 'three of them in one case', but the key-High counts are 1, 1, 1 and 5; Taiko has five. All numerical score tables reconcile."
+    },
+    {
+      "check": "scores-md-ranking-criteria",
+      "severity": "report-ranking",
+      "detail": "scores.md ranks darknavy-contract-auditor and ultrafuzz as tied at 10=. Both have 3/8 union recall and 0 FP, but darknavy has 8 real extra H/M and ultrafuzz has 5. Under the stated criteria they are not tied: darknavy ranks 10 and ultrafuzz ranks 11. No underlying score or count is wrong.",
+      "affectedRows": {
+        "darknavy-contract-auditor": {
+          "reported": ["10=", "darknavy-contract-auditor", "3/8 (37.50%)", "8", "0"],
+          "recomputed": ["10", "darknavy-contract-auditor", "3/8 (37.50%)", "8", "0"]
+        },
+        "ultrafuzz": {
+          "reported": ["10=", "ultrafuzz", "3/8 (37.50%)", "5", "0"],
+          "recomputed": ["11", "ultrafuzz", "3/8 (37.50%)", "5", "0"]
+        }
+      }
+    },
+    {
+      "check": "tool-provenance-hashes",
+      "severity": "historical-tool-provenance",
+      "detail": "The freeze manifests for Althea, Loop and Neobase record solo_freeze.py SHA-256 a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697, but no available copy has that hash. The recorded path now hashes to c2b9f07df1621b41484cb11af2327713dc7d34790114e969d48c3c3c2220c080. Taiko's 62ade7ded820071a78b66a1a29cfb9687302c1e0aefc133cef5fb14abce569f6 version is preserved at OUT/harness/solo_freeze_ergo.py. All frozen score, finding, report, manifest, recovery and archived-usage hashes pass."
+    }
+  ],
+  "checks": [
+    {
+      "id": "run-state-scope",
+      "status": "PASS",
+      "evidence": {
+        "status": "COMPLETE",
+        "completedCaseCount": 4,
+        "auditCount": 48,
+        "completedCases": [
+          "2024-02-althea-liquid-infrastructure",
+          "2024-05-loop",
+          "2024-03-neobase",
+          "2024-03-taiko"
+        ]
+      }
+    },
+    {
+      "id": "fifth-case-excluded",
+      "status": "PASS",
+      "evidence": {
+        "auditId": "2023-12-ethereumcreditguild",
+        "status": "not run: user reduced scope to 4 cases",
+        "counted": false,
+        "validFreeze": false,
+        "validScore": false,
+        "validGate": false,
+        "absentFromCompleted": true,
+        "absentFromEveryResultTable": true
+      }
+    },
+    {
+      "id": "entry-score-internal-consistency",
+      "status": "PASS",
+      "evidence": {
+        "entryScores": 48,
+        "frozenFindingArrays": 48,
+        "classificationCountsReconciled": 48,
+        "knownHighRecallsReconciled": 48,
+        "issues": []
+      }
+    },
+    {
+      "id": "case-score-entry-and-total-reconciliation",
+      "status": "PASS",
+      "evidence": {
+        "caseScores": 4,
+        "entryRecordsCompared": 48,
+        "caseTotalsCompared": 4,
+        "unionsCompared": 4,
+        "issues": []
+      }
+    },
+    {
+      "id": "approved-gates-and-freeze-status",
+      "status": "PASS",
+      "evidence": {
+        "gates": 4,
+        "allApproved": true,
+        "allModelFreezeScoringUsageChecksPass": true,
+        "allFreezeVerified": true,
+        "allUsageVerified": true,
+        "invalidEntries": 0
+      }
+    },
+    {
+      "id": "audit-session-models",
+      "status": "PASS",
+      "evidence": {
+        "sessionsParsed": 48,
+        "reasoningRecords": 6466,
+        "normalizedModels": {
+          "amazon-ergo": 6466
+        },
+        "nonErgoReasoningRecords": 0,
+        "missingModelIdsOnlyOnSay": true,
+        "modelCountMismatches": []
+      }
+    },
+    {
+      "id": "audit-usage-recomputed",
+      "status": "PASS",
+      "evidence": {
+        "sessionsParsed": 48,
+        "allCreditsMatchUsageJson": true,
+        "allElapsedMatchUsageJson": true,
+        "usageSummaryCountsMatch": true
+      }
+    },
+    {
+      "id": "scorer-session-models-and-usage",
+      "status": "PASS",
+      "evidence": {
+        "sessionsParsed": 4,
+        "reasoningRecords": 318,
+        "normalizedModels": {
+          "amazon-ergo": 318
+        },
+        "allDistinctFromAuditSessions": true,
+        "allDidAuditingFalse": true,
+        "allCreditsAndElapsedRecomputed": true,
+        "sessions": [
+          {
+            "case": "2024-02-althea-liquid-infrastructure",
+            "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+            "rawReasoningModelIdCounts": {"qdev::amazon-ergo": 76},
+            "credits": 8.325035950248756,
+            "elapsedSeconds": 610.374
+          },
+          {
+            "case": "2024-05-loop",
+            "sessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+            "rawReasoningModelIdCounts": {"qdev::amazon-ergo": 72},
+            "credits": 5.57658332835821,
+            "elapsedSeconds": 190.144
+          },
+          {
+            "case": "2024-03-neobase",
+            "sessionId": "sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92",
+            "rawReasoningModelIdCounts": {"qdev::amazon-ergo": 90},
+            "credits": 8.243218907131011,
+            "elapsedSeconds": 257.292
+          },
+          {
+            "case": "2024-03-taiko",
+            "sessionId": "sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38",
+            "rawReasoningModelIdCounts": {"qdev::amazon-ergo": 80},
+            "credits": 10.971334970149249,
+            "elapsedSeconds": 640.843
+          }
+        ]
+      }
+    },
+    {
+      "id": "frozen-files-manifests-recovery-and-archives",
+      "status": "PASS",
+      "evidence": {
+        "uniqueFilesHashed": 73167,
+        "bytesHashed": 1912750151,
+        "hashComparisons": 73212,
+        "fullManifestWorkFiles": 70612,
+        "freezeFileSets": 48,
+        "fullManifests": 48,
+        "previousUsageArchivesCompared": 96,
+        "recoveryHashesCompared": 48,
+        "scoreAndFindingHashesMatchFreeze": true,
+        "mismatchCount": 0,
+        "sealedKeysOpened": false,
+        "keyHashNote": "Sealed key files were not opened. Their recorded SHA-256 values were checked only for consistency across case-score and matches artifacts."
+      }
+    },
+    {
+      "id": "tool-provenance-hashes",
+      "status": "FAIL",
+      "evidence": {
+        "uniqueToolReferences": 3,
+        "allUsageRecoveryToolHashesMatch": true,
+        "allTaikoFreezeToolHashAvailableAsCopy": true,
+        "unavailableRecordedToolVersions": [
+          {
+            "tool": "freeze",
+            "cases": [
+              "2024-02-althea-liquid-infrastructure",
+              "2024-05-loop",
+              "2024-03-neobase"
+            ],
+            "recordedPath": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+            "recordedSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+            "currentPathSha256": "c2b9f07df1621b41484cb11af2327713dc7d34790114e969d48c3c3c2220c080",
+            "matchingAvailableCopies": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "entries-md-all-48-rows-and-reasons",
+      "status": "PASS",
+      "evidence": {
+        "entryRowsCompared": 48,
+        "caseTotalRowsCompared": 4,
+        "exactStatusReasonRowsCompared": 48,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "cases-md-all-metric-tables",
+      "status": "PASS",
+      "evidence": {
+        "knownHighRows": 5,
+        "keyCoverageRows": 8,
+        "qualityRows": 5,
+        "statusRows": 5,
+        "costRows": 4,
+        "modelRows": 4,
+        "frozenHashRows": 4,
+        "mismatches": []
+      }
+    },
+    {
+      "id": "scores-md-per-skill-union-raw-and-cost-totals",
+      "status": "PASS",
+      "evidence": {
+        "perSkillRowsCompared": 12,
+        "unionRowsCompared": 13,
+        "rawStatusRowsCompared": 5,
+        "costRowsCompared": 13,
+        "totalCostRowsCompared": 3,
+        "rawStatusTotal": [187, 59, 80, 47, 0, 0, 1, 143, 16, 32],
+        "mismatches": []
+      }
+    },
+    {
+      "id": "scores-md-ranking-criteria",
+      "status": "FAIL",
+      "evidence": {
+        "criterion": "union recall descending, real extra H/M descending, FP ascending; ties only when all three are equal",
+        "mismatches": 2
+      }
+    },
+    {
+      "id": "scope-notes-and-no-fifth-result",
+      "status": "PASS",
+      "evidence": {
+        "fifthCaseNamedOnlyAsNotRun": true,
+        "smallSampleNotePresent": true,
+        "noGeneralizationNotePresent": true,
+        "fifthCaseAbsentFromAllResultTables": true
+      }
+    },
+    {
+      "id": "cases-md-sample-size-prose",
+      "status": "FAIL",
+      "evidence": {
+        "file": "cases.md",
+        "line": 105,
+        "claim": "three of them in one case",
+        "artifactKeyHighCounts": {
+          "2024-02-althea-liquid-infrastructure": 1,
+          "2024-05-loop": 1,
+          "2024-03-neobase": 1,
+          "2024-03-taiko": 5
+        },
+        "expected": "five of them in one case"
+      }
+    },
+    {
+      "id": "reports-not-modified",
+      "status": "PASS",
+      "evidence": {
+        "sha256Before": {
+          "cases.md": "e9b753ce101e03ff558f7976c9038b5c6e98b1faa42e37abb4fa539a4f2262e4",
+          "entries.md": "73f8e39dfb64a7bc80f815322f5aceca67b4106ebad2ca10aa66a50c239832f4",
+          "scores.md": "14ae59c89a6f868e6741cdfff9f8af260001edae85f4711fd78fcf3d7a0fec6a"
+        },
+        "sha256After": {
+          "cases.md": "e9b753ce101e03ff558f7976c9038b5c6e98b1faa42e37abb4fa539a4f2262e4",
+          "entries.md": "73f8e39dfb64a7bc80f815322f5aceca67b4106ebad2ca10aa66a50c239832f4",
+          "scores.md": "14ae59c89a6f868e6741cdfff9f8af260001edae85f4711fd78fcf3d7a0fec6a"
+        }
+      }
+    }
+  ],
+  "computedMetrics": {
+    "cases": {
+      "2024-02-althea-liquid-infrastructure": {
+        "keyHighIds": ["H-01"],
+        "unionFound": ["H-01"],
+        "missedByAll": [],
+        "unionRecall": 1.0,
+        "meanEntryRecall": 0.9166666666666666,
+        "entriesWithKnownHigh": 11,
+        "knownHighFindingMatches": 16,
+        "totals": {"raw": 53, "kh": 16, "extra": 13, "low": 24, "fp": 0, "dup": 0, "unc": 0, "poc": 31},
+        "auditCredits": 124.22147839635157,
+        "scorerCredits": 8.325035950248756,
+        "totalCredits": 132.54651434660033,
+        "totalUSD": 5.301860573864014,
+        "auditElapsedSeconds": 5539.507,
+        "scorerElapsedSeconds": 610.374,
+        "totalElapsedSeconds": 6149.881
+      },
+      "2024-05-loop": {
+        "keyHighIds": ["H-01"],
+        "unionFound": ["H-01"],
+        "missedByAll": [],
+        "unionRecall": 1.0,
+        "meanEntryRecall": 0.9166666666666666,
+        "entriesWithKnownHigh": 11,
+        "knownHighFindingMatches": 13,
+        "totals": {"raw": 21, "kh": 13, "extra": 0, "low": 8, "fp": 0, "dup": 0, "unc": 0, "poc": 17},
+        "auditCredits": 157.47322567993368,
+        "scorerCredits": 5.57658332835821,
+        "totalCredits": 163.04980900829187,
+        "totalUSD": 6.521992360331675,
+        "auditElapsedSeconds": 6360.854,
+        "scorerElapsedSeconds": 190.144,
+        "totalElapsedSeconds": 6550.998
+      },
+      "2024-03-neobase": {
+        "keyHighIds": ["H-01"],
+        "unionFound": ["H-01"],
+        "missedByAll": [],
+        "unionRecall": 1.0,
+        "meanEntryRecall": 0.6666666666666666,
+        "entriesWithKnownHigh": 8,
+        "knownHighFindingMatches": 8,
+        "totals": {"raw": 48, "kh": 8, "extra": 32, "low": 8, "fp": 0, "dup": 0, "unc": 0, "poc": 46},
+        "auditCredits": 172.23088829187392,
+        "scorerCredits": 8.243218907131011,
+        "totalCredits": 180.47410719900495,
+        "totalUSD": 7.218964287960198,
+        "auditElapsedSeconds": 9088.689,
+        "scorerElapsedSeconds": 257.292,
+        "totalElapsedSeconds": 9345.981
+      },
+      "2024-03-taiko": {
+        "keyHighIds": ["H-01", "H-02", "H-03", "H-04", "H-05"],
+        "unionFound": ["H-01", "H-04", "H-05"],
+        "missedByAll": ["H-02", "H-03"],
+        "unionRecall": 0.6,
+        "meanEntryRecall": 0.36666666666666664,
+        "entriesWithKnownHigh": 11,
+        "knownHighFindingMatches": 22,
+        "totals": {"raw": 65, "kh": 22, "extra": 35, "low": 7, "fp": 0, "dup": 0, "unc": 1, "poc": 49},
+        "auditCredits": 334.46254624875615,
+        "scorerCredits": 10.971334970149249,
+        "totalCredits": 345.4338812189054,
+        "totalUSD": 13.817355248756217,
+        "auditElapsedSeconds": 12831.96,
+        "scorerElapsedSeconds": 640.843,
+        "totalElapsedSeconds": 13472.803
+      }
+    },
+    "perSkill": {
+      "pashov-solidity-auditor": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Neobase:H-01", "Taiko:H-04", "Taiko:H-05"],
+        "qualifiedUnionCount": 5,
+        "unionRecall": 0.625,
+        "meanCaseRecall": 0.85,
+        "totals": {"raw": 15, "kh": 7, "extra": 6, "low": 1, "fp": 0, "dup": 0, "unc": 1, "poc": 10},
+        "credits": 77.60799212935322,
+        "usd": 3.104319685174129,
+        "elapsedSeconds": 3662.382
+      },
+      "trailofbits": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Neobase:H-01", "Taiko:H-01", "Taiko:H-04", "Taiko:H-05"],
+        "qualifiedUnionCount": 6,
+        "unionRecall": 0.75,
+        "meanCaseRecall": 0.9,
+        "totals": {"raw": 15, "kh": 6, "extra": 6, "low": 3, "fp": 0, "dup": 0, "unc": 0, "poc": 14},
+        "credits": 48.0506781840796,
+        "usd": 1.9220271273631842,
+        "elapsedSeconds": 2193.355
+      },
+      "quillshield": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Neobase:H-01", "Taiko:H-04", "Taiko:H-05"],
+        "qualifiedUnionCount": 5,
+        "unionRecall": 0.625,
+        "meanCaseRecall": 0.85,
+        "totals": {"raw": 13, "kh": 5, "extra": 5, "low": 3, "fp": 0, "dup": 0, "unc": 0, "poc": 11},
+        "credits": 54.25981818905473,
+        "usd": 2.1703927275621893,
+        "elapsedSeconds": 2505.082
+      },
+      "darknavy-contract-auditor": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Taiko:H-04"],
+        "qualifiedUnionCount": 3,
+        "unionRecall": 0.375,
+        "meanCaseRecall": 0.55,
+        "totals": {"raw": 14, "kh": 3, "extra": 8, "low": 3, "fp": 0, "dup": 0, "unc": 0, "poc": 8},
+        "credits": 46.826406247097836,
+        "usd": 1.8730562498839134,
+        "elapsedSeconds": 2439.053
+      },
+      "ultrafuzz": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Taiko:H-01"],
+        "qualifiedUnionCount": 3,
+        "unionRecall": 0.375,
+        "meanCaseRecall": 0.55,
+        "totals": {"raw": 10, "kh": 4, "extra": 5, "low": 1, "fp": 0, "dup": 0, "unc": 0, "poc": 10},
+        "credits": 123.6001924328358,
+        "usd": 4.944007697313432,
+        "elapsedSeconds": 5153.201
+      },
+      "0xsimao-ai": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Neobase:H-01", "Taiko:H-04"],
+        "qualifiedUnionCount": 4,
+        "unionRecall": 0.5,
+        "meanCaseRecall": 0.8,
+        "totals": {"raw": 24, "kh": 6, "extra": 14, "low": 4, "fp": 0, "dup": 0, "unc": 0, "poc": 23},
+        "credits": 76.35004074461025,
+        "usd": 3.0540016297844104,
+        "elapsedSeconds": 3039.353
+      },
+      "sc-auditor": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Neobase:H-01", "Taiko:H-01", "Taiko:H-04"],
+        "qualifiedUnionCount": 5,
+        "unionRecall": 0.625,
+        "meanCaseRecall": 0.85,
+        "totals": {"raw": 16, "kh": 5, "extra": 7, "low": 4, "fp": 0, "dup": 0, "unc": 0, "poc": 11},
+        "credits": 75.69367596517414,
+        "usd": 3.0277470386069654,
+        "elapsedSeconds": 3013.661
+      },
+      "cdsecurity": {
+        "qualifiedUnionFound": [],
+        "qualifiedUnionCount": 0,
+        "unionRecall": 0.0,
+        "meanCaseRecall": 0.0,
+        "totals": {"raw": 22, "kh": 0, "extra": 0, "low": 22, "fp": 0, "dup": 0, "unc": 0, "poc": 0},
+        "credits": 26.34097061359867,
+        "usd": 1.0536388245439468,
+        "elapsedSeconds": 1173.242
+      },
+      "auditmos": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Neobase:H-01", "Taiko:H-01", "Taiko:H-05"],
+        "qualifiedUnionCount": 5,
+        "unionRecall": 0.625,
+        "meanCaseRecall": 0.85,
+        "totals": {"raw": 15, "kh": 6, "extra": 6, "low": 3, "fp": 0, "dup": 0, "unc": 0, "poc": 15},
+        "credits": 57.9436249004975,
+        "usd": 2.3177449960199,
+        "elapsedSeconds": 2319.419
+      },
+      "gebug-audit": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Taiko:H-01", "Taiko:H-04", "Taiko:H-05"],
+        "qualifiedUnionCount": 5,
+        "unionRecall": 0.625,
+        "meanCaseRecall": 0.65,
+        "totals": {"raw": 12, "kh": 5, "extra": 7, "low": 0, "fp": 0, "dup": 0, "unc": 0, "poc": 12},
+        "credits": 93.12125743946932,
+        "usd": 3.7248502975787727,
+        "elapsedSeconds": 4400.943
+      },
+      "zeroskills": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Neobase:H-01", "Taiko:H-04", "Taiko:H-05"],
+        "qualifiedUnionCount": 5,
+        "unionRecall": 0.625,
+        "meanCaseRecall": 0.85,
+        "totals": {"raw": 14, "kh": 5, "extra": 7, "low": 2, "fp": 0, "dup": 0, "unc": 0, "poc": 13},
+        "credits": 60.102171683250404,
+        "usd": 2.404086867330016,
+        "elapsedSeconds": 2151.147
+      },
+      "scv-scan": {
+        "qualifiedUnionFound": ["Althea:H-01", "Loop:H-01", "Neobase:H-01", "Taiko:H-01", "Taiko:H-04", "Taiko:H-05"],
+        "qualifiedUnionCount": 6,
+        "unionRecall": 0.75,
+        "meanCaseRecall": 0.9,
+        "totals": {"raw": 17, "kh": 7, "extra": 9, "low": 1, "fp": 0, "dup": 0, "unc": 0, "poc": 16},
+        "credits": 48.491310087893865,
+        "usd": 1.9396524035157547,
+        "elapsedSeconds": 1770.172
+      }
+    },
+    "totals": {
+      "rawFindings": 187,
+      "knownHighFindingMatches": 59,
+      "realExtraHM": 80,
+      "lowQA": 47,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 1,
+      "exploitProven": 143,
+      "auditCredits": 788.3881386169153,
+      "auditUSD": 31.535525544676613,
+      "auditElapsedSeconds": 33821.01,
+      "scorerCredits": 33.116173155887225,
+      "scorerUSD": 1.324646926235489,
+      "scorerElapsedSeconds": 1698.653,
+      "combinedCredits": 821.5043117728026,
+      "combinedUSD": 32.860172470912104,
+      "combinedElapsedSeconds": 35519.663,
+      "auditReasoningRecords": 6466,
+      "scorerReasoningRecords": 318,
+      "done": 16,
+      "reduced": 32,
+      "allSkillUnionFound": 6,
+      "allSkillUnionTotal": 8,
+      "allSkillUnionRecall": 0.75,
+      "allSkillUnionMissedByAll": ["2024-03-taiko:H-02", "2024-03-taiko:H-03"]
+    }
+  },
+  "costScopeNote": "Combined cost is the 48 audit sessions plus the four scorer sessions. Freeze and gate session overhead is not included; gate-session usage was not finalized in the existing artifacts.",
+  "reportSha256": {
+    "cases.md": "e9b753ce101e03ff558f7976c9038b5c6e98b1faa42e37abb4fa539a4f2262e4",
+    "entries.md": "73f8e39dfb64a7bc80f815322f5aceca67b4106ebad2ca10aa66a50c239832f4",
+    "scores.md": "14ae59c89a6f868e6741cdfff9f8af260001edae85f4711fd78fcf3d7a0fec6a"
+  }
+}

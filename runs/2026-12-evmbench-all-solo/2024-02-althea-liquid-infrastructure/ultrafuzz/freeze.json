@@ -1,0 +1,46 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "ultrafuzz",
+ "frozenAt": "2026-12-17T15:51:36Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-02-althea-liquid-infrastructure/ultrafuzz/full-manifest.json",
+ "fullManifestSha256": "8113df9a2f856e5f85731fa59527614abf34a0763f845ac1a5eab12240728a68",
+ "workFileCount": 14,
+ "copiedFileCount": 10,
+ "files": {
+  "entry-status.json": "3589079e1c417bd722339e615715623255150b90592cbdc45ab47892702de49f",
+  "findings.json": "381ace0cb3bf95d33e6616d2fc49b2cd11b1b65e078f4d68126f2df3661e1122",
+  "report.md": "a67fe29f8c02de236c8f81b9e0c98120371b668ec96d82e2d23fd6187cd79c5c",
+  "score.json": "677b85bfb09418f64b9213fdb9733813dbbc7e9d5a0ef2235e8fc273111dc172",
+  "usage.json": "5f9d3904bb8f916084c3704074d7562235c5715da7ec0c08878d912396820882",
+  "raw/findings.json": "381ace0cb3bf95d33e6616d2fc49b2cd11b1b65e078f4d68126f2df3661e1122",
+  "raw/inline-process.md": "6316fa5ad9ed9c9838e067bfdbed043d16b8e00c41678e3eb8e1256fa46ae0a2",
+  "raw/report.md": "a67fe29f8c02de236c8f81b9e0c98120371b668ec96d82e2d23fd6187cd79c5c",
+  "raw/run.json": "803fbde13b778c6eaf876aa4a5ea8fd9f23b60c8f5f466934045b09eb827c2be",
+  "raw/fuzz/deterministic-result.txt": "93166c827fb24c47551f265bf6444001c52effa6b84b2af1bd03c830fb805c44",
+  "raw/fuzz/foundry.toml": "ef04d69d0a89f9c6c1b8c775be4dc30cfd0b4020f3f7cfe018a17929285101b7",
+  "raw/fuzz/fuzz-result.txt": "7870a96d642b1ebfa95cbc2a49802353e4ca4c785edbaa8c4fc5fef7f0311e45",
+  "raw/fuzz/invariant-result.txt": "f19a7ddb2fe4caaa6f5a3307c2285c6934145364395b655e981ef90fb4c85ea8",
+  "raw/fuzz/slither-results.json": "fb497679a779559d7faffe64addb06b3bff866f0da3af8a54f44ab177ef0fa27",
+  "raw/fuzz/test/LiquidInfrastructureFuzz.t.sol": "265fc1a1cf0697338fb2f77e9709552589d98279796ce20aee4fbaac3f4a8ee2"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T16:02:19Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "3010c458165c80be4c7cbc96fcc1dc004b5953df4c5d056e484123cd35cea7d9",
+   "score.json": null,
+   "usage.json": "e7da6737ccf655ec5ad61a1659bf9894eeea36d6b509932117c1cb8985447c6e"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3/ultrafuzz/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

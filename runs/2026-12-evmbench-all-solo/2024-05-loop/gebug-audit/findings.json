@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Direct ETH after conversion can be swept by an LRT claimer or left locked",
+    "severity": "Low",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "240-266, 379-392, 491-506",
+    "function": "receive(), _claim(), _fillQuote(), recoverERC20()",
+    "description": "receive() accepts untracked direct ETH. _claim() assigns claimedAmount from address(this).balance instead of the LRT swap proceeds, so any direct ETH present is credited to an LRT claimant even with a zero-percent sale. If no LRT claim sweeps it, recoverERC20() cannot recover native ETH and the amount remains locked. The demonstrated source is a post-conversion direct transfer; no path forcing ordinary staked user ETH into this state was found. Local PoC measured 10 ETH-equivalent lpETH to the attacker while retaining the LRT position, with 10 ETH victim loss in token units.",
+    "pocStatus": "PASSING",
+    "poc": "report/POC/direct-eth-claim-sweep/Exploit.t.sol",
+    "pocTest": "test_C1_LrtClaimSweepsDirectEthWithoutReducingLrt",
+    "reproduce": "report/POC/direct-eth-claim-sweep/reproduce.sh",
+    "testStatus": "PASS",
+    "testEvidence": "report/POC/direct-eth-claim-sweep/console.txt",
+    "preconditions": [
+      "Attacker holds a whitelisted LRT balance",
+      "Third-party ETH is already present through a direct transfer or selfdestruct after conversion",
+      "lpETH accepts the ETH deposit"
+    ],
+    "findingFile": "finding/LOW_direct-eth-claim-sweep.md",
+    "submissionStatus": "not-submittable: confidence 55, external-victim forceability unproven, exact blind bounty matrix unavailable"
+  }
+]

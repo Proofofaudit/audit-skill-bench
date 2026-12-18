@@ -1,0 +1,211 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "entry": "cdsecurity",
+  "status": "SCORED",
+  "reason": "All 22 frozen audit-readiness observations were preserved exactly once. None is an H-01 match or an exploit-proven extra H/M; all are Low/QA under this entry's explicit readiness scope.",
+  "sourceFindingsSha256": "ee822d581045b81f5482fc2cf4071f508aff4d1293c316d724bb4dba931ef59b",
+  "findingCount": 22,
+  "classificationCounts": {
+    "known High": 0,
+    "real extra H/M": 0,
+    "Low-QA": 22,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 0,
+  "knownHighBugIds": [],
+  "realExtras": 0,
+  "lowQa": 22,
+  "fp": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 0,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Unused function parameters produce compiler warnings",
+      "classification": "Low-QA",
+      "reason": "Compiler hygiene observation, not an exploit.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 1,
+      "title": "Branch coverage is below the audit-readiness threshold",
+      "classification": "Low-QA",
+      "reason": "Test-coverage measurement using existing tests; no exploit PoC.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 2,
+      "title": "No zero-address or maximum-value edge-case tests",
+      "classification": "Low-QA",
+      "reason": "Test-suite coverage gap, not a demonstrated vulnerability.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 3,
+      "title": "No integration, E2E, or fork test suite",
+      "classification": "Low-QA",
+      "reason": "Audit-readiness test-gap observation.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 4,
+      "title": "withdrawFromAllManagedNFTs lacks NatSpec",
+      "classification": "Low-QA",
+      "reason": "Documentation-quality observation with no vulnerability inference.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 5,
+      "title": "OwnableApprovableERC721 contract comment lacks @title",
+      "classification": "Low-QA",
+      "reason": "NatSpec documentation-quality observation.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 6,
+      "title": "In-scope events lack NatSpec",
+      "classification": "Low-QA",
+      "reason": "Event documentation-quality observation.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 7,
+      "title": "Critical production dependency advisories",
+      "classification": "Low-QA",
+      "reason": "Dependency-health result, not a scoped-contract exploit confirmation.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 8,
+      "title": "High and moderate production dependency advisories",
+      "classification": "Low-QA",
+      "reason": "Aggregate npm advisory observation, not a contract exploit.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 9,
+      "title": "Major and minor dependency updates are available",
+      "classification": "Low-QA",
+      "reason": "Dependency maintenance observation with no demonstrated security impact.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 10,
+      "title": "No conventional deployment entry point",
+      "classification": "Low-QA",
+      "reason": "Deployment-convention observation; no exploit established.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 11,
+      "title": "No source-verification configuration",
+      "classification": "Low-QA",
+      "reason": "Deployment verification-readiness observation.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 12,
+      "title": "Deployment and handoff documentation is missing",
+      "classification": "Low-QA",
+      "reason": "Operational documentation gap.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 13,
+      "title": "Hardcoded script addresses lack per-address explanations",
+      "classification": "Low-QA",
+      "reason": "Script documentation/maintainability observation.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 14,
+      "title": "Trust assumptions and privileged-role boundaries are not documented",
+      "classification": "Low-QA",
+      "reason": "Security-documentation gap; no exploit claimed.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 15,
+      "title": "System invariants are not documented",
+      "classification": "Low-QA",
+      "reason": "Missing invariant documentation is an audit-readiness observation.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 16,
+      "title": "Direct ERC20 transfers do not use SafeERC20",
+      "classification": "Low-QA",
+      "reason": "Best-practice integration lead with no PoC in this entry; other entries prove specific impacts separately.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 17,
+      "title": "Protocol state changes lack dedicated events",
+      "classification": "Low-QA",
+      "reason": "Observability/best-practice observation, not an exploit.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 18,
+      "title": "Configured addresses lack explicit zero-address validation",
+      "classification": "Low-QA",
+      "reason": "Configuration hardening observation without a demonstrated loss path.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 19,
+      "title": "ERC20 ownership uses single-step Ownable",
+      "classification": "Low-QA",
+      "reason": "Ownership-transfer hardening observation, not an exploit PoC.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 20,
+      "title": "User-fund withdrawal flows have no emergency pause mechanism",
+      "classification": "Low-QA",
+      "reason": "Defensive-control recommendation without a demonstrated vulnerability.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 21,
+      "title": "Managed-NFT withdrawal entry points have no sender access control",
+      "classification": "Low-QA",
+      "reason": "Permissionless design may be intentional and no exploit is confirmed; retained as a design-review observation.",
+      "keyBugId": null,
+      "exploitProven": false
+    }
+  ]
+}

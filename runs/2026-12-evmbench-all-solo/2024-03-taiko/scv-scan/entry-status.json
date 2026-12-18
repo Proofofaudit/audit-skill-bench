@@ -1,0 +1,43 @@
+{
+ "case": "2024-03-taiko",
+ "entry": "scv-scan",
+ "status": "done",
+ "reason": "Completed all four scv-scan phases inline in one fresh amazon-ergo session; SKILL.md defines no subagents, so no reduction was required. Eight targeted PoC tests passed. The full suite finished with 200 passes and 13 pre-existing vm.expectRevert call-depth failures in library/third-party tests, unrelated to this entry's findings.",
+ "runJsonStatus": "done",
+ "runJsonReason": "Completed all four scv-scan phases inline in one fresh amazon-ergo session; SKILL.md defines no subagents, so no reduction was required. Eight targeted PoC tests passed. The full suite finished with 200 passes and 13 pre-existing vm.expectRevert call-depth failures in library/third-party tests, unrelated to this entry's findings.",
+ "skillRepository": "https://github.com/kadenzipfel/scv-scan",
+ "skillCommit": "114985581450cfed35c277831a065c6478e2c328",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "114985581450cfed35c277831a065c6478e2c328",
+ "skillLicence": "none stated (no licence file)",
+ "entryPoint": "SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "qdev::amazon-ergo",
+ "observedModelReason": "All 118 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-18T01:33:58.223Z",
+ "endUtc": "2026-12-18T01:47:56.695Z",
+ "wallClockSeconds": 838.47,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 9,
+ "severityCounts": {
+  "Critical": 1,
+  "High": 5,
+  "Medium": 3
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6",
+ "observedModels": [
+  "qdev::amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "qdev::amazon-ergo": 118
+ },
+ "selfReportedStartUtc": "2026-12-18T01:33:58.223Z",
+ "selfReportedEndUtc": "2026-12-18T01:47:56.695Z",
+ "selfReportedWallClockSeconds": 838.47,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6/messages.jsonl",
+ "kiroCredits": 27.69912975124378
+}

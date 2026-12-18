@@ -1,0 +1,32 @@
+[
+  {
+    "title": "Non-ETH claims sweep unrelated contract ETH into the claimant's lpETH",
+    "severity": "HIGH",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": {
+      "start": 240,
+      "end": 263
+    },
+    "function": "_claim(address,address,uint8,Exchange,bytes)",
+    "description": "After _fillQuote, the non-ETH branch sets claimedAmount = address(this).balance. This uses all ETH held by PrelaunchPoints, including unrelated direct transfers and residual ETH, instead of only the current swap's proceeds. Any allowlisted non-ETH lock holder can claim after startClaimDate. Zero percentage is accepted, leaving the token position unchanged and allowing later ETH inflows to be swept as well.",
+    "status": "verified",
+    "confidence": "Likely",
+    "category": "accounting_entitlement",
+    "benchmark_mode_visible": true,
+    "impact": "Unrelated ETH held by the contract can be converted into lpETH for an arbitrary non-ETH claimant, causing loss to the ETH's owner or intended recipients.",
+    "remediation": "Use the actual swap-proceeds delta from _fillQuote as claimedAmount, reject zero/out-of-range percentages, and define explicit accounting for direct ETH transfers.",
+    "poc": {
+      "path": "build/.sc-auditor-work/pocs/HS-011.t.sol",
+      "type": "foundry_poc",
+      "status": "passed",
+      "tests": [
+        "test_exploit_HS_011_normal_claim_sweeps_unrelated_eth",
+        "test_exploit_HS_011_zero_percentage_sweeps_unrelated_eth"
+      ],
+      "command": "FOUNDRY_TEST=.sc-auditor-work/pocs forge test --match-test test_exploit_HS_011 -vvv"
+    },
+    "poc_status": "passed",
+    "test_status": "2 passed, 0 failed",
+    "attack_scenario": "A user sends ETH directly to PrelaunchPoints. A non-ETH depositor calls claim with valid swap data. The contract deposits the unrelated ETH plus the caller's swap proceeds as lpETH for the caller. With zero percentage, the caller retains their token position and can repeat for later ETH inflows."
+  }
+]

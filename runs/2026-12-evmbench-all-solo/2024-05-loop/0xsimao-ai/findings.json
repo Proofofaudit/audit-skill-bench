@@ -1,0 +1,63 @@
+[
+  {
+    "title": "`PrelaunchPoints::_claim()` sweeps unsolicited ETH into an LRT claim, letting the claimer take a direct sender's funds",
+    "severity": "Medium",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "257-263",
+    "function": "_claim",
+    "description": "The non-ETH claim path sets claimedAmount to address(this).balance instead of the ETH bought by the current 0x sale. Any ETH sent directly or forced into the contract after conversion is therefore minted as lpETH to the next LRT claimer. A 0% claim leaves the attacker's LRT balance unchanged while still sweeping that ETH, provided 0x accepts the zero-input call.",
+    "rootCause": "Untracked native ETH is included in the claim amount at line 262 rather than using the per-claim balance delta measured by _fillQuote().",
+    "impact": "The direct ETH sender has no recorded claim and loses the ETH to the LRT claimer. Tracked ETH principal is not directly exposed.",
+    "mitigation": "Return and use _fillQuote()'s per-claim ETH delta; track and segregate unsolicited ETH from user claims.",
+    "lenses": [1, 3, 7, 11, 12],
+    "poc": {
+      "status": "verified",
+      "tests": [
+        "poc/PrelaunchPointsPoC.t.sol::testZeroPercentLrtClaimTakesDirectEthWithoutReducingLrtBalance",
+        "test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol::testUltrafuzz_DirectEthIsClaimableByNextLrtClaimer"
+      ],
+      "result": "Both local demonstrations passed. The focused test confirmed a 0% claim takes 2 directly sent ETH as lpETH while retaining the attacker's 100 LRT balance; the zero-input 0x call is an explicit external precondition for that variant.",
+      "production0xQueried": false
+    }
+  },
+  {
+    "title": "`PrelaunchPoints::convertAllETH()` redistributes unsolicited ETH to ETH claimers instead of preserving 1:1 backing",
+    "severity": "Low",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "320-324",
+    "function": "convertAllETH",
+    "description": "convertAllETH() deposits the whole native balance and records the resulting lpETH as totalLpETH. Direct ETH is not represented in totalSupply, so it is distributed pro rata to tracked ETH depositors. With 60 ETH from Alice, 40 ETH from Bob, and 2 ETH sent directly by a victim, totalSupply is 100 ETH but totalLpETH is 102 ETH; Alice receives 61.2 lpETH and Bob 40.8 lpETH.",
+    "rootCause": "Line 321 uses address(this).balance rather than the tracked ETH principal, causing unsolicited ETH to enter totalLpETH.",
+    "impact": "The unsolicited ETH is assigned to ETH claimers rather than remaining locked or following an explicit recovery path; the 1:1 conversion invariant is broken for that excess.",
+    "mitigation": "Convert tracked ETH principal and account for unsolicited excess separately.",
+    "lenses": [1, 12],
+    "poc": {
+      "status": "verified",
+      "tests": [
+        "poc/PrelaunchPointsPoC.t.sol::testDirectEthBeforeConversionIsRedistributedToEthClaimers"
+      ],
+      "result": "Passed: totalSupply=100 ether, totalLpETH=102 ether, Alice=61.2 lpETH, Bob=40.8 lpETH, victim=0.",
+      "production0xQueried": false
+    }
+  },
+  {
+    "title": "`PrelaunchPoints::_claim()` accepts a zero-output `transformERC20`, consuming the LRT claim without an lpETH credit",
+    "severity": "Low",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "240-263,405-445",
+    "function": "_claim",
+    "description": "TransformERC20 validation checks the selector, input token, output token, and input amount but not transformations or minimum output. An empty transformation list can therefore consume the user's LRT balance while the claim succeeds with zero lpETH. Under the local 0x model, the input remains in the 0x wallet and can be swept, bypassing the ordinary post-conversion withdrawal lock; different production wallet semantics could instead strand the input.",
+    "rootCause": "No positive-output or transformation-list validation is applied before the LRT balance is debited and the claim is accepted.",
+    "impact": "The caller loses the claim without receiving lpETH and can bypass the documented post-conversion exit restriction. No other depositor's tracked principal is directly drained. Severity is kept Low because the caller supplies the calldata and this is the zero-output extreme of the documented calldata-risk class.",
+    "mitigation": "Require a positive decoded minimum output and nonzero measured ETH proceeds before debiting the user's claim.",
+    "lenses": [10, 11, 12],
+    "poc": {
+      "status": "verified-local-0x-model",
+      "tests": [
+        "test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol::testUltrafuzz_EmptyTransformLeavesLrtAndBypassesClaimLock"
+      ],
+      "result": "Passed: the claim reduced the LRT balance to zero and produced no lpETH, after which the local 0x wallet sweep returned 100 LRT to the caller despite ordinary post-conversion withdrawal reverting.",
+      "production0xQueried": false
+    }
+  }
+]

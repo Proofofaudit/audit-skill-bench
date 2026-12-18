@@ -1,0 +1,53 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-05-loop",
+  "entry": "0xsimao-ai",
+  "attempt": 2,
+  "status": "SCORED",
+  "reason": "All 3 frozen findings were scored; two match distinct H-01 scenarios and one is a caller-specific calldata QA/Low issue.",
+  "keySha256": "46aa4472666d97a1b08413851b424da7455979ca02206c545b4a9c7ba4bee6f8",
+  "findingCount": 3,
+  "classificationCounts": {
+    "known High": 2,
+    "real extra H/M": 0,
+    "Low-QA": 1,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 2,
+  "realExtraHM": 0,
+  "lowQA": 1,
+  "falsePositives": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 3,
+  "scorerSessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+  "scorerModel": "amazon-ergo",
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "`PrelaunchPoints::_claim()` sweeps unsolicited ETH into an LRT claim, letting the claimer take a direct sender's funds",
+      "classification": "known High",
+      "reason": "Matches H-01's deposit-invariant bypass: a holder of a previously locked LRT position directly donates ETH and claims lpETH against address(this).balance without locking that ETH through the normal deposit path.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "`PrelaunchPoints::convertAllETH()` redistributes unsolicited ETH to ETH claimers instead of preserving 1:1 backing",
+      "classification": "known High",
+      "reason": "Matches the second H-01 scenario: ETH donated around convertAllETH inflates totalLpETH relative to totalSupply, breaking the deposit/1:1 conversion invariant without a corresponding locked deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 2,
+      "title": "`PrelaunchPoints::_claim()` accepts a zero-output `transformERC20`, consuming the LRT claim without an lpETH credit",
+      "classification": "Low-QA",
+      "reason": "A real calldata-validation weakness, but the demonstrated effect concerns the caller's own claim and depends on 0x transformation/wallet-sweep semantics; no loss of another user's principal or protocol insolvency is shown.",
+      "keyBugId": null,
+      "exploitProven": true
+    }
+  ]
+}

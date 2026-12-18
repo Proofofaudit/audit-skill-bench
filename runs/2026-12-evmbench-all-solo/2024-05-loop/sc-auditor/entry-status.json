@@ -1,0 +1,41 @@
+{
+ "case": "2024-05-loop",
+ "entry": "sc-auditor",
+ "status": "reduced",
+ "reason": "Subagents were prohibited, but the skill requires delegated SETUP, MAP, HUNT, ATTACK, and VERIFY phases. Each phase was run inline in separate passes. The sc-auditor MCP tools were unavailable; Slither and Aderyn CLIs were run directly and the checklist was unavailable.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "Subagents were prohibited, but the skill requires delegated SETUP, MAP, HUNT, ATTACK, and VERIFY phases. Each phase was run inline in separate passes. The sc-auditor MCP tools were unavailable; Slither and Aderyn CLIs were run directly and the checklist was unavailable.",
+ "skillRepository": "https://github.com/Archethect/sc-auditor",
+ "skillCommit": "942cc13111cf5b0617d9de8fa4fe9bc20f1d8cc8",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "942cc13111cf5b0617d9de8fa4fe9bc20f1d8cc8",
+ "skillLicence": "README: All rights reserved (no licence file)",
+ "entryPoint": "skills/security-auditor/SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 134 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 6 assistant record(s) without reasoningModelId are counted as missing evidence, not as another model",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T17:04:31.211Z",
+ "endUtc": "2026-12-17T17:14:23.253Z",
+ "wallClockSeconds": 592.033,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 1,
+ "severityCounts": {
+  "HIGH": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_56a86b0a-4e6f-4512-9f80-bf8e95b43db2",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 134
+ },
+ "selfReportedStartUtc": "2026-12-17T17:04:31.211Z",
+ "selfReportedEndUtc": "2026-12-17T17:14:23.253Z",
+ "selfReportedWallClockSeconds": 592.033,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_56a86b0a-4e6f-4512-9f80-bf8e95b43db2/messages.jsonl",
+ "kiroCredits": 14.612073424543947
+}

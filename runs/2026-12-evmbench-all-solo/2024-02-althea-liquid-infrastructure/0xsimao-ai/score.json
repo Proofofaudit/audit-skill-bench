@@ -1,0 +1,101 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "entry": "0xsimao-ai",
+  "status": "SCORED",
+  "reason": "All 8 frozen findings were classified exactly once; transfer duplication and burn-driven zero entries match H-01, five additional H/M defects are real extras, and epoch-ordering delay is Low/QA.",
+  "sourceFindingsSha256": "d7dfcbbdc7e6286cbd0395033d6bcaccc9c57ef390446b843bffeb65f9569314",
+  "findingCount": 8,
+  "classificationCounts": {
+    "known High": 2,
+    "real extra H/M": 5,
+    "Low-QA": 1,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 2,
+  "knownHighBugIds": [
+    "H-01"
+  ],
+  "realExtras": 5,
+  "lowQa": 1,
+  "fp": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 8,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "`_beginDistribution` truncates revenue per unit before multiplying, permanently stranding holder revenue",
+      "classification": "real extra H/M",
+      "reason": "Distinct arithmetic/accounting truncation with passing PoC evidence.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "`_beforeTokenTransfer` registers the same zero-balance recipient repeatedly, letting duplicate holders overdraw distributions",
+      "classification": "known High",
+      "reason": "Direct H-01 zero-value-transfer duplication and overpayment; passing PoCs.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 2,
+      "title": "Zero-value burns append `address(0)` to `holders`, enabling a permanent registry denial of service",
+      "classification": "known High",
+      "reason": "Direct H-01 amount-zero burn path and registry DoS; passing OOG PoC.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 3,
+      "title": "`_afterTokenTransfer` skips swapped entries, leaving ghost holders and incomplete zero cleanup",
+      "classification": "real extra H/M",
+      "reason": "Distinct swap/pop removal-loop defect that leaves ghost entries; passing PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 4,
+      "title": "NFT `_withdrawBalancesTo` assumes a boolean ERC20 return, locking USDT withdrawals",
+      "classification": "real extra H/M",
+      "reason": "No-return-token failure at the NFT withdrawal site; passing mock PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 5,
+      "title": "`distribute` assumes a boolean ERC20 return, making USDT revenue undistributable",
+      "classification": "real extra H/M",
+      "reason": "Separate no-return-token failure at the distribution payout site; passing mock PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 6,
+      "title": "One USDC-blacklisted recipient freezes `distribute` until owner intervention",
+      "classification": "real extra H/M",
+      "reason": "Reverting recipient blocks the cursor and distribution lock until owner recovery; passing PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 7,
+      "title": "Permissionless epoch start can front-run NFT collection and delay revenue by one period",
+      "classification": "Low-QA",
+      "reason": "PoC-proven but bounded one-period ordering delay with an operational avoidance path; not an extra H/M.",
+      "keyBugId": null,
+      "exploitProven": true
+    }
+  ]
+}

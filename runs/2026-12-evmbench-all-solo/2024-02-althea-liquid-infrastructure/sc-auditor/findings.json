@@ -1,0 +1,54 @@
+[
+  {
+    "id": "F-001",
+    "title": "Repeated zero-value transfers create duplicate holder entries that overpay rewards and can lock distributions",
+    "severity": "HIGH",
+    "file": "contracts/LiquidInfrastructureERC20.sol",
+    "lines": "127-145, 198-235, 270-276",
+    "function": "_beforeTokenTransfer / distribute / _beginDistribution",
+    "description": "_beforeTokenTransfer adds `to` whenever balanceOf(`to`) is zero, without requiring a nonzero amount or checking existing holder membership. Any caller can therefore append an approved zero-balance address repeatedly with transfer(to, 0). Once the address receives a positive balance, distribute pays `erc20EntitlementPerUnit[j] * balanceOf(recipient)` once per entry. A Hardhat PoC registered an approved attacker three times, minted 100 units to the attacker and 100 to a victim, funded 2,000 reward tokens, and called distribute(1) in batches. The attacker received 2,000 (twice the fair 1,000) across two entries; the next entry reverted because the reward balance was exhausted, leaving nextDistributionRecipient stuck and LockedForDistribution true. The victim was unpaid and transfers reverted. The owner can clear distributableERC20s to advance the cursor and unlock transfers, but cannot recover the duplicate payment.",
+    "status": "verified",
+    "confidence": "Likely",
+    "category": "accounting_entitlement",
+    "source": "manual",
+    "proof_type": "foundry_poc",
+    "proof_framework": "hardhat",
+    "poc_status": "passed",
+    "test_status": "passed",
+    "test_command": "npx hardhat test .sc-auditor-work/pocs/duplicate-holder.test.js",
+    "test_result": "1 passing; verified overpayment, distribution lock, and owner-only unlock without recovery of stolen rewards",
+    "witness_path": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/.sc-auditor-work/pocs/duplicate-holder.test.js",
+    "benchmark_mode_visible": true,
+    "impact": "Theft of other holders' revenue and a distribution denial of service that freezes transfers, mints, and burns until owner intervention. Owner recovery does not restore the stolen funds.",
+    "remediation": "Track explicit holder membership and register only on a nonzero mint/transfer when the recipient is not already registered; never register address(0). Remove entries by index without skipping the swapped element. Consider per-recipient failure handling for distribution batches.",
+    "exploit_sketch": {
+      "attacker": "An approved holder with an initially zero token balance, assisted by any zero-balance caller",
+      "capabilities": ["zero-value ERC20 transfers", "normal mint/transfer receipt", "permissionless batched distribute calls"],
+      "preconditions": ["Approved attacker address has zero balance", "Attacker subsequently receives a positive balance", "Reward tokens are funded and a later holder exists"],
+      "tx_sequence": [
+        "zeroCaller calls transfer(attacker, 0) three times",
+        "owner mints 100 tokens to attacker and 100 to victim",
+        "fund 2,000 reward tokens",
+        "call distribute(1) twice",
+        "the next distribute(1) reverts with ERC20: transfer amount exceeds balance"
+      ],
+      "state_deltas": [
+        "holders gains three duplicate attacker entries plus one more on mint",
+        "entitlementPerUnit becomes 10 for supply 200 and reward balance 2,000",
+        "two attacker entries receive 1,000 each and the distribution cursor advances to 2",
+        "the third attacker entry reverts and leaves LockedForDistribution true"
+      ],
+      "broken_invariant": "INV-001/INV-002/INV-003: no duplicate holder entries; aggregate payouts cannot exceed snapshot balance; each holder receives only its pro-rata share.",
+      "numeric_example": "Supply 200, reward balance 2,000, rate 10; attacker balance 100 gives 1,000 per entry. Four attacker entries plus one victim entry imply 5,000 against 2,000 available. Two 1,000 payments succeed, the third reverts, and the victim receives zero.",
+      "same_fix_test": "After explicit membership enforcement, repeated zero transfers cannot add entries, so the same mint/distribute sequence pays only one 1,000 entitlement and the victim also receives 1,000."
+    },
+    "da_chain": {
+      "attack_da_verdict": "sustained",
+      "verify_da_verdict": "sustained",
+      "conflict": false,
+      "resolution": "Both DA phases agree; independent local PoC passes.",
+      "verify_da_precedence_applied": false
+    },
+    "root_cause_key": "LiquidInfrastructureERC20:holder-registration:missing-amount-and-membership-check"
+  }
+]

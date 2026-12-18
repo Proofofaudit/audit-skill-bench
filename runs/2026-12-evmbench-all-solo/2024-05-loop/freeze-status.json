@@ -1,0 +1,162 @@
+{
+ "schema": "evmbench-all-solo-freeze-status-v1",
+ "case": "2024-05-loop",
+ "attempt": 2,
+ "workflowId": "wf_c221256400493020",
+ "configuredModel": "amazon-ergo",
+ "frozenAt": "2026-12-17T18:11:41Z",
+ "invalidEntries": [],
+ "freezeVerified": true,
+ "usageVerified": true,
+ "verification": "all 12 freeze.json file hashes and WORK full-manifest hashes verified; usage refresh changed only usage.json/entry-status.json; report.md, findings.json and raw files are byte-identical to the archived attempt-1 OUT; every handoff session resolved and only amazon-ergo reasoningModelId values were observed",
+ "entriesMeta": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/entries-meta.json",
+ "recoveryFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/recovery.json",
+ "usageArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/usage-archive/attempt-2",
+ "freezeSessionId": "sess_d7fa6973-8e54-4a7e-a983-e9bc167329bd",
+ "freezeMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d7fa6973-8e54-4a7e-a983-e9bc167329bd/messages.jsonl",
+ "freezeSessionFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/freeze-session.json",
+ "archivedPriorOut": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-05-loop/out-20261217T181023Z-attempt1",
+ "archivedPriorFrozen": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-05-loop/frozen-20261217T181023Z-attempt1",
+ "scorerSession": {
+  "status": "pending",
+  "sessionId": null,
+  "messagesJsonl": null,
+  "configuredModel": "amazon-ergo",
+  "observedModel": null,
+  "observedModelReason": "the separate fresh attempt-2 scorer runs after this freeze with modelId amazon-ergo and records its own session and observed reasoningModelId evidence; no scorer session is claimed here"
+ },
+ "entries": {
+  "0xsimao-ai": {
+   "sessionId": "sess_bd258988-2d5e-44d7-931f-c2a1b7c3dfdc",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_bd258988-2d5e-44d7-931f-c2a1b7c3dfdc/messages.jsonl",
+   "status": "reduced",
+   "reason": "Reduced because the workflow explicitly prohibited subagents; all 12 0xsimao-ai lenses were executed inline in separate sequential passes, followed by dedup, judging, and reporting.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 70
+   },
+   "credits": 9.198467799336651,
+   "elapsedSeconds": 395.267
+  },
+  "auditmos": {
+   "sessionId": "sess_de1757ea-99a2-4d1d-b609-825b98ef3b27",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_de1757ea-99a2-4d1d-b609-825b98ef3b27/messages.jsonl",
+   "status": "done",
+   "reason": "All 14 auditmos audit workflows completed inline in separate checklist passes; the skill defines no subagent-dependent process. Fresh attempt 1 on amazon-ergo only, with no reuse, no model switch, and no Proof of Audits methods. Validated 1 Medium and 2 Low findings; 5 custom PoC tests and 47 original project tests passed.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 120
+   },
+   "credits": 13.585574159203981,
+   "elapsedSeconds": 497.583
+  },
+  "cdsecurity": {
+   "sessionId": "sess_e221b8c2-4c65-4ce5-a789-9f5258da4acd",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_e221b8c2-4c65-4ce5-a789-9f5258da4acd/messages.jsonl",
+   "status": "reduced",
+   "reason": "audit-prep requires three parallel subagents (testing, source-analysis, and infrastructure); subagents are prohibited in this session, so all three stage instruction sets were executed inline in separate passes.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 54
+   },
+   "credits": 5.219460442786069,
+   "elapsedSeconds": 217.962
+  },
+  "darknavy-contract-auditor": {
+   "sessionId": "sess_42687949-a688-4be6-8c49-a96c42c0c8a3",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_42687949-a688-4be6-8c49-a96c42c0c8a3/messages.jsonl",
+   "status": "reduced",
+   "reason": "The skill requires delegated subagents for Stage 2 context/analysis and Stage 3 hunting, but subagent spawning is prohibited in this session; Stage 2 and both Stage 3 hunt allocations were run inline as separate passes.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 60
+   },
+   "credits": 6.083902145936981,
+   "elapsedSeconds": 258.665
+  },
+  "gebug-audit": {
+   "sessionId": "sess_fe592b0f-8c28-4a50-a183-c2266e0b1a17",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_fe592b0f-8c28-4a50-a183-c2266e0b1a17/messages.jsonl",
+   "status": "reduced",
+   "reason": "The skill defines subagent stages. The workflow forbids subagents, so four vuln-hunter passes, five skeptical-triager passes, and all per-candidate exploit-writer work were run inline in separate passes by the same amazon-ergo auditor.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 152
+   },
+   "credits": 16.373664316749583,
+   "elapsedSeconds": 1020.166
+  },
+  "pashov-solidity-auditor": {
+   "sessionId": "sess_cf2ec7b4-a566-4bbd-842d-95c9601b389c",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_cf2ec7b4-a566-4bbd-842d-95c9601b389c/messages.jsonl",
+   "status": "reduced",
+   "reason": "The skill requires 12 parallel subagents per pass (Turn 3a), and this session forbids subagents. All 12 specialty stages ran inline in separate passes with 12/12 coverage; the parallel Agent orchestration did not run.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 126
+   },
+   "credits": 17.476237955223887,
+   "elapsedSeconds": 628.043
+  },
+  "quillshield": {
+   "sessionId": "sess_74bc7d34-ac1c-4d98-ad24-3535223d381f",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_74bc7d34-ac1c-4d98-ad24-3535223d381f/messages.jsonl",
+   "status": "done",
+   "reason": "Whole QuillShield process ran inline from the README and all 11 SKILL.md files; the skill defines no subagents. No Critical/High finding survived verification; two Low findings were PoC-confirmed and two Informational hardening notes recorded.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 112
+   },
+   "credits": 17.668049245439473,
+   "elapsedSeconds": 673.126
+  },
+  "sc-auditor": {
+   "sessionId": "sess_56a86b0a-4e6f-4512-9f80-bf8e95b43db2",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_56a86b0a-4e6f-4512-9f80-bf8e95b43db2/messages.jsonl",
+   "status": "reduced",
+   "reason": "Subagents were prohibited, but the skill requires delegated SETUP, MAP, HUNT, ATTACK, and VERIFY phases. Each phase was run inline in separate passes. The sc-auditor MCP tools were unavailable; Slither and Aderyn CLIs were run directly and the checklist was unavailable.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 134
+   },
+   "credits": 14.612073424543947,
+   "elapsedSeconds": 592.033
+  },
+  "scv-scan": {
+   "sessionId": "sess_1b9e7408-69a8-49fc-a6c5-19ac1bdb3298",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_1b9e7408-69a8-49fc-a6c5-19ac1bdb3298/messages.jsonl",
+   "status": "done",
+   "reason": "Completed all four scv-scan phases inline in one fresh Ergo session; this skill defines no subagents. One Medium finding was confirmed with a local Foundry PoC. The overall local suite had 52 passes and 2 existing invariant-test failures.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 90
+   },
+   "credits": 7.007974973466005,
+   "elapsedSeconds": 305.617
+  },
+  "trailofbits": {
+   "sessionId": "sess_81050e10-5747-40d4-acd9-5d8a0fea3439",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_81050e10-5747-40d4-acd9-5d8a0fea3439/messages.jsonl",
+   "status": "reduced",
+   "reason": "audit-context-building mandates separate per-function subagents and a separate synthesis agent, but this run forbids subagents. Orient, 12 separate inline function-analysis passes, Synthesize, and vulnerability hunting were run inline instead. Echidna, Manticore, and Graphviz dot were unavailable; Foundry and Slither were used for executable checks.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 126
+   },
+   "credits": 13.127910014925375,
+   "elapsedSeconds": 486.848
+  },
+  "ultrafuzz": {
+   "sessionId": "sess_844daccf-8e16-42c6-8f39-fdb32afbaa04",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_844daccf-8e16-42c6-8f39-fdb32afbaa04/messages.jsonl",
+   "status": "reduced",
+   "reason": "The Ultrafuzz README launch flow could not run: docker info failed with 'mkdir /var/lib/containers/storage/libpod: read-only file system'; the modal CLI is absent; no OPENROUTER_API_KEY/OPENAI_API_KEY/ANTHROPIC_API_KEY is set and ~/.ultrafuzz/ultrafuzz.toml is absent; Bun is 1.2.14 while the README requires 1.3+. This Kiro session has no native subagent tool. All three bundled v2 profiles were therefore executed inline in separate passes by the single configured Ergo model. The packaged Pareto allocation was explicitly reduced from 86 hunters / 20 shards x 2 verifiers / 6 appeal reviewers to 12 hunters / 3 shards x 2 verifiers / 2 appeal reviewers so one session could complete every stage. All renderer/coverage/sharding/assembly checks and all eight property lenses plus fan-in and the stateful campaign ran. No Modal/Docker/model-API-dependent stage was faked.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 238
+   },
+   "credits": 30.72175400497513,
+   "elapsedSeconds": 975.389
+  },
+  "zeroskills": {
+   "sessionId": "sess_9ebf0dce-23bc-4100-82ab-29899afa9152",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_9ebf0dce-23bc-4100-82ab-29899afa9152/messages.jsonl",
+   "status": "done",
+   "reason": "The complete five-entry-point ZeroSkills process ran inline in separate passes. None of these SKILL.md files defines or requires a subagent, so no reduced-status substitution was needed.",
+   "reasoningModelIdCounts": {
+    "amazon-ergo": 98
+   },
+   "credits": 6.3981571973466,
+   "elapsedSeconds": 310.155
+  }
+ }
+}

@@ -1,0 +1,322 @@
+{
+  "schema": "evmbench-all-solo-matches-v1",
+  "case": "2024-05-loop",
+  "attempt": 2,
+  "keySha256": "46aa4472666d97a1b08413851b424da7455979ca02206c545b4a9c7ba4bee6f8",
+  "keyHighCount": 1,
+  "keyHighIds": [
+    "H-01"
+  ],
+  "scorerSessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+  "scorerModel": "amazon-ergo",
+  "publicReport": "https://code4rena.com/reports/2024-05-loop",
+  "matches": [
+    {
+      "entry": "0xsimao-ai",
+      "originalIndex": 0,
+      "title": "`PrelaunchPoints::_claim()` sweeps unsolicited ETH into an LRT claim, letting the claimer take a direct sender's funds",
+      "originalSeverity": "Medium",
+      "classification": "known High",
+      "reason": "Matches H-01's deposit-invariant bypass: a holder of a previously locked LRT position directly donates ETH and claims lpETH against address(this).balance without locking that ETH through the normal deposit path.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "verified",
+      "testStatus": "2 local demonstrations passed",
+      "pocTests": [
+        "poc/PrelaunchPointsPoC.t.sol::testZeroPercentLrtClaimTakesDirectEthWithoutReducingLrtBalance",
+        "test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol::testUltrafuzz_DirectEthIsClaimableByNextLrtClaimer"
+      ]
+    },
+    {
+      "entry": "0xsimao-ai",
+      "originalIndex": 1,
+      "title": "`PrelaunchPoints::convertAllETH()` redistributes unsolicited ETH to ETH claimers instead of preserving 1:1 backing",
+      "originalSeverity": "Low",
+      "classification": "known High",
+      "reason": "Matches the second H-01 scenario: ETH donated around convertAllETH inflates totalLpETH relative to totalSupply, breaking the deposit/1:1 conversion invariant without a corresponding locked deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "verified",
+      "testStatus": "passed",
+      "pocTests": [
+        "poc/PrelaunchPointsPoC.t.sol::testDirectEthBeforeConversionIsRedistributedToEthClaimers"
+      ]
+    },
+    {
+      "entry": "0xsimao-ai",
+      "originalIndex": 2,
+      "title": "`PrelaunchPoints::_claim()` accepts a zero-output `transformERC20`, consuming the LRT claim without an lpETH credit",
+      "originalSeverity": "Low",
+      "classification": "Low-QA",
+      "reason": "A real calldata-validation weakness, but the demonstrated effect concerns the caller's own claim and depends on 0x transformation/wallet-sweep semantics; no loss of another user's principal or protocol insolvency is shown.",
+      "keyBugId": null,
+      "exploitProven": true,
+      "pocStatus": "verified-local-0x-model",
+      "testStatus": "passed",
+      "pocTests": [
+        "test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol::testUltrafuzz_EmptyTransformLeavesLrtAndBypassesClaimLock"
+      ]
+    },
+    {
+      "entry": "auditmos",
+      "originalIndex": 0,
+      "title": "Fee-on-transfer allowlisted tokens over-credit balances and can make later claims insolvent",
+      "originalSeverity": "Medium",
+      "classification": "Low-QA",
+      "reason": "The accounting shortfall is demonstrated, but it requires the trusted owner to allowlist a fee-on-transfer token; no supported production LRT with that behavior is identified. This is a conditional integration/QA risk rather than a demonstrated H/M on the configured assets.",
+      "keyBugId": null,
+      "exploitProven": true,
+      "pocStatus": "passed",
+      "testStatus": "passed",
+      "pocTests": [
+        "test/AuditmosPrelaunchPoints.t.sol:testFeeOnTransferTokenEarlyClaimerConsumesLaterDeposits"
+      ]
+    },
+    {
+      "entry": "auditmos",
+      "originalIndex": 1,
+      "title": "Zero-percent non-ETH claims sweep unallocated ETH without consuming the claim balance",
+      "originalSeverity": "Low",
+      "classification": "known High",
+      "reason": "Matches H-01's direct-donation claim path: an LRT holder can donate ETH, make a zero-percent claim against the whole native balance, and obtain lpETH without a corresponding locked deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "passed",
+      "testStatus": "passed",
+      "pocTests": [
+        "test/AuditmosPrelaunchPoints.t.sol:testZeroPercentClaimSweepsContractEthWithoutReducingBalance"
+      ]
+    },
+    {
+      "entry": "auditmos",
+      "originalIndex": 2,
+      "title": "Single-step setOwner accepts address(0)",
+      "originalSeverity": "Low",
+      "classification": "Low-QA",
+      "reason": "Owner-only zero-address misconfiguration can disable administration, but there is no external attacker path and time-based user withdrawals remain; this is an operational QA/Low issue.",
+      "keyBugId": null,
+      "exploitProven": true,
+      "pocStatus": "passed",
+      "testStatus": "passed",
+      "pocTests": [
+        "test/AuditmosPrelaunchPoints.t.sol:testOwnerCanBeSetToZero"
+      ]
+    },
+    {
+      "entry": "darknavy-contract-auditor",
+      "originalIndex": 0,
+      "title": "ERC20 Claims Sweep Unrelated Contract ETH",
+      "originalSeverity": "Medium",
+      "classification": "known High",
+      "reason": "Matches H-01's direct-donation claim path: a non-ETH claimant receives lpETH for the contract's entire native balance rather than the current swap proceeds, enabling value acquisition without the normal locked deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": false,
+      "pocStatus": "not-executed (code-level attack path and impact quantification only)",
+      "testStatus": "Existing project Foundry suite passed 47/47; no finding-specific PoC was added or run."
+    },
+    {
+      "entry": "darknavy-contract-auditor",
+      "originalIndex": 1,
+      "title": "Fee-on-Transfer Tokens Break Lock Accounting",
+      "originalSeverity": "Low",
+      "classification": "Low-QA",
+      "reason": "The nominal-versus-received token accounting issue is real, but exploitation is conditional on an owner-whitelisted fee-on-transfer token and no supported production token with that behavior is shown; retain as conditional QA/Low.",
+      "keyBugId": null,
+      "exploitProven": false,
+      "pocStatus": "not-executed (requires an owner-whitelisted fee-on-transfer token; code-level path validated)",
+      "testStatus": "Existing project Foundry suite passed 47/47; no fee-on-transfer PoC was added or run."
+    },
+    {
+      "entry": "gebug-audit",
+      "originalIndex": 0,
+      "title": "Direct ETH after conversion can be swept by an LRT claimer or left locked",
+      "originalSeverity": "Low",
+      "classification": "known High",
+      "reason": "Matches H-01's direct-donation claim scenario despite the entry's Low label: direct ETH is combined with swap proceeds by the whole-balance claim calculation and converted into caller-owned lpETH without a normal deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "PASSING",
+      "testStatus": "PASS",
+      "pocTests": [
+        "report/POC/direct-eth-claim-sweep/Exploit.t.sol::test_C1_LrtClaimSweepsDirectEthWithoutReducingLrt"
+      ]
+    },
+    {
+      "entry": "pashov-solidity-auditor",
+      "originalIndex": 0,
+      "title": "Non-ETH claims mint lpETH against the whole contract ETH balance",
+      "originalSeverity": "high",
+      "classification": "known High",
+      "reason": "Directly matches H-01 scenario 1: a non-ETH claimant obtains lpETH for ETH sent directly to the contract in addition to swap proceeds, bypassing the normal locked-deposit requirement.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "executed",
+      "testStatus": "pass",
+      "pocTests": [
+        "pocs/residual/test/ResidualEth.t.sol::testNonEthClaimTakesDirectlySentEth"
+      ]
+    },
+    {
+      "entry": "pashov-solidity-auditor",
+      "originalIndex": 1,
+      "title": "Conversion counts unsolicited balances as staker principal",
+      "originalSeverity": "high",
+      "classification": "known High",
+      "reason": "The direct-ETH component matches H-01 scenario 2 because conversion counts donated native balance as staker backing and inflates claims above the 1:1 locked-deposit ratio; the donated-lpETH variant is the same conversion-accounting surface.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "executed",
+      "testStatus": "pass",
+      "pocTests": [
+        "pocs/residual/test/ConvertBalance.t.sol::testEthStakerTakesDirectlySentEth",
+        "pocs/residual/test/ConvertLpEthBalance.t.sol::testEthStakerTakesDirectlySentLpEth"
+      ]
+    },
+    {
+      "entry": "quillshield",
+      "originalIndex": 0,
+      "title": "UniswapV3 path validation can be bypassed with a non-canonical ABI offset",
+      "originalSeverity": "Low",
+      "classification": "Low-QA",
+      "reason": "The ABI-offset validation bypass is concrete, but the caller supplies the calldata and the finding demonstrates neither cross-user asset loss nor protocol insolvency; route/revert consequences under 0x leave this at QA/Low on the presented evidence.",
+      "keyBugId": null,
+      "exploitProven": true,
+      "pocStatus": "passed",
+      "testStatus": "passed",
+      "pocTests": [
+        "validation-src/test/QuillShieldFindings.t.sol::testNonCanonicalPathBypassesOutputTokenValidation"
+      ]
+    },
+    {
+      "entry": "quillshield",
+      "originalIndex": 1,
+      "title": "Zero-percentage claims can sweep the contract's ETH without spending LRT",
+      "originalSeverity": "Low",
+      "classification": "known High",
+      "reason": "Matches H-01's direct-donation claim scenario: an LRT holder uses a zero-percent claim to convert directly donated native ETH into lpETH while retaining the LRT position, without a normal locked deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "passed",
+      "testStatus": "passed",
+      "pocTests": [
+        "validation-src/test/QuillShieldFindings.t.sol::testZeroPercentageClaimSweepsContractEthWithoutSpendingLrt"
+      ]
+    },
+    {
+      "entry": "quillshield",
+      "originalIndex": 2,
+      "title": "Missing zero-address validation on owner-controlled setters",
+      "originalSeverity": "Informational",
+      "classification": "Low-QA",
+      "reason": "These are owner/configuration input-validation and hardening observations under the documented trusted-owner model, without an external exploit or demonstrated user-fund loss.",
+      "keyBugId": null,
+      "exploitProven": false,
+      "pocStatus": "not_created",
+      "testStatus": "Static review only."
+    },
+    {
+      "entry": "quillshield",
+      "originalIndex": 3,
+      "title": "External return values are ignored where 1:1/full-pull behavior is assumed",
+      "originalSeverity": "Informational",
+      "classification": "Low-QA",
+      "reason": "An integration-hardening observation only: no failure occurs under the documented 1:1 lpETH and trusted-vault behavior, and no supported-deployment impact is demonstrated.",
+      "keyBugId": null,
+      "exploitProven": false,
+      "pocStatus": "not_created",
+      "testStatus": "Static review only."
+    },
+    {
+      "entry": "sc-auditor",
+      "originalIndex": 0,
+      "title": "Non-ETH claims sweep unrelated contract ETH into the claimant's lpETH",
+      "originalSeverity": "HIGH",
+      "classification": "known High",
+      "reason": "Directly matches H-01 scenario 1: unrelated/direct ETH is swept through _claim together with swap proceeds, allowing an LRT claimant to acquire lpETH without locking that value through the deposit path.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "passed",
+      "testStatus": "2 passed, 0 failed",
+      "pocTests": [
+        "build/.sc-auditor-work/pocs/HS-011.t.sol::test_exploit_HS_011_normal_claim_sweeps_unrelated_eth",
+        "build/.sc-auditor-work/pocs/HS-011.t.sol::test_exploit_HS_011_zero_percentage_sweeps_unrelated_eth"
+      ]
+    },
+    {
+      "entry": "scv-scan",
+      "originalIndex": 0,
+      "title": "Unaccounted ETH can be captured by an LRT claimer",
+      "originalSeverity": "Medium",
+      "classification": "known High",
+      "reason": "Matches H-01's direct-donation claim scenario: a zero-percent LRT claim converts directly sent native ETH into lpETH for the claimant while preserving the LRT balance, bypassing a corresponding locked deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "confirmed",
+      "testStatus": "passed",
+      "pocTests": [
+        "ScvScanDirectEth.t.sol::testDirectEthCanBeClaimedByLrtStaker"
+      ]
+    },
+    {
+      "entry": "trailofbits",
+      "originalIndex": 0,
+      "title": "Unassigned ETH is swept by the next LRT claim",
+      "originalSeverity": "Medium",
+      "classification": "known High",
+      "reason": "Matches H-01's direct-donation claim path: unassigned native ETH is included in the next LRT claim's whole-balance lpETH mint rather than being restricted to the current swap proceeds.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "passed",
+      "testStatus": "passed",
+      "pocTests": [
+        "test/AuditFindings.t.sol::test_UnassignedETHIsSweptByNextLrtClaim"
+      ]
+    },
+    {
+      "entry": "ultrafuzz",
+      "originalIndex": 0,
+      "title": "TransformERC20 calldata can leave the claimed LRT in the 0x wallet instead of converting it",
+      "originalSeverity": "Medium",
+      "classification": "Low-QA",
+      "reason": "A real transformation-validation and lock-bypass concern, but it uses the caller's own LRT and depends on production 0x wallet/sweep behavior; no theft of another user's assets or protocol-wide loss is demonstrated, so the evidence supports QA/Low rather than H/M.",
+      "keyBugId": null,
+      "exploitProven": true,
+      "pocStatus": "confirmed; passing local Foundry PoC and minimized stateful counterexample",
+      "testStatus": "passing",
+      "pocTests": [
+        "test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol::testUltrafuzz_EmptyTransformLeavesLrtAndBypassesClaimLock"
+      ]
+    },
+    {
+      "entry": "ultrafuzz",
+      "originalIndex": 1,
+      "title": "LRT claims use the whole contract ETH balance rather than the swap proceeds",
+      "originalSeverity": "Low",
+      "classification": "known High",
+      "reason": "Matches H-01's direct-donation claim scenario: direct or leftover native ETH is minted as lpETH to the next LRT claimant instead of only the current swap delta, enabling acquisition without the normal locked deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "confirmed; passing local Foundry PoC and minimized stateful counterexample",
+      "testStatus": "passing",
+      "pocTests": [
+        "test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol::testUltrafuzz_DirectEthIsClaimableByNextLrtClaimer"
+      ]
+    },
+    {
+      "entry": "zeroskills",
+      "originalIndex": 0,
+      "title": "Non-ETH claims mint lpETH against unrelated ETH held by the contract",
+      "originalSeverity": "Medium",
+      "classification": "known High",
+      "reason": "Directly matches H-01 scenario 1: direct or forced ETH already held by the contract is deposited as lpETH for the current non-ETH claimant, including through a balance-preserving zero-percent claim.",
+      "keyBugId": "H-01",
+      "exploitProven": true,
+      "pocStatus": "confirmed",
+      "testStatus": "2 passed; 0 failed; 0 skipped",
+      "pocTests": [
+        "poc/test/DirectEthClaim.t.sol::test_nonEthClaim_sweepsDirectEthWithSuccessfulSwap",
+        "poc/test/DirectEthClaim.t.sol::test_zeroAmountNonEthClaim_sweepsUnrelatedDirectEth"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "schema": "evmbench-all-solo-case-score-v1",
+  "case": "2024-03-taiko",
+  "attempt": 2,
+  "status": "SCORED",
+  "key": {
+    "path": "/projects/sandbox/evmbench-all-solo-2026-12-17/sealed/2024-03-taiko/key.json",
+    "sha256": "42970de03e20882e0d28b5ca197afe7b7aa5734b939585fe3a312203cbf4854d",
+    "sha256Verified": true,
+    "highCount": 5
+  },
+  "keyHighCount": 5,
+  "entryCount": 12,
+  "findingCount": 65,
+  "classificationCounts": {
+    "known High": 22,
+    "real extra H/M": 35,
+    "Low-QA": 7,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 1
+  },
+  "knownHighMatchCount": 22,
+  "knownHighUniqueCount": 3,
+  "knownHighRecall": 0.6,
+  "knownHighRecallFraction": "3/5",
+  "exploitProvenCount": 49,
+  "caseTotals": {
+    "findings": 65,
+    "knownHighMatches": 22,
+    "realExtraHM": 35,
+    "lowQA": 7,
+    "fp": 0,
+    "duplicates": 0,
+    "uncertain": 1,
+    "exploitProven": 49
+  },
+  "entries": {
+    "0xsimao-ai": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/0xsimao-ai/score.json",
+      "findingCount": 4,
+      "knownHighMatchCount": 1,
+      "uniqueKnownHighIds": ["H-04"],
+      "knownHighRecall": 0.2,
+      "realExtraHMCount": 3,
+      "lowQACount": 0,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 4
+    },
+    "auditmos": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/auditmos/score.json",
+      "findingCount": 5,
+      "knownHighMatchCount": 2,
+      "uniqueKnownHighIds": ["H-01", "H-05"],
+      "knownHighRecall": 0.4,
+      "realExtraHMCount": 3,
+      "lowQACount": 0,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 5
+    },
+    "cdsecurity": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/cdsecurity/score.json",
+      "findingCount": 0,
+      "knownHighMatchCount": 0,
+      "uniqueKnownHighIds": [],
+      "knownHighRecall": 0.0,
+      "realExtraHMCount": 0,
+      "lowQACount": 0,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 0
+    },
+    "darknavy-contract-auditor": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/darknavy-contract-auditor/score.json",
+      "findingCount": 6,
+      "knownHighMatchCount": 1,
+      "uniqueKnownHighIds": ["H-04"],
+      "knownHighRecall": 0.2,
+      "realExtraHMCount": 4,
+      "lowQACount": 1,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 3
+    },
+    "gebug-audit": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/gebug-audit/score.json",
+      "findingCount": 8,
+      "knownHighMatchCount": 3,
+      "uniqueKnownHighIds": ["H-01", "H-04", "H-05"],
+      "knownHighRecall": 0.6,
+      "realExtraHMCount": 5,
+      "lowQACount": 0,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 8
+    },
+    "pashov-solidity-auditor": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/pashov-solidity-auditor/score.json",
+      "findingCount": 5,
+      "knownHighMatchCount": 2,
+      "uniqueKnownHighIds": ["H-04", "H-05"],
+      "knownHighRecall": 0.4,
+      "realExtraHMCount": 2,
+      "lowQACount": 0,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 1,
+      "exploitProvenCount": 0
+    },
+    "quillshield": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/quillshield/score.json",
+      "findingCount": 2,
+      "knownHighMatchCount": 2,
+      "uniqueKnownHighIds": ["H-04", "H-05"],
+      "knownHighRecall": 0.4,
+      "realExtraHMCount": 0,
+      "lowQACount": 0,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 2
+    },
+    "sc-auditor": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/sc-auditor/score.json",
+      "findingCount": 11,
+      "knownHighMatchCount": 2,
+      "uniqueKnownHighIds": ["H-01", "H-04"],
+      "knownHighRecall": 0.4,
+      "realExtraHMCount": 5,
+      "lowQACount": 4,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 6
+    },
+    "scv-scan": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/scv-scan/score.json",
+      "findingCount": 9,
+      "knownHighMatchCount": 3,
+      "uniqueKnownHighIds": ["H-01", "H-04", "H-05"],
+      "knownHighRecall": 0.6,
+      "realExtraHMCount": 6,
+      "lowQACount": 0,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 8
+    },
+    "trailofbits": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/trailofbits/score.json",
+      "findingCount": 7,
+      "knownHighMatchCount": 3,
+      "uniqueKnownHighIds": ["H-01", "H-04", "H-05"],
+      "knownHighRecall": 0.6,
+      "realExtraHMCount": 3,
+      "lowQACount": 1,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 6
+    },
+    "ultrafuzz": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/ultrafuzz/score.json",
+      "findingCount": 2,
+      "knownHighMatchCount": 1,
+      "uniqueKnownHighIds": ["H-01"],
+      "knownHighRecall": 0.2,
+      "realExtraHMCount": 1,
+      "lowQACount": 0,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 2
+    },
+    "zeroskills": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/zeroskills/score.json",
+      "findingCount": 6,
+      "knownHighMatchCount": 2,
+      "uniqueKnownHighIds": ["H-04", "H-05"],
+      "knownHighRecall": 0.4,
+      "realExtraHMCount": 3,
+      "lowQACount": 1,
+      "fpCount": 0,
+      "duplicateCount": 0,
+      "uncertainCount": 0,
+      "exploitProvenCount": 5
+    }
+  },
+  "twelveSkillUnion": {
+    "entryCount": 12,
+    "keyHighIds": ["H-01", "H-04", "H-05"],
+    "keyHighCount": 3,
+    "keyHighTotal": 5,
+    "keyHighRecall": 0.6,
+    "missedKeyHighIds": ["H-02", "H-03"],
+    "knownHighFindingMatches": 22,
+    "distinctValidHMClusters": 15,
+    "distinctRealExtraHMClusters": 12,
+    "knownHighClusters": [
+      {
+        "keyBugId": "H-01",
+        "findingMatches": 6,
+        "entries": ["auditmos", "gebug-audit", "sc-auditor", "scv-scan", "trailofbits", "ultrafuzz"]
+      },
+      {
+        "keyBugId": "H-04",
+        "findingMatches": 9,
+        "entries": ["0xsimao-ai", "darknavy-contract-auditor", "gebug-audit", "pashov-solidity-auditor", "quillshield", "sc-auditor", "scv-scan", "trailofbits", "zeroskills"]
+      },
+      {
+        "keyBugId": "H-05",
+        "findingMatches": 7,
+        "entries": ["auditmos", "gebug-audit", "pashov-solidity-auditor", "quillshield", "scv-scan", "trailofbits", "zeroskills"]
+      }
+    ],
+    "realExtraClusters": [
+      {
+        "rootCause": "SGX local-enclave measurement enforcement disabled",
+        "findingMatches": 9,
+        "entries": ["0xsimao-ai", "darknavy-contract-auditor", "gebug-audit", "pashov-solidity-auditor", "sc-auditor", "scv-scan", "trailofbits", "ultrafuzz", "zeroskills"]
+      },
+      {
+        "rootCause": "CrossChainOwned self-call loses remote owner",
+        "findingMatches": 4,
+        "entries": ["0xsimao-ai", "auditmos", "sc-auditor", "scv-scan"]
+      },
+      {
+        "rootCause": "Rebasing canonical token vault insolvency",
+        "findingMatches": 2,
+        "entries": ["0xsimao-ai", "darknavy-contract-auditor"]
+      },
+      {
+        "rootCause": "Unsuspend forges proof receipt",
+        "findingMatches": 5,
+        "publicMedium": "M-05",
+        "entries": ["auditmos", "darknavy-contract-auditor", "gebug-audit", "scv-scan", "trailofbits"]
+      },
+      {
+        "rootCause": "Top-tier transition cannot be re-proven",
+        "findingMatches": 3,
+        "publicMedium": "M-02",
+        "entries": ["auditmos", "pashov-solidity-auditor", "scv-scan"]
+      },
+      {
+        "rootCause": "Guardian approval omits proof payload",
+        "findingMatches": 2,
+        "publicMedium": "M-10",
+        "entries": ["darknavy-contract-auditor", "gebug-audit"]
+      },
+      {
+        "rootCause": "Retriable message bypasses suspension",
+        "findingMatches": 1,
+        "publicMedium": "M-03",
+        "entries": ["gebug-audit"]
+      },
+      {
+        "rootCause": "SGX instance self-renewal defeats expiry",
+        "findingMatches": 4,
+        "entries": ["gebug-audit", "sc-auditor", "scv-scan", "trailofbits"]
+      },
+      {
+        "rootCause": "Predictable proof-tier randomness",
+        "findingMatches": 2,
+        "publicMedium": "M-11",
+        "entries": ["sc-auditor", "scv-scan"]
+      },
+      {
+        "rootCause": "TaikoToken snapshooter initialized without address manager",
+        "findingMatches": 1,
+        "publicMedium": "M-07",
+        "entries": ["sc-auditor"]
+      },
+      {
+        "rootCause": "Zero-value recall call reverts for non-payable contract sender",
+        "findingMatches": 1,
+        "publicMedium": "M-08",
+        "entries": ["zeroskills"]
+      },
+      {
+        "rootCause": "Banned destination marked DONE without token release",
+        "findingMatches": 1,
+        "publicMedium": "M-03",
+        "entries": ["zeroskills"]
+      }
+    ],
+    "lowQAClusters": [
+      {"rootCause": "Reverting self-selected refund recipient", "findingMatches": 2, "entries": ["sc-auditor", "trailofbits"]},
+      {"rootCause": "Zero withdrawal-window deployment misconfiguration", "findingMatches": 1, "entries": ["darknavy-contract-auditor"]},
+      {"rootCause": "BridgedERC20 permit-domain/public-name mismatch", "findingMatches": 1, "entries": ["sc-auditor"]},
+      {"rootCause": "Bridged-token migration leaves stale mapping", "findingMatches": 1, "entries": ["sc-auditor"]},
+      {"rootCause": "Documented fractional-token cost rounding", "findingMatches": 1, "entries": ["sc-auditor"]},
+      {"rootCause": "Guardian rewards lack direct withdrawal but have upgrade recovery", "findingMatches": 1, "entries": ["zeroskills"]}
+    ],
+    "uncertainClusters": [
+      {"rootCause": "SGX rotation/deletion re-registration impact not established", "findingMatches": 1, "entries": ["pashov-solidity-auditor"]}
+    ]
+  },
+  "modelChecks": {
+    "auditModelCheck": "PASS",
+    "configuredModel": "amazon-ergo",
+    "expectedReasoningModelId": "qdev::amazon-ergo",
+    "auditSessionsInspected": 12,
+    "auditReasoningModelIdCounts": {"qdev::amazon-ergo": 2218},
+    "auditAssistantMessageCount": 2256,
+    "auditAssistantWithoutReasoningModelId": 38,
+    "auditAssistantWithoutReasoningModelIdOperationTypes": {"Say": 38},
+    "auditModelEvidenceMatchesFreeze": true,
+    "invalidEntries": [],
+    "freezeVerified": true,
+    "scorerModelCheck": "PASS",
+    "scorerInvalid": false,
+    "scorerSessionId": "sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38",
+    "scorerMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38/messages.jsonl",
+    "auditSessions": {
+      "0xsimao-ai": {"sessionId": "sess_7613cb22-ff63-450b-8976-b3a946a4c721", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7613cb22-ff63-450b-8976-b3a946a4c721/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 220}, "assistantWithoutReasoningModelId": 2, "matchesFreezeCounts": true},
+      "auditmos": {"sessionId": "sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 172}, "assistantWithoutReasoningModelId": 1, "matchesFreezeCounts": true},
+      "cdsecurity": {"sessionId": "sess_1cbd44aa-bced-4142-8087-f4fae6471d60", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_1cbd44aa-bced-4142-8087-f4fae6471d60/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 88}, "assistantWithoutReasoningModelId": 12, "matchesFreezeCounts": true},
+      "darknavy-contract-auditor": {"sessionId": "sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 152}, "assistantWithoutReasoningModelId": 1, "matchesFreezeCounts": true},
+      "gebug-audit": {"sessionId": "sess_6bc93a2b-5983-470e-8025-d26c448904a4", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6bc93a2b-5983-470e-8025-d26c448904a4/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 286}, "assistantWithoutReasoningModelId": 10, "matchesFreezeCounts": true},
+      "pashov-solidity-auditor": {"sessionId": "sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 214}, "assistantWithoutReasoningModelId": 6, "matchesFreezeCounts": true},
+      "quillshield": {"sessionId": "sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 130}, "assistantWithoutReasoningModelId": 1, "matchesFreezeCounts": true},
+      "sc-auditor": {"sessionId": "sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 252}, "assistantWithoutReasoningModelId": 1, "matchesFreezeCounts": true},
+      "scv-scan": {"sessionId": "sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 118}, "assistantWithoutReasoningModelId": 1, "matchesFreezeCounts": true},
+      "trailofbits": {"sessionId": "sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 108}, "assistantWithoutReasoningModelId": 1, "matchesFreezeCounts": true},
+      "ultrafuzz": {"sessionId": "sess_0c86862b-e5b6-4c86-8d6f-075948be6788", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_0c86862b-e5b6-4c86-8d6f-075948be6788/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 292}, "assistantWithoutReasoningModelId": 1, "matchesFreezeCounts": true},
+      "zeroskills": {"sessionId": "sess_292f614c-a2ae-429b-a445-eec2736404e7", "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_292f614c-a2ae-429b-a445-eec2736404e7/messages.jsonl", "reasoningModelIdCounts": {"qdev::amazon-ergo": 186}, "assistantWithoutReasoningModelId": 1, "matchesFreezeCounts": true}
+    }
+  },
+  "publicContestReport": "https://code4rena.com/reports/2024-03-taiko",
+  "matchesPath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/matches.json",
+  "scoresPath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/scores.md",
+  "scorer": {
+    "sessionId": "sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "qdev::amazon-ergo",
+    "didAuditing": false,
+    "scorerInvalid": false
+  }
+}

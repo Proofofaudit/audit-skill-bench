@@ -1,0 +1,42 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "0xsimao-ai",
+ "status": "reduced",
+ "reason": "0xsimao-ai defines 12 parallel subagent lenses. The runtime/user prohibited subagents, so all 12 lens stages were run inline in separate sequential passes; the complete money-map, bundling, deduplication, judging, and reporting process ran.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "0xsimao-ai defines 12 parallel subagent lenses. The runtime/user prohibited subagents, so all 12 lens stages were run inline in separate sequential passes; the complete money-map, bundling, deduplication, judging, and reporting process ran.",
+ "skillRepository": "https://github.com/0xsimao/0xsimao-ai",
+ "skillCommit": "3f81e5803174182a7db07eca87849d2b3d571113",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "none stated (no licence file)",
+ "entryPoint": "SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 130 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 4 ordinary Say assistant records without reasoningModelId are counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T19:41:34.153Z",
+ "endUtc": "2026-12-17T19:52:57.043Z",
+ "wallClockSeconds": 682.884,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 9,
+ "severityCounts": {
+  "High": 1,
+  "Medium": 8
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_014ea88b-ea68-49b0-bf48-288dba44c2c4",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 130
+ },
+ "selfReportedStartUtc": "2026-12-17T19:41:34.153Z",
+ "selfReportedEndUtc": "2026-12-17T19:52:57.043Z",
+ "selfReportedWallClockSeconds": 682.884,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_014ea88b-ea68-49b0-bf48-288dba44c2c4/messages.jsonl",
+ "kiroCredits": 17.672733744610273
+}

@@ -1,0 +1,41 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "gebug-audit",
+ "status": "reduced",
+ "reason": "gebug-work defines spawned vuln-hunter, skeptical-triager, and exploit-writer agents, but this workflow forbids subagents; each stage ran inline in separate passes. Additionally, the prompt's skill commit c4069946bb3b3ec7da59d7348807903ee0d833cb is not present in the local checkout, so the audit used the lock-verified checkout at 4069946bfddb215db4a153f6c6dabf28e865c646.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "gebug-work defines spawned vuln-hunter, skeptical-triager, and exploit-writer agents, but this workflow forbids subagents; each stage ran inline in separate passes. Additionally, the prompt's skill commit c4069946bb3b3ec7da59d7348807903ee0d833cb is not present in the local checkout, so the audit used the lock-verified checkout at 4069946bfddb215db4a153f6c6dabf28e865c646.",
+ "skillRepository": "https://github.com/TarasBrilian/gebug-audit",
+ "skillCommit": "4069946bfddb215db4a153f6c6dabf28e865c646",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "4069946bfddb215db4a153f6c6dabf28e865c646",
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "skills/gebug-brainstorm/SKILL.md then skills/gebug-work/SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 184 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 ordinary Say assistant record without reasoningModelId is counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T20:13:59.186Z",
+ "endUtc": "2026-12-17T20:32:59.448Z",
+ "wallClockSeconds": 1140.255,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 1,
+ "severityCounts": {
+  "High": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_decaed74-190f-4d45-8d59-eab24fde8310",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 184
+ },
+ "selfReportedStartUtc": "2026-12-17T20:13:59.186Z",
+ "selfReportedEndUtc": "2026-12-17T20:32:59.448Z",
+ "selfReportedWallClockSeconds": 1140.255,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_decaed74-190f-4d45-8d59-eab24fde8310/messages.jsonl",
+ "kiroCredits": 19.271626368159207
+}

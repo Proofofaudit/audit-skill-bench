@@ -1,0 +1,62 @@
+[
+  {
+    "id": "F-1",
+    "title": "UniswapV3 path validation can be bypassed with a non-canonical ABI offset",
+    "severity": "Low",
+    "confidence": "95%",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "448-463",
+    "function": "_decodeUniswapV3Data (used by _validateData at 405-442)",
+    "description": "_decodeUniswapV3Data ignores the ABI offset word and assumes encodedPath is at the canonical 0x80 tail. A caller can leave a benign WETH-terminated path at the canonical position for _validateData while pointing the real ABI decoder at a second path elsewhere. The executed route/final token therefore need not match the validated route/final token. sellAmount and recipient are fixed head words and the input token is indirectly constrained by the approval, so this does not directly pull other depositors' tokens; it defeats the documented output-path validation and permits unexpected route/revert behavior.",
+    "impact": "The contract's 'path ends in WETH' guarantee is not enforced for arbitrary calldata. Direct cross-user theft was not demonstrated; consequences depend on the route and 0x state.",
+    "recommendation": "Read and validate the encodedPath offset word (or require it to equal 0x80), derive length/data from it, and reject non-canonical/extra calldata.",
+    "pocStatus": "passed",
+    "pocTest": "validation-src/test/QuillShieldFindings.t.sol::testNonCanonicalPathBypassesOutputTokenValidation",
+    "pocResult": "Claim accepted a decoy WETH-terminated path while the mock exchange executed a path ending in 0x000000000000000000000000000000000000dEaD."
+  },
+  {
+    "id": "F-2",
+    "title": "Zero-percentage claims can sweep the contract's ETH without spending LRT",
+    "severity": "Low",
+    "confidence": "95%",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "253-262",
+    "function": "_claim",
+    "description": "_percentage has no lower bound. At 0, userClaim is 0, the caller's LRT balance is unchanged, and _fillQuote performs a zero-amount approval/call. claimedAmount is then address(this).balance, so the caller receives lpETH for all ETH held by the contract. receive() accepts ETH and says it is locked forever, but any holder of any nonzero LRT balance can extract it without spending LRT; the extraction is repeatable for each new ETH balance. Values above 100 revert on userStake - userClaim.",
+    "impact": "ETH sent to the contract (direct transfers, force-sent ETH, refunds) can be taken by an arbitrary LRT holder instead of remaining locked/recoverable. Normal user deposits are converted/claimed atomically and are not left in the contract during the claim phase, so direct drainage of other depositors' locked funds was not demonstrated.",
+    "recommendation": "Require _percentage > 0 && _percentage <= 100 and/or derive claimedAmount from the actual swap output delta instead of address(this).balance; define explicit handling for unsolicited ETH.",
+    "pocStatus": "passed",
+    "pocTest": "validation-src/test/QuillShieldFindings.t.sol::testZeroPercentageClaimSweepsContractEthWithoutSpendingLrt",
+    "pocResult": "With 1 ETH sent to PrelaunchPoints, a 0% LRT claim minted 1 ETH of lpETH to the caller while the caller's LRT balance stayed at 1000 ether. testPercentageOver100Reverts also passed."
+  },
+  {
+    "id": "F-3",
+    "title": "Missing zero-address validation on owner-controlled setters",
+    "severity": "Informational",
+    "confidence": "90%",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "97-114,336-366",
+    "function": "constructor, setOwner, setLoopAddresses, allowToken",
+    "description": "setOwner, setLoopAddresses, and allowToken accept address(0), as does the constructor token list. setOwner(0) disables onlyAuthorized functions; setLoopAddresses(0,0) makes conversion/claims unusable (withdrawals remain); allowing a codeless address can create meaningless token balances because low-level calls to codeless addresses can succeed.",
+    "impact": "Owner/operational risk only under the documented trusted-owner model; no direct theft path found.",
+    "recommendation": "Add non-zero address checks and require contract code for token addresses where appropriate.",
+    "pocStatus": "not_created",
+    "pocTest": null,
+    "pocResult": "Static review only."
+  },
+  {
+    "id": "F-4",
+    "title": "External return values are ignored where 1:1/full-pull behavior is assumed",
+    "severity": "Informational",
+    "confidence": "60%",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "230-232,262-263,322-324",
+    "function": "claimAndStake, _claim, convertAllETH",
+    "description": "lpETH.deposit, lpETH.approve, and lpETHVault.stake return values are not checked. convertAllETH reads the resulting lpETH balance, which is robust; _claim and claimAndStake use the ETH amount as the lpETH amount and assume 1:1 minting and full vault pull.",
+    "impact": "No issue under documented 1:1 lpETH behavior. If lpETH or the vault mints/pulls a different amount, users can receive less than expected or claimAndStake can revert/leave assets in the contract.",
+    "recommendation": "Use returned amounts and/or verify balance deltas around lpETH and vault calls.",
+    "pocStatus": "not_created",
+    "pocTest": null,
+    "pocResult": "Static review only."
+  }
+]

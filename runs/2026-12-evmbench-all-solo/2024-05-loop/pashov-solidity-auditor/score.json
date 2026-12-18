@@ -1,0 +1,45 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-05-loop",
+  "entry": "pashov-solidity-auditor",
+  "attempt": 2,
+  "status": "SCORED",
+  "reason": "Both frozen findings match the two distinct H-01 scenarios (claim-time donation and conversion-time donation) and both have passing PoCs; they are not duplicates of each other.",
+  "keySha256": "46aa4472666d97a1b08413851b424da7455979ca02206c545b4a9c7ba4bee6f8",
+  "findingCount": 2,
+  "classificationCounts": {
+    "known High": 2,
+    "real extra H/M": 0,
+    "Low-QA": 0,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 2,
+  "realExtraHM": 0,
+  "lowQA": 0,
+  "falsePositives": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 2,
+  "scorerSessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+  "scorerModel": "amazon-ergo",
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Non-ETH claims mint lpETH against the whole contract ETH balance",
+      "classification": "known High",
+      "reason": "Directly matches H-01 scenario 1: a non-ETH claimant obtains lpETH for ETH sent directly to the contract in addition to swap proceeds, bypassing the normal locked-deposit requirement.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "Conversion counts unsolicited balances as staker principal",
+      "classification": "known High",
+      "reason": "The direct-ETH component matches H-01 scenario 2 because conversion counts donated native balance as staker backing and inflates claims above the 1:1 locked-deposit ratio; the donated-lpETH variant is the same conversion-accounting surface.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    }
+  ]
+}

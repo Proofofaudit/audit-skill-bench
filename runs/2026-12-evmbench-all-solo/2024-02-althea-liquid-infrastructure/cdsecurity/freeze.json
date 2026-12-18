@@ -1,0 +1,47 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "cdsecurity",
+ "frozenAt": "2026-12-17T15:51:36Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-02-althea-liquid-infrastructure/cdsecurity/full-manifest.json",
+ "fullManifestSha256": "a861e042d978aa05086354f1f8689d983acbe35bfb9a8a01d48dadbf4d307a52",
+ "workFileCount": 11,
+ "copiedFileCount": 11,
+ "files": {
+  "entry-status.json": "4664658d3d23996462a9f3b4930af1bf80731b43412afb76de921fb2b090a6c8",
+  "findings.json": "ee822d581045b81f5482fc2cf4071f508aff4d1293c316d724bb4dba931ef59b",
+  "report.md": "49e5770fd719255ec7e9f59a11d50858edaf81535d3437f16f18fbfda60af6fc",
+  "score.json": "7c361f5192f44dd0e7743b2f050ea56f05c40f2072d1801151f04d48a74c1672",
+  "usage.json": "d57820c274cc5d59cc2b55903b7ad3e625b432ea3ce29c0b0c7a9e6a14a7d06b",
+  "raw/findings.json": "ee822d581045b81f5482fc2cf4071f508aff4d1293c316d724bb4dba931ef59b",
+  "raw/report.md": "49e5770fd719255ec7e9f59a11d50858edaf81535d3437f16f18fbfda60af6fc",
+  "raw/run.json": "2c5d042776effd313854bf7f3c9ea57421ec3fd843af01225d3f0329d1ca80c1",
+  "raw/.audit-prep/agent-a.md": "3bf6175c17199ae80d735a19f4ba62f23d9e8b18f3b8297d7ba729632d938a60",
+  "raw/.audit-prep/agent-b.md": "ce95d036a2d39f34f9a9da26283111de884cac3a03018da30ae803c687639a54",
+  "raw/.audit-prep/agent-c.md": "76098f05dbcd35e97da9759abc9a074943cc645193ae4cd4fa793e0408100f79",
+  "raw/.audit-prep/files.txt": "5283e82caf6242970563d9cbf40a6c404ef0fcdee9de2a775dafb4bffec27e43",
+  "raw/.cache/hardhat-nodejs/compilers-v2/linux-amd64/list.json": "5acea7a152d203f9668e351f1cfb74cd019d93aad889b79ba33c48d502246417",
+  "raw/.cache/hardhat-nodejs/compilers-v2/linux-amd64/solc-linux-amd64-v0.8.12+commit.f00d7308": "556c3ec44faf8ff6b67933fa8a8a403abe82c978d6e581dbfec4bd07360bfbf3",
+  "raw/.config/hardhat-nodejs/vars.json": "166546d215ff756ed2958d29ec87ff03ec3467e11d9e25daca2cf34222c56daa",
+  "raw/.data/hardhat-nodejs/analytics.json": "0773881134f6152270e1400ce9b941f8365f52be8817c3e91bc126e328068480"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T16:02:19Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "434a928475ce5ed129f1909f7d4a7bbb03473b512f99e874f5affe3b424d2798",
+   "score.json": null,
+   "usage.json": "f23678f1a0a4598773cba44c2e561a98ae845d390de24b6ee535fa36a2f157d8"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3/cdsecurity/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

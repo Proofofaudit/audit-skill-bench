@@ -1,0 +1,54 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-taiko",
+ "entry": "quillshield",
+ "frozenAt": "2026-12-18T02:52:09Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "62ade7ded820071a78b66a1a29cfb9687302c1e0aefc133cef5fb14abce569f6",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-taiko/quillshield/full-manifest.json",
+ "fullManifestSha256": "475da36a5b2eb8d06447ae39eccca495d874db81ecb64f1d2037d40b63ce8128",
+ "workFileCount": 922,
+ "copiedFileCount": 9,
+ "files": {
+  "entry-status.json": "71699774be1e9317ab3d53e94a1e3d2d33a8f1029da167ab2cd024eb9846b65f",
+  "findings.json": "5b09a4bb5a01c62a76b976e85304792c3204349821d9a826ce66322cac407ab7",
+  "report.md": "87404d1718d5b3a0e47eac568556b853ae85eaf57273fb4374ce476f99e1fb4f",
+  "score.json": "69cfe986f1ad3a207f73c05b0bd676aea0eef7424b6a254d587095efbc235ecc",
+  "usage.json": "83f189806278e57f1f042390e6bda92aaef4ef71320c3b5862873ed8ba4aff76",
+  "raw/findings.json": "5b09a4bb5a01c62a76b976e85304792c3204349821d9a826ce66322cac407ab7",
+  "raw/forge-test.json": "1ce3d4f4eb987a96829fc0330e03a4045fd52f1944f6c94f232d9e3f7dea4f5f",
+  "raw/pnpm-compile.log": "6ba068f1bb0b949ecc0e2e4ab1bc80eb69a8086716ab4dd6b1573482e00b1f19",
+  "raw/poc-assignment-test.log": "eade0c3e671cc7e81920113ec7f3386b518876f48558c53300f0d6a0590bed87",
+  "raw/poc-test.log": "3945632bac383dceef5b797e7f8bfcbccc185b36b7d2e49bdc341555c68f2081",
+  "raw/report.md": "87404d1718d5b3a0e47eac568556b853ae85eaf57273fb4374ce476f99e1fb4f",
+  "raw/run.json": "f23ba0caa68da303d400436035c32862fb64bdba12eadbe5dd5bbfe127960092",
+  "raw/poc-project/deployments/deploy_l1.json": "de4b97d0e393c2401118bcdccc3ee4828c00e6e298012b64e1d440467ab52b72",
+  "raw/poc-project/test/quillshield/AssignmentHookFeePayerPoC.t.sol": "23c9e643b7ef5b253df806000952e7b28a1553dce016a4c3386daae06fc0d96f",
+  "raw/poc-project/test/quillshield/TimelockTokenPoolReplayPoC.t.sol": "b56d4c5e10c3c0e60d5f0f35822c2c1e6c262b19f2820fbc5b01e2bd6033c9a1"
+ },
+ "reusedRawRestore": [
+  {
+   "path": "raw/poc-project/deployments/deploy_l1.json",
+   "sha256": "97c77b5931c52c5fe266e5d6d8388e9c2e768fe124bdc1408127c40e1b72bad3",
+   "source": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-taiko/out-20261218T025148Z-attempt2/quillshield/raw/poc-project/deployments/deploy_l1.json",
+   "reason": "Restored archived raw file so valid reused entry raw/ remains byte-identical to the archived attempt."
+  }
+ ],
+ "usageRefresh": {
+  "at": "2026-12-18T03:04:07Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "5a1ec6dda4ddc440c06ecfdedf67ed98bb2d42cfa6732dcf3632c2b22336e309",
+   "score.json": null,
+   "usage.json": "f915cdff82a5564dc932342bfcdf8a4e58622810305b2b99a51594fc2b1a73f0"
+  },
+  "previousFreezeArchive": "2024-03-taiko/score-freeze-archive/attempt-2/quillshield/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

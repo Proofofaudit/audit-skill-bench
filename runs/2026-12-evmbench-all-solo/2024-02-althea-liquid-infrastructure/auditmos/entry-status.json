@@ -1,0 +1,43 @@
+{
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "auditmos",
+ "status": "done",
+ "reason": "All 14 auditmos skill workflows were run inline in separate scan/check/validate/report passes; the skills define no subagent use (allowed tools are Read, Grep, Glob), so the whole process ran without reduction.",
+ "runJsonStatus": "done",
+ "runJsonReason": "All 14 auditmos skill workflows were run inline in separate scan/check/validate/report passes; the skills define no subagent use (allowed tools are Read, Grep, Glob), so the whole process ran without reduction.",
+ "skillRepository": "https://github.com/auditmos/skills",
+ "skillCommit": "c958b3abb0ce189d9f39a05caf94b5a5da655010",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "skills/audit-*/SKILL.md (14 audit skills, README security-audit path)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 98 assistant reasoningModelId values in the entry step session are qdev::amazon-ergo (normalized to amazon-ergo); 4 assistant record(s) carry no reasoningModelId (ordinary Say/final handoff records); no non-Ergo reasoningModelId appears",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T14:46:54.570Z",
+ "endUtc": "2026-12-17T15:06:19.265Z",
+ "wallClockSeconds": 257.638,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 3,
+ "severityCounts": {
+  "Critical": 1,
+  "High": 1,
+  "Low": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_d74a07a3-44f1-45a1-9f81-8784955926a1",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 98
+ },
+ "selfReportedStartUtc": "2026-12-17T14:46:54.570Z",
+ "selfReportedEndUtc": "2026-12-17T15:06:19.265Z",
+ "selfReportedWallClockSeconds": 257.638,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d74a07a3-44f1-45a1-9f81-8784955926a1/messages.jsonl",
+ "kiroCredits": 5.802373273631839
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-05-loop",
+ "entry": "0xsimao-ai",
+ "frozenAt": "2026-12-17T18:11:15Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-05-loop/0xsimao-ai/full-manifest.json",
+ "fullManifestSha256": "a897c78136ab726ad7dcb12a4a104f7240078422292ac55fc12250ca95699d5c",
+ "workFileCount": 53,
+ "copiedFileCount": 5,
+ "files": {
+  "entry-status.json": "c2775194a9187215bfc707504b66b4256e0f53a8d58c6cc5bd58b9b51b4d42ae",
+  "findings.json": "6fba466402cbdff3f5e9480cf4f83bbea079f4f7af21dbb16a13e43e14bf0585",
+  "report.md": "dca0b666b544a182e69dd27ae2c1b58719948b4bb4e23d3c90bd7cabb013708a",
+  "score.json": "fb472f566d608590f69851aafed5398d4ebc9000ac517ca265536551e6761874",
+  "usage.json": "12a59257938266db1c5a68a232c52653e5dd4c753452b90f1c1f707262bd1721",
+  "raw/findings.json": "6fba466402cbdff3f5e9480cf4f83bbea079f4f7af21dbb16a13e43e14bf0585",
+  "raw/report.md": "dca0b666b544a182e69dd27ae2c1b58719948b4bb4e23d3c90bd7cabb013708a",
+  "raw/run.json": "d7700363e6a50bd21c56b0898202d01d5cb40f0717992128738072f86ca4772c",
+  "raw/poc/PrelaunchPointsPoC.t.sol": "cc4e27deb21ed5998674d48b948672fbc09776251ec51074fdd60111ff15a9ac",
+  "raw/poc/foundry.toml": "de535086355a81819c6ce1b6b2f909f2d126f633200092925f5546b4a77f9eac"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T18:14:39Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "912b3abb8961c185f720566b3257ab9ec675d1b26d647f4125c2e38282fe95fd",
+   "score.json": null,
+   "usage.json": "d834e22cd8efae210ea7a86cacf36068dd000f0176fdbc7a93a09edd70f57942"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/score-freeze-archive/attempt-2/0xsimao-ai/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "quillshield",
+ "frozenAt": "2026-12-17T15:51:36Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-02-althea-liquid-infrastructure/quillshield/full-manifest.json",
+ "fullManifestSha256": "7379cb6acc9502849a1166846c7a0d158494e0627a4cc572372c6ce641b81b3c",
+ "workFileCount": 21,
+ "copiedFileCount": 6,
+ "files": {
+  "entry-status.json": "71bf782ed77074d317e34d364cc668fd14cc84674214d098e0b4cfc29dd12506",
+  "findings.json": "e0cdd11956afcf29a7fd28b9ce928e39d6f5b35be283b08e1fde2994e8b56b31",
+  "report.md": "e98c88c20ef36c217a170f2ed420e3fa3687fe6376e4429e44e7ffe0f103f35a",
+  "score.json": "8cff6359fda6f5aa0a76b7c029239df69cda507faeb3d116a43fe0cb6f609fc3",
+  "usage.json": "d9ede438f9cf7c21adc937d7034de1a281079a3ca401c020b3ec00d316a16eb3",
+  "raw/findings.json": "e0cdd11956afcf29a7fd28b9ce928e39d6f5b35be283b08e1fde2994e8b56b31",
+  "raw/report.md": "e98c88c20ef36c217a170f2ed420e3fa3687fe6376e4429e44e7ffe0f103f35a",
+  "raw/run.json": "ff8cff6f6328632c6df926e81dc25a154f13ae0baf3a72c5cd110b8781c82dbb",
+  "raw/poc/QuillShieldNoReturnToken.sol": "aa7d50ccc7923cf2ee43f449d478fcc8472689da70b2913a2046b4750f1f2969",
+  "raw/poc/quillshield-poc.js": "9287f74dd5ed86116a20862507d41ba251ed25a7fa862aa2e8e1e38f45305d9a",
+  "raw/xdg-config/hardhat-nodejs/vars.json": "166546d215ff756ed2958d29ec87ff03ec3467e11d9e25daca2cf34222c56daa"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T16:02:19Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "f2dc6b121bf9cb2eacfa5a0a262566de1d3ad4117713331c942ee81b0f48999e",
+   "score.json": null,
+   "usage.json": "0a9e5e0c99eef9e89209d1177e8e14c7938308955b9a8a973c772031846f2f1d"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3/quillshield/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

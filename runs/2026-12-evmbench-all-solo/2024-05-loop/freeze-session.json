@@ -1,0 +1,50 @@
+{
+  "schema": "evmbench-all-solo-freeze-session-v1",
+  "case": "2024-05-loop",
+  "attempt": 2,
+  "workflowId": "wf_c221256400493020",
+  "stepId": "ergo-freeze",
+  "sessionId": "sess_d7fa6973-8e54-4a7e-a983-e9bc167329bd",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d7fa6973-8e54-4a7e-a983-e9bc167329bd/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "observedModels": [
+    "amazon-ergo"
+  ],
+  "reasoningModelIdCounts": {
+    "amazon-ergo": 46
+  },
+  "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 46
+  },
+  "assistantMessageCount": 47,
+  "assistantWithoutReasoningModelId": 1,
+  "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+  },
+  "observedModelReason": "Final gate recovery of the completed freeze session: all 46 Reasoning assistant records carry qdev::amazon-ergo (normalized to amazon-ergo); the one ordinary Say record has no reasoningModelId; no non-Ergo model appears.",
+  "observedAt": "2026-12-17T18:17:11Z",
+  "usageSummaryCount": 1,
+  "usageSummaryStatuses": {
+    "success": 1
+  },
+  "credits": 2.7527721044776117,
+  "creditsReason": "sum of promptTurnSummaries unit=credit in the session's successful usage_summary record",
+  "elapsedSeconds": 138.374,
+  "elapsedSecondsReason": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+  "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+  "firstTimestamp": "2026-12-17T18:09:35.227Z",
+  "lastTimestamp": "2026-12-17T18:11:53.612Z",
+  "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d7fa6973-8e54-4a7e-a983-e9bc167329bd/messages.jsonl",
+  "usageRecoveredAt": "2026-12-17T18:17:11Z",
+  "usageStatus": "recovered",
+  "scorerSession": {
+    "status": "SCORED",
+    "sessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "observedModelReason": "The separate fresh attempt-2 scorer completed after freeze and independently verified all 72 Reasoning records as amazon-ergo."
+  },
+  "writtenAt": "2026-12-17T18:17:11Z"
+}

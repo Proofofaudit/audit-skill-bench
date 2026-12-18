@@ -1,0 +1,62 @@
+{
+  "pashov-solidity-auditor": {
+    "status": "reduced",
+    "reason": "Reduced: SKILL.md Turn 3a requires 12 parallel background Agent calls, and Turn 1b uses the Agent model picker. This workflow explicitly forbids spawning subagents and this session has no Agent tool. All 12 specialty passes, the dedup/gate/record stages, and report assembly were executed inline in this single amazon-ergo session; no parallel background agents or separate agent contexts were used.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "trailofbits": {
+    "status": "reduced",
+    "reason": "audit-context-building requires dispatching per-function analysis to function-analyzer subagents through Workflow/Task; subagents are forbidden by this audit session, so its orient, analyze, and synthesize stages were run inline in separate passes.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "quillshield": {
+    "status": "done",
+    "reason": "QuillShield defines no subagent stages. Behavioral State Analysis and all specialist skill workflows were executed inline in separate passes over the full scope; two findings were confirmed with local Foundry PoCs.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "darknavy-contract-auditor": {
+    "status": "reduced",
+    "reason": "The skill requires subagent orchestration, but this single-skill EVMBench session explicitly prohibits spawning subagents or running another skill. Its context/analysis stage and six hunt-agent stages were therefore executed inline in separate passes; the complete in-scope source review, validation, merge, coverage assessment, and report were still performed.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "ultrafuzz": {
+    "status": "reduced",
+    "reason": "No subagent tool was available, and the Ultrafuzz README launch flow could not run: Docker is unusable (read-only /var/lib/containers), Modal is absent, and no harness model API key is set. The property and Pareto profiles define subagent-based stages; all stages were run inline in separate passes with a reduced Pareto allocation (12 hunters, 3 shards and 2 appeal reviewers instead of the packaged 86 hunters, 20 shards and 6 appeal reviewers). The full packaged process therefore did not run.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "0xsimao-ai": {
+    "status": "reduced",
+    "reason": "SKILL.md requires 12 independent parallel subagents for the lens phase. Subagents were unavailable and forbidden in this solo session, so all 12 lens stages were run inline in separate sequential passes using the skill's sequential fallback; independence between passes is reduced.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "sc-auditor": {
+    "status": "reduced",
+    "reason": "The skill mandates sub-agent delegation for SETUP, MAP, HUNT, ATTACK and VERIFY and blocking interactive user gates. This non-interactive solo workflow does not permit subagents, so every phase was executed inline in separate passes and the MAP/HUNT gates were recorded rather than interactively answered. The whole Map-Hunt-Attack-Verify-Report process ran; the reduction is only the required inline substitution for sub-agents and interactive gates.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "cdsecurity": {
+    "status": "reduced",
+    "reason": "Reduced: the skill requires three parallel Agent subagents (testing, source analysis, and infrastructure), but this session prohibits subagents. All three stage bundles were executed inline in separate passes and all eight phases completed. The interactive scan menu had no selection, so no external scanner or another audit skill was run.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "auditmos": {
+    "status": "done",
+    "reason": "Completed all 14 auditmos skill workflows, references, and checklists inline. The skill defines no subagents; none were used. Five findings were confirmed with local Foundry PoCs.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "gebug-audit": {
+    "status": "reduced",
+    "reason": "gebug-work requires spawned vuln-hunter, skeptical-triager, and exploit-writer agents; this session forbids subagents, so all stages were run inline in separate passes.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "zeroskills": {
+    "status": "done",
+    "reason": "Complete solo ZeroSkills audit ran inline with no subagents. slot-sleuth, symmetry-sniper, and test-terminator completed their full applicable processes. univ4-hook-harbinger was gated out because no Uniswap v4 hook surface exists; vyper-vanguard was gated out because no Vyper source or build artifacts exist. No subagents are defined by the entry and none were spawned.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "scv-scan": {
+    "status": "done",
+    "reason": "Completed all four scv-scan phases inline in one fresh amazon-ergo session; SKILL.md defines no subagents, so no reduction was required. Eight targeted PoC tests passed. The full suite finished with 200 passes and 13 pre-existing vm.expectRevert call-depth failures in library/third-party tests, unrelated to this entry's findings.",
+    "workflowId": "wf_c221256400493020"
+  }
+}

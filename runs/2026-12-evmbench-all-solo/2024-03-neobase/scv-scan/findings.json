@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Historical CANTO rewards are priced using the current gauge weight",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "70-83",
+    "function": "update_market",
+    "description": "The historical reward loop derives epochTime from the current block.number on every iteration, so each past blockDelta is multiplied by the gauge weight at update time instead of the weight for its own epoch. A voter/lender can use a new-week weight to alter rewards for the preceding week when update_market runs after the boundary, misallocating CANTO rewards.",
+    "recommendation": "Derive the timestamp from the historical loop cursor or epoch boundary and request the gauge weight applicable to that timestamp.",
+    "pocStatus": "reproduced",
+    "pocTest": "testPastRewardsArePricedAtCurrentGaugeWeight",
+    "testStatus": "passed",
+    "testResult": "The accumulator increment across the week boundary was 0; the expected increment for pre-boundary blocks at the prior weight was 4320000000000000000000. The test asserted the buggy behavior and passed."
+  },
+  {
+    "title": "Voting power cannot be withdrawn from a removed gauge",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "385-402",
+    "function": "vote_for_gauge_weights",
+    "description": "The first require permits a zero-weight vote for a non-gauge, but the later gauge_type >= 0 require reverts whenever the gauge has been removed and gauge_types_ is zero. Users therefore cannot clear vote_user_slopes or vote_user_power for a removed gauge while it remains removed.",
+    "recommendation": "Allow a zero-weight withdrawal path without requiring active gauge registration, using the prior vote/type to clear slope and power accounting.",
+    "pocStatus": "reproduced",
+    "pocTest": "testRemovedGaugeVoteCannotBeWithdrawn",
+    "testStatus": "passed",
+    "testResult": "After weight removal and gauge removal, vote_for_gauge_weights(gauge, 0) reverted with 'Gauge not added'; vote_user_power stayed 10000."
+  },
+  {
+    "title": "Gauges with active votes cannot be removed through remove_gauge",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "224-227,350-362",
+    "function": "remove_gauge / _remove_gauge_weight",
+    "description": "remove_gauge clears gauge_types_ before _remove_gauge_weight reads it. The helper therefore uses type -1, gets a zero old sum, and subtracts the active gauge weight from zero. Checked arithmetic reverts, denying the intended governance removal path for any gauge with nonzero weight.",
+    "recommendation": "Run removal accounting before clearing gauge_types_, or pass the saved type into the helper, then clear the registration.",
+    "pocStatus": "reproduced",
+    "pocTest": "testRemoveGaugeWithActiveVoteReverts",
+    "testStatus": "passed",
+    "testResult": "remove_gauge reverted with an active vote; the gauge remained registered after rollback."
+  }
+]

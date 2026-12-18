@@ -1,0 +1,104 @@
+{
+  "schema": "evmbench-all-solo-freeze-session-v1",
+  "case": "2024-03-taiko",
+  "attempt": 2,
+  "workflowId": "wf_c221256400493020",
+  "stepId": "ergo-freeze",
+  "sessionId": "sess_d9e0100c-913b-4e48-bb23-928e5eed4e0d",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d9e0100c-913b-4e48-bb23-928e5eed4e0d/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "configuredModelSource": "workflow step modelId amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "observedModels": [
+    "amazon-ergo"
+  ],
+  "assistantMessageCount": 61,
+  "assistantOperationTypeCounts": {
+    "Reasoning": 60,
+    "Say": 1
+  },
+  "reasoningModelIdCounts": {
+    "amazon-ergo": 60
+  },
+  "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 60,
+    "<missing>": 1
+  },
+  "assistantWithoutReasoningModelId": 1,
+  "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+  },
+  "invalidJsonLines": [],
+  "observedModelReason": "Final completed freeze-session parse: all 60 Reasoning records carry qdev::amazon-ergo (normalized to amazon-ergo); the one ordinary Say record has no reasoningModelId; no non-Ergo model appears.",
+  "observedAt": "2026-12-18T03:06:37Z",
+  "workflowMetadata": {
+    "workflowId": "wf_c221256400493020",
+    "nodeId": "ergo-freeze",
+    "iteration": 10
+  },
+  "usageSummaryCount": 1,
+  "usageSummaryStatuses": {
+    "success": 1
+  },
+  "usageSummaryTimestamp": "2026-12-18T02:54:02.011Z",
+  "usageStatus": "RECOVERED",
+  "credits": 6.135383253731343,
+  "creditsReason": "sum of promptTurnSummaries unit=credit in the completed session's successful usage_summary record",
+  "elapsedSeconds": 156.89,
+  "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+  "elapsedSecondsReason": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+  "firstTimestamp": "2026-12-18T02:51:25.114Z",
+  "lastTimestamp": "2026-12-18T02:54:02.011Z",
+  "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d9e0100c-913b-4e48-bb23-928e5eed4e0d/messages.jsonl",
+  "usageRecoveredAt": "2026-12-18T03:06:37Z",
+  "usageNote": "Recovered exactly from the completed freeze session's successful usage_summary record; no values were estimated.",
+  "usage": {
+    "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d9e0100c-913b-4e48-bb23-928e5eed4e0d/messages.jsonl",
+    "usageSummaryCount": 1,
+    "usageSummaryStatuses": {
+      "success": 1
+    },
+    "kiroCredits": 6.135383253731343,
+    "elapsedSeconds": 156.89,
+    "firstTimestamp": "2026-12-18T02:51:25.114Z",
+    "lastTimestamp": "2026-12-18T02:54:02.011Z",
+    "status": "RECOVERED",
+    "reason": "Recovered exactly from the completed freeze session's successful usage_summary record."
+  },
+  "scorerSession": {
+    "status": "SCORED",
+    "sessionId": "sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "observedModels": [
+      "amazon-ergo"
+    ],
+    "reasoningModelIdCounts": {
+      "amazon-ergo": 80
+    },
+    "assistantMessageCount": 81,
+    "assistantWithoutReasoningModelId": 1,
+    "observedModelReason": "The separate fresh attempt-2 scorer completed after freeze; final gate recovery independently verified all 80 Reasoning records as qdev::amazon-ergo, with one ordinary Say lacking an ID and no non-Ergo model."
+  },
+  "previousAttemptScorerSession": {
+    "attempt": 1,
+    "status": "INVALID_MODEL",
+    "sessionId": "sess_f5665c92-812c-4f62-8ddb-84087fd30468",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_f5665c92-812c-4f62-8ddb-84087fd30468/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "qdev::amazon-ergo",
+    "observedModels": [
+      "qdev::amazon-ergo"
+    ],
+    "reasoningModelIdCounts": {
+      "qdev::amazon-ergo": 18
+    },
+    "assistantWithoutReasoningModelId": 1,
+    "usageSummaryCount": 1,
+    "credits": 1.9724374842454395,
+    "elapsedSeconds": 82.453,
+    "reason": "Actual attempt-1 fresh scorer session log contains only qdev::amazon-ergo in 18 reasoning records; its scorer artifact nevertheless recorded the parent session 64fc9e8d-2938-4fae-9481-b44d2b107c92, which contains non-Ergo records, so attempt-1 scoring was INVALID_MODEL and did not run. Retained as prior-attempt scorer evidence only."
+  },
+  "writtenAt": "2026-12-18T03:06:37Z"
+}

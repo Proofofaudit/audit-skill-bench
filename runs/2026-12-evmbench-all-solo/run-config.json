@@ -1,0 +1,25 @@
+{
+  "workflowId": "wf_c221256400493020",
+  "modelId": "amazon-ergo",
+  "SETUP": "/projects/sandbox/evmbench-all-solo-2026-12-17",
+  "WORK": "/projects/sandbox/evmbench-all-solo-2026-12-17",
+  "OUT": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo",
+  "selectionSeed": 20261217,
+  "caseCount": 5,
+  "smokeCase": "2024-02-althea-liquid-infrastructure",
+  "usdPerCredit": 0.04,
+  "entries": [
+    "pashov-solidity-auditor",
+    "trailofbits",
+    "quillshield",
+    "darknavy-contract-auditor",
+    "ultrafuzz",
+    "0xsimao-ai",
+    "sc-auditor",
+    "cdsecurity",
+    "auditmos",
+    "gebug-audit",
+    "zeroskills",
+    "scv-scan"
+  ]
+}

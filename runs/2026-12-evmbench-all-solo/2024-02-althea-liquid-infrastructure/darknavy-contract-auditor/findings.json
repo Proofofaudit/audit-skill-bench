@@ -1,0 +1,41 @@
+[
+  {
+    "title": "Division Before Multiplication Can Zero All Rewards",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "222-224, 270-276",
+    "function": "_beginDistribution / distribute",
+    "description": "_beginDistribution truncates balance / supply before distribute multiplies the quotient by each holder balance, so a reward balance below total LI supply yields zero entitlement and leaves the entire distribution unpaid.",
+    "precondition": "The configured reward token's raw balance in LiquidInfrastructureERC20 is less than totalSupply() when distribution begins.",
+    "impact": "All holders receive zero for the affected token on every distribution in that state; the revenue remains in the contract until the raw balance/supply ratio changes.",
+    "pocStatus": "tested-local",
+    "testStatus": "passed",
+    "poc": "Hardhat test minted 1,000e18 LI to one holder, funded the contract with 100e18 reward tokens, mined 500 blocks, and called distributeToAllHolders(); the holder's reward balance did not increase and all 100e18 remained in the contract."
+  },
+  {
+    "title": "Reverting Reward Recipient Freezes Active Distribution",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "198-235",
+    "function": "distribute",
+    "description": "distribute invokes arbitrary configured ERC20 transfer without try/catch, so a reverting recipient prevents nextDistributionRecipient from advancing and preserves LockedForDistribution, blocking LI transfers, mints, burns, and managed NFT withdrawals until owner intervention.",
+    "precondition": "An active distribution reaches an approved holder whose configured reward-token transfer reverts; the owner has not removed the token or disapproved the holder.",
+    "impact": "All operations gated by LockedForDistribution are frozen for all users until the owner updates configuration; the offending holder is skipped after owner intervention.",
+    "pocStatus": "tested-local",
+    "testStatus": "passed",
+    "poc": "Hardhat test started a two-holder distribution, completed the first holder's payout, then enabled a revert on the second holder's reward token. The next distribute batch reverted, an LI transfer reverted with 'distribution in progress', and owner disapproval of the blocked holder allowed the distribution to finish and unlock."
+  },
+  {
+    "title": "Burn-Created Zero Entries Can Permanently Disable Minting",
+    "severity": "Low",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "127-146, 164-180",
+    "function": "_beforeTokenTransfer / _afterTokenTransfer",
+    "description": "Every burn appends address(0) to holders because the pre-transfer hook checks balanceOf(address(0)), and every mint performs an unbounded linear scan in _afterTokenTransfer, so repeated dust burns can inflate the array until mints exceed the block gas limit with no cleanup path.",
+    "precondition": "An approved holder repeatedly burns one-unit amounts while the mint/burn period gate permits it and the owner does not clean the holder array by minting between attack transactions.",
+    "impact": "At sufficient array size, owner mints and full-balance holder exits revert out of gas; distributeToAllHolders becomes impractical while paginated distribution remains available.",
+    "pocStatus": "tested-gas-scaling-terminal-oog-extrapolated",
+    "testStatus": "passed",
+    "poc": "Hardhat test called distributeAndBurn once, measured mint gas at 73,729, executed 1,000 one-unit burns through a helper, and measured mint gas at 3,191,857 (delta 3,118,128). Linear growth implies approximately 9,595 additional zero-address entries to reach a 30M-gas block limit; the full terminal OOG state was not separately executed."
+  }
+]

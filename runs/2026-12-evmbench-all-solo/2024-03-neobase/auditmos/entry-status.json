@@ -1,0 +1,42 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "auditmos",
+ "status": "done",
+ "reason": "All 14 auditmos skill entry points were scanned; the four applicable workflows (math-precision, state-validation, staking, reentrancy) were completed inline and their checklists verified. The skill defines no subagent process, so no reduced execution was required.",
+ "runJsonStatus": "done",
+ "runJsonReason": "All 14 auditmos skill entry points were scanned; the four applicable workflows (math-precision, state-validation, staking, reentrancy) were completed inline and their checklists verified. The skill defines no subagent process, so no reduced execution was required.",
+ "skillRepository": "https://github.com/auditmos/skills",
+ "skillCommit": "c958b3abb0ce189d9f39a05caf94b5a5da655010",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "skills/audit-*/SKILL.md (14 audit skills, README security-audit path)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 78 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 ordinary Say assistant record without reasoningModelId is counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T21:03:45.143Z",
+ "endUtc": "2026-12-17T21:10:24.473Z",
+ "wallClockSeconds": 399.323,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 4,
+ "severityCounts": {
+  "high": 1,
+  "medium": 3
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_e76bbfa6-1114-4205-bf98-ce8d1d459fcd",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 78
+ },
+ "selfReportedStartUtc": "2026-12-17T21:03:45.143Z",
+ "selfReportedEndUtc": "2026-12-17T21:10:24.473Z",
+ "selfReportedWallClockSeconds": 399.323,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_e76bbfa6-1114-4205-bf98-ce8d1d459fcd/messages.jsonl",
+ "kiroCredits": 9.972161538971807
+}

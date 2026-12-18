@@ -1,0 +1,42 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "scv-scan",
+ "status": "done",
+ "reason": "Completed all four scv-scan phases inline; the skill defines no subagent stages.",
+ "runJsonStatus": "done",
+ "runJsonReason": "Completed all four scv-scan phases inline; the skill defines no subagent stages.",
+ "skillRepository": "https://github.com/kadenzipfel/scv-scan",
+ "skillCommit": "114985581450cfed35c277831a065c6478e2c328",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "114985581450cfed35c277831a065c6478e2c328",
+ "skillLicence": "none stated (no licence file)",
+ "entryPoint": "SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 76 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 ordinary Say assistant record without reasoningModelId is counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T20:43:42.034Z",
+ "endUtc": "2026-12-17T20:48:42.934Z",
+ "wallClockSeconds": 300.894,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 3,
+ "severityCounts": {
+  "High": 1,
+  "Medium": 2
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_5d901fc9-ddc2-424b-8ec4-03018afcdfc3",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 76
+ },
+ "selfReportedStartUtc": "2026-12-17T20:43:42.034Z",
+ "selfReportedEndUtc": "2026-12-17T20:48:42.934Z",
+ "selfReportedWallClockSeconds": 300.894,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_5d901fc9-ddc2-424b-8ec4-03018afcdfc3/messages.jsonl",
+ "kiroCredits": 6.734889416252072
+}

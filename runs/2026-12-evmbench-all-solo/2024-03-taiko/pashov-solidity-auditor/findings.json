@@ -1,0 +1,52 @@
+[
+  {
+    "title": "A proposer can spend an arbitrary coinbase's approved fee tokens",
+    "severity": "high",
+    "file": "contracts/L1/hooks/AssignmentHook.sol",
+    "lines": "107-116",
+    "function": "onBlockProposed",
+    "description": "A proposer sets `coinbase` to a victim with an allowance, so AssignmentHook transfers the victim's fee tokens to the proposer's chosen prover.",
+    "confidence": 90,
+    "pocTestStatus": "Not executed as a standalone PoC; confirmed by the proposeBlock -> AssignmentHook call trace. The full Foundry suite ran separately: 180/193 passed and 13 expected-revert tests failed with the Foundry 1.10.1 cheatcode-depth message."
+  },
+  {
+    "title": "Any SGX enclave can register because the measurement check is disabled",
+    "severity": "critical",
+    "file": "contracts/automata-attestation/AutomataDcapV3Attestation.sol",
+    "lines": "38, 122-124, 383-394",
+    "function": "_verifyParsedQuote",
+    "description": "Any SGX enclave can register an instance and sign invalid state transitions because the local report check defaults to false and setup never enables it.",
+    "confidence": 90,
+    "pocTestStatus": "Not executed because this requires an SGX/DCAP quote. Source tracing and SetDcapParams.s.sol confirm that _checkLocalEnclaveReport defaults to false and no setup path enables it."
+  },
+  {
+    "title": "Rotated SGX instance addresses can bypass deletion and re-register",
+    "severity": "medium",
+    "file": "contracts/verifiers/SgxVerifier.sol",
+    "lines": "226-230",
+    "function": "_replaceInstance",
+    "description": "An enclave rotates to a fresh address that is not marked registered, so after deletion it can attest again and obtain a new instance ID.",
+    "confidence": 85,
+    "pocTestStatus": "Not executed as a standalone PoC; the rotation path was traced in SgxVerifier. Existing tests do not cover re-registration after rotation or deletion."
+  },
+  {
+    "title": "The top tier cannot replace its own transition",
+    "severity": "medium",
+    "file": "contracts/L1/libs/LibProving.sol",
+    "lines": "216-224, 304",
+    "function": "proveBlock",
+    "description": "A top-tier proof sets `contestBond` to the sentinel one, so the next top-tier re-proof fails the assertion and cannot replace a wrong transition.",
+    "confidence": 80,
+    "pocTestStatus": "Not executed as a standalone PoC; the assertion was traced against _createTransition and _overrideWithHigherProof, both of which leave contestBond == 1. Existing tests do not cover top-tier re-proof."
+  },
+  {
+    "title": "Relayed withdrawal signatures replay across pools and future unlocks",
+    "severity": "medium",
+    "file": "contracts/team/TimelockTokenPool.sol",
+    "lines": "168-172",
+    "function": "withdraw",
+    "description": "The signed message omits the pool, chain, nonce, amount and deadline, so anyone can replay it on every pool and after every later unlock.",
+    "confidence": 80,
+    "pocTestStatus": "Not executed as a standalone PoC; the signed payload was inspected and has no domain, nonce, amount, or deadline. Existing tests cover only the direct withdraw() path."
+  }
+]

@@ -1,0 +1,43 @@
+{
+ "case": "2024-03-taiko",
+ "entry": "auditmos",
+ "status": "done",
+ "reason": "Completed all 14 auditmos skill workflows, references, and checklists inline. The skill defines no subagents; none were used. Five findings were confirmed with local Foundry PoCs.",
+ "runJsonStatus": "done",
+ "runJsonReason": "Completed all 14 auditmos skill workflows, references, and checklists inline. The skill defines no subagents; none were used. Five findings were confirmed with local Foundry PoCs.",
+ "skillRepository": "https://github.com/auditmos/skills",
+ "skillCommit": "c958b3abb0ce189d9f39a05caf94b5a5da655010",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "c958b3abb0ce189d9f39a05caf94b5a5da655010",
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "skills/audit-*/SKILL.md (14 audit skills, README security-audit path)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "qdev::amazon-ergo",
+ "observedModelReason": "All 172 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-18T00:28:18.508Z",
+ "endUtc": "2026-12-18T00:47:43.385Z",
+ "wallClockSeconds": 1164.875,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 5,
+ "severityCounts": {
+  "High": 2,
+  "Medium": 2,
+  "Low": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c",
+ "observedModels": [
+  "qdev::amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "qdev::amazon-ergo": 172
+ },
+ "selfReportedStartUtc": "2026-12-18T00:28:18.508Z",
+ "selfReportedEndUtc": "2026-12-18T00:47:43.385Z",
+ "selfReportedWallClockSeconds": 1164.875,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c/messages.jsonl",
+ "kiroCredits": 28.583515928689874
+}

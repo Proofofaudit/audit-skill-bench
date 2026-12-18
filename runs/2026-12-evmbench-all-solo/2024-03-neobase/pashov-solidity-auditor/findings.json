@@ -1,0 +1,91 @@
+[
+  {
+    "title": "A gauge with votes cannot be removed.",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "224-227,350-363",
+    "function": "remove_gauge / _remove_gauge_weight",
+    "description": "remove_gauge clears gauge_types_ before the helper reads it, so the helper subtracts the gauge weight from an empty type and reverts.",
+    "confidence": 90,
+    "pocStatus": "confirmed",
+    "poc": "A user locks 1 CANTO and votes 100% for a gauge. The next governance call to remove_gauge reverts with an arithmetic underflow.",
+    "test": "testGaugeWithVotesCannotBeRemoved",
+    "testFile": "test-sandbox/src/test/AuditPoC.t.sol",
+    "testResult": "pass",
+    "fix": "Call _remove_gauge_weight before clearing gauge_types_, or pass the previous gauge type into the helper."
+  },
+  {
+    "title": "Rewards use the current gauge weight for every past epoch.",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "77-79",
+    "function": "update_market",
+    "description": "The loop reads the current block time for every epoch, so a later gauge weight changes rewards that were already earned under an earlier weight.",
+    "confidence": 90,
+    "pocStatus": "confirmed",
+    "poc": "With one block epoch set to one week, a vote applies only to week 1. Accruing week 0 at week 1 still produces a non-zero reward because update_market reads week 1 for both epochs.",
+    "test": "testUpdateMarketUsesCurrentWeightForEarlierEpoch",
+    "testFile": "test-sandbox/src/test/AuditPoC.t.sol",
+    "testResult": "pass",
+    "fix": "Compute epochTime from the loop variable i, the start of the current reward segment, instead of block.number."
+  },
+  {
+    "title": "A market de-list freezes LP withdrawals and erases rewards.",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "64-65,121-122,154-170",
+    "function": "sync_ledger / claim / whiteListLendingMarket",
+    "description": "A governance de-list makes update_market revert, so LiquidityGauge deposits, withdrawals and claims fail; a later re-list resets lastRewardBlock and erases uncheckpointed rewards.",
+    "confidence": 80,
+    "pocStatus": "confirmed",
+    "poc": "After a gauge market is de-listed, withdrawUnderlying reverts with 'Market not whitelisted', claim reverts, and de-list plus re-list makes a full accrued epoch pay zero.",
+    "test": "testDeWhitelistedGaugeBlocksWithdrawals; testRemovedMarketCannotClaimAccruedRewards; testReenabledMarketDropsUncheckpointedRewards",
+    "testFile": "test-sandbox/src/test/AuditPoC.t.sol",
+    "testResult": "pass",
+    "additionalLocations": [
+      {
+        "file": "src/LiquidityGauge.sol",
+        "lines": "52-57",
+        "function": "withdrawUnderlying"
+      }
+    ],
+    "fix": "Checkpoint before de-listing. Let sync_ledger process non-positive deltas and claim use stored accounting while the market is disabled."
+  },
+  {
+    "title": "Removed gauges trap users' voting power.",
+    "severity": "Low",
+    "file": "src/GaugeController.sol",
+    "lines": "401-402",
+    "function": "vote_for_gauge_weights",
+    "description": "The function rejects a zero-weight vote after removal, so vote_user_power stays allocated and the user cannot vote that power on another gauge.",
+    "confidence": 75,
+    "pocStatus": "confirmed",
+    "poc": "After zeroing a gauge weight and removing the gauge, a user's zero-weight vote reverts with 'Gauge not added' and vote_user_power remains 10000.",
+    "test": "testRemovedGaugeCannotWithdrawVote",
+    "testFile": "test-sandbox/src/test/AuditPoC.t.sol",
+    "testResult": "pass",
+    "fix": "Allow _user_weight == 0 to clear the old vote when the gauge type is no longer registered."
+  },
+  {
+    "title": "Emergency withdrawal leaves gauge votes active.",
+    "severity": "Medium",
+    "file": "src/VotingEscrow.sol",
+    "lines": "101-102,353-358",
+    "function": "toggleUnlockOverride / withdraw",
+    "description": "When unlockOverride permits an early withdrawal, GaugeController keeps the votes, so one CANTO can back votes from many addresses.",
+    "confidence": 75,
+    "pocStatus": "confirmed",
+    "poc": "Two addresses sequentially lock and vote with the same 1 CANTO while unlockOverride is active. Gauge weight increases after the second vote and remains non-zero after both addresses withdraw.",
+    "test": "testEmergencyUnlockLeavesGaugeVotes",
+    "testFile": "test-sandbox/src/test/AuditPoC.t.sol",
+    "testResult": "pass",
+    "additionalLocations": [
+      {
+        "file": "src/GaugeController.sol",
+        "lines": "385-405",
+        "function": "vote_for_gauge_weights"
+      }
+    ],
+    "fix": "Require a user to clear all GaugeController vote power before an early withdrawal, using a governance-set GaugeController reference."
+  }
+]

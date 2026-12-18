@@ -1,0 +1,39 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-05-loop",
+ "entry": "darknavy-contract-auditor",
+ "frozenAt": "2026-12-17T18:11:15Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-05-loop/darknavy-contract-auditor/full-manifest.json",
+ "fullManifestSha256": "50084c6ea0f68acc7387195ee36deac8911c5128143b4ce82142836f7265c169",
+ "workFileCount": 3,
+ "copiedFileCount": 3,
+ "files": {
+  "entry-status.json": "e5cdd3cd8e1f53c66e706fa1fa9fcb703a6690dfe2fdd5ca0eace39b13c02bef",
+  "findings.json": "3db08269e49a31f8c3f10b446f4bebb7fe12df5ad7dc5f01768b396ce52c08ab",
+  "report.md": "4d746c5ffbe2c84e88f952757aa622c0c40508e393519b9c2284531b2f9c8166",
+  "score.json": "189abfe8fd46024365b0d6639b91e26471f512aa6b1603d06bf2ccf8383a8262",
+  "usage.json": "cb01986dec62d3ead3f264180e3cfc37ba994ccb7ead9a38166c586e102d1905",
+  "raw/findings.json": "3db08269e49a31f8c3f10b446f4bebb7fe12df5ad7dc5f01768b396ce52c08ab",
+  "raw/report.md": "4d746c5ffbe2c84e88f952757aa622c0c40508e393519b9c2284531b2f9c8166",
+  "raw/run.json": "e73e845c634dfeed09733a35fd117394697847148d7ebe30335d4ba933e77694"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T18:14:39Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "16b596dcc498a1f67605a3c9360877f1314e41a0a3fa8f5c15c6b6af9b055fc5",
+   "score.json": null,
+   "usage.json": "bed2630c800a1f37cf35147feb2b81d9620236e4940b2ba4235d02a4da38a86f"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/score-freeze-archive/attempt-2/darknavy-contract-auditor/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

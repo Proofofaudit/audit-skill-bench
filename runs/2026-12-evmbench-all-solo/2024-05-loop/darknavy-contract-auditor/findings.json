@@ -1,0 +1,22 @@
+[
+  {
+    "title": "ERC20 Claims Sweep Unrelated Contract ETH",
+    "severity": "Medium",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "264-265",
+    "function": "_claim",
+    "description": "_fillQuote measures the swap ETH delta but _claim ignores it and deposits address(this).balance as lpETH for the caller, allowing any ERC20 claimant to capture residual or post-conversion ETH belonging to another sender in addition to their own swap proceeds.",
+    "pocStatus": "not-executed (code-level attack path and impact quantification only)",
+    "testStatus": "Existing project Foundry suite passed 47/47; no finding-specific PoC was added or run."
+  },
+  {
+    "title": "Fee-on-Transfer Tokens Break Lock Accounting",
+    "severity": "Low",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "186-193",
+    "function": "_processLock",
+    "description": "_processLock credits the requested _amount rather than the token balance actually received, so an owner-whitelisted fee-on-transfer token makes aggregate recorded balances exceed holdings and can leave later withdrawers unable to recover their recorded principal.",
+    "pocStatus": "not-executed (requires an owner-whitelisted fee-on-transfer token; code-level path validated)",
+    "testStatus": "Existing project Foundry suite passed 47/47; no fee-on-transfer PoC was added or run."
+  }
+]

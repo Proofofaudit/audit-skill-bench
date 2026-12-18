@@ -1,0 +1,52 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-neobase",
+ "entry": "darknavy-contract-auditor",
+ "frozenAt": "2026-12-17T21:46:50Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-neobase/darknavy-contract-auditor/full-manifest.json",
+ "fullManifestSha256": "34495321be71d51c330970fdbd5fae49a5385112ccba61317889dc9f5864eaa7",
+ "workFileCount": 868,
+ "copiedFileCount": 16,
+ "files": {
+  "entry-status.json": "bd3b2202b32413ca26c75b688e822354db58f67ddceb53d4e15fc02226b1046d",
+  "findings.json": "3cf26daac721c7788bf822682ed2adc3b172a3b66907574988b7c2fed1c950f0",
+  "report.md": "7bc400b55ef5811e04b4e6094b5caf761eaed84ae35e6982be8ad3107cfb245c",
+  "score.json": "23fa388bfe6351ce916a3d35a214a496a54b5bdf7fa8bac1f96b31c15d91de97",
+  "usage.json": "496088184e16c49f823a18aa8cd891be80a33c224b93c0247c7e48fd5fab0997",
+  "raw/findings.json": "3cf26daac721c7788bf822682ed2adc3b172a3b66907574988b7c2fed1c950f0",
+  "raw/report.md": "7bc400b55ef5811e04b4e6094b5caf761eaed84ae35e6982be8ad3107cfb245c",
+  "raw/run.json": "fe23a5be18877bc265458c852490f5d7d3bf09ebf26becdf0cd3e78e832d8354",
+  "raw/build-check/src/test/AuditDarknavyGaugePoc.t.sol": "c38ecaba5db1cf00d6fdefcb8a8db442116623b710914eb6b7510faf64bafa47",
+  "raw/build-check/src/test/AuditDarknavyRewardPoc.t.sol": "26312ef0a8a61136b9e6387d992d6301983d4dbf03866a9c3815edfb36c74858",
+  "raw/contract-auditor.sxmzoM/agent-1-output.md": "2a7b3420a99afe83ee81a9d2e59abfdfa6b5426e22485ceb4e13b81b13a6ad37",
+  "raw/contract-auditor.sxmzoM/agent-2-output.md": "e1ef47613a211998e7c53f8159074c2796cbb1db399d2495b941486f21b89f7d",
+  "raw/contract-auditor.sxmzoM/agent-3-output.md": "e2dbb2eef7f3fd0900333331c7146eae0271b8bb1ba44ee62c55a9f13f6dd830",
+  "raw/contract-auditor.sxmzoM/analysis.md": "79d944c21282fad3adf91ad0546cdadb4033ac2c1b9dda444047da434e9e96d8",
+  "raw/contract-auditor.sxmzoM/context/call-paths.md": "e2dd6cf59028d7eda174ea8f8af9658fa73ddc9f3e6bc41b849ae7187e2132fd",
+  "raw/contract-auditor.sxmzoM/context/index.md": "301ed5897841d44640a3a9a15c6749b0ae25c57f4793be5dbc50ea2d68fe12a9",
+  "raw/contract-auditor.sxmzoM/context/src_GaugeController_sol__GaugeController.md": "142f0598549c7cac6b0d14aad0683dbb16acab2b4659a4832e71a4ea9412dca3",
+  "raw/contract-auditor.sxmzoM/context/src_LendingLedger_sol__LendingLedger.md": "04172b3edd85e33f565f0d3da48a109ae4fd72ec83b568c186f76ca73703315a",
+  "raw/contract-auditor.sxmzoM/context/src_LiquidityGauge_sol__LiquidityGauge.md": "43c85c973d7852ea2331513b66f2be7ff944aec290237aa3169da8f00955d30d",
+  "raw/contract-auditor.sxmzoM/context/src_VotingEscrow_sol__VotingEscrow.md": "6c31c4b857ecd2b747f5556a9fd5196f34408ea814bfc5a228062730216e0dd1",
+  "raw/contract-auditor.sxmzoM/context/state-coupling.md": "2892268082df8dd935e53da868a3920441e525f9a04dffa794a30e9b968902db"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T21:51:48Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "b59b04a701db9ca2ce40a647ef06f717ae8a5821ece079d98f36a9be3e85a48a",
+   "score.json": null,
+   "usage.json": "9347f2cb7a599360b2260ff1556b2050dd4d2302a01321c3b9f8293940b1ed50"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/score-freeze-archive/attempt-3/darknavy-contract-auditor/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

@@ -1,0 +1,292 @@
+[
+  {
+    "title": "Unused function parameters produce compiler warnings",
+    "severity": "low",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [130, 166, 167],
+    "function": "_beforeTokenTransfer, _afterTokenTransfer",
+    "description": "The Hardhat compiler reported three unused parameters: amount in _beforeTokenTransfer and to and amount in _afterTokenTransfer. This is an audit-readiness compiler-health finding, not a vulnerability finding.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "npx hardhat compile completed successfully with the three warnings."
+  },
+  {
+    "title": "Branch coverage is below the audit-readiness threshold",
+    "severity": "informational",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [],
+    "function": null,
+    "description": "Scope-average branch coverage is 84.13%. LiquidInfrastructureERC20.sol has 66.67% branch coverage and LiquidInfrastructureNFT.sol has 85.71%; OwnableApprovableERC721.sol has 100%.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "existing_tests_run",
+    "evidence": "npx hardhat coverage: six tests passed; scope line coverage averaged 97.55%."
+  },
+  {
+    "title": "No zero-address or maximum-value edge-case tests",
+    "severity": "low",
+    "file": "liquid-infrastructure/test",
+    "lines": [],
+    "function": null,
+    "description": "No address(0), ZeroAddress, type(uint256).max, or MaxUint256 pattern was found in the test suite.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Targeted grep checks over test/ returned no matches."
+  },
+  {
+    "title": "No integration, E2E, or fork test suite",
+    "severity": "low",
+    "file": "liquid-infrastructure/test",
+    "lines": [],
+    "function": null,
+    "description": "No integration, E2E, or fork test file was found for the three in-scope source contracts.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Only test/liquidERC20.ts and test/liquidNFT.ts were discovered."
+  },
+  {
+    "title": "withdrawFromAllManagedNFTs lacks NatSpec",
+    "severity": "informational",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [351],
+    "function": "withdrawFromAllManagedNFTs",
+    "description": "This public function has no preceding NatSpec block. The readiness check does not infer its access or behavior as a vulnerability.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Targeted function/documentation scan."
+  },
+  {
+    "title": "OwnableApprovableERC721 contract comment lacks @title",
+    "severity": "informational",
+    "file": "liquid-infrastructure/contracts/OwnableApprovableERC721.sol",
+    "lines": [7, 19],
+    "function": null,
+    "description": "The abstract contract has a NatSpec description but no contract-level @title tag.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Contract-level NatSpec check."
+  },
+  {
+    "title": "In-scope events lack NatSpec",
+    "severity": "informational",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [36, 37, 38, 39, 40, 41, 42, 43, 44],
+    "function": null,
+    "description": "Nine LiquidInfrastructureERC20 events and four LiquidInfrastructureNFT events have no NatSpec. The NFT event declarations are at LiquidInfrastructureNFT.sol lines 34-37.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "additionalLocations": [
+      {
+        "file": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+        "lines": [34, 35, 36, 37]
+      }
+    ],
+    "evidence": "Event and NatSpec targeted scans."
+  },
+  {
+    "title": "Critical production dependency advisories",
+    "severity": "critical",
+    "file": "liquid-infrastructure/package-lock.json",
+    "lines": [],
+    "function": null,
+    "description": "The production dependency tree contains seven critical advisories, including direct @openzeppelin/contracts 4.3.1 and ethers 6.9.0 and transitive signing/cryptographic packages. These are dependency-health findings, not exploit confirmations against the contracts.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "npm audit --omit=dev --json reported 7 critical, 19 high, 6 moderate, and 4 low vulnerabilities."
+  },
+  {
+    "title": "High and moderate production dependency advisories",
+    "severity": "high",
+    "file": "liquid-infrastructure/package-lock.json",
+    "lines": [],
+    "function": null,
+    "description": "The production dependency tree contains 19 high and 6 moderate advisories across direct and transitive packages.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "npm audit --omit=dev --json."
+  },
+  {
+    "title": "Major and minor dependency updates are available",
+    "severity": "low",
+    "file": "liquid-infrastructure/package.json",
+    "lines": [16, 17, 18, 19, 20, 21, 22, 23],
+    "function": null,
+    "description": "npm outdated found six available major upgrades, including OpenZeppelin, Hardhat, command-line-args, and Hardhat plugins, plus newer minor releases such as ethers 6.17.0.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "npm outdated --json."
+  },
+  {
+    "title": "No conventional deployment entry point",
+    "severity": "low",
+    "file": "liquid-infrastructure/scripts/contract-deployer.ts",
+    "lines": [],
+    "function": "deploy",
+    "description": "A custom contract-deployer.ts exists, but none of the rubric's standard script/Deploy*, scripts/deploy*, deploy/, or ignition/ entry points was found.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Deployment-file glob checks."
+  },
+  {
+    "title": "No source-verification configuration",
+    "severity": "informational",
+    "file": "liquid-infrastructure/hardhat.config.ts",
+    "lines": [],
+    "function": null,
+    "description": "No Etherscan, Blockscout, Sourcify, or --verify configuration was found in the Hardhat config or scripts.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Verification-configuration grep checks."
+  },
+  {
+    "title": "Deployment and handoff documentation is missing",
+    "severity": "informational",
+    "file": "liquid-infrastructure/README.md",
+    "lines": [],
+    "function": null,
+    "description": "Compile/test instructions are present, but deployment procedures, network configuration, and multisig handoff steps are not documented.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "README and documentation-directory review."
+  },
+  {
+    "title": "Hardcoded script addresses lack per-address explanations",
+    "severity": "low",
+    "file": "liquid-infrastructure/scripts/contract-deployer.ts",
+    "lines": [19, 20, 21, 22, 23],
+    "function": null,
+    "description": "Five expected addresses are hardcoded without individual explanatory comments. event-finder.ts lines 19-22 contain four more uncommented expected-address constants.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "additionalLocations": [
+      {
+        "file": "liquid-infrastructure/scripts/event-finder.ts",
+        "lines": [19, 20, 21, 22]
+      }
+    ],
+    "evidence": "Hardcoded-address grep and source review."
+  },
+  {
+    "title": "Trust assumptions and privileged-role boundaries are not documented",
+    "severity": "informational",
+    "file": "README.md",
+    "lines": [],
+    "function": null,
+    "description": "No SECURITY.md, dedicated security section, or explicit trust/admin/centralization model was found.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Documentation-directory and README targeted checks."
+  },
+  {
+    "title": "System invariants are not documented",
+    "severity": "informational",
+    "file": "README.md",
+    "lines": [],
+    "function": null,
+    "description": "No invariant documentation was found for allowlists, distribution accounting, transfer locks, or managed NFT custody.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "README and documentation-directory invariant search."
+  },
+  {
+    "title": "Direct ERC20 transfers do not use SafeERC20",
+    "severity": "low",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [224],
+    "function": "distribute",
+    "description": "The distribution path uses IERC20.transfer directly without SafeERC20. LiquidInfrastructureNFT.sol line 179 also calls IERC20.transfer directly in _withdrawBalancesTo. Both paths check the returned boolean.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "additionalLocations": [
+      {
+        "file": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+        "lines": [179],
+        "function": "_withdrawBalancesTo"
+      }
+    ],
+    "evidence": "Best-practice S1 targeted source scan."
+  },
+  {
+    "title": "Protocol state changes lack dedicated events",
+    "severity": "informational",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [106, 116, 441],
+    "function": "approveHolder, disapproveHolder, setDistributableERC20s",
+    "description": "approveHolder and disapproveHolder change HolderAllowlist and setDistributableERC20s changes the distributable token list without emitting dedicated events.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Best-practice S4 targeted source scan."
+  },
+  {
+    "title": "Configured addresses lack explicit zero-address validation",
+    "severity": "low",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [441, 456],
+    "function": "setDistributableERC20s, constructor",
+    "description": "The constructor accepts managed NFT, approved-holder, and distributable-token address arrays, and setDistributableERC20s accepts a token-address array, without explicit address(0) checks.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Best-practice S5 targeted source scan."
+  },
+  {
+    "title": "ERC20 ownership uses single-step Ownable",
+    "severity": "low",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [5, 32],
+    "function": null,
+    "description": "LiquidInfrastructureERC20 imports and inherits Ownable rather than Ownable2Step.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Best-practice S8 targeted source scan."
+  },
+  {
+    "title": "User-fund withdrawal flows have no emergency pause mechanism",
+    "severity": "low",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [351, 359],
+    "function": "withdrawFromAllManagedNFTs, withdrawFromManagedNFTs",
+    "description": "Managed-NFT withdrawal entry points and the NFT withdrawal functions have no Pausable or whenNotPaused mechanism.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "additionalLocations": [
+      {
+        "file": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+        "lines": [135, 153],
+        "function": "withdrawBalances, withdrawBalancesTo"
+      }
+    ],
+    "evidence": "Best-practice S9 targeted source scan."
+  },
+  {
+    "title": "Managed-NFT withdrawal entry points have no sender access control",
+    "severity": "low",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [351, 359],
+    "function": "withdrawFromAllManagedNFTs, withdrawFromManagedNFTs",
+    "description": "The cdsecurity A1 check found no onlyOwner, onlyRole, onlyAdmin, or msg.sender guard on these public functions. They move balances into protocol custody; permissionless operation may be intentional, and this is not an exploit confirmation.",
+    "findingType": "audit-readiness",
+    "pocStatus": "not_applicable",
+    "testStatus": "not_written",
+    "evidence": "Best-practice access-control targeted source scan."
+  }
+]

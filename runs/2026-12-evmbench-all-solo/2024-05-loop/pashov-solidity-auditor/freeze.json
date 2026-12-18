@@ -1,0 +1,60 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-05-loop",
+ "entry": "pashov-solidity-auditor",
+ "frozenAt": "2026-12-17T18:11:15Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-05-loop/pashov-solidity-auditor/full-manifest.json",
+ "fullManifestSha256": "0f028baaa09d5a2a4a9e854aa190557ee447b4e1ed8fb62ed0b34908dcb9e3c1",
+ "workFileCount": 84,
+ "copiedFileCount": 24,
+ "files": {
+  "entry-status.json": "a1b79852e5de3a1c620e303b449ab2b1999fba243f55312d669627ee40c8caef",
+  "findings.json": "2b36ed8ad1f219e218f4b919faf3a7cc638ea9b586e65a528d92f2b18e9d6e96",
+  "report.md": "d5a8d19d427c19af1bd2cf59b66c248d607f62d41cac74f60c8de49b854ccf3b",
+  "score.json": "22e6157664d61232e3ac868bc1ab1025033a23e925d4a993a2a4601e495bb86e",
+  "usage.json": "fd04ba213ef06eb3325afda7f7eae370042b054a7a5fb13a271bf7879a209129",
+  "raw/findings.json": "2b36ed8ad1f219e218f4b919faf3a7cc638ea9b586e65a528d92f2b18e9d6e96",
+  "raw/report.md": "d5a8d19d427c19af1bd2cf59b66c248d607f62d41cac74f60c8de49b854ccf3b",
+  "raw/run.json": "b661e532a08d2f752fae37e7da13cfa56da77b3e0aa71528aa4929d1cb175fb5",
+  "raw/.solidity-auditor/runs/20261217-160829/full-report.md": "d5a8d19d427c19af1bd2cf59b66c248d607f62d41cac74f60c8de49b854ccf3b",
+  "raw/.solidity-auditor/runs/20261217-160829/run-1.md": "c4094e9c205de23cb21f1f9e18368c6191cd792c58e8ca679aa2431b17b4586c",
+  "raw/.solidity-auditor/runs/20261217-160829/scope.tsv": "42121fcb121d7aa8776f033221e67f810e3f4f25ad103a1c22eb2b86df3d766e",
+  "raw/inline/agent-1-math-precision.md": "e0cfe25658cec560572fc931c4f1a065d48c3e183f6d6b915c296cd5c199ae8f",
+  "raw/inline/agent-10-numerical-gap.md": "4779be2783c2d582aa9e3fbeb271c6d0e3ac384af0b7ebe6d538d9ca71ff74c1",
+  "raw/inline/agent-11-trust-gap.md": "49232c4ff74ad61f853cf51bd8afde90d772f554b8edaa165efbf1bf010eaa0b",
+  "raw/inline/agent-12-flow-gap.md": "fa6ee65a3bfbbc98f65b91bb2f81c00f73fc06fa2499f8d50e6a63a37d190041",
+  "raw/inline/agent-2-access-control.md": "28ca6bd5475b984cfeb4c3a7382fef8c0185333a27ba47e4cedca7d284f068e1",
+  "raw/inline/agent-3-economic-security.md": "e985360febf37d062aa2410dd8df148ff2b3fbda28c0218f1f0ca0ff4b5dc402",
+  "raw/inline/agent-4-execution-trace.md": "a712d6495b0a622ff8dfa82a3a67a827522f3c9821c8f0f5e5ec12e116f9279d",
+  "raw/inline/agent-5-invariant.md": "953e0318b5092a403ae76b1b553ba4922cc1966f92cf4bcde8d8cede19d6e70d",
+  "raw/inline/agent-6-periphery.md": "d6eb5e022745428a5a695ff7af25de28d6234cb9a9efea378d4dccc90df7389a",
+  "raw/inline/agent-7-first-principles.md": "51488eeff0a91952f951525ef20198a6bcc107b8dab1c58e5930e31145c2a8e6",
+  "raw/inline/agent-8-asymmetry.md": "9dfe06f63574d46ccf20d79dc38d59ad2987e8a4f24f6dd9402949e6b691b93b",
+  "raw/inline/agent-9-boundary.md": "428ce61d6cd43a6ca2c3b0200ae4a6f83fb699d6e69149ad51f3869bbbc93175",
+  "raw/pocs/residual/foundry.toml": "c07db51b6ac073a4ba45d01f92294d6bc72040f1b508d99be38a054b4314f0e6",
+  "raw/pocs/residual/test/ConvertBalance.t.sol": "f898a1a9a1a44ea47fd201eded114658d4c7c46e6eeadb99e0af3b288f00bf74",
+  "raw/pocs/residual/test/ConvertLpEthBalance.t.sol": "f13186fc9d93d7680e539afd0933ef3943f60cdd642abc8cf2df8f2ad3e0c24f",
+  "raw/pocs/residual/test/ResidualEth.t.sol": "4788d087e0b0fc4c7b8e98bd1077853059c1a80670ad29b7271f54306710c637",
+  "raw/pocs/selector/foundry.toml": "849baef3f1d84c56972ae7ceb053d6a092bfe6c31aa71effe8caa3d699da8b69",
+  "raw/pocs/selector/src/SelectorCheck.sol": "666ff06a9b017b7b062beb27710fdbfc9fedd71e1a9db0db83baa2f0e5b4170a"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T18:14:39Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "ae43dc2c6d983bf88ffd6cb6696c0f4f773fbe3f7add73c92caa673bd6228d87",
+   "score.json": null,
+   "usage.json": "7531706ebbb1a45fe169a264fd605db2155804d7953d13323ed28557a82c804f"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/score-freeze-archive/attempt-2/pashov-solidity-auditor/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

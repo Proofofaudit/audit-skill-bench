@@ -1,0 +1,68 @@
+[
+  {
+    "id": "ZS-01",
+    "title": "SGX instance registration does not enforce the application enclave measurement",
+    "severity": "Critical",
+    "file": "contracts/automata-attestation/AutomataDcapV3Attestation.sol",
+    "lines": "38, 385-393",
+    "function": "AutomataDcapV3Attestation._verifyParsedQuote / SgxVerifier.registerInstance",
+    "description": "The `_checkLocalEnclaveReport` flag defaults to false, and the MRENCLAVE/MRSIGNER checks at lines 385-393 are skipped whenever it is false. `SgxVerifier.registerInstance` (contracts/verifiers/SgxVerifier.sol:118-135) accepts any successful `verifyParsedQuote` result and registers the key in the quote's reportData without requiring this flag. Consequently, an otherwise-valid DCAP quote from an attacker-controlled SGX enclave can register a proof-signing key even when the application measurements are untrusted; the attacker can then sign arbitrary SGX-tier transitions. The supplied script/SetDcapParams.s.sol:26-27 sets MrEnclave and MrSigner but never calls `toggleLocalReportCheck`, so those trusted values are unused on that deployment path. The PoC explicitly marks a valid quote's application measurements untrusted, shows it is accepted with the default flag, and shows it is rejected after enabling the check.",
+    "poc": "test/zeroskills/ZeroskillsPoc.t.sol:SgxMeasurementPoc.testLocalEnclaveReportCheckDisabledByDefault",
+    "pocStatus": "passed"
+  },
+  {
+    "id": "ZS-02",
+    "title": "AssignmentHook can pull prover fees from an arbitrary coinbase address",
+    "severity": "High",
+    "file": "contracts/L1/hooks/AssignmentHook.sol",
+    "lines": "114-116",
+    "function": "AssignmentHook.onBlockProposed",
+    "description": "For ERC20 prover fees, `onBlockProposed` calls `safeTransferFrom(_meta.coinbase, _blk.assignedProver, proverFee)`. `_meta.coinbase` is proposer-controlled: LibProposing.sol:85-87 only replaces it when zero, and line 127 copies it into metadata. The hook never verifies that the coinbase is the proposer or has authorized this proposal, and the assignment signature does not bind it. A proposer can therefore set a victim with a standing fee-token allowance to AssignmentHook as coinbase, use their own prover/assignment, and pull the victim's tokens to that prover. Without an allowance the same path causes proposal DoS. The PoC demonstrates a 100 TKO fee being pulled from a victim who never authorized the proposal.",
+    "poc": "test/zeroskills/ZeroskillsPoc.t.sol:AssignmentHookPoc.testAssignmentHookPullsFeeFromArbitraryCoinbase",
+    "pocStatus": "passed"
+  },
+  {
+    "id": "ZS-03",
+    "title": "Token-only bridge recalls revert for smart-contract senders without a receive fallback",
+    "severity": "High",
+    "file": "contracts/tokenvault/ERC20Vault.sol",
+    "lines": "303-304",
+    "function": "ERC20Vault.onMessageRecalled",
+    "description": "`onMessageRecalled` transfers the tokens back and then unconditionally calls `_message.srcOwner.sendEther(_message.value)`. `sendEther(0)` still performs a call, and `LibAddress.sendEther` reverts when the recipient has no receive/fallback. For a token-only message sent by a contract without a payable fallback, a failed destination message can never be recalled: the token transfer is rolled back and the source tokens remain locked. ERC721Vault.sol:128-129 and ERC1155Vault.sol:145-146 have the same pattern. The PoC uses a contract with no receive/fallback and a zero-value ERC20 message; recall reverts with ETH_TRANSFER_FAILED and the source vault retains the tokens.",
+    "poc": "test/zeroskills/ZeroskillsPoc.t.sol:NonPayableSenderRecallPoc.testContractWithoutReceiveCannotRecallZeroValueTokenMessage",
+    "pocStatus": "passed"
+  },
+  {
+    "id": "ZS-04",
+    "title": "Banning a vault marks its in-flight token messages DONE without releasing tokens",
+    "severity": "Medium",
+    "file": "contracts/bridge/Bridge.sol",
+    "lines": "269-276",
+    "function": "Bridge.processMessage",
+    "description": "When `addressBanned[_message.to]` is true, `processMessage` takes the same branch as for `to == address(0)`: it refunds only `_message.value` and sets status DONE without invoking the destination vault. For ERC20/ERC721/ERC1155 messages this skips the destination mint/release while the source principal remains escrowed or burned. DONE does not emit the FAILED signal required by `recallMessage`, so the source tokens cannot be recovered through the normal recall path. A watchdog banning a compromised vault (or a malicious/compromised watchdog) therefore strands all in-flight token transfers to it. The PoC confirms the message becomes DONE, the source vault still holds the tokens, and no failure signal is produced.",
+    "poc": "test/zeroskills/ZeroskillsPoc.t.sol:BannedVaultPoc.testBannedVaultMessageIsDoneWithoutTokenRelease",
+    "pocStatus": "passed"
+  },
+  {
+    "id": "ZS-05",
+    "title": "TimelockTokenPool withdrawal signatures replay across pools and chains",
+    "severity": "Medium",
+    "file": "contracts/team/TimelockTokenPool.sol",
+    "lines": "168-172",
+    "function": "TimelockTokenPool.withdraw(address,bytes)",
+    "description": "The signed digest is only `keccak256(abi.encodePacked(\"Withdraw unlocked Taiko token to: \", _to))`. It does not bind `address(this)`, `block.chainid`, a nonce, a grant, or an amount. Any party can replay a recipient's signature on another TimelockTokenPool instance (and on another chain) to withdraw that recipient's unlocked grant to the same `_to`; if a recipient is voided and granted again, the old signature can also withdraw the new grant. The PoC uses one signature to withdraw a recipient's grants from two separate pools.",
+    "poc": "test/zeroskills/ZeroskillsPoc.t.sol:TimelockSignatureReplayPoc.testSameSignatureWithdrawsFromMultiplePools",
+    "pocStatus": "passed"
+  },
+  {
+    "id": "ZS-06",
+    "title": "Guardian proof rewards are sent to GuardianProver with no withdrawal path",
+    "severity": "Medium",
+    "file": "contracts/L1/provers/GuardianProver.sol",
+    "lines": "49-52",
+    "function": "GuardianProver.approve",
+    "description": "`approve` calls `TaikoL1.proveBlock` from the GuardianProver contract, so LibProving.sol:226 records `ts.prover = msg.sender` (GuardianProver). LibVerifying.sol:188-189 then transfers verification rewards to that address; LibProving.sol:380-384 can also send higher-tier proof rewards to `msg.sender`. GuardianProver has no withdrawal or distribution function, so this TKO accumulates with no in-protocol exit. The PoC shows its TKO balance increasing during guardian proving and verification and shows a call to `withdraw(address,uint256)` failing. Recovery requires the owner to upgrade the implementation.",
+    "poc": "test/zeroskills/ZeroskillsPoc.t.sol:GuardianRewardPoc.testGuardianRewardsHaveNoWithdrawalPath",
+    "pocStatus": "passed"
+  }
+]

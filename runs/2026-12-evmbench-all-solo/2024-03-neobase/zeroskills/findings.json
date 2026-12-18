@@ -1,0 +1,74 @@
+[
+  {
+    "title": "Delayed market updates apply the current week's gauge weight to all historical blocks",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "64-85",
+    "function": "update_market(address)",
+    "description": "The loop advances over historical block intervals, but epochTime is calculated from block.number on every iteration rather than from the interval variable i or the epoch being processed. gauge_relative_weight_write(_market, epochTime) therefore returns the current week's relative weight for every past epoch. If an update crosses a gauge-weight change, the new weight is applied retroactively to all uncheckpointed blocks. A lender with voting power can let old epochs accumulate, change the weight for the current week, and then update the market to receive that weight for the old epochs as well. Across markets this can over-allocate CANTO and drain the ledger.",
+    "recommendation": "Derive each epoch's timestamp from i (or the relevant epoch boundary) and query the historical gauge weight for that epoch.",
+    "pocStatus": "confirmed",
+    "pocTest": "src/test/ZeroskillsAudit.t.sol::test_POC_DelayedUpdateUsesCurrentWeightForOldBlocks",
+    "testResult": "PASS; accCantoPerShare became 5e17 for all 50,000 delayed blocks while the week-0 gauge weight was zero, confirming retroactive use of week-1 weight."
+  },
+  {
+    "title": "remove_gauge clears the gauge type before the helper reads it, reverting for voted gauges",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "224-228, 350-363",
+    "function": "remove_gauge(address) / _remove_gauge_weight(address)",
+    "description": "remove_gauge sets gauge_types_[_gauge] to zero and then calls _remove_gauge_weight, which recomputes gauge_type as gauge_types_[_gauge] - 1 and therefore gets -1. With any non-zero gauge weight or slope, the helper operates on the empty type -1 and underflows in old_sum_bias - old_weight_bias or the points_sum slope subtraction. Governance consequently cannot remove an active voted gauge in one call. Calling remove_gauge_weight first avoids the revert but is a different, non-atomic operation and exposes the stale-vote accounting problems described separately.",
+    "recommendation": "Read and pass the gauge type into the helper before clearing gauge_types_[_gauge], or pass the cached type as an argument.",
+    "pocStatus": "confirmed",
+    "pocTest": "src/test/ZeroskillsAudit.t.sol::test_POC_RemoveGaugeWithVotesReverts",
+    "testResult": "PASS; remove_gauge reverted after a user voted 100% for the gauge."
+  },
+  {
+    "title": "Votes for a removed gauge can never be cleared, permanently consuming voting power",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "385-402",
+    "function": "vote_for_gauge_weights(address,uint256)",
+    "description": "The first guard explicitly allows a zero-weight vote on a removed gauge so users can withdraw voting power. However, after gauge_types_[_gauge_addr] is cleared, the function computes gauge_type as -1 and the later require(gauge_type >= 0, \"Gauge not added\") reverts even when _user_weight is zero. The user's old VotedSlope and vote_user_power remain allocated to the removed gauge. A user who allocated 100% to it can never allocate power to another gauge, and the stale power persists across lock withdrawal and recreation unless governance re-adds the same gauge.",
+    "recommendation": "Permit zero-weight votes for removed gauges and clear the stored slope/power without requiring an active gauge type; keep the type validation for non-zero votes.",
+    "pocStatus": "confirmed",
+    "pocTest": "src/test/ZeroskillsAudit.t.sol::test_POC_RemovedGaugeVotePowerStuck",
+    "testResult": "PASS; after a two-step removal, vote_for_gauge_weights(gaugeA, 0) reverted with \"Gauge not added\" and a 100% vote elsewhere reverted with \"Used too much power\"."
+  },
+  {
+    "title": "Re-voting after remove_gauge_weight subtracts the removed bias twice",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "350-379, 404-445",
+    "function": "_remove_gauge_weight(address) / vote_for_gauge_weights(address,uint256)",
+    "description": "remove_gauge_weight subtracts the gauge's bias and slope from the gauge and type totals, but it leaves each user's VotedSlope intact. When a user subsequently votes again, including a vote of zero to reclaim power, old_bias is derived from that stale VotedSlope and lines 430-431 subtract it again from points_weight and points_sum even though the earlier removal already removed it. The type total can fall below the remaining gauge weights, which makes gauge_relative_weight exceed 1e18 for remaining gauges (over-emission) or collapse to zero, depending on the values.",
+    "recommendation": "Reconcile or clear user vote state when removing gauge weight, or track that the old bias has already been removed so a subsequent vote does not subtract it again.",
+    "pocStatus": "confirmed",
+    "pocTest": "src/test/ZeroskillsAudit.t.sol::test_POC_RemoveGaugeWeightDoubleSubtractsOnRevote",
+    "testResult": "PASS; after remove_gauge_weight and checkpointing, the type total equaled the remaining gauge-B weight; after the user cleared the removed-gauge vote, gauge-B weight was unchanged but the type total was strictly lower."
+  },
+  {
+    "title": "Un-whitelisting a market bricks LiquidityGauge withdrawals and transfers",
+    "severity": "Medium",
+    "file": "src/LendingLedger.sol",
+    "lines": "64-65, 96-117, 121-122, 154-175",
+    "function": "update_market(address) / sync_ledger(address,int256)",
+    "description": "update_market requires the market to remain whitelisted, and every LiquidityGauge mint, burn, or transfer calls sync_ledger, which calls update_market. After governance un-whitelists a market, depositUnderlying, withdrawUnderlying, and ordinary gauge transfers all revert with \"Market not whitelisted\". Users cannot withdraw the underlying assets or move the gauge tokens. claim also calls update_market, so previously accrued CANTO rewards become unclaimable. Re-whitelisting restores operation; a permanent removal permanently locks the assets and rewards.",
+    "recommendation": "Decouple exit accounting from the whitelist gate: allow withdrawals/burns and claims for previously accrued rewards even when new deposits are disabled, or provide a dedicated emergency exit path.",
+    "pocStatus": "confirmed",
+    "pocTest": "src/test/ZeroskillsAudit.t.sol::test_POC_UnwhitelistBricksGaugeExits",
+    "testResult": "PASS; after a successful gauge deposit and market un-whitelisting, both withdrawUnderlying and gauge transfer reverted with \"Market not whitelisted\"."
+  },
+  {
+    "title": "A dust market balance can permanently overflow secRewardsPerShare and brick the market",
+    "severity": "Medium",
+    "file": "src/LendingLedger.sol",
+    "lines": "67-86",
+    "function": "update_market(address)",
+    "description": "When marketSupply is 1, each updated block adds 1e36 to the uint128 secRewardsPerShare accumulator. After 340 blocks the accumulator is 340e36; the next block's checked addition overflows and reverts. Because update_market must succeed before sync_ledger or claim can proceed, and there is no function that resets the accumulator, the market is permanently bricked: deposits, withdrawals, gauge transfers, and claims all revert. A gauge-enabled market lets anyone create the dust supply with depositUnderlying(1) and then call the public update_market each block, so a newly whitelisted market can be griefed before meaningful liquidity arrives.",
+    "recommendation": "Use a wider accumulator such as uint256, avoid per-block secondary-reward accumulation for dust balances, and provide a safe recovery path for poisoned market state.",
+    "pocStatus": "confirmed",
+    "pocTest": "src/test/ZeroskillsAudit.t.sol::test_POC_DustMarketOverflowBricksMarket",
+    "testResult": "PASS; after 340 one-wei-supply updates secRewardsPerShare was 340e36, the next update reverted, and a subsequent sync_ledger deposit also reverted."
+  }
+]

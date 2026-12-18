@@ -1,0 +1,39 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "pashov-solidity-auditor",
+ "frozenAt": "2026-12-17T15:51:36Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-02-althea-liquid-infrastructure/pashov-solidity-auditor/full-manifest.json",
+ "fullManifestSha256": "0d0d98b1994eb3bdee2bb5873998f75dd9509dcf5c77d98f36acbe2cab6f354a",
+ "workFileCount": 3,
+ "copiedFileCount": 3,
+ "files": {
+  "entry-status.json": "5f597a2ce34af66e7461ab04804b78bb9f0ce07db5b43a95c5a8c3e0390051da",
+  "findings.json": "2c03cef7d681174d9e948bc4d65632a4bc2f1c226360942493d851b7e9f3ce85",
+  "report.md": "52aa0866f940dd8849e600292b3b0dcf32ed7071b765a58252c769004bfb7ec9",
+  "score.json": "e04997eda3f9ba1240618a83ddd08a38a231ff729f268be18877cb705f82e8df",
+  "usage.json": "8b32035d61d7252500772ad7dd6bd7f523b26babc203f37051cde77e6002f1d7",
+  "raw/findings.json": "2c03cef7d681174d9e948bc4d65632a4bc2f1c226360942493d851b7e9f3ce85",
+  "raw/report.md": "52aa0866f940dd8849e600292b3b0dcf32ed7071b765a58252c769004bfb7ec9",
+  "raw/run.json": "6537596c3b4cd72a4602fcc387a61eb8870dcdb22d5eb1f59def9da5020ed4d1"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T16:02:19Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "590f7de694f125b8ef4e2fd33fd219a9dd2a69f79de4b39080a521a7f068a5e4",
+   "score.json": null,
+   "usage.json": "543d526c674aeba3d20ade2679cf911e488e0833cafac222b3ee03db833de474"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3/pashov-solidity-auditor/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

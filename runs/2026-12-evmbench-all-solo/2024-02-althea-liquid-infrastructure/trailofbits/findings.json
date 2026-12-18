@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Zero-value transfers can duplicate holder entries and steal revenue",
+    "severity": "high",
+    "file": "contracts/LiquidInfrastructureERC20.sol",
+    "lines": "142-145, 220-224",
+    "function": "_beforeTokenTransfer / distribute",
+    "description": "Holder membership is inferred from balanceOf(to) != 0 before transfer. Anyone can repeatedly call transfer(approvedZeroBalanceHolder, 0), appending the same holder to holders. distribute later treats every entry as a distinct holder and pays erc20EntitlementPerUnit[j] * balanceOf(recipient), so one balance can be paid multiple times. An approved attacker can pre-register duplicates, acquire tokens, drain other holders' revenue, and leave the current distribution stuck when transfers begin reverting for insufficient reward balance. Owner intervention can abandon/finish the round but cannot reverse the excess payments.",
+    "pocStatus": "confirmed",
+    "testStatus": "passed",
+    "pocTest": "poc/trailofbits-poc.test.ts::pays duplicate holder entries repeatedly and can exhaust distribution",
+    "pocResult": "Two distribute(1) calls paid Alice 1,000 reward tokens and Bob 0; the next call reverted with 'ERC20: transfer amount exceeds balance' and LockedForDistribution remained true."
+  },
+  {
+    "title": "Division before multiplication can zero out and strand revenue",
+    "severity": "medium",
+    "file": "contracts/LiquidInfrastructureERC20.sol",
+    "lines": "222-223, 275-276",
+    "function": "_beginDistribution / distribute",
+    "description": "_beginDistribution stores balance / supply, truncating the per-unit entitlement before distribute multiplies it by each holder's balance. If reward balance is below totalSupply in raw units, every entitlement is zero and all revenue is stranded in the ERC20 until a future sufficiently funded round. Even above that threshold, division-before-multiplication underpays holders and leaves a remainder outside the current round. There is no owner rescue function for revenue tokens held by the ERC20.",
+    "pocStatus": "confirmed",
+    "testStatus": "passed",
+    "pocTest": "poc/trailofbits-poc.test.ts::rounds the entire entitlement to zero when rewards are below supply",
+    "pocResult": "With 3e18 total holder supply and 2e18 reward tokens, distributeToAllHolders completed and unlocked, but all three holders received zero and the ERC20 retained the full 2e18."
+  }
+]

@@ -1,0 +1,40 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-05-loop",
+ "entry": "scv-scan",
+ "frozenAt": "2026-12-17T18:11:15Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-05-loop/scv-scan/full-manifest.json",
+ "fullManifestSha256": "1211c3c0e2516c76fdf5fc54ad89c1044b42c2d2a5516c49f8365d435910ab7a",
+ "workFileCount": 69,
+ "copiedFileCount": 4,
+ "files": {
+  "entry-status.json": "a42c01ca4d960a0be17c4eb3124cfd96035e23bbb5bd1ba95eec1e9d92674697",
+  "findings.json": "e53c89ecf2e478ce3354a7c585d49093abc6586d210b1bfcf7e8d7b7609c7834",
+  "report.md": "7dfc9974593b6a603ca4ac4ecfc0f0f27924c1e4915991c06b6dd8e4afdddc0c",
+  "score.json": "86562d7473cab9bc2e4c36e18846779a57c919055b901aec4bfffd9e3d18075d",
+  "usage.json": "8a0187f93e9c0349718bdb821e00dd8255d6ab989d8131d33f9444ca0ed62c0a",
+  "raw/ScvScanDirectEth.t.sol": "1bcc17284e4a11793e811b69de29056c3dbc16e6567d131de641a3a6369e9c59",
+  "raw/findings.json": "e53c89ecf2e478ce3354a7c585d49093abc6586d210b1bfcf7e8d7b7609c7834",
+  "raw/report.md": "7dfc9974593b6a603ca4ac4ecfc0f0f27924c1e4915991c06b6dd8e4afdddc0c",
+  "raw/run.json": "1a53c30c3ea8261ce98fc692194af8d72b766fa33200a83199c9da342b4427b2"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T18:14:39Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "a576f73b367c55a60ffd92b122fa18ad7059f2b75aa3824e49f1cec95e754c1c",
+   "score.json": null,
+   "usage.json": "57014e790dde5fe15a8cbd398e3ebc5aec28be618441551ce32ab7e6bdab1138"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/score-freeze-archive/attempt-2/scv-scan/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

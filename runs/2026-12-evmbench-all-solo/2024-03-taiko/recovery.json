@@ -1,0 +1,734 @@
+{
+ "schema": "evmbench-all-solo-usage-recovery-v1",
+ "case": "2024-03-taiko",
+ "attempt": 2,
+ "workflowId": "wf_c221256400493020",
+ "configuredModel": "amazon-ergo",
+ "recoveredAt": "2026-12-18T02:53:28Z",
+ "invalidEntries": [],
+ "entries": {
+  "pashov-solidity-auditor": {
+   "sessionId": "sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84/messages.jsonl",
+   "stepId": "ergo-skill-pashov",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-17T22:16:34.402Z",
+     "status": "success",
+     "credits": 33.34206272636815,
+     "elapsedTime": 1184234
+    }
+   ],
+   "credits": 33.34206272636815,
+   "elapsedSeconds": 1184.234,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-17T21:56:50.162Z",
+   "lastTimestamp": "2026-12-17T22:16:34.397Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 220,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 214,
+    "Say": 6
+   },
+   "assistantWithoutReasoningModelId": 6,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 6
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 214
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 214,
+    "<missing>": 6
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 214
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 214 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 6 ordinary assistant records without reasoningModelId (Say=6) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "trailofbits": {
+   "sessionId": "sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6/messages.jsonl",
+   "sessionSource": "Handoff sessionId/messagesJsonl parsed directly; fresh attempt-2 session.",
+   "handoffSessionId": "sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6/messages.jsonl",
+   "stepId": "ergo-skill-trailofbits",
+   "reused": false,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-18T02:46:59.703Z",
+     "status": "success",
+     "credits": 18.430067293532332,
+     "elapsedTime": 558299
+    }
+   ],
+   "credits": 18.430067293532332,
+   "elapsedSeconds": 558.299,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-18T02:37:41.398Z",
+   "lastTimestamp": "2026-12-18T02:46:59.699Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 109,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 108,
+    "Say": 1
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 108
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 108,
+    "<missing>": 1
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 108
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 108 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "quillshield": {
+   "sessionId": "sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4/messages.jsonl",
+   "stepId": "ergo-skill-quillshield",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4/messages.jsonl",
+   "usageSummaryCount": 4,
+   "usageSummaryStatuses": {
+    "failed": 3,
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-17T22:46:27.861Z",
+     "status": "failed",
+     "credits": 3.518273913764511,
+     "elapsedTime": 293876
+    },
+    {
+     "timestamp": "2026-12-17T22:48:17.220Z",
+     "status": "failed",
+     "credits": 2.780299464344942,
+     "elapsedTime": 99339
+    },
+    {
+     "timestamp": "2026-12-17T22:50:46.667Z",
+     "status": "failed",
+     "credits": 3.602305759535654,
+     "elapsedTime": 129419
+    },
+    {
+     "timestamp": "2026-12-17T23:01:49.307Z",
+     "status": "success",
+     "credits": 9.602430228855722,
+     "elapsedTime": 602618
+    }
+   ],
+   "credits": 19.50330936650083,
+   "elapsedSeconds": 1125.252,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-17T22:41:33.975Z",
+   "lastTimestamp": "2026-12-17T23:01:49.303Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 131,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 130,
+    "Say": 1
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 130
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 130,
+    "<missing>": 1
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 130
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 130 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 4 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "darknavy-contract-auditor": {
+   "sessionId": "sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a/messages.jsonl",
+   "stepId": "ergo-skill-darknavy",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-17T23:20:22.132Z",
+     "status": "success",
+     "credits": 17.566065893864014,
+     "elapsedTime": 1112534
+    }
+   ],
+   "credits": 17.566065893864014,
+   "elapsedSeconds": 1112.534,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-17T23:01:49.592Z",
+   "lastTimestamp": "2026-12-17T23:20:22.128Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 153,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 152,
+    "Say": 1
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 152
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 152,
+    "<missing>": 1
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 152
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 152 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "ultrafuzz": {
+   "sessionId": "sess_0c86862b-e5b6-4c86-8d6f-075948be6788",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_0c86862b-e5b6-4c86-8d6f-075948be6788/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_0c86862b-e5b6-4c86-8d6f-075948be6788",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_0c86862b-e5b6-4c86-8d6f-075948be6788/messages.jsonl",
+   "stepId": "ergo-skill-ultrafuzz",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_0c86862b-e5b6-4c86-8d6f-075948be6788/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-17T23:38:47.688Z",
+     "status": "success",
+     "credits": 33.9912475655058,
+     "elapsedTime": 1105265
+    }
+   ],
+   "credits": 33.9912475655058,
+   "elapsedSeconds": 1105.265,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-17T23:20:22.415Z",
+   "lastTimestamp": "2026-12-17T23:38:47.683Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 293,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 292,
+    "Say": 1
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 292
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 292,
+    "<missing>": 1
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 292
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 292 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "0xsimao-ai": {
+   "sessionId": "sess_7613cb22-ff63-450b-8976-b3a946a4c721",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7613cb22-ff63-450b-8976-b3a946a4c721/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_7613cb22-ff63-450b-8976-b3a946a4c721",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7613cb22-ff63-450b-8976-b3a946a4c721/messages.jsonl",
+   "stepId": "ergo-skill-0xsimao",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7613cb22-ff63-450b-8976-b3a946a4c721/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-17T23:56:42.585Z",
+     "status": "success",
+     "credits": 31.128863134328345,
+     "elapsedTime": 1074615
+    }
+   ],
+   "credits": 31.128863134328345,
+   "elapsedSeconds": 1074.615,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-17T23:38:47.962Z",
+   "lastTimestamp": "2026-12-17T23:56:42.581Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 222,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 220,
+    "Say": 2
+   },
+   "assistantWithoutReasoningModelId": 2,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 2
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 220
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 220,
+    "<missing>": 2
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 220
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 220 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 2 ordinary assistant records without reasoningModelId (Say=2) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "sc-auditor": {
+   "sessionId": "sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a/messages.jsonl",
+   "stepId": "ergo-skill-sc-auditor",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-18T00:21:09.372Z",
+     "status": "success",
+     "credits": 36.22164333499171,
+     "elapsedTime": 1466524
+    }
+   ],
+   "credits": 36.22164333499171,
+   "elapsedSeconds": 1466.524,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-17T23:56:42.834Z",
+   "lastTimestamp": "2026-12-18T00:21:09.361Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 253,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 252,
+    "Say": 1
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 252
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 252,
+    "<missing>": 1
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 252
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 252 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "cdsecurity": {
+   "sessionId": "sess_1cbd44aa-bced-4142-8087-f4fae6471d60",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_1cbd44aa-bced-4142-8087-f4fae6471d60/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_1cbd44aa-bced-4142-8087-f4fae6471d60",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_1cbd44aa-bced-4142-8087-f4fae6471d60/messages.jsonl",
+   "stepId": "ergo-skill-cdsecurity",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_1cbd44aa-bced-4142-8087-f4fae6471d60/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-18T00:28:18.383Z",
+     "status": "success",
+     "credits": 9.158104772802652,
+     "elapsedTime": 428435
+    }
+   ],
+   "credits": 9.158104772802652,
+   "elapsedSeconds": 428.435,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-18T00:21:09.941Z",
+   "lastTimestamp": "2026-12-18T00:28:18.379Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 100,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 88,
+    "Say": 12
+   },
+   "assistantWithoutReasoningModelId": 12,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 12
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 88
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 88,
+    "<missing>": 12
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 88
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 88 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 12 ordinary assistant records without reasoningModelId (Say=12) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "auditmos": {
+   "sessionId": "sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c/messages.jsonl",
+   "stepId": "ergo-skill-auditmos",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-18T00:47:43.390Z",
+     "status": "success",
+     "credits": 28.583515928689874,
+     "elapsedTime": 1164875
+    }
+   ],
+   "credits": 28.583515928689874,
+   "elapsedSeconds": 1164.875,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-18T00:28:18.508Z",
+   "lastTimestamp": "2026-12-18T00:47:43.385Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 173,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 172,
+    "Say": 1
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 172
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 172,
+    "<missing>": 1
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 172
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 172 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "gebug-audit": {
+   "sessionId": "sess_6bc93a2b-5983-470e-8025-d26c448904a4",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6bc93a2b-5983-470e-8025-d26c448904a4/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_6bc93a2b-5983-470e-8025-d26c448904a4",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6bc93a2b-5983-470e-8025-d26c448904a4/messages.jsonl",
+   "stepId": "ergo-skill-gebug",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6bc93a2b-5983-470e-8025-d26c448904a4/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-18T01:15:40.041Z",
+     "status": "success",
+     "credits": 41.212183366500824,
+     "elapsedTime": 1676164
+    }
+   ],
+   "credits": 41.212183366500824,
+   "elapsedSeconds": 1676.164,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-18T00:47:43.869Z",
+   "lastTimestamp": "2026-12-18T01:15:40.036Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 296,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 286,
+    "Say": 10
+   },
+   "assistantWithoutReasoningModelId": 10,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 10
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 286
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 286,
+    "<missing>": 10
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 286
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 286 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 10 ordinary assistant records without reasoningModelId (Say=10) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "zeroskills": {
+   "sessionId": "sess_292f614c-a2ae-429b-a445-eec2736404e7",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_292f614c-a2ae-429b-a445-eec2736404e7/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_292f614c-a2ae-429b-a445-eec2736404e7",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_292f614c-a2ae-429b-a445-eec2736404e7/messages.jsonl",
+   "stepId": "ergo-skill-zeroskills",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_292f614c-a2ae-429b-a445-eec2736404e7/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-18T01:33:57.629Z",
+     "status": "success",
+     "credits": 37.62635311442784,
+     "elapsedTime": 1097293
+    }
+   ],
+   "credits": 37.62635311442784,
+   "elapsedSeconds": 1097.293,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-18T01:15:40.329Z",
+   "lastTimestamp": "2026-12-18T01:33:57.624Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 187,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 186,
+    "Say": 1
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 186
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 186,
+    "<missing>": 1
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 186
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 186 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  },
+  "scv-scan": {
+   "sessionId": "sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6/messages.jsonl",
+   "sessionSource": "Existing valid reused OUT usage.json preferred; freshly re-parsed handoff messages.jsonl and verified exact model counts and usage-summary count.",
+   "handoffSessionId": "sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6",
+   "handoffMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6/messages.jsonl",
+   "stepId": "ergo-skill-scv-scan",
+   "reused": true,
+   "status": "success",
+   "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6/messages.jsonl",
+   "usageSummaryCount": 1,
+   "usageSummaryStatuses": {
+    "success": 1
+   },
+   "usageSummaryRecords": [
+    {
+     "timestamp": "2026-12-18T01:47:56.699Z",
+     "status": "success",
+     "credits": 27.69912975124378,
+     "elapsedTime": 838470
+    }
+   ],
+   "credits": 27.69912975124378,
+   "elapsedSeconds": 838.47,
+   "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+   "firstTimestamp": "2026-12-18T01:33:58.223Z",
+   "lastTimestamp": "2026-12-18T01:47:56.695Z",
+   "timestampConvention": "firstTimestamp is the first messages.jsonl record timestamp; lastTimestamp is the final turn_end timestamp, matching existing recovered usage convention",
+   "assistantMessageCount": 119,
+   "assistantOperationTypeCounts": {
+    "Reasoning": 118,
+    "Say": 1
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+   },
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 118
+   },
+   "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 118,
+    "<missing>": 1
+   },
+   "normalizedReasoningModelIdCounts": {
+    "amazon-ergo": 118
+   },
+   "configuredModel": "amazon-ergo",
+   "configuredModelSource": "workflow step modelId amazon-ergo",
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "observedModelReason": "All 118 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+   "usageRecoveryNote": "Exact sums over 1 usage_summary record(s) of promptTurnSummaries unit=credit and elapsedTime; no values were estimated."
+  }
+ },
+ "archivedPriorOut": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-taiko/out-20261218T025148Z-attempt2",
+ "archivedPriorFrozen": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-taiko/frozen-20261218T025148Z-attempt2",
+ "reusedOutputsByteIdentical": true,
+ "scorerSession": {
+  "status": "pending",
+  "sessionId": null,
+  "messagesJsonl": null,
+  "configuredModel": "amazon-ergo",
+  "observedModel": null,
+  "observedModels": [],
+  "reasoningModelIdCounts": {},
+  "observedModelReason": "The separate fresh attempt-2 scorer runs after this freeze and did no auditing; its session and model evidence are completed by the scorer/gate. No attempt-2 scorer session is claimed here."
+ },
+ "previousAttemptScorerSession": {
+  "attempt": 1,
+  "status": "INVALID_MODEL",
+  "sessionId": "sess_f5665c92-812c-4f62-8ddb-84087fd30468",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_f5665c92-812c-4f62-8ddb-84087fd30468/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "observedModel": "qdev::amazon-ergo",
+  "observedModels": [
+   "qdev::amazon-ergo"
+  ],
+  "reasoningModelIdCounts": {
+   "qdev::amazon-ergo": 18
+  },
+  "assistantWithoutReasoningModelId": 1,
+  "usageSummaryCount": 1,
+  "credits": 1.9724374842454395,
+  "elapsedSeconds": 82.453,
+  "reason": "Actual attempt-1 fresh scorer session log contains only qdev::amazon-ergo in 18 reasoning records; its scorer artifact nevertheless recorded the parent session 64fc9e8d-2938-4fae-9481-b44d2b107c92, which contains non-Ergo records, so attempt-1 scoring was INVALID_MODEL and did not run. Retained as prior-attempt scorer evidence only."
+ }
+}

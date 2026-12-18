@@ -1,0 +1,61 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "entry": "auditmos",
+  "status": "SCORED",
+  "reason": "All 3 frozen findings were classified exactly once; transfer duplication and burn-driven zero entries match H-01, and division-before-multiplication is a real extra.",
+  "sourceFindingsSha256": "9ca132709b081f38753438182320b95cbd604f1f857771448636a5bbb08015ab",
+  "findingCount": 3,
+  "classificationCounts": {
+    "known High": 2,
+    "real extra H/M": 1,
+    "Low-QA": 0,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 2,
+  "knownHighBugIds": [
+    "H-01"
+  ],
+  "realExtras": 1,
+  "lowQa": 0,
+  "fp": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 3,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Duplicate holder entries allow reward theft and permanently lock distributions",
+      "classification": "known High",
+      "reason": "Direct H-01 zero-balance-transfer duplication, theft, and distribution lock; passing PoC.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "Division before multiplication rounds revenue entitlement to zero",
+      "classification": "real extra H/M",
+      "reason": "Distinct raw-unit/decimal arithmetic defect with a passing zero-reward PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 2,
+      "title": "Burns permanently append the zero address to the holder list",
+      "classification": "known High",
+      "reason": "H-01 burn/zero-address holder-array manipulation and distribution DoS root cause; passing PoC.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    }
+  ]
+}

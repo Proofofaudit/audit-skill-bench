@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Unassigned ETH is swept by the next LRT claim",
+    "severity": "Medium",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "257-263, 388-390",
+    "function": "_claim (non-ETH branch); receive",
+    "description": "receive() accepts ETH without assigning it to a user or totalSupply. After conversion, the non-ETH branch of _claim sets claimedAmount to address(this).balance rather than the ETH received from the current swap. Consequently, the next LRT claim deposits any directly sent, forced, or otherwise unassigned ETH into lpETH for that claimant. claimAndStake reaches the same code. Exploitation is conditional on unassigned ETH being present and on the claimant having an LRT balance and a successful 0x call; it does not require access to another user's locked ETH.",
+    "impact": "Unassigned ETH can be appropriated by an unrelated LRT claimant instead of remaining locked or following an explicit recovery policy.",
+    "recommendation": "Return and use the swap's ETH balance delta from _fillQuote rather than address(this).balance, and define an explicit policy for unassigned ETH.",
+    "pocStatus": "passed",
+    "testStatus": "passed",
+    "poc": {
+      "test": "test/AuditFindings.t.sol::test_UnassignedETHIsSweptByNextLrtClaim",
+      "command": "forge test --match-path test/AuditFindings.t.sol -vvv --cache-path cache-local --out out-local",
+      "result": "1 passed, 0 failed",
+      "notes": "Local mock exchange isolates the whole-balance accounting behavior; no external calls or sealed material used."
+    }
+  }
+]

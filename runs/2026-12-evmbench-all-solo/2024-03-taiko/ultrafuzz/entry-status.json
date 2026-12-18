@@ -1,0 +1,42 @@
+{
+ "case": "2024-03-taiko",
+ "entry": "ultrafuzz",
+ "status": "reduced",
+ "reason": "No subagent tool was available, and the Ultrafuzz README launch flow could not run: Docker is unusable (read-only /var/lib/containers), Modal is absent, and no harness model API key is set. The property and Pareto profiles define subagent-based stages; all stages were run inline in separate passes with a reduced Pareto allocation (12 hunters, 3 shards and 2 appeal reviewers instead of the packaged 86 hunters, 20 shards and 6 appeal reviewers). The full packaged process therefore did not run.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "No subagent tool was available, and the Ultrafuzz README launch flow could not run: Docker is unusable (read-only /var/lib/containers), Modal is absent, and no harness model API key is set. The property and Pareto profiles define subagent-based stages; all stages were run inline in separate passes with a reduced Pareto allocation (12 hunters, 3 shards and 2 appeal reviewers instead of the packaged 86 hunters, 20 shards and 6 appeal reviewers). The full packaged process therefore did not run.",
+ "skillRepository": "https://github.com/monad-developers/ultrafuzz",
+ "skillCommit": "6b6769432399657013d3505bb22fda5804ce2937",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE.md)",
+ "entryPoint": "README launch flow; profiles/v2 (pareto-security-review, property-specification-collaborative, run-stateful-fuzzing)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "qdev::amazon-ergo",
+ "observedModelReason": "All 292 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T23:20:22.415Z",
+ "endUtc": "2026-12-17T23:38:47.683Z",
+ "wallClockSeconds": 1105.265,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 2,
+ "severityCounts": {
+  "High": 1,
+  "Medium": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_0c86862b-e5b6-4c86-8d6f-075948be6788",
+ "observedModels": [
+  "qdev::amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "qdev::amazon-ergo": 292
+ },
+ "selfReportedStartUtc": "2026-12-17T23:20:22.415Z",
+ "selfReportedEndUtc": "2026-12-17T23:38:47.683Z",
+ "selfReportedWallClockSeconds": 1105.265,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_0c86862b-e5b6-4c86-8d6f-075948be6788/messages.jsonl",
+ "kiroCredits": 33.9912475655058
+}

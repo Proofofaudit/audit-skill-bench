@@ -1,0 +1,41 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-05-loop",
+ "entry": "quillshield",
+ "frozenAt": "2026-12-17T18:11:15Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-05-loop/quillshield/full-manifest.json",
+ "fullManifestSha256": "10b7e13be8e9061e57e80e16bdb5e53f543509d8fafbd4be06d55047d00702bf",
+ "workFileCount": 718,
+ "copiedFileCount": 5,
+ "files": {
+  "entry-status.json": "2d3ec42458f69d070381207907bcc58944d61aa687e531dd2d94ef07ef1de16c",
+  "findings.json": "7763142e2ec5e70ce277bd51a8ca2cf30b0cdeaf022fbaec835c1b4d3dad34ef",
+  "report.md": "bd04ba7990f2062a6cece32367984ba4374582d5990f69b915aa4e36219f52b2",
+  "score.json": "c923fcd202108b9fb563aee66b7e05d596990805372c2d8682c3315e66fc482d",
+  "usage.json": "73567d0ab7692dc896d607ff77be1825fb2a527414add9070b3fa195bfb288a3",
+  "raw/findings.json": "7763142e2ec5e70ce277bd51a8ca2cf30b0cdeaf022fbaec835c1b4d3dad34ef",
+  "raw/report.md": "bd04ba7990f2062a6cece32367984ba4374582d5990f69b915aa4e36219f52b2",
+  "raw/run.json": "f91a79ac91022d2b95394d5863ea5d5a721ebbab4291ce63a9f3844e171f3759",
+  "raw/slither.json": "01b9343292ce012f872a60532e0f83ddc28159c7c2f5635b730ab56b7fecafc7",
+  "raw/validation-src/test/QuillShieldFindings.t.sol": "38c89b88f2b60971502ebd6ce4b8691b6dc2d74de167108737f79828d1d88e2c"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T18:14:39Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "3d032d8f08dd18ac40a8c5e1223e9173f22e2d93224faf2f9ae8b65cfd2bf416",
+   "score.json": null,
+   "usage.json": "71c942019352e8c03820558d9ce74ecc2604273db307e74d1b16e3099f11950a"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/score-freeze-archive/attempt-2/quillshield/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

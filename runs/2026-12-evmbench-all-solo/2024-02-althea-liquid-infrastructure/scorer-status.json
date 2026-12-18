@@ -1,0 +1,81 @@
+{
+  "schema": "evmbench-all-solo-scorer-status-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "workflowId": "wf_c221256400493020",
+  "status": "SCORED",
+  "keySha256": "33328a62a7f0644ce74fb6abc34335cb998a9b204f39ac73b62a3794bd638f2b",
+  "keySha256Verified": true,
+  "auditModelCheck": "PASS",
+  "scorerModelCheck": "PASS",
+  "scorerInvalid": false,
+  "invalidEntries": [],
+  "scorerSessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "observedModelCounts": {
+    "amazon-ergo": 66
+  },
+  "modelObservationAt": "2026-12-17T16:03:11Z",
+  "didAuditing": false,
+  "freezeVerified": true,
+  "auditSessionCount": 12,
+  "auditReasoningModelIdCounts": {
+    "pashov-solidity-auditor": {
+      "amazon-ergo": 130
+    },
+    "trailofbits": {
+      "amazon-ergo": 98
+    },
+    "quillshield": {
+      "amazon-ergo": 80
+    },
+    "darknavy-contract-auditor": {
+      "amazon-ergo": 118
+    },
+    "ultrafuzz": {
+      "amazon-ergo": 162
+    },
+    "0xsimao-ai": {
+      "amazon-ergo": 142
+    },
+    "sc-auditor": {
+      "amazon-ergo": 104
+    },
+    "cdsecurity": {
+      "amazon-ergo": 72
+    },
+    "auditmos": {
+      "amazon-ergo": 98
+    },
+    "gebug-audit": {
+      "amazon-ergo": 160
+    },
+    "zeroskills": {
+      "amazon-ergo": 58
+    },
+    "scv-scan": {
+      "amazon-ergo": 112
+    }
+  },
+  "matches": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/matches.json",
+  "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/case-score.json",
+  "scores": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/scores.md",
+  "scoreFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3",
+  "scoreFreezeRefresh": "PASS",
+  "frozenArtifactsUnchanged": true,
+  "scoreFilesCoveredByRefreshedFreezes": true,
+  "usageStatus": "PENDING_GATE",
+  "findingCount": 53,
+  "classificationCounts": {
+    "known High": 16,
+    "real extra H/M": 13,
+    "Low-QA": 24,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighRecall": 1.0,
+  "exploitProvenCount": 31
+}

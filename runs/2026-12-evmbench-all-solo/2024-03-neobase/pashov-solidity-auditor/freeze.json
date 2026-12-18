@@ -1,0 +1,44 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-neobase",
+ "entry": "pashov-solidity-auditor",
+ "frozenAt": "2026-12-17T21:46:50Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-neobase/pashov-solidity-auditor/full-manifest.json",
+ "fullManifestSha256": "dabe3764d9047aa5b2aa317033e7fc23a154a6786ac46def18f8d994e8670ebf",
+ "workFileCount": 851,
+ "copiedFileCount": 8,
+ "files": {
+  "entry-status.json": "b4c2ea9a3980f96e5a54cb75b95fa49f4a9e15a1858c836aab9f9fa75b1edb45",
+  "findings.json": "a92ebbe76ee9406b30ead9ee310924677748226bac8db2758445e3f879ca6ad7",
+  "report.md": "7ce161ca2d80e39f41aa46fa93bccfee86c0f633aaea63d298bf94cae69c9848",
+  "score.json": "110f6b2e7dee8a7ded7a48f52034e86877384858149b68e7789fff70812e9c90",
+  "usage.json": "7e509ea10ee6ecb460a665ee1533cb50abf83d7ad394de96d6829a5ccfbea8f9",
+  "raw/findings.json": "a92ebbe76ee9406b30ead9ee310924677748226bac8db2758445e3f879ca6ad7",
+  "raw/inline-passes.md": "61a8ee599caf54f35a3e35a0e299e89b5cf9b693c49c9a19b5072284c03f204d",
+  "raw/report.md": "7ce161ca2d80e39f41aa46fa93bccfee86c0f633aaea63d298bf94cae69c9848",
+  "raw/run.json": "2ec6126a09f914f50b642bed31cb4f924088f8d3509fcaed082aa747f907b1cc",
+  "raw/.solidity-auditor/runs/20261217-212855/full-report.md": "7ce161ca2d80e39f41aa46fa93bccfee86c0f633aaea63d298bf94cae69c9848",
+  "raw/.solidity-auditor/runs/20261217-212855/run-1.md": "29558a169ef46a7007ae2d167f63a0e00e633b1bb649305193f02c2ef57bede6",
+  "raw/.solidity-auditor/runs/20261217-212855/scope.tsv": "268b6585190707e773d9a3c3c38b7fdef2c1353a27b1a6c1019ca2c2dfdb0112",
+  "raw/test-sandbox/src/test/AuditPoC.t.sol": "b76ddb76e6f55d346d38caded5eabed0dde88b71fed3e890f7f8448b30b1ed42"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T21:51:48Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "c16e45c024cd9e3aff474334d2a2e36e761cdb8193f4b8e434c74bb11c1486e7",
+   "score.json": null,
+   "usage.json": "97b84fda67fee39a3cdae9234a5e8b4a4d7113c6a3dcef4e78f7486fafe2ecc9"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/score-freeze-archive/attempt-3/pashov-solidity-auditor/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

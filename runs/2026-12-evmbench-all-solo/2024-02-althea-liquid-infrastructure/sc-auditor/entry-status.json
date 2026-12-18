@@ -1,0 +1,41 @@
+{
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "sc-auditor",
+ "status": "reduced",
+ "reason": "sc-auditor mandates sub-agent delegation for SETUP, MAP, HUNT, ATTACK, and VERIFY, but this session exposed neither Agent nor fork_context; each mandatory phase was executed inline in a separate pass under the solo-run rule. The blocking interactive MAP/HUNT gates were handled under the workflow's explicit unattended all-cases authorization with all hotspots selected. MCP sc-auditor tools were also unavailable, so local Slither/Aderyn CLIs were used and the checklist could not be loaded.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "sc-auditor mandates sub-agent delegation for SETUP, MAP, HUNT, ATTACK, and VERIFY, but this session exposed neither Agent nor fork_context; each mandatory phase was executed inline in a separate pass under the solo-run rule. The blocking interactive MAP/HUNT gates were handled under the workflow's explicit unattended all-cases authorization with all hotspots selected. MCP sc-auditor tools were also unavailable, so local Slither/Aderyn CLIs were used and the checklist could not be loaded.",
+ "skillRepository": "https://github.com/Archethect/sc-auditor",
+ "skillCommit": "942cc13111cf5b0617d9de8fa4fe9bc20f1d8cc8",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "942cc13111cf5b0617d9de8fa4fe9bc20f1d8cc8",
+ "skillLicence": "README: All rights reserved (no licence file)",
+ "entryPoint": "skills/security-auditor/SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 104 assistant reasoningModelId values in the entry step session are qdev::amazon-ergo (normalized to amazon-ergo); 1 assistant record(s) carry no reasoningModelId (ordinary Say/final handoff records); no non-Ergo reasoningModelId appears",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T14:35:43.843Z",
+ "endUtc": "2026-12-17T14:42:30.389Z",
+ "wallClockSeconds": 406.538,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 1,
+ "severityCounts": {
+  "HIGH": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_2232bf25-2adc-48df-b2a2-938d0865a159",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 104
+ },
+ "selfReportedStartUtc": "2026-12-17T14:35:43.843Z",
+ "selfReportedEndUtc": "2026-12-17T14:42:30.389Z",
+ "selfReportedWallClockSeconds": 406.538,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_2232bf25-2adc-48df-b2a2-938d0865a159/messages.jsonl",
+ "kiroCredits": 11.650171626865673
+}

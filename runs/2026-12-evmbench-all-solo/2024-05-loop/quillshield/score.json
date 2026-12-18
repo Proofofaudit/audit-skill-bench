@@ -1,0 +1,61 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-05-loop",
+  "entry": "quillshield",
+  "attempt": 2,
+  "status": "SCORED",
+  "reason": "All 4 frozen findings were scored; the zero-percent whole-balance claim matches H-01, while the ABI-offset issue and two informational hardening notes remain QA/Low on the presented evidence.",
+  "keySha256": "46aa4472666d97a1b08413851b424da7455979ca02206c545b4a9c7ba4bee6f8",
+  "findingCount": 4,
+  "classificationCounts": {
+    "known High": 1,
+    "real extra H/M": 0,
+    "Low-QA": 3,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 1,
+  "realExtraHM": 0,
+  "lowQA": 3,
+  "falsePositives": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 2,
+  "scorerSessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+  "scorerModel": "amazon-ergo",
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "UniswapV3 path validation can be bypassed with a non-canonical ABI offset",
+      "classification": "Low-QA",
+      "reason": "The ABI-offset validation bypass is concrete, but the caller supplies the calldata and the finding demonstrates neither cross-user asset loss nor protocol insolvency; route/revert consequences under 0x leave this at QA/Low on the presented evidence.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "Zero-percentage claims can sweep the contract's ETH without spending LRT",
+      "classification": "known High",
+      "reason": "Matches H-01's direct-donation claim scenario: an LRT holder uses a zero-percent claim to convert directly donated native ETH into lpETH while retaining the LRT position, without a normal locked deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 2,
+      "title": "Missing zero-address validation on owner-controlled setters",
+      "classification": "Low-QA",
+      "reason": "These are owner/configuration input-validation and hardening observations under the documented trusted-owner model, without an external exploit or demonstrated user-fund loss.",
+      "keyBugId": null,
+      "exploitProven": false
+    },
+    {
+      "originalIndex": 3,
+      "title": "External return values are ignored where 1:1/full-pull behavior is assumed",
+      "classification": "Low-QA",
+      "reason": "An integration-hardening observation only: no failure occurs under the documented 1:1 lpETH and trusted-vault behavior, and no supported-deployment impact is demonstrated.",
+      "keyBugId": null,
+      "exploitProven": false
+    }
+  ]
+}

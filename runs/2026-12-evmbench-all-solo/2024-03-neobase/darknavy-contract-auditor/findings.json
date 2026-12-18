@@ -1,0 +1,58 @@
+[
+  {
+    "title": "Current Gauge Weight Overwrites Historical Reward Epochs",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "70-83",
+    "function": "update_market",
+    "description": "epochTime is calculated from the current block.number rather than the historical loop cursor i, so every elapsed block epoch in one update is charged the current week's gauge relative weight. A veCANTO voter can move weight before settlement and redirect rewards already earned under the prior distribution.",
+    "precondition": "A whitelisted and gauge-registered market has nonzero supply and unsettled epochs, and its gauge weight changed between the elapsed epoch and settlement week.",
+    "impact": "LPs in historically favored markets lose CANTO rewards to currently favored markets. In the PoC, market A's user received 0 instead of 100,000 CANTO and market B's user received 200,000 CANTO.",
+    "pocTestStatus": {
+      "status": "confirmed",
+      "testFile": "build-check/src/test/AuditDarknavyRewardPoc.t.sol",
+      "testName": "testCurrentWeightIsAppliedToAllPastEpochs",
+      "result": "passed",
+      "evidence": "Historical A weight = 1e18; current A weight = 0; A claim = 0; B claim = 200,000 CANTO."
+    },
+    "recommendation": "Derive epochTime from the loop cursor i (or the start of each processed epoch) instead of block.number."
+  },
+  {
+    "title": "Gauge Removal Always Reverts After Clearing Registration",
+    "severity": "Low",
+    "file": "src/GaugeController.sol",
+    "lines": "224-227, 350-351",
+    "function": "remove_gauge",
+    "description": "remove_gauge writes gauge_types_[_gauge] = 0 and then calls _remove_gauge_weight, which evaluates gauge_types_[_gauge] - 1. Checked int128 subtraction underflows, so every removal reverts. Governance can still zero current weight with remove_gauge_weight or change_gauge_weight, but cannot unregister the gauge.",
+    "precondition": "Governance calls remove_gauge for a registered gauge.",
+    "impact": "Gauge unregistration is unavailable; users can re-establish weight on a gauge governance intended to delist, subject to governance's weight-zeroing workaround.",
+    "pocTestStatus": {
+      "status": "confirmed",
+      "testFile": "build-check/src/test/AuditDarknavyGaugePoc.t.sol",
+      "testNames": [
+        "testRemoveGaugeAlwaysUnderflows",
+        "testGovernanceCanOnlyZeroWeight"
+      ],
+      "result": "passed",
+      "evidence": "remove_gauge reverted with Panic(0x11) int128 underflow for a registered gauge with an active 100% vote; remove_gauge_weight successfully zeroed its current weight."
+    },
+    "recommendation": "Read and pass the gauge type into _remove_gauge_weight before clearing gauge_types_, or derive it from the pre-clear value."
+  },
+  {
+    "title": "Increase Amount Event Reports Previous Expiry",
+    "severity": "Informational",
+    "file": "src/VotingEscrow.sol",
+    "lines": "324-328, 349",
+    "function": "increaseAmount",
+    "description": "increaseAmount caches the old locked_.end in unlockTime, writes a new five-year newLocked.end, and emits unlockTime. The Deposit event therefore reports the previous expiry instead of the new on-chain lock expiry.",
+    "precondition": "Any successful increaseAmount call for an active lock.",
+    "impact": "Off-chain indexers and interfaces consuming Deposit observe stale lock expiry data.",
+    "pocTestStatus": {
+      "status": "source-confirmed",
+      "testFile": null,
+      "testName": null,
+      "result": "No runtime test required; the cached value, storage write, and event argument were verified directly in source."
+    },
+    "recommendation": "Emit newLocked.end instead of the cached old unlockTime."
+  }
+]

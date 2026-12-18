@@ -1,0 +1,47 @@
+{
+  "schema": "evmbench-all-solo-case-gate-session-v1",
+  "case": "2024-05-loop",
+  "attempt": 2,
+  "workflowId": "wf_c221256400493020",
+  "stepId": "ergo-case-gate",
+  "sessionId": "sess_f3d212a6-a72f-45c4-bcf6-644c6aeb827e",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_f3d212a6-a72f-45c4-bcf6-644c6aeb827e/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "observedModels": [
+    "amazon-ergo"
+  ],
+  "reasoningModelIdCounts": {
+    "amazon-ergo": 66
+  },
+  "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 66
+  },
+  "assistantMessageCount": 66,
+  "assistantWithoutReasoningModelId": 0,
+  "missingReasoningModelIdOperationTypes": {},
+  "modelObservationAt": "2026-12-17T18:18:16Z",
+  "modelObservationNote": "Available in-progress gate-session snapshot: all 66 assistant Reasoning records carry qdev::amazon-ergo (normalized to amazon-ergo), no assistant record lacks reasoningModelId, and no non-Ergo model appears. Final reporting may complete the live count and usage.",
+  "usageSummaryCount": 0,
+  "usageSummaryStatuses": {},
+  "usageStatus": "in_progress",
+  "credits": null,
+  "creditsReason": "the gate session is still in progress and has not emitted usage_summary; final reporting may complete usage",
+  "elapsedSeconds": null,
+  "elapsedSecondsReason": "the gate session is still in progress and has not emitted usage_summary; final reporting may complete usage",
+  "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000 when available",
+  "firstTimestamp": "2026-12-17T18:15:04.046Z",
+  "lastTimestamp": "2026-12-17T18:18:13.265Z",
+  "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_f3d212a6-a72f-45c4-bcf6-644c6aeb827e/messages.jsonl",
+  "writtenAt": "2026-12-17T18:18:16Z",
+  "verdict": "APPROVED",
+  "checks": {
+    "model": "PASS",
+    "freeze": "PASS",
+    "scoring": "PASS",
+    "usage": "PASS"
+  },
+  "advanced": true,
+  "reviewDoc": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/current-case-review.md",
+  "gateJson": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/current-case-gate.json"
+}

@@ -1,0 +1,42 @@
+{
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "quillshield",
+ "status": "done",
+ "reason": "Completed all 11 quillshield plugin entry points inline. None of the skill processes defines or requires subagents, so no reduced execution was needed. Scope, semantic-guard, invariant, reentrancy, oracle, proxy, input/arithmetic, external-call, signature, DoS, BSA, and defender passes all ran; two in-scope findings were validated with local Hardhat PoCs.",
+ "runJsonStatus": "done",
+ "runJsonReason": "Completed all 11 quillshield plugin entry points inline. None of the skill processes defines or requires subagents, so no reduced execution was needed. Scope, semantic-guard, invariant, reentrancy, oracle, proxy, input/arithmetic, external-call, signature, DoS, BSA, and defender passes all ran; two in-scope findings were validated with local Hardhat PoCs.",
+ "skillRepository": "https://github.com/quillai-network/quillshield_skills",
+ "skillCommit": "abda3b7c323704f8f006bca6bc6cc2cf1a9a909f",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "plugins/*/skills/*/SKILL.md (11 analysis plugins, README)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 80 assistant reasoningModelId values in the entry step session are qdev::amazon-ergo (normalized to amazon-ergo); 1 assistant record(s) carry no reasoningModelId (ordinary Say/final handoff records); no non-Ergo reasoningModelId appears",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T14:13:20.679Z",
+ "endUtc": "2026-12-17T15:17:08.090Z",
+ "wallClockSeconds": 367.987,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 2,
+ "severityCounts": {
+  "Critical": 1,
+  "Medium": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_1078e6c0-7c1e-4169-b02f-eb9525396f77",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 80
+ },
+ "selfReportedStartUtc": "2026-12-17T14:13:20.679Z",
+ "selfReportedEndUtc": "2026-12-17T15:17:08.090Z",
+ "selfReportedWallClockSeconds": 367.987,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_1078e6c0-7c1e-4169-b02f-eb9525396f77/messages.jsonl",
+ "kiroCredits": 9.809086321724708
+}

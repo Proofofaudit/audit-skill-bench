@@ -1,0 +1,40 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "auditmos",
+ "frozenAt": "2026-12-17T15:51:36Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-02-althea-liquid-infrastructure/auditmos/full-manifest.json",
+ "fullManifestSha256": "f946e0d982dfc220f602f5ebe2aef3c7206419c74dbb66d6f7cd306eae6863d5",
+ "workFileCount": 4,
+ "copiedFileCount": 4,
+ "files": {
+  "entry-status.json": "4ad8d597106e184d4705f09aeecbe5fa5dc21bbe22377d00a76e5ef514613d2e",
+  "findings.json": "9ca132709b081f38753438182320b95cbd604f1f857771448636a5bbb08015ab",
+  "report.md": "60109d677a5e60b32da2a21af4f0187df81b3b0fb46592703853a7e421e0043c",
+  "score.json": "fd458f93949a2dfaf0273b2a55a1ac1ca328dd84c16f2b80b8c2e51f414e62b0",
+  "usage.json": "91e5a36f046dfea5a0d07e5a3791c438b7e3cc47490e28dac205d4584e976b77",
+  "raw/auditmos-poc.test.ts": "166bf33a9760ef6e0a89cf98999339ac7a93291be892d1e6e97df40bf9a018c9",
+  "raw/findings.json": "9ca132709b081f38753438182320b95cbd604f1f857771448636a5bbb08015ab",
+  "raw/report.md": "60109d677a5e60b32da2a21af4f0187df81b3b0fb46592703853a7e421e0043c",
+  "raw/run.json": "816149dd0e72f6f00b9d12bf26b3cc90f8ad1675aa4040a3d60a61758bd8365d"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T16:02:19Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "a7f218e1ade07a417a43ef5545006ab630df3adb8a29b806bc14cc4fe0f95475",
+   "score.json": null,
+   "usage.json": "8f95ba96f0746a29c766dcd849d3164747ab8a60d7af3b65e5cf96496fed57db"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3/auditmos/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

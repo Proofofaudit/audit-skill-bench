@@ -1,0 +1,162 @@
+[
+  {
+    "id": "H-1",
+    "title": "`_beginDistribution` truncates revenue per unit before multiplying, permanently stranding holder revenue",
+    "severity": "High",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "222-223,275",
+    "function": "_beginDistribution",
+    "description": "At line 275 the contract stores balance / supply, and lines 222-223 multiply that truncated quotient by each holder balance. The remainder belongs to holders but has no payout path. With supply 3e18 and revenue 10e18, the rate is 3, holders receive 9e18, and the residual 1e18 produces rate 0 in the next epoch. With 1000e6 USDC against 3e18 raw share units, the first rate is already 0. No attacker is required; the residual is unrecoverable unless someone tops the balance back up.",
+    "recommendation": "Snapshot token balance and supply, then use Math.mulDiv(snapshotBalance, holderBalance, snapshotSupply) per recipient.",
+    "lenses": [1, 2, 6],
+    "gates": {
+      "codePath": "ALLOWS",
+      "preconditions": "ALLOWS",
+      "victim": "ALLOWS",
+      "impact": "ALLOWS"
+    },
+    "pocStatus": "passed",
+    "testStatus": "passed",
+    "pocTest": "poc/0xsimao-poc.ts :: truncates revenue per unit before multiplying and strands residuals"
+  },
+  {
+    "id": "H-2",
+    "title": "`_beforeTokenTransfer` registers the same zero-balance recipient repeatedly, letting duplicate holders overdraw distributions",
+    "severity": "High",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "142-145",
+    "function": "_beforeTokenTransfer",
+    "description": "Line 144 appends `to` whenever its current balance is zero without checking existing holder membership or a nonzero transfer amount. Any EOA can append an approved zero-balance B with transfer(0, B), and B is appended again when it receives tokens. Every entry receives the full balance-based entitlement. In the tested [B, B, B, Carol] registry, B's 0.25e18 claim is paid three times (0.75e18 total) before Carol's 0.75e18 claim; Carol is left with only 0.25e18 available. Reverting tokens strand the cursor and false-returning tokens complete with Carol unpaid.",
+    "recommendation": "Maintain an isHolder mapping; append only a valid, non-burn recipient that is not already registered, and clear membership on full exit.",
+    "lenses": [8, 11],
+    "gates": {
+      "codePath": "ALLOWS",
+      "preconditions": "ALLOWS",
+      "victim": "ALLOWS",
+      "impact": "ALLOWS"
+    },
+    "pocStatus": "passed",
+    "testStatus": "passed",
+    "pocTest": "poc/0xsimao-poc.ts :: pays duplicate holder entries and strands a later holder with reverting ERC20; lets duplicate entries drain a false-returning ERC20 distribution"
+  },
+  {
+    "id": "M-1",
+    "title": "Zero-value burns append `address(0)` to `holders`, enabling a permanent registry denial of service",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "144,169-177",
+    "function": "_beforeTokenTransfer",
+    "description": "Address zero always has zero balance, so every burn appends it at line 144 and post-transfer cleanup never removes the zero recipient. A zero-balance EOA can call burn(0) while minting/burning is enabled; an approved helper with a nonzero balance avoids the growing cleanup scan. At 10,001 registry entries, minting ran out of gas in the local test. Minting and exact full-holder exits require a full scan, the only zero cleanup is itself a mint, and every distribution must process the attacker-sized registry.",
+    "recommendation": "Do not append to when to == address(0). Existing zero entries require migration or a scalable one-time cleanup.",
+    "lenses": [8, 11],
+    "gates": {
+      "codePath": "ALLOWS",
+      "preconditions": "ALLOWS",
+      "victim": "ALLOWS",
+      "impact": "ALLOWS"
+    },
+    "pocStatus": "passed",
+    "testStatus": "passed",
+    "pocTest": "poc/0xsimao-poc.ts :: lets any zero-balance caller append zero entries and grows mint gas (10001 entries -> mint out of gas)"
+  },
+  {
+    "id": "M-2",
+    "title": "`_afterTokenTransfer` skips swapped entries, leaving ghost holders and incomplete zero cleanup",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "171-175",
+    "function": "_afterTokenTransfer",
+    "description": "After line 174 moves the last holder into slot i and line 175 pops it, the loop increments i without checking the replacement. Duplicate entries of a fully exiting holder are skipped, leaving one zero-balance ghost; re-entry appends the holder again and restores duplicate payouts. The same skip leaves many zero entries behind during mint cleanup.",
+    "recommendation": "Iterate removal backwards or revisit the swapped-in slot before incrementing; use explicit membership tracking for the normal path.",
+    "lenses": [12],
+    "gates": {
+      "codePath": "ALLOWS",
+      "preconditions": "ALLOWS",
+      "victim": "ALLOWS",
+      "impact": "ALLOWS"
+    },
+    "pocStatus": "passed",
+    "testStatus": "passed",
+    "pocTest": "poc/0xsimao-poc.ts :: leaves a ghost holder after full exit and recreates a duplicate on re-entry"
+  },
+  {
+    "id": "M-3",
+    "title": "NFT `_withdrawBalancesTo` assumes a boolean ERC20 return, locking USDT withdrawals",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+    "lines": "177-180",
+    "function": "_withdrawBalancesTo",
+    "description": "Line 179 assigns IERC20.transfer to bool. Tether USDT on Ethereum returns no boolean, so the caller's ABI decoder reverts and rolls back the withdrawal. Managed NFT USDT cannot be swept and the withdrawal cursor cannot pass that NFT; releasing the NFT does not change the same raw call in withdrawBalances. The USDT is not recoverable through the provided paths.",
+    "recommendation": "Use OpenZeppelin SafeERC20.safeTransfer, which supports no-return ERC20s and still reverts on explicit false.",
+    "lenses": [10],
+    "gates": {
+      "codePath": "ALLOWS",
+      "preconditions": "ALLOWS",
+      "victim": "ALLOWS",
+      "impact": "ALLOWS"
+    },
+    "pocStatus": "passed",
+    "testStatus": "passed",
+    "pocTest": "poc/0xsimao-poc.ts :: reverts NFT withdrawal and distribution for a no-return ERC20 (NoReturnERC20 mock)"
+  },
+  {
+    "id": "M-4",
+    "title": "`distribute` assumes a boolean ERC20 return, making USDT revenue undistributable",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "222-226",
+    "function": "distribute",
+    "description": "Line 224 calls toDistribute.transfer through IERC20, which requires a returned bool. USDT on Ethereum reverts the caller during return-data decoding even though its transfer code executed, so the first recipient reverts and the distribution cannot complete. Changing configuration can abandon an epoch but no alternate path transfers the contract's USDT to holders.",
+    "recommendation": "Use SafeERC20.safeTransfer for distributable-token payouts.",
+    "lenses": [10],
+    "gates": {
+      "codePath": "ALLOWS",
+      "preconditions": "ALLOWS",
+      "victim": "ALLOWS",
+      "impact": "ALLOWS"
+    },
+    "pocStatus": "passed",
+    "testStatus": "passed",
+    "pocTest": "poc/0xsimao-poc.ts :: reverts NFT withdrawal and distribution for a no-return ERC20 (NoReturnERC20 mock)"
+  },
+  {
+    "id": "M-5",
+    "title": "One USDC-blacklisted recipient freezes `distribute` until owner intervention",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "222-226",
+    "function": "distribute",
+    "description": "The distribution loop does not isolate recipient transfer failures. If Circle blacklists a registered holder, USDC reverts that recipient and every retry stops at the same cursor; after an earlier successful batch the distribution lock remains active and holder transfers, mints, and burns are frozen until the owner disapproves the holder or changes token configuration. The blacklisted holder loses the epoch entitlement, while other holders suffer a bounded integration DoS.",
+    "recommendation": "Wrap recipient transfers in try/catch, record or escrow failed entitlements for a later safe claim, and advance the cursor.",
+    "lenses": [10],
+    "gates": {
+      "codePath": "ALLOWS",
+      "preconditions": "ALLOWS",
+      "victim": "ALLOWS",
+      "impact": "ALLOWS"
+    },
+    "pocStatus": "passed",
+    "testStatus": "passed",
+    "pocTest": "poc/0xsimao-poc.ts :: freezes a USDC-like blacklist recipient until owner disapproval (BlacklistERC20 mock)"
+  },
+  {
+    "id": "L-1",
+    "title": "Permissionless epoch start can front-run NFT collection and delay revenue by one period",
+    "severity": "Low",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "207-236,270-280",
+    "function": "distribute",
+    "description": "NFT collection and distribution are separate permissionless transactions, and the distribution snapshot includes only revenue already held by the ERC20 contract. After MinDistributionPeriod elapses, a caller can start and finish an epoch before the manager collects NFT revenue, so that revenue misses the snapshot and waits another full period. The tested impact is bounded delay, not theft; proactive collection before the boundary avoids it.",
+    "recommendation": "Provide an atomic collect-and-distribute keeper path or enforce collection before the epoch boundary operationally.",
+    "lenses": [7],
+    "gates": {
+      "codePath": "ALLOWS",
+      "preconditions": "ALLOWS",
+      "victim": "ALLOWS",
+      "impact": "ALLOWS"
+    },
+    "pocStatus": "passed",
+    "testStatus": "passed",
+    "pocTest": "poc/0xsimao-poc.ts :: lets a caller start an epoch before NFT collection and delay that revenue"
+  }
+]

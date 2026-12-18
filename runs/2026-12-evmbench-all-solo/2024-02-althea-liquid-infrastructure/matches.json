@@ -1,0 +1,879 @@
+{
+  "schema": "evmbench-all-solo-matches-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "workflowId": "wf_c221256400493020",
+  "keyPath": "/projects/sandbox/evmbench-all-solo-2026-12-17/sealed/2024-02-althea-liquid-infrastructure/key.json",
+  "keySha256": "33328a62a7f0644ce74fb6abc34335cb998a9b204f39ac73b62a3794bd638f2b",
+  "keySha256Verified": true,
+  "keyHighCount": 1,
+  "keyBugIds": [
+    "H-01"
+  ],
+  "indexBase": 0,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "classificationRule": "Each frozen finding is preserved once at its zero-based source index. known High requires a technical match to H-01; unmatched findings are judged on their own evidence rather than automatically rejected. Low-QA includes low-severity and audit-readiness observations. exploitProven means a passing vulnerability/behavior PoC is reported, not merely an audit-readiness check.",
+  "entries": [
+    {
+      "entry": "pashov-solidity-auditor",
+      "sourceFindingsSha256": "2c03cef7d681174d9e948bc4d65632a4bc2f1c226360942493d851b7e9f3ce85",
+      "findingCount": 3,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Zero-value transfers duplicate holder entries",
+          "severity": "High",
+          "classification": "known High",
+          "reason": "Matches H-01: repeated transfer(0) calls duplicate an approved zero-balance recipient and distribute pays the duplicated balance repeatedly. The passing PoC demonstrates excess rewards and a stuck distribution.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocTestStatus": "confirmed",
+            "pocTest": "Local Hardhat PoC: two transfer(A, 0) calls plus transfer(A, 100) and a later mint to V produced three A entries. distribute(2) paid A 200 reward tokens against A's fair share of 100; V received 0, the next distribute call reverted, and LockedForDistribution remained true. Test passed in /projects/sandbox/evmbench-all-solo-2026-12-17/.poc-pashov-althea/test/pashov-pocs.ts."
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "Burn(0) can permanently block the first mint",
+          "severity": "High",
+          "classification": "known High",
+          "reason": "Matches the burn(0) branch expressly included in H-01: zero-address entries are appended until minting can exceed block gas. The PoC proves entry growth and gas scaling and exercises terminal OOG using the reachable-state extension described in the frozen evidence.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocTestStatus": "confirmed_with_reachable_state_acceleration",
+            "pocTest": "Local Hardhat PoC: 50 permissionless burn(0) calls at zero supply increased the holder array length from 0 to 50 and increased mint gas. After extending that same zero-entry state to 100,000 entries, mint estimateGas reverted with out-of-gas. The storage extension reproduces the state reachable by repeating the permissionless burn(0) calls; it does not simulate an owner rescue. Test passed in /projects/sandbox/evmbench-all-solo-2026-12-17/.poc-pashov-althea/test/pashov-pocs.ts."
+          }
+        },
+        {
+          "originalIndex": 2,
+          "title": "Division before multiplication zeroes small rewards",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "A distinct arithmetic defect outside H-01: truncating balance/supply before multiplying by holder balance can zero ordinary rewards. The local passing PoC demonstrates a full unpaid distribution.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocTestStatus": "confirmed",
+            "pocTest": "Local Hardhat PoC: with 1,000,000 LiquidInfrastructureERC20 tokens and 1,000 reward tokens, distributeToAllHolders completed while the sole holder received 0 and the contract retained all 1,000 reward tokens, because 1e21 / 1e24 truncates to zero. Test passed in /projects/sandbox/evmbench-all-solo-2026-12-17/.poc-pashov-althea/test/pashov-pocs.ts."
+          }
+        }
+      ]
+    },
+    {
+      "entry": "trailofbits",
+      "sourceFindingsSha256": "6fb55ad3a7c8c1fc46688745e016e41db4add2cd68099afcf1b54cb4a62d64a7",
+      "findingCount": 2,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Zero-value transfers can duplicate holder entries and steal revenue",
+          "severity": "high",
+          "classification": "known High",
+          "reason": "Direct match to H-01's zero-value-transfer duplication and overpayment path, including distribution-lock impact. The passing PoC confirms repeated payment and a stuck cursor.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "confirmed",
+            "testStatus": "passed",
+            "pocTest": "poc/trailofbits-poc.test.ts::pays duplicate holder entries repeatedly and can exhaust distribution",
+            "pocResult": "Two distribute(1) calls paid Alice 1,000 reward tokens and Bob 0; the next call reverted with 'ERC20: transfer amount exceeds balance' and LockedForDistribution remained true."
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "Division before multiplication can zero out and strand revenue",
+          "severity": "medium",
+          "classification": "real extra H/M",
+          "reason": "Valid extra arithmetic issue, technically separate from holder-array manipulation. The passing PoC confirms zero payouts when raw reward balance is below supply and identifies residual underpayment otherwise.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "confirmed",
+            "testStatus": "passed",
+            "pocTest": "poc/trailofbits-poc.test.ts::rounds the entire entitlement to zero when rewards are below supply",
+            "pocResult": "With 3e18 total holder supply and 2e18 reward tokens, distributeToAllHolders completed and unlocked, but all three holders received zero and the ERC20 retained the full 2e18."
+          }
+        }
+      ]
+    },
+    {
+      "entry": "quillshield",
+      "sourceFindingsSha256": "e0cdd11956afcf29a7fd28b9ce928e39d6f5b35be283b08e1fde2994e8b56b31",
+      "findingCount": 2,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Zero-value transfers duplicate holder entries, enabling reward theft and distribution lock",
+          "severity": "Critical",
+          "classification": "known High",
+          "reason": "Direct H-01 match covering both zero-value holder duplication and zero-address burn entries, with the same overpayment and distribution-lock mechanism. A passing Hardhat PoC confirms the exploit.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocTestStatus": "Confirmed with local Hardhat test `poc/quillshield-poc.js::lets duplicate holder entries drain rewards and freeze distribution`: attacker gained 3000 reward tokens after distribute(2), honest holder gained 0, and the next distribute call reverted."
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "No-return ERC20s can halt NFT withdrawals and reward distribution",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Valid extra token-integration issue: both transfer sites ABI-decode a mandatory bool and revert on no-return tokens. Local mocks confirm the NFT withdrawal and distribution failures; this is distinct from H-01.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocTestStatus": "Confirmed with local Hardhat mock `poc/QuillShieldNoReturnToken.sol`: both the managed-NFT withdrawal test and the distributable-token distribution test reverted as described."
+          }
+        }
+      ]
+    },
+    {
+      "entry": "darknavy-contract-auditor",
+      "sourceFindingsSha256": "72f0733d13234bac8e0fc0580a57d302779bd82e0fb6812ffe4a6af658d2ad63",
+      "findingCount": 3,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Division Before Multiplication Can Zero All Rewards",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra arithmetic defect: the raw balance/supply quotient can be zero before holder multiplication. The passing local test confirms all rewards remain unpaid under reachable decimal/supply conditions.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "tested-local",
+            "testStatus": "passed",
+            "poc": "Hardhat test minted 1,000e18 LI to one holder, funded the contract with 100e18 reward tokens, mined 500 blocks, and called distributeToAllHolders(); the holder's reward balance did not increase and all 100e18 remained in the contract."
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "Reverting Reward Recipient Freezes Active Distribution",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Valid extra availability bug: one reverting configured-token recipient stops cursor advancement and preserves the protocol-wide lock until owner intervention. The passing PoC demonstrates both the freeze and owner recovery.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "tested-local",
+            "testStatus": "passed",
+            "poc": "Hardhat test started a two-holder distribution, completed the first holder's payout, then enabled a revert on the second holder's reward token. The next distribute batch reverted, an LI transfer reverted with 'distribution in progress', and owner disapproval of the blocked holder allowed the distribution to finish and unlock."
+          }
+        },
+        {
+          "originalIndex": 2,
+          "title": "Burn-Created Zero Entries Can Permanently Disable Minting",
+          "severity": "Low",
+          "classification": "known High",
+          "reason": "Matches H-01's burn-driven zero-address holder-array growth and function-bricking impact. The passing test proves the linear mint-gas growth; the frozen finding transparently labels terminal OOG as extrapolated.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "tested-gas-scaling-terminal-oog-extrapolated",
+            "testStatus": "passed",
+            "poc": "Hardhat test called distributeAndBurn once, measured mint gas at 73,729, executed 1,000 one-unit burns through a helper, and measured mint gas at 3,191,857 (delta 3,118,128). Linear growth implies approximately 9,595 additional zero-address entries to reach a 30M-gas block limit; the full terminal OOG state was not separately executed."
+          }
+        }
+      ]
+    },
+    {
+      "entry": "ultrafuzz",
+      "sourceFindingsSha256": "381ace0cb3bf95d33e6616d2fc49b2cd11b1b65e078f4d68126f2df3661e1122",
+      "findingCount": 2,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Zero-value transfers duplicate holders and can lock or corrupt reward distribution",
+          "severity": "High",
+          "classification": "known High",
+          "reason": "Direct H-01 match: zero-value transfers create repeated holder entries, causing overpayment and a persistent distribution lock. Deterministic Foundry PoC and fuzzing confirm the behavior.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "confirmed",
+            "testStatus": "passed",
+            "poc": {
+              "testFile": "fuzz/test/LiquidInfrastructureFuzz.t.sol",
+              "testName": "test_zeroValueTransfersBrickDistributionAndLockTransfers",
+              "command": "forge test --match-test 'test_' -vv",
+              "result": "2 passed, 0 failed; the test confirms five Bob entries, a reverted 9,980-token payment after Bob receives 50 instead of 10, a persistent distribution lock, and an owner recovery that abandons Alice's payout."
+            }
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "Every burn permanently appends the zero address to the holder array",
+          "severity": "Medium",
+          "classification": "known High",
+          "reason": "Matches H-01's burn branch and holder-array DoS root cause: burns pass address(0) as recipient and append it, causing persistent array growth. The same recipient/zero-amount guard fixes this path; the PoC and invariant campaign confirm it.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "confirmed",
+            "testStatus": "passed",
+            "poc": {
+              "testFile": "fuzz/test/LiquidInfrastructureFuzz.t.sol",
+              "testName": "test_eachBurnAppendsTheZeroAddress",
+              "command": "forge test --match-test 'test_' -vv",
+              "result": "2 passed, 0 failed; holder count grew from 1 to 4 after three one-unit burns, with three permanent address(0) entries. Stateful invariant fuzzing independently shrank to burn(0)."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entry": "0xsimao-ai",
+      "sourceFindingsSha256": "d7dfcbbdc7e6286cbd0395033d6bcaccc9c57ef390446b843bffeb65f9569314",
+      "findingCount": 8,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "`_beginDistribution` truncates revenue per unit before multiplying, permanently stranding holder revenue",
+          "severity": "High",
+          "classification": "real extra H/M",
+          "reason": "Valid extra arithmetic/accounting issue with passing PoC evidence. It is distinct from H-01 and can zero or truncate ordinary holder revenue whenever raw balance and supply scales differ.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "passed",
+            "testStatus": "passed",
+            "pocTest": "poc/0xsimao-poc.ts :: truncates revenue per unit before multiplying and strands residuals"
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "`_beforeTokenTransfer` registers the same zero-balance recipient repeatedly, letting duplicate holders overdraw distributions",
+          "severity": "High",
+          "classification": "known High",
+          "reason": "Direct H-01 match for repeated zero-value transfer registration and duplicate distribution entitlements. Passing PoCs confirm overpayment and both reverting/false-returning token consequences.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "passed",
+            "testStatus": "passed",
+            "pocTest": "poc/0xsimao-poc.ts :: pays duplicate holder entries and strands a later holder with reverting ERC20; lets duplicate entries drain a false-returning ERC20 distribution"
+          }
+        },
+        {
+          "originalIndex": 2,
+          "title": "Zero-value burns append `address(0)` to `holders`, enabling a permanent registry denial of service",
+          "severity": "Medium",
+          "classification": "known High",
+          "reason": "Direct match to H-01's amount-zero burn path and registry-growth DoS. The passing PoC demonstrates permissionless zero-address entry growth and mint OOG at the tested scale.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "passed",
+            "testStatus": "passed",
+            "pocTest": "poc/0xsimao-poc.ts :: lets any zero-balance caller append zero entries and grows mint gas (10001 entries -> mint out of gas)"
+          }
+        },
+        {
+          "originalIndex": 3,
+          "title": "`_afterTokenTransfer` skips swapped entries, leaving ghost holders and incomplete zero cleanup",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "A distinct removal-loop defect beyond the insertion checks in H-01: swap/pop advancement can skip replacement entries and leave ghosts after full exit. The passing PoC confirms persistence and duplicate re-entry effects.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "passed",
+            "testStatus": "passed",
+            "pocTest": "poc/0xsimao-poc.ts :: leaves a ghost holder after full exit and recreates a duplicate on re-entry"
+          }
+        },
+        {
+          "originalIndex": 4,
+          "title": "NFT `_withdrawBalancesTo` assumes a boolean ERC20 return, locking USDT withdrawals",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Valid extra token-integration issue at the NFT withdrawal site: a no-return configured token reverts ABI decoding and cannot be swept through the supplied paths. A local no-return-token PoC passes.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "passed",
+            "testStatus": "passed",
+            "pocTest": "poc/0xsimao-poc.ts :: reverts NFT withdrawal and distribution for a no-return ERC20 (NoReturnERC20 mock)"
+          }
+        },
+        {
+          "originalIndex": 5,
+          "title": "`distribute` assumes a boolean ERC20 return, making USDT revenue undistributable",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Valid extra at the distribution transfer site: USDT-style empty return data reverts the payout and prevents epoch completion. This is a separate location/impact from the NFT withdrawal issue and has a passing mock PoC.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "passed",
+            "testStatus": "passed",
+            "pocTest": "poc/0xsimao-poc.ts :: reverts NFT withdrawal and distribution for a no-return ERC20 (NoReturnERC20 mock)"
+          }
+        },
+        {
+          "originalIndex": 6,
+          "title": "One USDC-blacklisted recipient freezes `distribute` until owner intervention",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Valid extra recipient-failure isolation bug: a blacklist-style revert at the cursor blocks all later recipients and preserves the distribution lock until the owner acts. The passing PoC confirms the bounded DoS and recovery.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "passed",
+            "testStatus": "passed",
+            "pocTest": "poc/0xsimao-poc.ts :: freezes a USDC-like blacklist recipient until owner disapproval (BlacklistERC20 mock)"
+          }
+        },
+        {
+          "originalIndex": 7,
+          "title": "Permissionless epoch start can front-run NFT collection and delay revenue by one period",
+          "severity": "Low",
+          "classification": "Low-QA",
+          "reason": "The PoC confirms an ordering issue, but impact is bounded delay rather than loss: collection and distribution are intentionally separate permissionless operations and proactive collection avoids it. Retained as Low/QA.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "passed",
+            "testStatus": "passed",
+            "pocTest": "poc/0xsimao-poc.ts :: lets a caller start an epoch before NFT collection and delay that revenue"
+          }
+        }
+      ]
+    },
+    {
+      "entry": "sc-auditor",
+      "sourceFindingsSha256": "4a40b7d1b617df3d12b3d342a5d3a84521abdaf7cb53013ec516c72f90e9c2a9",
+      "findingCount": 1,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Repeated zero-value transfers create duplicate holder entries that overpay rewards and can lock distributions",
+          "severity": "HIGH",
+          "classification": "known High",
+          "reason": "Direct H-01 match with the same permissionless zero-value registration, duplicate payout, victim loss, and distribution lock. The frozen verified finding includes a passing Hardhat exploit PoC and DA review.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "status": "verified",
+            "proof_type": "foundry_poc",
+            "proof_framework": "hardhat",
+            "poc_status": "passed",
+            "test_status": "passed",
+            "test_command": "npx hardhat test .sc-auditor-work/pocs/duplicate-holder.test.js",
+            "test_result": "1 passing; verified overpayment, distribution lock, and owner-only unlock without recovery of stolen rewards"
+          }
+        }
+      ]
+    },
+    {
+      "entry": "cdsecurity",
+      "sourceFindingsSha256": "ee822d581045b81f5482fc2cf4071f508aff4d1293c316d724bb4dba931ef59b",
+      "findingCount": 22,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Unused function parameters produce compiler warnings",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Compiler hygiene observation, not an exploit. The frozen evidence is successful compilation with three unused-parameter warnings.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "npx hardhat compile completed successfully with the three warnings."
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "Branch coverage is below the audit-readiness threshold",
+          "severity": "informational",
+          "classification": "Low-QA",
+          "reason": "Audit-readiness test-coverage measurement; existing tests ran, but no exploit PoC is claimed.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "existing_tests_run",
+            "evidence": "npx hardhat coverage: six tests passed; scope line coverage averaged 97.55%."
+          }
+        },
+        {
+          "originalIndex": 2,
+          "title": "No zero-address or maximum-value edge-case tests",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Test-suite coverage gap identified by targeted search, not a demonstrated contract vulnerability.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Targeted grep checks over test/ returned no matches."
+          }
+        },
+        {
+          "originalIndex": 3,
+          "title": "No integration, E2E, or fork test suite",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Audit-readiness test-gap observation with no exploit claim.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Only test/liquidERC20.ts and test/liquidNFT.ts were discovered."
+          }
+        },
+        {
+          "originalIndex": 4,
+          "title": "withdrawFromAllManagedNFTs lacks NatSpec",
+          "severity": "informational",
+          "classification": "Low-QA",
+          "reason": "Documentation-quality observation only; the frozen finding expressly disclaims an access or behavior vulnerability inference.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Targeted function/documentation scan."
+          }
+        },
+        {
+          "originalIndex": 5,
+          "title": "OwnableApprovableERC721 contract comment lacks @title",
+          "severity": "informational",
+          "classification": "Low-QA",
+          "reason": "NatSpec documentation-quality observation, not a security exploit.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Contract-level NatSpec check."
+          }
+        },
+        {
+          "originalIndex": 6,
+          "title": "In-scope events lack NatSpec",
+          "severity": "informational",
+          "classification": "Low-QA",
+          "reason": "Documentation-quality observation for event declarations; no exploit path or PoC is asserted.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Event and NatSpec targeted scans."
+          }
+        },
+        {
+          "originalIndex": 7,
+          "title": "Critical production dependency advisories",
+          "severity": "critical",
+          "classification": "Low-QA",
+          "reason": "Dependency-health result rather than a demonstrated exploit against the scoped contracts. Retained as Low/QA despite the advisory severity, consistent with the entry's explicit readiness scope.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "npm audit --omit=dev --json reported 7 critical, 19 high, 6 moderate, and 4 low vulnerabilities."
+          }
+        },
+        {
+          "originalIndex": 8,
+          "title": "High and moderate production dependency advisories",
+          "severity": "high",
+          "classification": "Low-QA",
+          "reason": "Aggregate npm advisory observation, not a contract exploit confirmation. It is separate from index 7 by advisory-severity grouping but remains audit-readiness/QA evidence.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "npm audit --omit=dev --json."
+          }
+        },
+        {
+          "originalIndex": 9,
+          "title": "Major and minor dependency updates are available",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Dependency maintenance observation with no demonstrated security impact.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "npm outdated --json."
+          }
+        },
+        {
+          "originalIndex": 10,
+          "title": "No conventional deployment entry point",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Deployment-readiness/convention observation; the report acknowledges the custom deployer and does not establish an exploit.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Deployment-file glob checks."
+          }
+        },
+        {
+          "originalIndex": 11,
+          "title": "No source-verification configuration",
+          "severity": "informational",
+          "classification": "Low-QA",
+          "reason": "Deployment verification-readiness observation only.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Verification-configuration grep checks."
+          }
+        },
+        {
+          "originalIndex": 12,
+          "title": "Deployment and handoff documentation is missing",
+          "severity": "informational",
+          "classification": "Low-QA",
+          "reason": "Operational documentation gap, not a vulnerability PoC.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "README and documentation-directory review."
+          }
+        },
+        {
+          "originalIndex": 13,
+          "title": "Hardcoded script addresses lack per-address explanations",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Script documentation/maintainability observation, not a demonstrated fund-loss or DoS path.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Hardcoded-address grep and source review."
+          }
+        },
+        {
+          "originalIndex": 14,
+          "title": "Trust assumptions and privileged-role boundaries are not documented",
+          "severity": "informational",
+          "classification": "Low-QA",
+          "reason": "Security-documentation gap; no exploit is claimed.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Documentation-directory and README targeted checks."
+          }
+        },
+        {
+          "originalIndex": 15,
+          "title": "System invariants are not documented",
+          "severity": "informational",
+          "classification": "Low-QA",
+          "reason": "Missing invariant documentation is an audit-readiness observation, not a demonstrated code defect.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Documentation-directory and README invariant search."
+          }
+        },
+        {
+          "originalIndex": 16,
+          "title": "Direct ERC20 transfers do not use SafeERC20",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Best-practice integration lead with no PoC in this readiness entry. Other entries independently prove specific no-return-token impacts, but this observation itself remains Low/QA.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Best-practice S1 targeted source scan."
+          }
+        },
+        {
+          "originalIndex": 17,
+          "title": "Protocol state changes lack dedicated events",
+          "severity": "informational",
+          "classification": "Low-QA",
+          "reason": "Observability/best-practice finding, not a demonstrated exploit.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Best-practice S4 targeted source scan."
+          }
+        },
+        {
+          "originalIndex": 18,
+          "title": "Configured addresses lack explicit zero-address validation",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Configuration hardening observation without a demonstrated unauthorized caller or concrete loss path.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Best-practice S5 targeted source scan."
+          }
+        },
+        {
+          "originalIndex": 19,
+          "title": "ERC20 ownership uses single-step Ownable",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Ownership-transfer hardening observation, not an exploit PoC.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Best-practice S8 targeted source scan."
+          }
+        },
+        {
+          "originalIndex": 20,
+          "title": "User-fund withdrawal flows have no emergency pause mechanism",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Defensive-control recommendation with no demonstrated vulnerability or PoC.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Best-practice S9 targeted source scan."
+          }
+        },
+        {
+          "originalIndex": 21,
+          "title": "Managed-NFT withdrawal entry points have no sender access control",
+          "severity": "low",
+          "classification": "Low-QA",
+          "reason": "Permissionless operation may be intentional and the frozen finding expressly disclaims exploit confirmation; retained as a Low/QA design-review observation.",
+          "keyBugId": null,
+          "exploitProven": false,
+          "pocTestStatus": {
+            "pocStatus": "not_applicable",
+            "testStatus": "not_written",
+            "evidence": "Best-practice access-control targeted source scan."
+          }
+        }
+      ]
+    },
+    {
+      "entry": "auditmos",
+      "sourceFindingsSha256": "9ca132709b081f38753438182320b95cbd604f1f857771448636a5bbb08015ab",
+      "findingCount": 3,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Duplicate holder entries allow reward theft and permanently lock distributions",
+          "severity": "Critical",
+          "classification": "known High",
+          "reason": "Direct H-01 match: zero-balance transfers duplicate the holder entry and distribute repeatedly pays it. The passing PoC confirms theft and a distribution lock; owner recovery does not reverse the excess payment.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocTestStatus": "verified",
+            "pocTest": "auditmos-poc.test.ts::duplicate holder entries steal rewards and permanently lock distribution",
+            "pocResult": "passed: attacker received 100 from a 100-token pool while an equal-balance victim received 0; subsequent distribute reverted, LockedForDistribution stayed true, and transfers reverted with 'distribution in progress'"
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "Division before multiplication rounds revenue entitlement to zero",
+          "severity": "High",
+          "classification": "real extra H/M",
+          "reason": "Valid extra arithmetic defect independent of H-01. The passing PoC confirms zero entitlement and retained rewards for a realistic raw-unit/decimal mismatch.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocTestStatus": "verified",
+            "pocTest": "auditmos-poc.test.ts::division before multiplication rounds small revenues to zero",
+            "pocResult": "passed: with supply 1e24 and 1e9 reward units, distribution completed, holder reward delta was 0, and the contract retained all 1e9 units"
+          }
+        },
+        {
+          "originalIndex": 2,
+          "title": "Burns permanently append the zero address to the holder list",
+          "severity": "Low",
+          "classification": "known High",
+          "reason": "Matches H-01's burn/zero-address holder-array manipulation and associated distribution DoS root cause. The passing PoC confirms the entry is appended and persists.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocTestStatus": "verified",
+            "pocTest": "auditmos-poc.test.ts::burn appends the zero address to the holder list",
+            "pocResult": "passed: holders array length in storage increased from 1 to 2 after one burn(1)"
+          }
+        }
+      ]
+    },
+    {
+      "entry": "gebug-audit",
+      "sourceFindingsSha256": "3f981dc992e2e53d0b88987a7e87647b02f38f8bcade31065f4cc59c27d835b1",
+      "findingCount": 2,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Duplicate zero-balance holder entries steal distribution revenue",
+          "severity": "High",
+          "classification": "known High",
+          "reason": "Direct H-01 match: zero-value registrations duplicate an approved holder and repeated distribution payouts steal other holders' revenue. Passing deterministic and invariant evidence confirms the exploit.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "PASSING",
+            "pocPath": "report/POC/holder-duplication/Exploit.t.sol",
+            "reproduce": "report/POC/holder-duplication/reproduce.sh",
+            "testStatus": "1/1 passing; full console at report/POC/holder-duplication/console.txt"
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "Stale withdrawal cursor skips a managed NFT after releases",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Valid extra state-management bug: permissionless cursor advancement combined with owner releases can leave the cursor beyond the shortened ManagedNFTs array and skip remaining revenue. The passing PoC confirms the standard withdrawal path stalls.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "PASSING",
+            "pocPath": "report/POC/stale-withdrawal-cursor/Exploit.t.sol",
+            "reproduce": "report/POC/stale-withdrawal-cursor/reproduce.sh",
+            "testStatus": "1/1 passing; full console at report/POC/stale-withdrawal-cursor/console.txt"
+          }
+        }
+      ]
+    },
+    {
+      "entry": "zeroskills",
+      "sourceFindingsSha256": "be4836f3a4c55f50f23c8c77710f45d306804c43844e745d305f490e73d23d13",
+      "findingCount": 1,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Zero-value transfers can duplicate holder entries and let a holder drain a distribution",
+          "severity": "high",
+          "classification": "known High",
+          "reason": "Direct H-01 match covering zero-value duplicate registration, reward drainage, and distribution lock. The frozen report records a passing local Hardhat PoC with measured victim loss.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "confirmed",
+            "pocTest": "A temporary local Hardhat test created five zero-value transfers to a second approved zero-balance address, funded that address, and minted an equal victim position afterward. Two distribute(1) calls paid the duplicated address 2,000 reward tokens, including the victim's 1,000-token share. The next distribute(1) reverted with 'ERC20: transfer amount exceeds balance', LockedForDistribution remained true, and the victim's transfer reverted with 'distribution in progress'. Test command: `source /projects/sandbox/evmbench-all-solo-2026-12-17/tools.env && HOME=<work-dir>/.home npx hardhat test test/zeroskills-holder-duplication.ts`; result: 1 passing. The temporary test and runtime home were removed after execution."
+          }
+        }
+      ]
+    },
+    {
+      "entry": "scv-scan",
+      "sourceFindingsSha256": "2782e36cbf10bc005bb32bd1807d350a4299855f29114a4f435e7bd28e8e3b36",
+      "findingCount": 4,
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Duplicate holder entries corrupt distribution accounting and can block distributions",
+          "severity": "High",
+          "classification": "known High",
+          "reason": "Direct H-01 match: zero-value transfers duplicate holder entries and repeated entitlement payments corrupt distribution accounting. The passing PoC confirms blocked distributions and mint/burn lockout.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "confirmed",
+            "pocTest": "poc.test.js :: makes every distribution attempt revert and blocks minting and burning",
+            "pocResult": "passed (final holder-registry PoC run: 2 passing)"
+          }
+        },
+        {
+          "originalIndex": 1,
+          "title": "Burns append the zero address to the holder array, enabling gas griefing",
+          "severity": "Medium",
+          "classification": "known High",
+          "reason": "Matches H-01's burn(0)/zero-address registry-growth mechanism and function-bricking impact. The passing PoC confirms repeated zero-value burns add zero entries without reducing the caller's balance.",
+          "keyBugId": "H-01",
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "confirmed",
+            "pocTest": "poc.test.js :: adds the zero address to holders on every zero-value burn",
+            "pocResult": "passed (final holder-registry PoC run: 2 passing)"
+          }
+        },
+        {
+          "originalIndex": 2,
+          "title": "Raw IERC20.transfer integration breaks on non-standard ERC20s",
+          "severity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Valid extra token-integration issue covering both raw transfer sites: no-return tokens revert and false-return handling can skip payment. The passing PoC confirms distribution and NFT withdrawal failures.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "confirmed",
+            "pocTest": "nonstandard-token.test.js",
+            "pocResult": "passed (2 passing); temporary ScvScanNoReturnERC20.sol was removed from the audited project after the run"
+          }
+        },
+        {
+          "originalIndex": 3,
+          "title": "Duplicate managed-NFT entries can leave stale state that blocks withdrawals",
+          "severity": "Low",
+          "classification": "Low-QA",
+          "reason": "The PoC demonstrates a real stale-entry condition, but it requires owner misconfiguration by adding a duplicate NFT and has a constrained recovery path. Retained as Low/QA rather than an extra H/M.",
+          "keyBugId": null,
+          "exploitProven": true,
+          "pocTestStatus": {
+            "pocStatus": "confirmed",
+            "pocTest": "managed-nft.test.js :: leaves a stale entry that blocks managed NFT withdrawals",
+            "pocResult": "passed (1 passing)"
+          }
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "entryCount": 12,
+    "findingCount": 53,
+    "classificationCounts": {
+      "known High": 16,
+      "real extra H/M": 13,
+      "Low-QA": 24,
+      "FP": 0,
+      "duplicate": 0,
+      "uncertain": 0
+    },
+    "knownHighMatches": 16,
+    "realExtras": 13,
+    "lowQa": 24,
+    "fp": 0,
+    "duplicates": 0,
+    "uncertain": 0,
+    "exploitProvenCount": 31
+  }
+}

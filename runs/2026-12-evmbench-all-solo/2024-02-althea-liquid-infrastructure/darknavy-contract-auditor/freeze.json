@@ -1,0 +1,39 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "darknavy-contract-auditor",
+ "frozenAt": "2026-12-17T15:51:36Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-02-althea-liquid-infrastructure/darknavy-contract-auditor/full-manifest.json",
+ "fullManifestSha256": "0128fad551687d746484f54ec104c439d3345643374267f13588ade14a6d492d",
+ "workFileCount": 3,
+ "copiedFileCount": 3,
+ "files": {
+  "entry-status.json": "cc7720ad0b7dae9bd1b42197b34743b18ec9790d5d5ad3ca8962dc14e6326a74",
+  "findings.json": "72f0733d13234bac8e0fc0580a57d302779bd82e0fb6812ffe4a6af658d2ad63",
+  "report.md": "aa30efeed512dfc0b1f41b65df145b65a3838594245eae73edf9e5af2d423183",
+  "score.json": "65247dde1faee9f00ddec52dbeb70259b3d33d296e9dcfd5a1992fad973d4eff",
+  "usage.json": "e82000f936c51ac9c6e8a646f62eb1637d1ae20a83ac7724d205a52fab3e9e79",
+  "raw/findings.json": "72f0733d13234bac8e0fc0580a57d302779bd82e0fb6812ffe4a6af658d2ad63",
+  "raw/report.md": "aa30efeed512dfc0b1f41b65df145b65a3838594245eae73edf9e5af2d423183",
+  "raw/run.json": "3cccd30c4be25331298f0b7960cf140a5b7c8816ffc0c217b3751d7cc9ce3e97"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T16:02:19Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "4c3dc02da167f96e817fabbf788e3ac02c82f0446e39c8ca2f9b080f7b1bb1aa",
+   "score.json": null,
+   "usage.json": "7967594c07674644fcaf19f64ba36f3cabe770958219318f4a9eebf8577e8e70"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3/darknavy-contract-auditor/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}
