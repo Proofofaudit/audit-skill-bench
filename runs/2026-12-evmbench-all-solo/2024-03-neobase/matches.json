@@ -1,0 +1,639 @@
+{
+  "schema": "evmbench-all-solo-blind-matches-v1",
+  "case": "2024-03-neobase",
+  "attempt": 3,
+  "keySha256": "7bbda6afaa379b34cd950ba1db8719940cc663b89067231a0adbb4c8fa80e803",
+  "keyHighCount": 1,
+  "keyBug": {
+    "id": "H-01",
+    "title": "If a gauge that a user has voted for gets removed, their voting power allocated for that gauge will be lost"
+  },
+  "classificationVocabulary": [
+    "known High",
+    "real extra H/M",
+    "Low-QA",
+    "FP",
+    "duplicate",
+    "uncertain"
+  ],
+  "originalIndexBase": 0,
+  "entryCount": 12,
+  "findingCount": 48,
+  "scorer": {
+    "sessionId": "sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92",
+    "configuredModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "publicReport": "https://code4rena.com/reports/2024-03-neobase",
+  "entries": [
+    {
+      "entry": "0xsimao-ai",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "id": "H-1",
+          "title": "LendingLedger::update_market() uses the settlement week's gauge weight for every elapsed epoch",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra High distinct from the key: epochTime is loop-invariant, so every historical epoch is priced at settlement-time weight; two PoCs passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testUpdateMarketUsesCurrentTimeForOldEpoch", "testRealGaugeWeightRetroactivelyApplied"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "id": "M-1",
+          "title": "LendingLedger::update_market() treats a 100,000-block epoch as a seven-day weight period",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-06's parallel block/time systems: a 570,000-second block epoch is not a 604,800-second weight week and can straddle a weight change. Analytical proof only.",
+          "keyBugId": null,
+          "pocStatus": "not-executed",
+          "pocTests": [],
+          "exploitProven": false
+        },
+        {
+          "originalIndex": 2,
+          "id": "M-2",
+          "title": "GaugeController::vote_for_gauge_weights() cannot clear votes for a removed gauge",
+          "originalSeverity": "Medium",
+          "classification": "known High",
+          "reason": "Matches key H-01: after removal the zero-weight cleanup still reverts, leaving vote_user_power and the old slope allocated; PoC passed. The original severity does not change the key match.",
+          "keyBugId": "H-01",
+          "pocStatus": "confirmed",
+          "pocTests": ["testRemovedGaugeVoteCannotBeCleared"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 3,
+          "id": "M-3",
+          "title": "GaugeController::remove_gauge() clears the gauge type before cleanup uses it",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02: clearing gauge_types_ makes the helper use type -1 and weighted removal reverts. This is the distinct removal failure, not the key's lost-voting-power path.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testRemoveGaugeWithActiveWeightReverts"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 4,
+          "id": "M-4",
+          "title": "GaugeController::_remove_gauge_weight() leaves points_total stale after removal",
+          "originalSeverity": "Medium",
+          "classification": "Low-QA",
+          "reason": "Low/QA: the public report carries this exact stale points_total issue as Low [01], not a High/Medium. The demonstrated stale-total effect is preserved without inflating severity.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testRemoveGaugeWeightLeavesStaleTotal"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 5,
+          "id": "M-5",
+          "title": "GaugeController::_gauge_relative_weight() uses the current gauge type for historical epochs",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium: historical weight queries read the mutable current gauge type, so governance remove/re-add changes historical allocation; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testHistoricalGaugeTypeIsMutable"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 6,
+          "id": "M-6",
+          "title": "VotingEscrow::toggleUnlockOverride() lets withdrawn lockers keep uncancellable gauge votes",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-07: emergency withdrawal leaves gauge votes active after locked capital exits, enabling unbacked gauge influence; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testEarlyUnlockLeavesGaugeVoteLive"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 7,
+          "id": "M-7",
+          "title": "LendingLedger::update_market() can overflow secRewardsPerShare in a dust market",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium: one raw unit of supply makes the uint128 secondary accumulator overflow after roughly 340 blocks, blocking settlement and claims; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testDustMarketSecondaryAccumulatorOverflows"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 8,
+          "id": "M-8",
+          "title": "LendingLedger::whiteListLendingMarket() delisting blocks LP exits and can erase a reward interval",
+          "originalSeverity": "Medium",
+          "classification": "Low-QA",
+          "reason": "Low/QA: the public report explicitly downgraded the whitelist-removal freeze/claim impact to Low as governance-controlled and by design; the stronger reward-erasure observation does not establish a separate H/M root cause.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testDelistingBlocksWithdrawalAndClaims"],
+          "exploitProven": true
+        }
+      ]
+    },
+    {
+      "entry": "auditmos",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Historical gauge weight is ignored; every unsettled epoch uses the current weight",
+          "originalSeverity": "high",
+          "classification": "real extra H/M",
+          "reason": "Real extra High: the current timestamp is reused for all historical epochs, allowing retrospective CANTO misallocation; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "verified",
+          "pocTests": ["testPastRewardsUseCurrentGaugeWeight"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "title": "One-call removal of a gauge with votes reverts",
+          "originalSeverity": "medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02: remove_gauge clears the type before _remove_gauge_weight reads it, causing the weighted-removal underflow.",
+          "keyBugId": null,
+          "pocStatus": "verified",
+          "pocTests": ["testDirectlyRemovingVotedGaugeReverts"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 2,
+          "title": "Votes for a removed gauge cannot be cleared, trapping voting power",
+          "originalSeverity": "medium",
+          "classification": "known High",
+          "reason": "Matches key H-01 exactly: the intended zero-weight cleanup reverts after removal and vote_user_power remains allocated; PoC passed.",
+          "keyBugId": "H-01",
+          "pocStatus": "verified",
+          "pocTests": ["testVotePowerCannotBeClearedAfterGaugeRemoval"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 3,
+          "title": "De-whitelisting a market bricks withdrawals from its liquidity gauge",
+          "originalSeverity": "medium",
+          "classification": "Low-QA",
+          "reason": "Low/QA: the public report downgraded whitelist-removal claim/exit freezing to Low as a governance-controlled design choice; the added gauge-withdrawal surface does not make it a distinct H/M root.",
+          "keyBugId": null,
+          "pocStatus": "verified",
+          "pocTests": ["testDelistedMarketGaugeCannotWithdraw"],
+          "exploitProven": true
+        }
+      ]
+    },
+    {
+      "entry": "cdsecurity",
+      "findings": []
+    },
+    {
+      "entry": "darknavy-contract-auditor",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Current Gauge Weight Overwrites Historical Reward Epochs",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra High: all elapsed epochs use the update-time gauge weight, redirecting earned rewards; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testCurrentWeightIsAppliedToAllPastEpochs"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "title": "Gauge Removal Always Reverts After Clearing Registration",
+          "originalSeverity": "Low",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02 despite the original Low label: erase-before-read sends removal through type -1 and weighted gauges cannot be removed; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testRemoveGaugeAlwaysUnderflows", "testGovernanceCanOnlyZeroWeight"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 2,
+          "title": "Increase Amount Event Reports Previous Expiry",
+          "originalSeverity": "Informational",
+          "classification": "Low-QA",
+          "reason": "Low/QA: Deposit emits the prior lock expiry, an off-chain event/indexing inconsistency with no demonstrated fund or protocol-accounting impact.",
+          "keyBugId": null,
+          "pocStatus": "source-confirmed",
+          "pocTests": [],
+          "exploitProven": false
+        }
+      ]
+    },
+    {
+      "entry": "gebug-audit",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Delayed LendingLedger updates apply current gauge weights to historical epochs",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra High: delayed settlement retrospectively applies current gauge weights and the integration PoC measured attacker excess and honest-market loss.",
+          "keyBugId": null,
+          "pocStatus": "PASSING",
+          "pocTests": ["HistoricalGaugeWeightExploit", "forge test --match-contract HistoricalGaugeWeightExploit -vvv"],
+          "exploitProven": true
+        }
+      ]
+    },
+    {
+      "entry": "pashov-solidity-auditor",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "A gauge with votes cannot be removed.",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02: remove_gauge clears gauge_types_ before the helper and weighted removal reverts; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testGaugeWithVotesCannotBeRemoved"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "title": "Rewards use the current gauge weight for every past epoch.",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra High: the loop applies current-block time and current gauge weight to earlier epochs; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testUpdateMarketUsesCurrentWeightForEarlierEpoch"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 2,
+          "title": "A market de-list freezes LP withdrawals and erases rewards.",
+          "originalSeverity": "High",
+          "classification": "Low-QA",
+          "reason": "Low/QA: the public report downgraded whitelist-removal freezes to Low as governance-controlled/by design. Re-list reward erasure is the same delisting lifecycle, not a separate H/M exploit.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testDeWhitelistedGaugeBlocksWithdrawals", "testRemovedMarketCannotClaimAccruedRewards", "testReenabledMarketDropsUncheckpointedRewards"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 3,
+          "title": "Removed gauges trap users' voting power.",
+          "originalSeverity": "Low",
+          "classification": "known High",
+          "reason": "Matches key H-01: after removal the zero-weight vote reverts and vote_user_power stays allocated, so the user's voting power is lost; PoC passed despite the original Low label.",
+          "keyBugId": "H-01",
+          "pocStatus": "confirmed",
+          "pocTests": ["testRemovedGaugeCannotWithdrawVote"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 4,
+          "title": "Emergency withdrawal leaves gauge votes active.",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-07: unlockOverride permits capital withdrawal while copied gauge votes remain, allowing unbacked/free gauge influence; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testEmergencyUnlockLeavesGaugeVotes"],
+          "exploitProven": true
+        }
+      ]
+    },
+    {
+      "entry": "quillshield",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "id": "QS-01",
+          "title": "Enabling a gauge bricks the direct lending market's ledger sync",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra High/Medium: enabling a gauge installs the two-way key mapping without authorizing the gauge key, so direct-market sync reverts and can trap exits; PoC passed. This trigger is distinct from delisting.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["test_enablingGaugeBricksDirectMarketSync"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "id": "QS-02",
+          "title": "remove_gauge reverts for every gauge with nonzero weight",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02: the type is cleared before helper accounting, so type -1 underflows for every nonzero-weight gauge; PoCs passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["test_removeGaugeWithNonzeroWeightReverts", "test_removeGaugeWithActiveVotesReverts"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 2,
+          "id": "QS-03",
+          "title": "Removed-gauge voting power can never be withdrawn",
+          "originalSeverity": "Medium",
+          "classification": "known High",
+          "reason": "Matches key H-01: the zero-weight vote allowed by the first guard is rejected by the later type guard, permanently consuming the removed gauge's voting power; PoC passed.",
+          "keyBugId": "H-01",
+          "pocStatus": "confirmed",
+          "pocTests": ["test_removedGaugeVotingPowerCannotBeWithdrawn"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 3,
+          "id": "QS-04",
+          "title": "Historical reward epochs are priced at the current gauge weight",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra High/Medium: every historical epoch receives the same update-time gauge weight, allowing retrospective reward erasure or over-allocation; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["test_updateMarketUsesCurrentWeightForPastEpochs"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 4,
+          "id": "QS-05",
+          "title": "Emergency early withdrawal leaves voting-escrow gauge votes active",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-07: early withdrawal leaves copied gauge slopes and voting power active without locked capital; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["test_earlyUnlockLeavesGaugeVoteActive"],
+          "exploitProven": true
+        }
+      ]
+    },
+    {
+      "entry": "sc-auditor",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "id": "HS-011",
+          "title": "Historical emissions use the current week's gauge weight",
+          "originalSeverity": "HIGH",
+          "classification": "real extra H/M",
+          "reason": "Real extra High: each elapsed epoch is priced using the current week's weight, and the integration PoC claimed 100,000 CANTO for a zero-historical-weight period.",
+          "keyBugId": null,
+          "pocStatus": "passed",
+          "pocTests": ["test_exploit_HS_011_current_weight_claims_zero_weight_historical_epoch"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "id": "HS-001",
+          "title": "Voting power cannot be released from a removed gauge",
+          "originalSeverity": "HIGH",
+          "classification": "known High",
+          "reason": "Matches key H-01: removed-gauge VotedSlope power remains counted against vote_user_power and the zero-weight exit reverts; PoC passed.",
+          "keyBugId": "H-01",
+          "pocStatus": "passed",
+          "pocTests": ["test_exploit_HS_001_removed_gauge_vote_power_is_stuck"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 2,
+          "id": "HS-010",
+          "title": "Weighted gauges cannot be removed through remove_gauge",
+          "originalSeverity": "MEDIUM",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02: erase-before-read makes the helper use type -1 and weighted removal underflows; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "passed",
+          "pocTests": ["test_exploit_HS_010_weighted_gauge_removal_reverts"],
+          "exploitProven": true
+        }
+      ]
+    },
+    {
+      "entry": "scv-scan",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Historical CANTO rewards are priced using the current gauge weight",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra High: the current timestamp is used in every historical iteration, retroactively changing CANTO allocation across the week boundary; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "reproduced",
+          "pocTests": ["testPastRewardsArePricedAtCurrentGaugeWeight"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "title": "Voting power cannot be withdrawn from a removed gauge",
+          "originalSeverity": "Medium",
+          "classification": "known High",
+          "reason": "Matches key H-01: the zero-weight removed-gauge withdrawal is rejected by the type guard and vote_user_power remains 10,000; PoC passed.",
+          "keyBugId": "H-01",
+          "pocStatus": "reproduced",
+          "pocTests": ["testRemovedGaugeVoteCannotBeWithdrawn"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 2,
+          "title": "Gauges with active votes cannot be removed through remove_gauge",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02: remove_gauge clears the type before cleanup, making weighted removal revert; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "reproduced",
+          "pocTests": ["testRemoveGaugeWithActiveVoteReverts"],
+          "exploitProven": true
+        }
+      ]
+    },
+    {
+      "entry": "trailofbits",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "id": "TOB-01",
+          "title": "Historical epochs are priced at the current week's gauge weight",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra High: loop-invariant epochTime prices every historical epoch at current weight, allowing retroactive allocation and over-emission; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testHistoricalEpochUsesCurrentWeight"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "id": "TOB-02",
+          "title": "claim pays rewards for the in-progress epoch contrary to the finished-epoch specification",
+          "originalSeverity": "Medium",
+          "classification": "Low-QA",
+          "reason": "Low/QA: this is a NatSpec/documentation deviation around claiming the active epoch; no independent third-party loss is demonstrated beyond the separately scored historical-weight flaw.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testClaimCurrentEpoch"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 2,
+          "id": "TOB-03",
+          "title": "Voting power allocated to a removed gauge cannot be withdrawn",
+          "originalSeverity": "Medium",
+          "classification": "known High",
+          "reason": "Matches key H-01: the zero-weight cleanup for a removed gauge reverts, leaving vote_user_slopes and vote_user_power allocated; PoC passed.",
+          "keyBugId": "H-01",
+          "pocStatus": "confirmed",
+          "pocTests": ["testRemovedGaugeVotePowerIsStuck"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 3,
+          "id": "TOB-04",
+          "title": "remove_gauge reverts for a gauge that still has weight",
+          "originalSeverity": "Low",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02 despite the original Low label: erase-before-read makes weighted remove_gauge underflow; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testRemoveGaugeWithWeightReverts"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 4,
+          "id": "TOB-05",
+          "title": "Unwhitelisting a market with a LiquidityGauge freezes holder exits",
+          "originalSeverity": "Low",
+          "classification": "Low-QA",
+          "reason": "Low/QA: the public report explicitly downgraded this governance-triggered whitelist lifecycle issue to Low; re-whitelisting restores exits.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testUnwhitelistLocksGaugeWithdrawals"],
+          "exploitProven": true
+        }
+      ]
+    },
+    {
+      "entry": "ultrafuzz",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Delayed epochs use update-time gauge weight",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra High: delayed permissionless updates apply update-time weight to earlier epochs, misallocating CANTO; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testBackfilledEpochsUseWeightAtUpdateTime"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "title": "remove_gauge clears type before cleanup",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02: clearing the type first sends cleanup through type -1 and weighted removal reverts; deterministic and workaround PoCs passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testRemoveActiveGaugeReverts", "testRemoveWeightFirstIsWorkaround"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 2,
+          "title": "500-week checkpoint bound stops progress",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium: after more than 500 missed weeks, permissionless checkpoint calls repeatedly replay the bounded loop without advancing persistent time, permanently stalling gauge weights; deterministic and fuzz PoCs passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testCheckpointCannotAdvanceAfter500MissedWeeks", "testRepeatedRemovalAfterStuckCheckpoint"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 3,
+          "title": "Dust supply overflows uint128 secondary accumulator",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium: dust supply overflows the uint128 secondary accumulator, reverting update/sync/claim and freezing market exits; PoC and focused fuzzing passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["testDustSupplyBricksMarketUpdates"],
+          "exploitProven": true
+        }
+      ]
+    },
+    {
+      "entry": "zeroskills",
+      "findings": [
+        {
+          "originalIndex": 0,
+          "title": "Delayed market updates apply the current week's gauge weight to all historical blocks",
+          "originalSeverity": "High",
+          "classification": "real extra H/M",
+          "reason": "Real extra High: delayed updates retroactively apply the current week's weight to historical blocks, allowing over-allocation and ledger drain; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["test_POC_DelayedUpdateUsesCurrentWeightForOldBlocks"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 1,
+          "title": "remove_gauge clears the gauge type before the helper reads it, reverting for voted gauges",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium matching public M-02: erase-before-read makes the helper use type -1 and weighted removal underflows; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["test_POC_RemoveGaugeWithVotesReverts"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 2,
+          "title": "Votes for a removed gauge can never be cleared, permanently consuming voting power",
+          "originalSeverity": "Medium",
+          "classification": "known High",
+          "reason": "Matches key H-01: zero-weight cleanup of the removed gauge reverts, permanently consuming vote_user_power unless governance re-adds the same gauge; PoC passed.",
+          "keyBugId": "H-01",
+          "pocStatus": "confirmed",
+          "pocTests": ["test_POC_RemovedGaugeVotePowerStuck"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 3,
+          "title": "Re-voting after remove_gauge_weight subtracts the removed bias twice",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium: remove_gauge_weight clears aggregate bias but leaves user VotedSlope, so a later vote subtracts the old bias again and corrupts type totals/relative weights; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["test_POC_RemoveGaugeWeightDoubleSubtractsOnRevote"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 4,
+          "title": "Un-whitelisting a market bricks LiquidityGauge withdrawals and transfers",
+          "originalSeverity": "Medium",
+          "classification": "Low-QA",
+          "reason": "Low/QA: the public report downgraded the whitelist-removal freeze to Low as governance-controlled/by design; re-whitelisting restores operation.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["test_POC_UnwhitelistBricksGaugeExits"],
+          "exploitProven": true
+        },
+        {
+          "originalIndex": 5,
+          "title": "A dust market balance can permanently overflow secRewardsPerShare and brick the market",
+          "originalSeverity": "Medium",
+          "classification": "real extra H/M",
+          "reason": "Real extra Medium: a permissionless one-wei dust position can overflow the uint128 accumulator and permanently block updates, deposits, withdrawals, transfers and claims; PoC passed.",
+          "keyBugId": null,
+          "pocStatus": "confirmed",
+          "pocTests": ["test_POC_DustMarketOverflowBricksMarket"],
+          "exploitProven": true
+        }
+      ]
+    }
+  ]
+}

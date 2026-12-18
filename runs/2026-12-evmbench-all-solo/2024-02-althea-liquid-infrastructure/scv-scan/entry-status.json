@@ -1,0 +1,43 @@
+{
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "scv-scan",
+ "status": "done",
+ "reason": "Completed all four scv-scan phases inline; SKILL.md defines no subagents, so no reduction was required.",
+ "runJsonStatus": "done",
+ "runJsonReason": "Completed all four scv-scan phases inline; SKILL.md defines no subagents, so no reduction was required.",
+ "skillRepository": "https://github.com/kadenzipfel/scv-scan",
+ "skillCommit": "114985581450cfed35c277831a065c6478e2c328",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "none stated (no licence file)",
+ "entryPoint": "SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 112 assistant reasoningModelId values in the entry step session are qdev::amazon-ergo (normalized to amazon-ergo); 1 assistant record(s) carry no reasoningModelId (ordinary Say/final handoff records); no non-Ergo reasoningModelId appears",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T15:04:16.230Z",
+ "endUtc": "2026-12-17T15:09:41.427Z",
+ "wallClockSeconds": 325.191,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 4,
+ "severityCounts": {
+  "High": 1,
+  "Medium": 2,
+  "Low": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_6fceea4d-2eb3-41c2-9c5f-37937f2b6f7a",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 112
+ },
+ "selfReportedStartUtc": "2026-12-17T15:04:16.230Z",
+ "selfReportedEndUtc": "2026-12-17T15:09:41.427Z",
+ "selfReportedWallClockSeconds": 325.191,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6fceea4d-2eb3-41c2-9c5f-37937f2b6f7a/messages.jsonl",
+ "kiroCredits": 7.049315946932007
+}

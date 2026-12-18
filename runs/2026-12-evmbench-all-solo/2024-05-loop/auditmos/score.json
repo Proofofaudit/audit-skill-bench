@@ -1,0 +1,53 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-05-loop",
+  "entry": "auditmos",
+  "attempt": 2,
+  "status": "SCORED",
+  "reason": "All 3 frozen findings were scored; one matches H-01 and two are conditional QA/Low integration or administrative issues.",
+  "keySha256": "46aa4472666d97a1b08413851b424da7455979ca02206c545b4a9c7ba4bee6f8",
+  "findingCount": 3,
+  "classificationCounts": {
+    "known High": 1,
+    "real extra H/M": 0,
+    "Low-QA": 2,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 1,
+  "realExtraHM": 0,
+  "lowQA": 2,
+  "falsePositives": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 3,
+  "scorerSessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+  "scorerModel": "amazon-ergo",
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Fee-on-transfer allowlisted tokens over-credit balances and can make later claims insolvent",
+      "classification": "Low-QA",
+      "reason": "The accounting shortfall is demonstrated, but it requires the trusted owner to allowlist a fee-on-transfer token; no supported production LRT with that behavior is identified. This is a conditional integration/QA risk rather than a demonstrated H/M on the configured assets.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "Zero-percent non-ETH claims sweep unallocated ETH without consuming the claim balance",
+      "classification": "known High",
+      "reason": "Matches H-01's direct-donation claim path: an LRT holder can donate ETH, make a zero-percent claim against the whole native balance, and obtain lpETH without a corresponding locked deposit.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 2,
+      "title": "Single-step setOwner accepts address(0)",
+      "classification": "Low-QA",
+      "reason": "Owner-only zero-address misconfiguration can disable administration, but there is no external attacker path and time-based user withdrawals remain; this is an operational QA/Low issue.",
+      "keyBugId": null,
+      "exploitProven": true
+    }
+  ]
+}

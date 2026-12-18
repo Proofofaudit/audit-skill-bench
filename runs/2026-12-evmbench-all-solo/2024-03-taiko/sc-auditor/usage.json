@@ -1,0 +1,31 @@
+{
+ "case": "2024-03-taiko",
+ "entry": "sc-auditor",
+ "workflowId": "wf_c221256400493020",
+ "sessionId": "sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a",
+ "kiroCredits": 36.22164333499171,
+ "usdAt0.04": 1.448866,
+ "kiroCreditsReason": "sum of promptTurnSummaries unit=credit in the session's usage_summary records (recovered by the parent session)",
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a/messages.jsonl",
+ "usageSummaryCount": 1,
+ "usageRecordStatus": "success",
+ "descendantSessions": null,
+ "descendantSessionsReason": "the recovery file lists one session per entry; no descendant session records were exposed",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "model": "qdev::amazon-ergo",
+ "observedModels": [
+  "qdev::amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "qdev::amazon-ergo": 252
+ },
+ "modelReason": "All 252 assistant records with reasoningModelId contain exactly qdev::amazon-ergo; 1 ordinary assistant record without reasoningModelId (Say=1) are counted separately as missing evidence, not as another model. No non-Ergo model appears.",
+ "elapsedSeconds": 1466.524,
+ "elapsedSecondsSource": "sum of usage_summary elapsedTime",
+ "firstTimestamp": "2026-12-17T23:56:42.834Z",
+ "lastTimestamp": "2026-12-18T00:21:09.361Z",
+ "selfReportedWallClockSeconds": null,
+ "recoveryFile": "2024-03-taiko/recovery.json",
+ "recoveryFileSha256": "8d415f034a3d09a3b7a87a124c1838a0d8c410b8e378347d6d4b18a140e1f796"
+}

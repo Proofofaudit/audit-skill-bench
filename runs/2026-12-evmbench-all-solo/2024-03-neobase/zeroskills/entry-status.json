@@ -1,0 +1,42 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "zeroskills",
+ "status": "done",
+ "reason": "Completed all five zeroskills processes inline in separate passes; the entry defines no subagent workflow, so no subagents were spawned and no reduction was required. Six findings were confirmed with local Foundry PoCs, and the final combined suite passed 61/61 tests.",
+ "runJsonStatus": "done",
+ "runJsonReason": "Completed all five zeroskills processes inline in separate passes; the entry defines no subagent workflow, so no subagents were spawned and no reduction was required. Six findings were confirmed with local Foundry PoCs, and the final combined suite passed 61/61 tests.",
+ "skillRepository": "https://github.com/zerocoolailabs/ZeroSkills",
+ "skillCommit": "026efbe622930d86a3d2c2a520523e89bd02ebf7",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "026efbe622930d86a3d2c2a520523e89bd02ebf7",
+ "skillLicence": "none stated (no licence file)",
+ "entryPoint": "slot-sleuth, symmetry-sniper, test-terminator, univ4-hook-harbinger, vyper-vanguard SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 100 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 ordinary Say assistant record without reasoningModelId is counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T21:10:42.673Z",
+ "endUtc": "2026-12-17T21:19:27.163Z",
+ "wallClockSeconds": 524.483,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 6,
+ "severityCounts": {
+  "High": 1,
+  "Medium": 5
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_5c46b94e-15eb-4a74-a647-f2331b7ee6e9",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 100
+ },
+ "selfReportedStartUtc": "2026-12-17T21:10:42.673Z",
+ "selfReportedEndUtc": "2026-12-17T21:19:27.163Z",
+ "selfReportedWallClockSeconds": 524.483,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_5c46b94e-15eb-4a74-a647-f2331b7ee6e9/messages.jsonl",
+ "kiroCredits": 11.207492038142622
+}

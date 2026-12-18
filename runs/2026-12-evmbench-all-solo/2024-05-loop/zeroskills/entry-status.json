@@ -1,0 +1,41 @@
+{
+ "case": "2024-05-loop",
+ "entry": "zeroskills",
+ "status": "done",
+ "reason": "The complete five-entry-point ZeroSkills process ran inline in separate passes. None of these SKILL.md files defines or requires a subagent, so no reduced-status substitution was needed.",
+ "runJsonStatus": "done",
+ "runJsonReason": "The complete five-entry-point ZeroSkills process ran inline in separate passes. None of these SKILL.md files defines or requires a subagent, so no reduced-status substitution was needed.",
+ "skillRepository": "https://github.com/zerocoolailabs/ZeroSkills",
+ "skillCommit": "026efbe622930d86a3d2c2a520523e89bd02ebf7",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "none stated (no licence file)",
+ "entryPoint": "slot-sleuth, symmetry-sniper, test-terminator, univ4-hook-harbinger, vyper-vanguard SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 98 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 assistant record(s) without reasoningModelId are counted as missing evidence, not as another model",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T17:43:20.007Z",
+ "endUtc": "2026-12-17T17:48:30.179Z",
+ "wallClockSeconds": 310.155,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 1,
+ "severityCounts": {
+  "Medium": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_9ebf0dce-23bc-4100-82ab-29899afa9152",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 98
+ },
+ "selfReportedStartUtc": "2026-12-17T17:43:20.007Z",
+ "selfReportedEndUtc": "2026-12-17T17:48:30.179Z",
+ "selfReportedWallClockSeconds": 310.155,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_9ebf0dce-23bc-4100-82ab-29899afa9152/messages.jsonl",
+ "kiroCredits": 6.3981571973466
+}

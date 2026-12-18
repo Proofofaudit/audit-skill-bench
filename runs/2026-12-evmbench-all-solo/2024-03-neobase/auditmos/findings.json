@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Historical gauge weight is ignored; every unsettled epoch uses the current weight",
+    "severity": "high",
+    "file": "src/LendingLedger.sol",
+    "lines": "77-83",
+    "function": "update_market(address)",
+    "description": "epochTime is derived from block.number, which is constant throughout the settlement loop, and is passed to gauge_relative_weight_write for every historical block epoch. All unsettled rewards therefore use the weight at checkpoint time rather than the weight for the epoch being settled. Because update_market and claim are permissionless, a caller can choose that time and rewrite historical reward allocation for the whole market; markets settled at different times can apply weights summing above 1e18 to the same interval, over-issuing CANTO or under-issuing rewards.",
+    "pocTest": "testPastRewardsUseCurrentGaugeWeight",
+    "pocStatus": "verified",
+    "pocResult": "Passed on vulnerable code: the controller observes only the current timestamp, and a past epoch with zero historical weight accrues 100,000 ether accCantoPerShare at the current 1e18 weight.",
+    "testFile": "project/src/test/AuditmosPoC.t.sol"
+  },
+  {
+    "title": "One-call removal of a gauge with votes reverts",
+    "severity": "medium",
+    "file": "src/GaugeController.sol",
+    "lines": "224-228, 350-371",
+    "function": "remove_gauge(address) / _remove_gauge_weight(address)",
+    "description": "remove_gauge clears gauge_types_ before calling _remove_gauge_weight, which then reads gauge_type as -1. For a gauge with nonzero weight, old_sum_bias is zero for type -1 and old_sum_bias - old_weight_bias underflows; nonzero slope can underflow as well. Any voter can create this state. Governance must use the non-obvious two-call sequence remove_gauge_weight then remove_gauge, and a user can re-vote between separate transactions.",
+    "pocTest": "testDirectlyRemovingVotedGaugeReverts",
+    "pocStatus": "verified",
+    "pocResult": "Passed on vulnerable code: direct removal of a checkpointed, voted gauge reverts and the gauge remains registered. A two-call workaround was separately exercised while constructing the vote-cleanup PoC.",
+    "testFile": "project/src/test/AuditmosPoC.t.sol"
+  },
+  {
+    "title": "Votes for a removed gauge cannot be cleared, trapping voting power",
+    "severity": "medium",
+    "file": "src/GaugeController.sol",
+    "lines": "385-402",
+    "function": "vote_for_gauge_weights(address,uint256)",
+    "description": "The initial guard allows a zero-weight vote on a removed gauge, but the later gauge_type >= 0 guard rejects the resulting type -1. Users cannot zero their old VotedSlope, so vote_user_power remains allocated to the removed gauge and cannot be reallocated to active gauges. A voter who assigned 100% to the removed gauge loses voting influence for the rest of the lock unless governance re-adds the gauge.",
+    "pocTest": "testVotePowerCannotBeClearedAfterGaugeRemoval",
+    "pocStatus": "verified",
+    "pocResult": "Passed on vulnerable code: after remove_gauge_weight followed by remove_gauge, a zero-weight cleanup vote reverts with 'Gauge not added' and vote_user_power remains 10,000.",
+    "testFile": "project/src/test/AuditmosPoC.t.sol"
+  },
+  {
+    "title": "De-whitelisting a market bricks withdrawals from its liquidity gauge",
+    "severity": "medium",
+    "file": "src/LendingLedger.sol",
+    "lines": "64-65, 96-101",
+    "function": "update_market(address) / sync_ledger(address,int256) / LiquidityGauge.withdrawUnderlying(uint256)",
+    "description": "withdrawUnderlying burns gauge tokens, and the gauge hook calls sync_ledger, which reaches update_market's unconditional whitelist requirement. After governance de-whitelists the market, burns, transfers, withdrawals, and claims revert. Users cannot redeem the underlying LP tokens unless governance re-whitelists the market; permanent retirement can leave them locked indefinitely. LiquidityGauge.sol lines 39-56 are also affected.",
+    "pocTest": "testDelistedMarketGaugeCannotWithdraw",
+    "pocStatus": "verified",
+    "pocResult": "Passed on vulnerable code: after de-whitelisting, withdrawUnderlying reverts with 'Market not whitelisted'; the user retains 100 gauge tokens and receives none of the underlying LP tokens.",
+    "testFile": "project/src/test/AuditmosPoC.t.sol"
+  }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "title": "Zero-value transfers duplicate holder entries, enabling reward theft and distribution lock",
+    "severity": "Critical",
+    "confidence": "99%",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "127-145,164-179,198-235",
+    "function": "_beforeTokenTransfer / _afterTokenTransfer / distribute",
+    "description": "_beforeTokenTransfer infers holder absence from a zero current balance and appends `to` without checking amount or membership. Any caller, even one with zero tokens, can repeatedly call transfer(approvedZeroBalanceHolder, 0) to create duplicates. Burns also append address(0). distribute pays the current-balance entitlement once per entry, so duplicates multiply payouts beyond the token balance; partial distribute calls let the attacker extract funds before a later call reverts and leaves LockedForDistribution set. Exiting with duplicates can also leave stale entries because the swap/pop removal loop does not recheck the swapped index.",
+    "recommendation": "Track holders as unique membership independent of balance, ignore zero-value transfers for membership, never register address(0), and use unique indexed entries or pull accounting with an explicit distribution-solvency invariant.",
+    "pocTestStatus": "Confirmed with local Hardhat test `poc/quillshield-poc.js::lets duplicate holder entries drain rewards and freeze distribution`: attacker gained 3000 reward tokens after distribute(2), honest holder gained 0, and the next distribute call reverted."
+  },
+  {
+    "title": "No-return ERC20s can halt NFT withdrawals and reward distribution",
+    "severity": "Medium",
+    "confidence": "42%",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+    "lines": "170-181 (also LiquidInfrastructureERC20.sol:220-225)",
+    "function": "_withdrawBalancesTo (also distribute)",
+    "description": "Both revenue paths call IERC20.transfer and require a boolean result. A token that omits the ERC20 bool return value, such as USDT on Ethereum, causes ABI decoding to revert. A no-return threshold token reverts the whole managed-NFT withdrawal batch and prevents the withdrawal cursor from advancing; a no-return distributable token reverts holder payouts and prevents distribution completion until the owner reconfigures the affected token or NFT.",
+    "recommendation": "Use a return-data-tolerant safe transfer helper such as SafeERC20.safeTransfer, define an explicit token-failure policy, and validate token behavior before configuring thresholds or distributable assets.",
+    "pocTestStatus": "Confirmed with local Hardhat mock `poc/QuillShieldNoReturnToken.sol`: both the managed-NFT withdrawal test and the distributable-token distribution test reverted as described."
+  }
+]

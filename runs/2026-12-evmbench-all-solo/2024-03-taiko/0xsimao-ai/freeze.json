@@ -1,0 +1,42 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-taiko",
+ "entry": "0xsimao-ai",
+ "frozenAt": "2026-12-18T02:52:07Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "62ade7ded820071a78b66a1a29cfb9687302c1e0aefc133cef5fb14abce569f6",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-taiko/0xsimao-ai/full-manifest.json",
+ "fullManifestSha256": "d853fc9cb7058506c60384e1f61ae1f4fff8bd3124afb347840f19c9aaf0a52a",
+ "workFileCount": 6,
+ "copiedFileCount": 6,
+ "files": {
+  "entry-status.json": "f761e8cc66476c259a1b0df2e631e04d7528910188776ce1cd04cd9b39e4b2b2",
+  "findings.json": "8fd5954fab0832189c927127cdcfebff45100cff6be4e8b61c4d12059557770d",
+  "report.md": "0b49437d58361dde75544f5553cd1b1d975d574a075685b29edc951b52738009",
+  "score.json": "45883ad32d177ec5c0378fd229c8e552aa2df9068f78c9ed1407e4aea51979c8",
+  "usage.json": "cfb10ecfe2c96959257852b36d27ae762461997a5e641f5c9a21ba1481296b32",
+  "raw/findings.json": "8fd5954fab0832189c927127cdcfebff45100cff6be4e8b61c4d12059557770d",
+  "raw/report.md": "0b49437d58361dde75544f5553cd1b1d975d574a075685b29edc951b52738009",
+  "raw/run.json": "0c5c853714abbfc1c721c783a408b9459e06aff19585002f11af2c720635b12d",
+  "raw/poc/EntryPointsPoC.t.sol": "17d1bcbc4b3e455f056a6cb56c428df08e41826d51e618adb4335c43e655293f",
+  "raw/poc/RebasingVaultPoC.t.sol": "ca3d7a7fc84791d43a625e44bea32ce372bb6325cbe13139c04e4277cb4cf868",
+  "raw/poc/SgxMeasurementPoC.t.sol": "806644acdec82eef2be31427deac531d87dcd02cf90e60ed811caf93335692f2"
+ },
+ "usageRefresh": {
+  "at": "2026-12-18T03:04:07Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "22dd17efa2781685c7b934b497ec3661772cf716f3a4b956798906a06aa6e983",
+   "score.json": null,
+   "usage.json": "6f5131bfd24f81275a21176042e71b18322374920b7ca3666b71f7beaba3e987"
+  },
+  "previousFreezeArchive": "2024-03-taiko/score-freeze-archive/attempt-2/0xsimao-ai/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

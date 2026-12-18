@@ -1,0 +1,36 @@
+[
+  {
+    "id": "UF-001",
+    "title": "Automata local enclave report check is off by default and the supplied deployment flow leaves it off",
+    "severity": "High",
+    "file": "contracts/automata-attestation/AutomataDcapV3Attestation.sol",
+    "lines": "38-40,122-123,385-391",
+    "function": "verifyParsedQuote / _verifyParsedQuote",
+    "description": "The `_checkLocalEnclaveReport` flag defaults to false. `setMrEnclave` and `setMrSigner` only write mappings, while `_verifyParsedQuote` consults them only when the flag is true. The supplied `script/SetDcapParams.s.sol:26-36` configures MRs, TCB/QE identity and registers a quote but never calls `toggleLocalReportCheck()`. Consequently, when the supplied flow is used without a separate owner action, a valid DCAP quote from an unintended SGX enclave is not bound to the configured MRENCLAVE/MRSIGNER; its reportData key can be registered as a trusted instance and used for SgxVerifier proof signatures. The PoC proves that marking the fixture quote's MRs untrusted does not affect acceptance while the flag is off and does reject the quote when the flag is on; it does not claim to have generated a new malicious-enclave quote.",
+    "poc": {
+      "testFile": "stateful-fuzzing/UltrafuzzStateful.t.sol",
+      "testName": "test_ultrafuzz_local_enclave_report_check_defaults_off",
+      "status": "confirmed",
+      "result": "passed",
+      "command": "forge test --match-path test/ultrafuzz/UltrafuzzStateful.t.sol --fuzz-runs 256 -vvv",
+      "evidence": "With both configured MRs marked untrusted, verifyParsedQuote returns true while the default-off flag is false, false after the owner toggles the check on, and true again after toggling it off."
+    }
+  },
+  {
+    "id": "UF-002",
+    "title": "TaikoL2 subtracts overlapping L1 issuance on non-threshold anchors",
+    "severity": "Medium",
+    "file": "contracts/L2/TaikoL2.sol",
+    "lines": "145-151,274-280",
+    "function": "anchor / _calc1559BaseFee",
+    "description": "`lastSyncedBlock` advances only when `_l1BlockId > lastSyncedBlock + BLOCK_SYNC_THRESHOLD`, but every anchor computes `numL1Blocks = _l1BlockId - lastSyncedBlock` and subtracts `numL1Blocks * gasTargetPerL1Block` from gasExcess. Anchors whose L1 heights differ by 1..5 reuse an already-accounted interval, so gasExcess and the resulting EIP-1559 basefee are understated relative to the elapsed-L1-block accounting. A deterministic sequence of two anchors at L1 block 10 followed by two at block 11 measured a 60,000,000 gas-excess over-subtraction while lastSyncedBlock remained 10. Impact is distorted L2 fee pricing/protocol accounting; no direct theft was demonstrated.",
+    "poc": {
+      "testFile": "stateful-fuzzing/UltrafuzzStateful.t.sol",
+      "testName": "test_ultrafuzz_gasExcess_overlapping_issuance",
+      "status": "confirmed",
+      "result": "passed",
+      "command": "forge test --match-path test/ultrafuzz/UltrafuzzStateful.t.sol --fuzz-runs 256 -vvv",
+      "evidence": "Independent expected gasExcess 195360300104 versus actual 195300300104, difference 60000000, with lastSyncedBlock still 10."
+    }
+  }
+]

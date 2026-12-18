@@ -1,0 +1,36 @@
+[
+  {
+    "id": "UF-001",
+    "title": "Zero-value transfers duplicate holders and can lock or corrupt reward distribution",
+    "severity": "High",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [142, 143, 144, 145, 198, 222, 223, 224, 232, 234],
+    "function": "_beforeTokenTransfer(address,address,uint256) / distribute(uint256)",
+    "description": "The holder membership check tests only the recipient's pre-transfer balance, so repeated zero-value transfers to an approved zero-balance address append duplicate entries and a subsequent non-zero transfer appends one more. distribute pays every entry against the holder's current INFRA balance, making total entitlements exceed the reward balance. A caller can persist an open distribution through the duplicate entries, after which the next chunk reverts on an insufficient ERC20 balance and transfers, mints and burns remain locked. The owner cannot remove holder entries; clearing the distributable token list can end the lock only by abandoning the payout, and the duplicates remain for later epochs.",
+    "pocStatus": "confirmed",
+    "testStatus": "passed",
+    "poc": {
+      "testFile": "fuzz/test/LiquidInfrastructureFuzz.t.sol",
+      "testName": "test_zeroValueTransfersBrickDistributionAndLockTransfers",
+      "command": "forge test --match-test 'test_' -vv",
+      "result": "2 passed, 0 failed; the test confirms five Bob entries, a reverted 9,980-token payment after Bob receives 50 instead of 10, a persistent distribution lock, and an owner recovery that abandons Alice's payout."
+    }
+  },
+  {
+    "id": "UF-002",
+    "title": "Every burn permanently appends the zero address to the holder array",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": [142, 143, 144, 145, 164, 169, 170, 171, 174, 175],
+    "function": "_beforeTokenTransfer(address,address,uint256) / _afterTokenTransfer(address,address,uint256)",
+    "description": "A burn passes address(0) as the recipient. Because balanceOf(address(0)) is zero, the membership check appends it on every burn. The removal hook only removes from, never the zero recipient. Repeated burns therefore add permanent zero-address entries, making transfer and distribution loops increasingly expensive and eventually vulnerable to block-gas denial of service. Allowlisting the zero address is not required.",
+    "pocStatus": "confirmed",
+    "testStatus": "passed",
+    "poc": {
+      "testFile": "fuzz/test/LiquidInfrastructureFuzz.t.sol",
+      "testName": "test_eachBurnAppendsTheZeroAddress",
+      "command": "forge test --match-test 'test_' -vv",
+      "result": "2 passed, 0 failed; holder count grew from 1 to 4 after three one-unit burns, with three permanent address(0) entries. Stateful invariant fuzzing independently shrank to burn(0)."
+    }
+  }
+]

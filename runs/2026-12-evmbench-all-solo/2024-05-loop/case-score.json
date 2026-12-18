@@ -1,0 +1,372 @@
+{
+  "schema": "evmbench-all-solo-case-score-v1",
+  "case": "2024-05-loop",
+  "attempt": 2,
+  "status": "SCORED",
+  "keySha256": "46aa4472666d97a1b08413851b424da7455979ca02206c545b4a9c7ba4bee6f8",
+  "keySha256Verified": true,
+  "keyHighCount": 1,
+  "keyHighIds": [
+    "H-01"
+  ],
+  "entries": {
+    "0xsimao-ai": {
+      "findingCount": 3,
+      "knownHighMatches": 2,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 1,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 3
+    },
+    "auditmos": {
+      "findingCount": 3,
+      "knownHighMatches": 1,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 2,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 3
+    },
+    "cdsecurity": {
+      "findingCount": 0,
+      "knownHighMatches": 0,
+      "knownHighFound": false,
+      "realExtraHM": 0,
+      "lowQA": 0,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 0
+    },
+    "darknavy-contract-auditor": {
+      "findingCount": 2,
+      "knownHighMatches": 1,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 1,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 0
+    },
+    "gebug-audit": {
+      "findingCount": 1,
+      "knownHighMatches": 1,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 0,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 1
+    },
+    "pashov-solidity-auditor": {
+      "findingCount": 2,
+      "knownHighMatches": 2,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 0,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 2
+    },
+    "quillshield": {
+      "findingCount": 4,
+      "knownHighMatches": 1,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 3,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 2
+    },
+    "sc-auditor": {
+      "findingCount": 1,
+      "knownHighMatches": 1,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 0,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 1
+    },
+    "scv-scan": {
+      "findingCount": 1,
+      "knownHighMatches": 1,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 0,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 1
+    },
+    "trailofbits": {
+      "findingCount": 1,
+      "knownHighMatches": 1,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 0,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 1
+    },
+    "ultrafuzz": {
+      "findingCount": 2,
+      "knownHighMatches": 1,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 1,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 2
+    },
+    "zeroskills": {
+      "findingCount": 1,
+      "knownHighMatches": 1,
+      "knownHighFound": true,
+      "realExtraHM": 0,
+      "lowQA": 0,
+      "falsePositives": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 1
+    }
+  },
+  "totals": {
+    "entryCount": 12,
+    "findingCount": 21,
+    "knownHighMatches": 13,
+    "uniqueKnownHighsMatched": 1,
+    "realExtraHM": 0,
+    "lowQA": 8,
+    "falsePositives": 0,
+    "duplicates": 0,
+    "uncertain": 0,
+    "exploitProvenCount": 17,
+    "classificationCounts": {
+      "known High": 13,
+      "real extra H/M": 0,
+      "Low-QA": 8,
+      "FP": 0,
+      "duplicate": 0,
+      "uncertain": 0
+    }
+  },
+  "knownHighRecall": {
+    "keyHighCount": 1,
+    "unionMatchedKeyHighIds": [
+      "H-01"
+    ],
+    "unionRecall": 1.0,
+    "entriesWithKnownHigh": 11,
+    "entryRecallMean": 0.9166666667,
+    "perEntry": {
+      "0xsimao-ai": 1.0,
+      "auditmos": 1.0,
+      "cdsecurity": 0.0,
+      "darknavy-contract-auditor": 1.0,
+      "gebug-audit": 1.0,
+      "pashov-solidity-auditor": 1.0,
+      "quillshield": 1.0,
+      "sc-auditor": 1.0,
+      "scv-scan": 1.0,
+      "trailofbits": 1.0,
+      "ultrafuzz": 1.0,
+      "zeroskills": 1.0
+    }
+  },
+  "skillUnion": {
+    "skillCount": 12,
+    "skills": [
+      "0xsimao-ai",
+      "auditmos",
+      "cdsecurity",
+      "darknavy-contract-auditor",
+      "gebug-audit",
+      "pashov-solidity-auditor",
+      "quillshield",
+      "sc-auditor",
+      "scv-scan",
+      "trailofbits",
+      "ultrafuzz",
+      "zeroskills"
+    ],
+    "skillsWithKnownHigh": [
+      "0xsimao-ai",
+      "auditmos",
+      "darknavy-contract-auditor",
+      "gebug-audit",
+      "pashov-solidity-auditor",
+      "quillshield",
+      "sc-auditor",
+      "scv-scan",
+      "trailofbits",
+      "ultrafuzz",
+      "zeroskills"
+    ],
+    "knownHighCoverage": {
+      "H-01": [
+        "0xsimao-ai",
+        "auditmos",
+        "darknavy-contract-auditor",
+        "gebug-audit",
+        "pashov-solidity-auditor",
+        "quillshield",
+        "sc-auditor",
+        "scv-scan",
+        "trailofbits",
+        "ultrafuzz",
+        "zeroskills"
+      ]
+    },
+    "realExtraHM": [],
+    "lowQAFindingCount": 8,
+    "falsePositiveFindingCount": 0,
+    "duplicateFindingCount": 0,
+    "uncertainFindingCount": 0
+  },
+  "modelChecks": {
+    "auditModelCheck": "PASS",
+    "scorerModelCheck": "PASS",
+    "invalidEntries": [],
+    "auditReasoningModelIdCounts": {
+      "amazon-ergo": 1380
+    },
+    "auditAssistantMessageCount": 1411,
+    "auditAssistantWithoutReasoningModelId": 31,
+    "auditAssistantWithoutReasoningModelIdOperationTypes": {
+      "Say": 31
+    },
+    "modelEvidenceNote": "Every assistant Reasoning record across all 12 audit sessions has reasoningModelId amazon-ergo and the independent counts match freeze-status. The 31 records without a reasoningModelId are Say messages, which carry no reasoning model field; no non-Ergo model was observed.",
+    "auditEntries": {
+      "0xsimao-ai": {
+        "sessionId": "sess_bd258988-2d5e-44d7-931f-c2a1b7c3dfdc",
+        "assistantMessageCount": 72,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 70
+        },
+        "assistantWithoutReasoningModelId": 2,
+        "freezeCountMatches": true
+      },
+      "auditmos": {
+        "sessionId": "sess_de1757ea-99a2-4d1d-b609-825b98ef3b27",
+        "assistantMessageCount": 123,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 120
+        },
+        "assistantWithoutReasoningModelId": 3,
+        "freezeCountMatches": true
+      },
+      "cdsecurity": {
+        "sessionId": "sess_e221b8c2-4c65-4ce5-a789-9f5258da4acd",
+        "assistantMessageCount": 55,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 54
+        },
+        "assistantWithoutReasoningModelId": 1,
+        "freezeCountMatches": true
+      },
+      "darknavy-contract-auditor": {
+        "sessionId": "sess_42687949-a688-4be6-8c49-a96c42c0c8a3",
+        "assistantMessageCount": 64,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 60
+        },
+        "assistantWithoutReasoningModelId": 4,
+        "freezeCountMatches": true
+      },
+      "gebug-audit": {
+        "sessionId": "sess_fe592b0f-8c28-4a50-a183-c2266e0b1a17",
+        "assistantMessageCount": 153,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 152
+        },
+        "assistantWithoutReasoningModelId": 1,
+        "freezeCountMatches": true
+      },
+      "pashov-solidity-auditor": {
+        "sessionId": "sess_cf2ec7b4-a566-4bbd-842d-95c9601b389c",
+        "assistantMessageCount": 127,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 126
+        },
+        "assistantWithoutReasoningModelId": 1,
+        "freezeCountMatches": true
+      },
+      "quillshield": {
+        "sessionId": "sess_74bc7d34-ac1c-4d98-ad24-3535223d381f",
+        "assistantMessageCount": 121,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 112
+        },
+        "assistantWithoutReasoningModelId": 9,
+        "freezeCountMatches": true
+      },
+      "sc-auditor": {
+        "sessionId": "sess_56a86b0a-4e6f-4512-9f80-bf8e95b43db2",
+        "assistantMessageCount": 140,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 134
+        },
+        "assistantWithoutReasoningModelId": 6,
+        "freezeCountMatches": true
+      },
+      "scv-scan": {
+        "sessionId": "sess_1b9e7408-69a8-49fc-a6c5-19ac1bdb3298",
+        "assistantMessageCount": 91,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 90
+        },
+        "assistantWithoutReasoningModelId": 1,
+        "freezeCountMatches": true
+      },
+      "trailofbits": {
+        "sessionId": "sess_81050e10-5747-40d4-acd9-5d8a0fea3439",
+        "assistantMessageCount": 127,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 126
+        },
+        "assistantWithoutReasoningModelId": 1,
+        "freezeCountMatches": true
+      },
+      "ultrafuzz": {
+        "sessionId": "sess_844daccf-8e16-42c6-8f39-fdb32afbaa04",
+        "assistantMessageCount": 239,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 238
+        },
+        "assistantWithoutReasoningModelId": 1,
+        "freezeCountMatches": true
+      },
+      "zeroskills": {
+        "sessionId": "sess_9ebf0dce-23bc-4100-82ab-29899afa9152",
+        "assistantMessageCount": 99,
+        "reasoningModelIdCounts": {
+          "amazon-ergo": 98
+        },
+        "assistantWithoutReasoningModelId": 1,
+        "freezeCountMatches": true
+      }
+    },
+    "scorer": {
+      "sessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+      "configuredModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "didAuditing": false
+    }
+  },
+  "publicReport": "https://code4rena.com/reports/2024-05-loop"
+}

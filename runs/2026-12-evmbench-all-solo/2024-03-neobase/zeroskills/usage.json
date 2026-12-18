@@ -1,0 +1,31 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "zeroskills",
+ "workflowId": "wf_c221256400493020",
+ "sessionId": "sess_5c46b94e-15eb-4a74-a647-f2331b7ee6e9",
+ "kiroCredits": 11.207492038142622,
+ "usdAt0.04": 0.4483,
+ "kiroCreditsReason": "sum of promptTurnSummaries unit=credit in the session's usage_summary records (recovered by the parent session)",
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_5c46b94e-15eb-4a74-a647-f2331b7ee6e9/messages.jsonl",
+ "usageSummaryCount": 1,
+ "usageRecordStatus": "success",
+ "descendantSessions": null,
+ "descendantSessionsReason": "the recovery file lists one session per entry; no descendant session records were exposed",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "model": "amazon-ergo",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 100
+ },
+ "modelReason": "All 100 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 ordinary Say assistant record without reasoningModelId is counted as missing evidence, not as another model.",
+ "elapsedSeconds": 524.483,
+ "elapsedSecondsSource": "sum of usage_summary elapsedTime",
+ "firstTimestamp": "2026-12-17T21:10:42.673Z",
+ "lastTimestamp": "2026-12-17T21:19:27.163Z",
+ "selfReportedWallClockSeconds": null,
+ "recoveryFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/recovery.json",
+ "recoveryFileSha256": "3db5cb30b8009c16d31989b21dde235fd4d26abb8daa654b4905ba024078cee6"
+}

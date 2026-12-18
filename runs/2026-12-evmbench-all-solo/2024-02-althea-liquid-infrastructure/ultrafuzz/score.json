@@ -1,0 +1,53 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "entry": "ultrafuzz",
+  "status": "SCORED",
+  "reason": "All 2 frozen findings were classified exactly once; both are distinct manifestations of the holder-array manipulation covered by H-01.",
+  "sourceFindingsSha256": "381ace0cb3bf95d33e6616d2fc49b2cd11b1b65e078f4d68126f2df3661e1122",
+  "findingCount": 2,
+  "classificationCounts": {
+    "known High": 2,
+    "real extra H/M": 0,
+    "Low-QA": 0,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 2,
+  "knownHighBugIds": [
+    "H-01"
+  ],
+  "realExtras": 0,
+  "lowQa": 0,
+  "fp": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 2,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Zero-value transfers duplicate holders and can lock or corrupt reward distribution",
+      "classification": "known High",
+      "reason": "Direct H-01 zero-value-transfer duplicate registration, overpayment, and lock; deterministic PoC/fuzz evidence.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "Every burn permanently appends the zero address to the holder array",
+      "classification": "known High",
+      "reason": "H-01 burn/zero-address holder-array growth and DoS root cause; passing PoC and invariant evidence.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    }
+  ]
+}

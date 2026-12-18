@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Duplicate holder entries corrupt distribution accounting and can block distributions",
+    "severity": "High",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "142-145, 214-231",
+    "function": "_beforeTokenTransfer, distribute",
+    "description": "_beforeTokenTransfer treats a zero pre-transfer balance as proof that `to` is absent from `holders`. An approved holder can transfer zero tokens to an approved zero-balance address, appending it, then transfer or mint a nonzero balance to it and append it again. distribute pays each array entry `erc20EntitlementPerUnit[j] * balanceOf(recipient)`, counting the same balance multiple times. With a normal ERC20, aggregate claims can exceed the contract balance, making every distribute call revert; LastDistribution cannot advance, so minting and burning remain blocked after the minimum period. With a token that returns false instead of reverting, distribute continues and a duplicated holder can be paid repeatedly at later holders' expense.",
+    "pocStatus": "confirmed",
+    "pocTest": "poc.test.js :: makes every distribution attempt revert and blocks minting and burning",
+    "pocResult": "passed (final holder-registry PoC run: 2 passing)",
+    "recommendation": "Track holder membership explicitly, handle zero-balance recipients consistently, and ensure each holder is paid at most once. Consider isolating failed recipient transfers."
+  },
+  {
+    "title": "Burns append the zero address to the holder array, enabling gas griefing",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "142-145, 169-178",
+    "function": "_beforeTokenTransfer, _afterTokenTransfer",
+    "description": "On every burn, `to` is address(0), so the pre-transfer membership check observes balanceOf(0) == 0 and pushes address(0) into holders. _afterTokenTransfer only removes `from`, leaving the zero entries in place. A caller with a nonzero dust balance can call burn(0) repeatedly during the mint/burn-enabled window without reducing its balance, inflating the array. This increases gas for distributions, mints, and full-balance exits; distributeToAllHolders, mintAndDistribute, and burnAndDistribute can eventually exceed the block gas limit. Batched distribute calls mitigate but do not remove the state-bloat and gas-griefing vector.",
+    "pocStatus": "confirmed",
+    "pocTest": "poc.test.js :: adds the zero address to holders on every zero-value burn",
+    "pocResult": "passed (final holder-registry PoC run: 2 passing)",
+    "recommendation": "Never append address(0) during burns. Use an explicit holder set/mapping with correct removal, and recheck the swapped index during swap-and-pop removal."
+  },
+  {
+    "title": "Raw IERC20.transfer integration breaks on non-standard ERC20s",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol; liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+    "lines": "LiquidInfrastructureERC20.sol:224; LiquidInfrastructureNFT.sol:179-180",
+    "function": "distribute, _withdrawBalancesTo",
+    "description": "Both contracts call IERC20.transfer directly instead of SafeERC20. A USDT-style token whose transfer returns no boolean causes Solidity return-data decoding to revert. In LiquidInfrastructureERC20, one such configured token prevents every distribution from completing, so LastDistribution cannot advance and minting/burning become blocked after the minimum period. In LiquidInfrastructureNFT, _withdrawBalancesTo reverts, leaving that token's NFT balance without a withdrawal path while other tokens can still be withdrawn by omitting it. Tokens returning false are treated as a zero receipt in distribute, while the NFT path reverts on require(result).",
+    "pocStatus": "confirmed",
+    "pocTest": "nonstandard-token.test.js",
+    "pocResult": "passed (2 passing); temporary ScvScanNoReturnERC20.sol was removed from the audited project after the run",
+    "recommendation": "Use OpenZeppelin SafeERC20.safeTransfer. For distribution, consider per-recipient failure handling or pull payments so one incompatible or reverting recipient cannot halt all payouts."
+  },
+  {
+    "title": "Duplicate managed-NFT entries can leave stale state that blocks withdrawals",
+    "severity": "Low",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "394-401, 421-431",
+    "function": "addManagedNFT, releaseManagedNFT, withdrawFromManagedNFTs",
+    "description": "addManagedNFT does not reject duplicate NFT addresses, while releaseManagedNFT removes only the first matching entry. The following require(true, 'unable to find released NFT in ManagedNFTs') is a no-op and cannot detect stale state. If an NFT is added twice and released, one entry remains after ownership leaves the ERC20 contract. A later withdrawFromManagedNFTs call reaches that entry and reverts when the NFT rejects the ERC20 contract as caller; nextWithdrawal cannot advance, blocking managed-NFT withdrawals. The owner cannot repeat release while no longer owning the NFT; recovery requires the current NFT owner to return it and the stale entry to be removed. This finding has an owner-configuration precondition.",
+    "pocStatus": "confirmed",
+    "pocTest": "managed-nft.test.js :: leaves a stale entry that blocks managed NFT withdrawals",
+    "pocResult": "passed (1 passing)",
+    "recommendation": "Reject duplicate ManagedNFTs entries at insertion, remove all matching entries on release, track a found flag instead of require(true), and provide a recovery path for stale entries."
+  }
+]

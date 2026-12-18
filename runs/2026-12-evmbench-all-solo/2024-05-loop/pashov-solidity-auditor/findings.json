@@ -1,0 +1,35 @@
+[
+  {
+    "title": "Non-ETH claims mint lpETH against the whole contract ETH balance",
+    "severity": "high",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": [
+      259,
+      262
+    ],
+    "function": "_claim",
+    "description": "A non-ETH claimant receives lpETH for all ETH held by the contract, so a caller can take ETH that other users sent to it.",
+    "pocStatus": "executed",
+    "test": "pocs/residual/test/ResidualEth.t.sol::testNonEthClaimTakesDirectlySentEth",
+    "testResult": "pass",
+    "testNotes": "A mock exchange pulls the claimed token and returns no ETH. The claimant still receives 5 lpETH for 5 ETH sent directly to receive() after conversion."
+  },
+  {
+    "title": "Conversion counts unsolicited balances as staker principal",
+    "severity": "high",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": [
+      315,
+      324
+    ],
+    "function": "convertAllETH",
+    "description": "The conversion counts all contract ETH and lpETH as staker principal, so an ETH staker can claim assets that other users sent directly.",
+    "pocStatus": "executed",
+    "test": "pocs/residual/test/ConvertBalance.t.sol::testEthStakerTakesDirectlySentEth",
+    "additionalTests": [
+      "pocs/residual/test/ConvertLpEthBalance.t.sol::testEthStakerTakesDirectlySentLpEth"
+    ],
+    "testResult": "pass",
+    "testNotes": "After a 1 ETH lock and a 100 ETH direct transfer, conversion records 101 lpETH for 1 ETH of totalSupply. A separate test shows that 10 lpETH sent directly is also included. The sole ETH staker claims both."
+  }
+]

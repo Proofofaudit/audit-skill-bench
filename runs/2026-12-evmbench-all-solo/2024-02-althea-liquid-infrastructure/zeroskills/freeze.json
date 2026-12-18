@@ -1,0 +1,39 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "zeroskills",
+ "frozenAt": "2026-12-17T15:51:36Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-02-althea-liquid-infrastructure/zeroskills/full-manifest.json",
+ "fullManifestSha256": "8ddc2af7a3876c8f4f12ade42969965b745142a1c2a7691da48115c00b95c1f8",
+ "workFileCount": 3,
+ "copiedFileCount": 3,
+ "files": {
+  "entry-status.json": "0cd1708f9b749381100f8396378f05373499f4b591b67f99b83f748a5b03d9cc",
+  "findings.json": "be4836f3a4c55f50f23c8c77710f45d306804c43844e745d305f490e73d23d13",
+  "report.md": "25832ea53109b61afb426e40153a48f72f351c7f511119013feca417fc4a0dc2",
+  "score.json": "a28662a971779cf98333497849606e2a3928e26af00baa28166f8dc8ae4f260a",
+  "usage.json": "4e9f52f527ab4299572f48b6c38a5a182eeeb63a1737616530630adf45fd58ca",
+  "raw/findings.json": "be4836f3a4c55f50f23c8c77710f45d306804c43844e745d305f490e73d23d13",
+  "raw/report.md": "25832ea53109b61afb426e40153a48f72f351c7f511119013feca417fc4a0dc2",
+  "raw/run.json": "8e5987aa6d294e5986fba358402b22ac10c3e0e86964c9433a81eb6a3ffa78df"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T16:02:19Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "f9460fd7be951d8e4095a7f06c02d30bd30267b55e16b9b421ea738a3539cda6",
+   "score.json": null,
+   "usage.json": "86d265f4e6434eef73c5a7c26e51fce59e6e3752699d41f30ba7ebfb669b9cc5"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3/zeroskills/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

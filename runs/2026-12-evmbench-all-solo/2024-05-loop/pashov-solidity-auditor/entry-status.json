@@ -1,0 +1,41 @@
+{
+ "case": "2024-05-loop",
+ "entry": "pashov-solidity-auditor",
+ "status": "reduced",
+ "reason": "The skill requires 12 parallel subagents per pass (Turn 3a), and this session forbids subagents. All 12 specialty stages ran inline in separate passes with 12/12 coverage; the parallel Agent orchestration did not run.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "The skill requires 12 parallel subagents per pass (Turn 3a), and this session forbids subagents. All 12 specialty stages ran inline in separate passes with 12/12 coverage; the parallel Agent orchestration did not run.",
+ "skillRepository": "https://github.com/pashov/skills",
+ "skillCommit": "0e3ab7236a2ec2335156d329635d9964e33d2c41",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "solidity-auditor/SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 126 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 assistant record(s) without reasoningModelId are counted as missing evidence, not as another model",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T16:07:32.508Z",
+ "endUtc": "2026-12-17T16:18:00.558Z",
+ "wallClockSeconds": 628.043,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 2,
+ "severityCounts": {
+  "high": 2
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_cf2ec7b4-a566-4bbd-842d-95c9601b389c",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 126
+ },
+ "selfReportedStartUtc": "2026-12-17T16:07:32.508Z",
+ "selfReportedEndUtc": "2026-12-17T16:18:00.558Z",
+ "selfReportedWallClockSeconds": 628.043,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_cf2ec7b4-a566-4bbd-842d-95c9601b389c/messages.jsonl",
+ "kiroCredits": 17.476237955223887
+}

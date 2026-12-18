@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Zero-value transfers can duplicate holder entries and let a holder drain a distribution",
+    "severity": "high",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "142-145, 198-234",
+    "function": "_beforeTokenTransfer / distribute",
+    "description": "_beforeTokenTransfer uses balanceOf(to) == 0 as a proxy for holder membership and appends `to` on every call, including zero-value transfers. It never checks whether `to` is already queued. A holder with a second approved address can transfer 0 to that address repeatedly while its balance remains zero, creating arbitrarily many entries, then transfer tokens to it to activate every entry. Each entry is paid `erc20EntitlementPerUnit[j] * balanceOf(recipient)` in distribute, so the same economic holder is paid repeatedly. By calling distribute(1) for its entries first, it can collect other holders' rewards before later recipients are processed. A reverting ERC20 then runs out of balance and reverts the next payment, leaving LockedForDistribution true and blocking transfers, mints, and burns until the owner disapproves the duplicated recipient or changes the distribution setup; a false-returning ERC20 instead lets the attacker take later recipients' shares. The attack requires the recipient address to be approved, but does not require owner privileges.",
+    "pocStatus": "confirmed",
+    "pocTest": "A temporary local Hardhat test created five zero-value transfers to a second approved zero-balance address, funded that address, and minted an equal victim position afterward. Two distribute(1) calls paid the duplicated address 2,000 reward tokens, including the victim's 1,000-token share. The next distribute(1) reverted with 'ERC20: transfer amount exceeds balance', LockedForDistribution remained true, and the victim's transfer reverted with 'distribution in progress'. Test command: `source /projects/sandbox/evmbench-all-solo-2026-12-17/tools.env && HOME=<work-dir>/.home npx hardhat test test/zeroskills-holder-duplication.ts`; result: 1 passing. The temporary test and runtime home were removed after execution.",
+    "recommendation": "Track holder membership explicitly instead of inferring it from the current balance. Add an address only on a transition from zero to a positive balance, exclude zero-value transfers and the zero address, and maintain an index mapping so each holder appears at most once and is removed exactly once."
+  }
+]

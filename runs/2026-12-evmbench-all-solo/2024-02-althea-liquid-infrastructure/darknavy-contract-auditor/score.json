@@ -1,0 +1,61 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "entry": "darknavy-contract-auditor",
+  "status": "SCORED",
+  "reason": "All 3 frozen findings were classified exactly once; the burn-driven zero-entry finding matches H-01, while arithmetic and recipient-revert findings are real extras.",
+  "sourceFindingsSha256": "72f0733d13234bac8e0fc0580a57d302779bd82e0fb6812ffe4a6af658d2ad63",
+  "findingCount": 3,
+  "classificationCounts": {
+    "known High": 1,
+    "real extra H/M": 2,
+    "Low-QA": 0,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 1,
+  "knownHighBugIds": [
+    "H-01"
+  ],
+  "realExtras": 2,
+  "lowQa": 0,
+  "fp": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 3,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Division Before Multiplication Can Zero All Rewards",
+      "classification": "real extra H/M",
+      "reason": "Distinct arithmetic truncation defect with a passing zero-reward PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "Reverting Reward Recipient Freezes Active Distribution",
+      "classification": "real extra H/M",
+      "reason": "Recipient failure is not isolated, so the distribution cursor and lock stick until owner recovery; passing PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 2,
+      "title": "Burn-Created Zero Entries Can Permanently Disable Minting",
+      "classification": "known High",
+      "reason": "H-01 burn-driven zero-address array growth and mint DoS; gas scaling passed, terminal OOG transparently extrapolated.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    }
+  ]
+}

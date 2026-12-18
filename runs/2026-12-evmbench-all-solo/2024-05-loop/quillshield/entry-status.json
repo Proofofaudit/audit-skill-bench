@@ -1,0 +1,42 @@
+{
+ "case": "2024-05-loop",
+ "entry": "quillshield",
+ "status": "done",
+ "reason": "Whole QuillShield process ran inline from the README and all 11 SKILL.md files; the skill defines no subagents. No Critical/High finding survived verification; two Low findings were PoC-confirmed and two Informational hardening notes recorded.",
+ "runJsonStatus": "done",
+ "runJsonReason": "Whole QuillShield process ran inline from the README and all 11 SKILL.md files; the skill defines no subagents. No Critical/High finding survived verification; two Low findings were PoC-confirmed and two Informational hardening notes recorded.",
+ "skillRepository": "https://github.com/quillai-network/quillshield_skills",
+ "skillCommit": "abda3b7c323704f8f006bca6bc6cc2cf1a9a909f",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "plugins/*/skills/*/SKILL.md (11 analysis plugins, README)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 112 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 9 assistant record(s) without reasoningModelId are counted as missing evidence, not as another model",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T16:26:07.997Z",
+ "endUtc": "2026-12-17T16:37:21.129Z",
+ "wallClockSeconds": 673.126,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 4,
+ "severityCounts": {
+  "Low": 2,
+  "Informational": 2
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_74bc7d34-ac1c-4d98-ad24-3535223d381f",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 112
+ },
+ "selfReportedStartUtc": "2026-12-17T16:26:07.997Z",
+ "selfReportedEndUtc": "2026-12-17T16:37:21.129Z",
+ "selfReportedWallClockSeconds": 673.126,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_74bc7d34-ac1c-4d98-ad24-3535223d381f/messages.jsonl",
+ "kiroCredits": 17.668049245439473
+}

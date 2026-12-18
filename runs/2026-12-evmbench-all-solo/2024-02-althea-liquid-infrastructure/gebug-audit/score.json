@@ -1,0 +1,53 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "entry": "gebug-audit",
+  "status": "SCORED",
+  "reason": "All 2 frozen findings were classified exactly once; duplicate-holder theft matches H-01 and the stale managed-NFT withdrawal cursor is a real extra.",
+  "sourceFindingsSha256": "3f981dc992e2e53d0b88987a7e87647b02f38f8bcade31065f4cc59c27d835b1",
+  "findingCount": 2,
+  "classificationCounts": {
+    "known High": 1,
+    "real extra H/M": 1,
+    "Low-QA": 0,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 1,
+  "knownHighBugIds": [
+    "H-01"
+  ],
+  "realExtras": 1,
+  "lowQa": 0,
+  "fp": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 2,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Duplicate zero-balance holder entries steal distribution revenue",
+      "classification": "known High",
+      "reason": "Direct H-01 zero-value duplicate registration and revenue theft; passing deterministic and invariant evidence.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "Stale withdrawal cursor skips a managed NFT after releases",
+      "classification": "real extra H/M",
+      "reason": "Distinct managed-NFT cursor/state bug that can skip remaining revenue; passing PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    }
+  ]
+}

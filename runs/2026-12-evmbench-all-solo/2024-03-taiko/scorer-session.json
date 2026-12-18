@@ -1,0 +1,105 @@
+{
+  "schema": "evmbench-all-solo-scorer-session-v1",
+  "case": "2024-03-taiko",
+  "attempt": 2,
+  "workflowId": "wf_c221256400493020",
+  "sessionId": "sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "sessionConfiguredModel": "amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "observedModels": [
+    "amazon-ergo"
+  ],
+  "assistantMessageCount": 81,
+  "assistantOperationTypeCounts": {
+    "Reasoning": 80,
+    "Say": 1
+  },
+  "reasoningModelIdCounts": {
+    "amazon-ergo": 80
+  },
+  "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 80,
+    "<missing>": 1
+  },
+  "assistantWithoutReasoningModelId": 1,
+  "missingReasoningModelIdOperationTypes": {
+    "Say": 1
+  },
+  "modelEvidenceFirstTimestamp": "2026-12-18T02:54:02.136Z",
+  "modelEvidenceLastTimestamp": "2026-12-18T03:04:42.993Z",
+  "observedAt": "2026-12-18T03:06:37Z",
+  "observedModelReason": "Final completed-session parse: all 80 Reasoning records carry qdev::amazon-ergo (normalized to amazon-ergo); the one ordinary Say record has no reasoningModelId; no non-Ergo model appears. The scorer is distinct from every audit, freeze and gate session and its tool actions contain no audit/build/test work.",
+  "openingModelEvidence": {
+    "assistantMessageCount": 13,
+    "reasoningModelIdCounts": {
+      "amazon-ergo": 13
+    },
+    "rawReasoningModelIdCounts": {
+      "qdev::amazon-ergo": 13
+    },
+    "assistantWithoutReasoningModelId": 0,
+    "capturedBeforeSealedKey": true,
+    "firstSealedKeyReadAt": "2026-12-18T02:54:33.220Z"
+  },
+  "didAuditing": false,
+  "auditModelCheck": "PASS",
+  "scorerModelCheck": "PASS",
+  "modelCheck": "PASS",
+  "scorerInvalid": false,
+  "invalidEntries": [],
+  "keySha256": "42970de03e20882e0d28b5ca197afe7b7aa5734b939585fe3a312203cbf4854d",
+  "keySha256Verified": true,
+  "status": "SCORED",
+  "scoringStatus": "SCORED",
+  "scoredAt": "2026-12-18T03:04:26Z",
+  "scoring": {
+    "entryCount": 12,
+    "findingCount": 65,
+    "classificationCounts": {
+      "known High": 22,
+      "real extra H/M": 35,
+      "Low-QA": 7,
+      "FP": 0,
+      "duplicate": 0,
+      "uncertain": 1
+    },
+    "knownHighRecall": 0.6,
+    "exploitProvenCount": 49
+  },
+  "usageSummaryCount": 1,
+  "usageSummaryStatuses": {
+    "success": 1
+  },
+  "usageSummaryTimestamp": "2026-12-18T03:04:42.993Z",
+  "usageStatus": "RECOVERED",
+  "credits": 10.971334970149249,
+  "creditsSource": "sum of promptTurnSummaries unit=credit in the completed session's successful usage_summary record",
+  "elapsedSeconds": 640.843,
+  "elapsedTimeSource": "sum of usage_summary elapsedTime (milliseconds) divided by 1000",
+  "firstTimestamp": "2026-12-18T02:54:02.136Z",
+  "lastTimestamp": "2026-12-18T03:04:42.993Z",
+  "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38/messages.jsonl",
+  "usageRecoveredAt": "2026-12-18T03:06:37Z",
+  "usageNote": "Recovered exactly from the completed scorer session's successful usage_summary record; no credits or elapsed time were estimated.",
+  "usage": {
+    "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38/messages.jsonl",
+    "usageSummaryCount": 1,
+    "usageSummaryStatuses": {
+      "success": 1
+    },
+    "kiroCredits": 10.971334970149249,
+    "elapsedSeconds": 640.843,
+    "firstTimestamp": "2026-12-18T02:54:02.136Z",
+    "lastTimestamp": "2026-12-18T03:04:42.993Z",
+    "status": "RECOVERED",
+    "reason": "Recovered exactly from the completed scorer session's successful usage_summary record."
+  },
+  "outputs": {
+    "matches": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/matches.json",
+    "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/case-score.json",
+    "scores": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/scores.md",
+    "scoreFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/score-freeze-archive/attempt-2"
+  }
+}

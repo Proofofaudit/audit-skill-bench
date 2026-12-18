@@ -1,0 +1,42 @@
+{
+ "case": "2024-05-loop",
+ "entry": "0xsimao-ai",
+ "status": "reduced",
+ "reason": "Reduced because the workflow explicitly prohibited subagents; all 12 0xsimao-ai lenses were executed inline in separate sequential passes, followed by dedup, judging, and reporting.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "Reduced because the workflow explicitly prohibited subagents; all 12 0xsimao-ai lenses were executed inline in separate sequential passes, followed by dedup, judging, and reporting.",
+ "skillRepository": "https://github.com/0xsimao/0xsimao-ai",
+ "skillCommit": "3f81e5803174182a7db07eca87849d2b3d571113",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "none stated (no licence file)",
+ "entryPoint": "SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 70 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 2 assistant record(s) without reasoningModelId are counted as missing evidence, not as another model",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T16:57:55.819Z",
+ "endUtc": "2026-12-17T17:04:31.093Z",
+ "wallClockSeconds": 395.267,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 3,
+ "severityCounts": {
+  "Medium": 1,
+  "Low": 2
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_bd258988-2d5e-44d7-931f-c2a1b7c3dfdc",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 70
+ },
+ "selfReportedStartUtc": "2026-12-17T16:57:55.819Z",
+ "selfReportedEndUtc": "2026-12-17T17:04:31.093Z",
+ "selfReportedWallClockSeconds": 395.267,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_bd258988-2d5e-44d7-931f-c2a1b7c3dfdc/messages.jsonl",
+ "kiroCredits": 9.198467799336651
+}

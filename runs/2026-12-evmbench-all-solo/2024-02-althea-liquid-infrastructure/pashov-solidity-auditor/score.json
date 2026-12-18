@@ -1,0 +1,61 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "entry": "pashov-solidity-auditor",
+  "status": "SCORED",
+  "reason": "All 3 frozen findings were classified exactly once; H-01 was matched by both the transfer(0) and burn(0) findings.",
+  "sourceFindingsSha256": "2c03cef7d681174d9e948bc4d65632a4bc2f1c226360942493d851b7e9f3ce85",
+  "findingCount": 3,
+  "classificationCounts": {
+    "known High": 2,
+    "real extra H/M": 1,
+    "Low-QA": 0,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 2,
+  "knownHighBugIds": [
+    "H-01"
+  ],
+  "realExtras": 1,
+  "lowQa": 0,
+  "fp": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 3,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Zero-value transfers duplicate holder entries",
+      "classification": "known High",
+      "reason": "H-01 zero-value transfer duplication, overpayment, and distribution lock; passing PoC.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "Burn(0) can permanently block the first mint",
+      "classification": "known High",
+      "reason": "H-01 explicitly includes burn(0) zero-address array growth and bricking; reachable-state PoC confirms the mechanism.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 2,
+      "title": "Division before multiplication zeroes small rewards",
+      "classification": "real extra H/M",
+      "reason": "Distinct arithmetic truncation defect with a passing zero-reward PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    }
+  ]
+}

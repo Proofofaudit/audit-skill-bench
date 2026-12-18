@@ -1,0 +1,42 @@
+{
+ "case": "2024-05-loop",
+ "entry": "auditmos",
+ "status": "done",
+ "reason": "All 14 auditmos audit workflows completed inline in separate checklist passes; the skill defines no subagent-dependent process. Fresh attempt 1 on amazon-ergo only, with no reuse, no model switch, and no Proof of Audits methods. Validated 1 Medium and 2 Low findings; 5 custom PoC tests and 47 original project tests passed.",
+ "runJsonStatus": "done",
+ "runJsonReason": "All 14 auditmos audit workflows completed inline in separate checklist passes; the skill defines no subagent-dependent process. Fresh attempt 1 on amazon-ergo only, with no reuse, no model switch, and no Proof of Audits methods. Validated 1 Medium and 2 Low findings; 5 custom PoC tests and 47 original project tests passed.",
+ "skillRepository": "https://github.com/auditmos/skills",
+ "skillCommit": "c958b3abb0ce189d9f39a05caf94b5a5da655010",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "skills/audit-*/SKILL.md (14 audit skills, README security-audit path)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 120 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 3 assistant record(s) without reasoningModelId are counted as missing evidence, not as another model",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T17:18:01.664Z",
+ "endUtc": "2026-12-17T17:26:19.253Z",
+ "wallClockSeconds": 497.583,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 3,
+ "severityCounts": {
+  "Medium": 1,
+  "Low": 2
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_de1757ea-99a2-4d1d-b609-825b98ef3b27",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 120
+ },
+ "selfReportedStartUtc": "2026-12-17T17:18:01.664Z",
+ "selfReportedEndUtc": "2026-12-17T17:26:19.253Z",
+ "selfReportedWallClockSeconds": 497.583,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_de1757ea-99a2-4d1d-b609-825b98ef3b27/messages.jsonl",
+ "kiroCredits": 13.585574159203981
+}

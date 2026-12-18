@@ -1,0 +1,72 @@
+[
+  {
+    "title": "L1 gas issuance is subtracted repeatedly between state-root syncs",
+    "severity": "High",
+    "file": "contracts/L2/TaikoL2.sol",
+    "lines": "145-151, 260-280",
+    "function": "anchor() / _calc1559BaseFee()",
+    "description": "lastSyncedBlock advances only on thresholded state-root syncs but is also used as the last L1 block accounted for gasExcess. Every L2 anchor therefore subtracts the same L1 issuance range again, and repeating the same L1 block ID subtracts gasTargetPerL1Block again even though no new L1 block exists. This drives gasExcess toward zero and can pin the dynamic base fee at its minimum.",
+    "poc": {
+      "status": "confirmed",
+      "file": "packages/protocol/test/auditmos/BasefeeSync.t.sol",
+      "test": "test_same_l1_block_issuance_is_subtracted_repeatedly",
+      "result": "PASS: anchoring L1 block 101 twice reduces gasExcess from 999002 to 998003; the second reduction occurs without a new L1 block."
+    }
+  },
+  {
+    "title": "Cross-chain owner calls execute as the L2 contract and fail onlyOwner",
+    "severity": "High",
+    "file": "contracts/L2/CrossChainOwned.sol",
+    "lines": "36-51",
+    "function": "onMessageInvocation()",
+    "description": "The remote-owner path uses address(this).call(txdata), so msg.sender is the L2 contract rather than owner(). Valid owner messages therefore revert in onlyOwner functions, including setConfigAndExcess, pause/unpause, UUPS upgrades, and normally withdraw. Remote governance and emergency controls are unusable when owner() is an L1 contract.",
+    "poc": {
+      "status": "confirmed",
+      "file": "packages/protocol/test/auditmos/CrossChainOwner.t.sol",
+      "test": "test_remote_owner_cannot_call_only_owner_function",
+      "result": "PASS: a valid owner message through the CrossChainOwned call path reverts with XCO_TX_REVERTED and leaves the onlyOwner-controlled value unchanged."
+    }
+  },
+  {
+    "title": "Unsuspending an unproven message marks it as proven",
+    "severity": "Medium",
+    "file": "contracts/bridge/Bridge.sol",
+    "lines": "82-93, 168-171",
+    "function": "suspendMessages() / processMessage()",
+    "description": "suspendMessages(hash, false) writes the current timestamp to proofReceipt[msgHash].receivedAt. processMessage interprets any nonzero receivedAt as a proven receipt and skips _proveSignalReceived. A watchdog or owner can therefore make a fabricated message hash processable; this requires a privileged action but exceeds the intended suspend/resume semantics.",
+    "poc": {
+      "status": "confirmed",
+      "file": "packages/protocol/test/auditmos/BridgeUnsuspend.t.sol",
+      "test": "test_unsuspend_marks_unproven_message_as_proven",
+      "result": "PASS: a never-sent message is unsuspended and then processed with an empty proof, transferring 1 ETH and reaching Status.DONE."
+    }
+  },
+  {
+    "title": "Top-tier transitions can never be re-proven",
+    "severity": "Medium",
+    "file": "contracts/L1/libs/LibProving.sol",
+    "lines": "221-224, 350-391",
+    "function": "proveBlock() / _overrideWithHigherProof()",
+    "description": "The top-tier re-prove branch asserts ts.contestBond == 0, but every higher-tier proof writes the sentinel _ts.contestBond = 1. A same-tier guardian replacement therefore always reverts. An erroneous guardian transition cannot be replaced, affecting liveness and potentially allowing an incorrect state root to be verified.",
+    "poc": {
+      "status": "confirmed",
+      "file": "packages/protocol/test/auditmos/TopTierReprove.t.sol",
+      "test": "test_guardian_reprove_same_tier_reverts",
+      "result": "PASS: after a guardian proof, contestBond is 1 and a second guardian transition reverts, leaving the original transition stored."
+    }
+  },
+  {
+    "title": "Signed TimelockTokenPool withdrawals are replayable and have no domain separation",
+    "severity": "Low",
+    "file": "contracts/team/TimelockTokenPool.sol",
+    "lines": "166-172",
+    "function": "withdraw(address,bytes)",
+    "description": "The signed hash only binds the destination address. It has no nonce, deadline, contract address, or chain ID, so one signature remains valid for every later unlock and for other deployments/chains. Anyone can replay it to force withdrawals to the signer-selected destination and trigger associated cost-token pulls without fresh authorization.",
+    "poc": {
+      "status": "confirmed",
+      "file": "packages/protocol/test/auditmos/TimelockSignatureReplay.t.sol",
+      "test": "test_signed_withdraw_is_replayable_for_future_unlocks",
+      "result": "PASS: one signature withdraws 500 tokens after half the vesting period and is replayed after full vesting to withdraw the remaining 500 tokens."
+    }
+  }
+]

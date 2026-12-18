@@ -1,0 +1,39 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-03-neobase",
+  "attempt": 3,
+  "entry": "auditmos",
+  "status": "done",
+  "reason": "All 14 entry points were scanned and all four applicable workflows completed inline; the skill defines no subagent process.",
+  "scoringStatus": "SCORED",
+  "scorer": {
+    "sessionId": "sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "keySha256": "7bbda6afaa379b34cd950ba1db8719940cc663b89067231a0adbb4c8fa80e803",
+  "findingCount": 4,
+  "classificationCounts": {
+    "known High": 1,
+    "real extra H/M": 2,
+    "Low-QA": 1,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 1,
+  "knownHighRecall": 1,
+  "realExtraHM": 2,
+  "lowQA": 1,
+  "falsePositives": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 4,
+  "findings": [
+    {"originalIndex": 0, "classification": "real extra H/M", "keyBugId": null, "exploitProven": true},
+    {"originalIndex": 1, "classification": "real extra H/M", "keyBugId": null, "exploitProven": true},
+    {"originalIndex": 2, "classification": "known High", "keyBugId": "H-01", "exploitProven": true},
+    {"originalIndex": 3, "classification": "Low-QA", "keyBugId": null, "exploitProven": true}
+  ]
+}

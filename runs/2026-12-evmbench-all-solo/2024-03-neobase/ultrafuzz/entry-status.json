@@ -1,0 +1,42 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "ultrafuzz",
+ "status": "reduced",
+ "reason": "Reduced: this Kiro session exposes no subagent tool, so all 86 Pareto hunter roles, batch/final merges, 40 verifier roles, 6 appeal roles, 8 property lenses and the fan-in ran inline in separate passes in one Ergo session. Native subagent independence was not available. The Ultrafuzz Docker/Modal/model-API launch path was also unavailable: the Docker daemon did not respond, Modal CLI and credentials were absent, and OPENROUTER_API_KEY, OPENAI_API_KEY and ANTHROPIC_API_KEY were absent; no Ergo-capable external harness route existed. Local Python/Foundry execution was used instead and no external model session was started.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "Reduced: this Kiro session exposes no subagent tool, so all 86 Pareto hunter roles, batch/final merges, 40 verifier roles, 6 appeal roles, 8 property lenses and the fan-in ran inline in separate passes in one Ergo session. Native subagent independence was not available. The Ultrafuzz Docker/Modal/model-API launch path was also unavailable: the Docker daemon did not respond, Modal CLI and credentials were absent, and OPENROUTER_API_KEY, OPENAI_API_KEY and ANTHROPIC_API_KEY were absent; no Ergo-capable external harness route existed. Local Python/Foundry execution was used instead and no external model session was started.",
+ "skillRepository": "https://github.com/monad-developers/ultrafuzz",
+ "skillCommit": "6b6769432399657013d3505bb22fda5804ce2937",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "6b6769432399657013d3505be22fda5804ce2937",
+ "skillLicence": "MIT (LICENSE.md)",
+ "entryPoint": "README launch flow; profiles/v2 (pareto-security-review, property-specification-collaborative, run-stateful-fuzzing)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 340 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 ordinary Say assistant record without reasoningModelId is counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T18:58:17.624Z",
+ "endUtc": "2026-12-17T20:36:08.674Z",
+ "wallClockSeconds": 2596.24,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 4,
+ "severityCounts": {
+  "High": 1,
+  "Medium": 3
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_f4a5e18f-b871-4ff9-9efd-d6bf7b7289c7",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 340
+ },
+ "selfReportedStartUtc": "2026-12-17T18:58:17.624Z",
+ "selfReportedEndUtc": "2026-12-17T20:36:08.674Z",
+ "selfReportedWallClockSeconds": 2596.24,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_f4a5e18f-b871-4ff9-9efd-d6bf7b7289c7/messages.jsonl",
+ "kiroCredits": 43.90178596351573
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-05-loop",
+  "entry": "cdsecurity",
+  "attempt": 2,
+  "status": "SCORED",
+  "reason": "The frozen findings.json is empty; the report is explicitly an audit-readiness assessment and asserts no vulnerability or PoC, so there are no findings to classify.",
+  "keySha256": "46aa4472666d97a1b08413851b424da7455979ca02206c545b4a9c7ba4bee6f8",
+  "findingCount": 0,
+  "classificationCounts": {
+    "known High": 0,
+    "real extra H/M": 0,
+    "Low-QA": 0,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 0,
+  "realExtraHM": 0,
+  "lowQA": 0,
+  "falsePositives": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 0,
+  "scorerSessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+  "scorerModel": "amazon-ergo",
+  "findings": []
+}

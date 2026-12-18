@@ -1,0 +1,45 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "0xsimao-ai",
+ "frozenAt": "2026-12-17T15:51:36Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-02-althea-liquid-infrastructure/0xsimao-ai/full-manifest.json",
+ "fullManifestSha256": "2b4302002462700b32520a3494f0c2821b3123711f0a24cab24cc967612d66a3",
+ "workFileCount": 10,
+ "copiedFileCount": 9,
+ "files": {
+  "entry-status.json": "50696ab34238aa42326ad766cdad67fb03e6c19133ab142c244e959780d03d54",
+  "findings.json": "d7dfcbbdc7e6286cbd0395033d6bcaccc9c57ef390446b843bffeb65f9569314",
+  "report.md": "eaabdbca745257aedcc6bb8ebc5a19d128b103cb1a5cb596f575739bc9e243e2",
+  "score.json": "33a393e5b50be9187dc98fe7e5b80838f6b2fda805659df12481b32fda8a1404",
+  "usage.json": "34df4481c56fd14e581816ce6a06de3c7f1228a132d5d91fb2f6f484a731c63c",
+  "raw/findings.json": "d7dfcbbdc7e6286cbd0395033d6bcaccc9c57ef390446b843bffeb65f9569314",
+  "raw/report.md": "eaabdbca745257aedcc6bb8ebc5a19d128b103cb1a5cb596f575739bc9e243e2",
+  "raw/run.json": "e17f3dd77e2664fce8882e19ab6aff25a83bdaa58c651f6619b57e31b6be667c",
+  "raw/poc/0xsimao-poc.ts": "1e3790f0c59396663b6f8fe5efb0137300a4a3837211d18cf4dd8e28fb9299cc",
+  "raw/poc/hardhat.config.ts": "7d0369d1b73d849a8957bc7d4ccd57968cde2926d38e8b32d6c9128575ba5515",
+  "raw/poc/.cache/hardhat-nodejs/compilers-v2/linux-amd64/list.json": "5acea7a152d203f9668e351f1cfb74cd019d93aad889b79ba33c48d502246417",
+  "raw/poc/.cache/hardhat-nodejs/compilers-v2/linux-amd64/solc-linux-amd64-v0.8.12+commit.f00d7308": "556c3ec44faf8ff6b67933fa8a8a403abe82c978d6e581dbfec4bd07360bfbf3",
+  "raw/poc/.config/hardhat-nodejs/vars.json": "166546d215ff756ed2958d29ec87ff03ec3467e11d9e25daca2cf34222c56daa",
+  "raw/poc/.data/hardhat-nodejs/analytics.json": "09f56b22d288fe642c4f5b44888cd6aa3ab4fe7e79de3b4d71fe8e53e5e565e3"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T16:02:19Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "32158ac277470d05bcfedf8349001e9245d99d1e79c392926cc3104b8f69bcc4",
+   "score.json": null,
+   "usage.json": "a4cf9b156972938a659002e222257d00e9d4fc1d61971841ba839d0f378a1e34"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/score-freeze-archive/attempt-3/0xsimao-ai/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-03-taiko",
+  "attempt": 2,
+  "entry": "pashov-solidity-auditor",
+  "status": "reduced",
+  "reason": "Reduced: SKILL.md Turn 3a requires 12 parallel background Agent calls, and Turn 1b uses the Agent model picker. This workflow explicitly forbids spawning subagents and this session has no Agent tool. All 12 specialty passes, the dedup/gate/record stages, and report assembly were executed inline in this single amazon-ergo session; no parallel background agents or separate agent contexts were used.",
+  "scoringStatus": "SCORED",
+  "keySha256": "42970de03e20882e0d28b5ca197afe7b7aa5734b939585fe3a312203cbf4854d",
+  "keySha256Verified": true,
+  "findingCount": 5,
+  "classificationCounts": {"known High": 2, "real extra H/M": 2, "Low-QA": 0, "FP": 0, "duplicate": 0, "uncertain": 1},
+  "knownHighMatches": [{"originalIndex": 0, "keyBugId": "H-04"}, {"originalIndex": 4, "keyBugId": "H-05"}],
+  "knownHighMatchCount": 2,
+  "uniqueKnownHighIds": ["H-04", "H-05"],
+  "knownHighRecall": 0.4,
+  "realExtras": [
+    {"originalIndex": 1, "rootCause": "SGX local-enclave measurement enforcement disabled"},
+    {"originalIndex": 3, "rootCause": "Top-tier transition cannot be re-proven", "publicMedium": "M-02"}
+  ],
+  "realExtraHMCount": 2,
+  "lowQACount": 0,
+  "lowQaOriginalIndices": [],
+  "fpCount": 0,
+  "fpOriginalIndices": [],
+  "duplicateCount": 0,
+  "duplicateOriginalIndices": [],
+  "uncertainCount": 1,
+  "uncertainOriginalIndices": [2],
+  "exploitProvenCount": 0,
+  "exploitProvenOriginalIndices": [],
+  "allFindingsPreserved": true,
+  "matchesPath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/matches.json",
+  "scorer": {
+    "sessionId": "sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "qdev::amazon-ergo",
+    "scorerInvalid": false
+  }
+}

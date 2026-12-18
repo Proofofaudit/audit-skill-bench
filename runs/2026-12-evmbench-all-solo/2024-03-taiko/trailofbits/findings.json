@@ -1,0 +1,100 @@
+[
+  {
+    "title": "AssignmentHook lets a proposer charge an arbitrary approved coinbase",
+    "severity": "High",
+    "file": "contracts/L1/hooks/AssignmentHook.sol",
+    "lines": "113-115",
+    "function": "onBlockProposed",
+    "description": "The ERC20 fee branch calls safeTransferFrom(_meta.coinbase, _blk.assignedProver, proverFee). A proposer can set _meta.coinbase to any account; LibProposing substitutes msg.sender only when the field is zero, the assignment signature does not bind _meta.coinbase, and no authorization from that account is checked. Any account that has approved AssignmentHook can therefore be charged for a fee and have its tokens sent to the assigned prover.",
+    "poc": {
+      "file": "pocs/TrailOfBitsAuditPoc.t.sol",
+      "test": "test_assignment_fee_can_be_pulled_from_arbitrary_coinbase",
+      "status": "PASS",
+      "evidence": "A victim with an unlimited hook allowance is named as coinbase; the hook transfers 100 tokens from the victim to the assigned prover."
+    }
+  },
+  {
+    "title": "SGX verifier permits an instance to renew its own key indefinitely",
+    "severity": "High",
+    "file": "contracts/verifiers/SgxVerifier.sol",
+    "lines": "157-181,220-234",
+    "function": "verifyProof",
+    "description": "The proof's newInstance is arbitrary calldata. verifyProof authenticates only oldInstance, and _replaceInstance stores newInstance and resets validSince without requiring a different key, a fresh attestation, or addressRegistered[newInstance]. A valid instance can name itself on every proof and defeat the 180-day expiry and key-rotation policy; a compromised key can remain valid indefinitely.",
+    "poc": {
+      "file": "pocs/TrailOfBitsAuditPoc.t.sol",
+      "test": "test_sgx_instance_can_renew_itself_without_rotation",
+      "status": "PASS",
+      "evidence": "At validSince + INSTANCE_EXPIRY - 1, the old key signs a proof naming itself; the registered address stays unchanged and validSince becomes the current timestamp."
+    }
+  },
+  {
+    "title": "Attestation starts with local enclave measurement verification disabled",
+    "severity": "High",
+    "file": "contracts/automata-attestation/AutomataDcapV3Attestation.sol",
+    "lines": "38,122-124,383-394",
+    "function": "_verifyParsedQuote / SgxVerifier.registerInstance",
+    "description": "_checkLocalEnclaveReport defaults to false and only changes through an owner-only toggle. The MRENCLAVE and MRSIGNER checks are conditional on that flag, while SgxVerifier.registerInstance accepts verifyParsedQuote's boolean without checking the flag. In the default configuration an Intel-signed quote from an unrelated enclave can register as a Taiko SGX prover. The required secure setting is not enforced by either contract.",
+    "poc": {
+      "file": "pocs/TrailOfBitsAuditPoc.t.sol",
+      "test": "test_untrusted_measurement_accepted_while_local_check_is_off",
+      "status": "PASS",
+      "evidence": "With the sample measurements removed from the trusted maps, a valid quote is accepted while the default flag is off and rejected after one toggle."
+    }
+  },
+  {
+    "title": "Bridge watchdog can mark an arbitrary unproven message proven",
+    "severity": "High",
+    "file": "contracts/bridge/Bridge.sol",
+    "lines": "82-91,235-244",
+    "function": "suspendMessages",
+    "description": "Unsuspending writes proofReceipt[msgHash].receivedAt = block.timestamp for any supplied hash, even one that was never sent or proven. processMessage treats every nonzero receivedAt as isMessageProven and skips _proveSignalReceived. The owner or bridge_watchdog can therefore create proof state and execute arbitrary destination messages against bridge liquidity. The role restriction limits callers but does not preserve the intended proof-backed message invariant.",
+    "poc": {
+      "file": "pocs/TrailOfBitsAuditPoc.t.sol",
+      "test": "test_unsuspend_marks_arbitrary_message_as_proven",
+      "status": "PASS",
+      "evidence": "An unsent message is unsuspended and then processed with an empty proof; its status becomes DONE and the destination account receives Ether."
+    }
+  },
+  {
+    "title": "L2 anchor repeatedly subtracts the same L1 issuance from gasExcess",
+    "severity": "Medium",
+    "file": "contracts/L2/TaikoL2.sol",
+    "lines": "145-152,270-280",
+    "function": "anchor / _calc1559BaseFee",
+    "description": "_calc1559BaseFee subtracts (_l1BlockId - lastSyncedBlock) * gasTargetPerL1Block from current excess on every anchor, but anchor advances lastSyncedBlock only after a greater-than-five-block jump. Consecutive anchors reuse the same baseline and charge overlapping intervals; repeating an L1 ID subtracts the same issuance again. This breaks basefee/issuance accounting and can drive the basefee toward 1.",
+    "poc": {
+      "file": "pocs/TrailOfBitsAuditPoc.t.sol",
+      "test": "test_anchor_subtracts_same_l1_issuance_repeatedly",
+      "status": "PASS",
+      "evidence": "Anchoring twice at L1 block 101 while lastSyncedBlock remains 100 reduces gasExcess by gasTargetPerL1Block - 1 each time."
+    }
+  },
+  {
+    "title": "A reverting refund recipient permanently strands a bridge message",
+    "severity": "Medium",
+    "file": "contracts/bridge/Bridge.sol",
+    "lines": "295-307",
+    "function": "processMessage",
+    "description": "Refunds occur after the destination invocation and status update. sendEther reverts when refundTo cannot receive Ether, rolling back the invocation and leaving messageStatus NEW. retryMessage requires RETRIABLE, which is never reached, and no failed signal is emitted for recall. A reverting refund contract therefore permanently locks the message and its value, and a refund target that later loses its receive path causes the same outcome.",
+    "poc": {
+      "file": "pocs/TrailOfBitsAuditPoc.t.sol",
+      "test": "test_reverting_refund_strands_message",
+      "status": "PASS",
+      "evidence": "The destination call succeeds but the refund reverts; status remains NEW and retryMessage(..., true) reverts with B_NON_RETRIABLE."
+    }
+  },
+  {
+    "title": "Timelock withdrawal signature can be replayed for future unlocks",
+    "severity": "Medium",
+    "file": "contracts/team/TimelockTokenPool.sol",
+    "lines": "166-174,208-220",
+    "function": "withdraw(address,bytes)",
+    "description": "The signed payload contains only a literal and _to. It has no nonce, amount, vesting period, contract address, chain ID, or expiry. Anyone can resubmit the same signature as more tokens unlock and withdraw each new tranche to _to, and the recipient cannot revoke or scope the authorization. The impact is loss of authorization control and withdrawal timing rather than direct theft.",
+    "poc": {
+      "file": "pocs/TrailOfBitsAuditPoc.t.sol",
+      "test": "test_signed_withdraw_replays_for_future_unlocks",
+      "status": "PASS",
+      "evidence": "One signature withdraws 500 tokens at the midpoint and the identical signature withdraws the remaining 500 after the vesting period."
+    }
+  }
+]

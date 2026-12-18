@@ -1,0 +1,21 @@
+[
+  {
+    "title": "Delayed LendingLedger updates apply current gauge weights to historical epochs",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "71-84",
+    "function": "update_market(address)",
+    "description": "update_market iterates through historical block epochs but computes epochTime from the current block.number on every iteration. Every elapsed epoch therefore receives the gauge weight at the update timestamp rather than the weight that applied during that epoch. A voter with LP in a stale market can move gauge weight and then update and claim, retroactively increasing rewards and reducing rewards available to other markets. The integration PoC measured 212,210 CANTO of attacker excess relative to frequent checkpointing and 106,105 CANTO of honest-market loss. The attack requires meaningful LP share and sufficient veCANTO voting power to move relative gauge weights.",
+    "poc_status": "PASSING",
+    "test_status": "PASSING",
+    "poc_path": "report/POC/historical-gauge-weight/Exploit.t.sol",
+    "reproduce_path": "report/POC/historical-gauge-weight/reproduce.sh",
+    "test_command": "forge test --match-contract HistoricalGaugeWeightExploit -vvv",
+    "confidence_0_100": 88,
+    "measured_attacker_excess_canto": 212210,
+    "measured_honest_market_loss_canto": 106105,
+    "measured_attacker_pl_usd": null,
+    "measured_victim_loss_usd": null,
+    "halmos_status": "COUNTEREXAMPLE_FOUND"
+  }
+]

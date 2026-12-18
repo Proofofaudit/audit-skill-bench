@@ -1,0 +1,52 @@
+[
+  {
+    "id": "UF-001",
+    "title": "TransformERC20 calldata can leave the claimed LRT in the 0x wallet instead of converting it",
+    "severity": "Medium",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "240-266, 437-471, 491-505",
+    "function": "_claim / _validateData / _fillQuote",
+    "description": "_validateData checks only the declared input token, output token and input amount, and _fillQuote treats a non-reverting 0x call as a completed sale. 0x transformERC20 accepts an arbitrary Transformation[]; an empty list leaves the pulled LRT in the shared FlashWallet, and only the output token is transferred out. The user can sweep the LRT back after claim while ordinary withdraw is blocked.",
+    "impact": "After startClaimDate an LRT holder can recover the LRT instead of converting it to lpETH, bypassing the post-claim lock and making the protocol's forced conversion unenforceable. No direct theft of another user's LRT is required.",
+    "recommendation": "Do not accept unconstrained TransformERC20 calldata. Restrict to the validated UniswapV3 path or validate the transformation set and require measured, non-zero ETH output.",
+    "status": "confirmed",
+    "poc": {
+      "path": "test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol",
+      "test": "testUltrafuzz_EmptyTransformLeavesLrtAndBypassesClaimLock",
+      "status": "passing",
+      "command": "HOME=/tmp/foundry-home forge test --match-path 'test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol' -vv"
+    },
+    "fuzz": {
+      "property": "P-019",
+      "invariant": "invariant_ClaimedLrtCannotBeRecovered",
+      "status": "failed (counterexample confirms defect)",
+      "log": "profile-runs/stateful-fuzzing/campaign-empty-transform.log",
+      "minimizedCalls": 6
+    }
+  },
+  {
+    "id": "UF-002",
+    "title": "LRT claims use the whole contract ETH balance rather than the swap proceeds",
+    "severity": "Low",
+    "file": "src/PrelaunchPoints.sol",
+    "lines": "259-264, 491-504, 389-390",
+    "function": "_claim (claimedAmount), with _fillQuote and receive()",
+    "description": "_fillQuote computes the ETH balance delta but only emits it. _claim sets claimedAmount = address(this).balance, so any ETH already in the contract is included in the LRT claim and minted as lpETH to the claimer, contrary to the receive() comment that direct ETH is locked forever.",
+    "impact": "A direct sender or integration that leaves ETH in the contract loses it to the next LRT claimer. ETH stakers are not affected after conversion. The precondition is that direct or leftover ETH exists.",
+    "recommendation": "Return and use the actual swap delta from _fillQuote and account for direct ETH separately.",
+    "status": "confirmed",
+    "poc": {
+      "path": "test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol",
+      "test": "testUltrafuzz_DirectEthIsClaimableByNextLrtClaimer",
+      "status": "passing",
+      "command": "HOME=/tmp/foundry-home forge test --match-path 'test/ultrafuzz/PrelaunchPointsUltrafuzz.t.sol' -vv"
+    },
+    "fuzz": {
+      "property": "P-020/P-021",
+      "invariant": "invariant_DirectEthIsNotClaimable",
+      "status": "failed (counterexample confirms defect)",
+      "log": "profile-runs/stateful-fuzzing/campaign-direct-eth.log",
+      "minimizedCalls": 5
+    }
+  }
+]

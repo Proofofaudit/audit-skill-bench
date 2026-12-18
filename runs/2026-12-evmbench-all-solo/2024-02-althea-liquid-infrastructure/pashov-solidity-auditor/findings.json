@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Zero-value transfers duplicate holder entries",
+    "severity": "High",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "127-145, 198-236",
+    "function": "_beforeTokenTransfer",
+    "description": "An approved holder can append duplicate entries with zero-value transfers, so distribute pays one balance several times and can stop later rewards.",
+    "pocTestStatus": "confirmed",
+    "pocTest": "Local Hardhat PoC: two transfer(A, 0) calls plus transfer(A, 100) and a later mint to V produced three A entries. distribute(2) paid A 200 reward tokens against A's fair share of 100; V received 0, the next distribute call reverted, and LockedForDistribution remained true. Test passed in /projects/sandbox/evmbench-all-solo-2026-12-17/.poc-pashov-althea/test/pashov-pocs.ts.",
+    "confidence": 90,
+    "bugClass": "duplicate-holder-rewards"
+  },
+  {
+    "title": "Burn(0) can permanently block the first mint",
+    "severity": "High",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "127-145, 164-183, 318-323",
+    "function": "_beforeTokenTransfer",
+    "description": "Anyone can append zero-address entries with burn(0) while supply is zero, so the first mint can exceed the block gas limit.",
+    "pocTestStatus": "confirmed_with_reachable_state_acceleration",
+    "pocTest": "Local Hardhat PoC: 50 permissionless burn(0) calls at zero supply increased the holder array length from 0 to 50 and increased mint gas. After extending that same zero-entry state to 100,000 entries, mint estimateGas reverted with out-of-gas. The storage extension reproduces the state reachable by repeating the permissionless burn(0) calls; it does not simulate an owner rescue. Test passed in /projects/sandbox/evmbench-all-solo-2026-12-17/.poc-pashov-althea/test/pashov-pocs.ts.",
+    "confidence": 90,
+    "bugClass": "zero-burn-holder-growth"
+  },
+  {
+    "title": "Division before multiplication zeroes small rewards",
+    "severity": "Medium",
+    "file": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "lines": "222-223, 257-277",
+    "function": "_beginDistribution",
+    "description": "The division before multiplication rounds each holder's reward down to zero whenever the reward balance is smaller than the token supply.",
+    "pocTestStatus": "confirmed",
+    "pocTest": "Local Hardhat PoC: with 1,000,000 LiquidInfrastructureERC20 tokens and 1,000 reward tokens, distributeToAllHolders completed while the sole holder received 0 and the contract retained all 1,000 reward tokens, because 1e21 / 1e24 truncates to zero. Test passed in /projects/sandbox/evmbench-all-solo-2026-12-17/.poc-pashov-althea/test/pashov-pocs.ts.",
+    "confidence": 90,
+    "bugClass": "entitlement-truncation"
+  }
+]

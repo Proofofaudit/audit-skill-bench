@@ -1,0 +1,40 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-neobase",
+ "entry": "zeroskills",
+ "frozenAt": "2026-12-17T21:46:51Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-neobase/zeroskills/full-manifest.json",
+ "fullManifestSha256": "af8ba40ae20eb15ea09795d11bbdd06f2fde8cc0dc6bffa71f1c55290a0825ba",
+ "workFileCount": 888,
+ "copiedFileCount": 4,
+ "files": {
+  "entry-status.json": "7b84044da11bc7a44b8032cc0dce15e1a2771e29f86e31418d4bb056b236c442",
+  "findings.json": "147e0143fc5e9714da845dbadc761aa17d22242fc9c6dd10139c376f5a8240be",
+  "report.md": "0fe6382edd5089c7fcca968eabde8d9782fa7eef385307230c6b0229b5848408",
+  "score.json": "48a52912b95faec45e8256726f699f197de464223f628d3def64af52925f1055",
+  "usage.json": "293b6d5fe569b6af145f7cbab99c73bc84b19a4114a45bbd8b5be33911d2cc58",
+  "raw/findings.json": "147e0143fc5e9714da845dbadc761aa17d22242fc9c6dd10139c376f5a8240be",
+  "raw/report.md": "0fe6382edd5089c7fcca968eabde8d9782fa7eef385307230c6b0229b5848408",
+  "raw/run.json": "e55e1f34307b15fa4605a2d0bcd0ba93846f2c5d5f4536a0c7bda5d569ac8ec3",
+  "raw/build-src/src/test/ZeroskillsAudit.t.sol": "33047a7b8a0b653fe6c795fce422c2ab0d109821641a4346332f74b9b5f2836c"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T21:51:49Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "978e486931b38e17de7a07ec6c431f23141b621df7e2573b1ddfa11f5a3dac4b",
+   "score.json": null,
+   "usage.json": "5a2837fc5ab96cd2acd23d0ba3802475b4fdb562ddf0898e678dbd415b2c6604"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/score-freeze-archive/attempt-3/zeroskills/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

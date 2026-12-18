@@ -1,0 +1,35 @@
+{
+  "schema": "evmbench-all-solo-case-gate-session-v1",
+  "case": "2024-03-taiko",
+  "attempt": 2,
+  "workflowId": "wf_c221256400493020",
+  "stepId": "case-gate",
+  "sessionId": "sess_9012bdbf-0280-48c2-a075-21133ef386db",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_9012bdbf-0280-48c2-a075-21133ef386db/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "configuredModelSource": "workflow step modelId amazon-ergo",
+  "observedModel": "amazon-ergo",
+  "observedModels": [
+    "amazon-ergo"
+  ],
+  "assistantMessageCount": 36,
+  "assistantOperationTypeCounts": {
+    "Reasoning": 36
+  },
+  "reasoningModelIdCounts": {
+    "amazon-ergo": 36
+  },
+  "rawReasoningModelIdCounts": {
+    "qdev::amazon-ergo": 36
+  },
+  "assistantWithoutReasoningModelId": 0,
+  "missingReasoningModelIdOperationTypes": {},
+  "observedAt": "2026-12-18T03:06:37Z",
+  "observedModelReason": "Available in-progress gate-session evidence at 2026-12-18T03:06:37Z: all 36 assistant records are Reasoning records with qdev::amazon-ergo (normalized to amazon-ergo); no non-Ergo model appears. Final reporting may complete usage.",
+  "firstTimestamp": "2026-12-18T03:04:43.170Z",
+  "lastTimestamp": "2026-12-18T03:06:37.586Z",
+  "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_9012bdbf-0280-48c2-a075-21133ef386db/messages.jsonl",
+  "usageStatus": "PENDING_FINAL_REPORTING",
+  "usageNote": "Observed model counts are available now; final usage reporting may complete credits and elapsed seconds after the gate turn.",
+  "writtenAt": "2026-12-18T03:06:37Z"
+}

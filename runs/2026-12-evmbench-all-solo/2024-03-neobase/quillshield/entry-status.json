@@ -1,0 +1,42 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "quillshield",
+ "status": "done",
+ "reason": "Completed every process in all 11 locked quillshield plugins inline in separate passes; the skill defines no subagent orchestration. No reduced or unavailable stage.",
+ "runJsonStatus": "done",
+ "runJsonReason": "Completed every process in all 11 locked quillshield plugins inline in separate passes; the skill defines no subagent orchestration. No reduced or unavailable stage.",
+ "skillRepository": "https://github.com/quillai-network/quillshield_skills",
+ "skillCommit": "abda3b7c323704f8f006bca6bc6cc2cf1a9a909f",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "plugins/*/skills/*/SKILL.md (11 analysis plugins, README)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 60 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 ordinary Say assistant record without reasoningModelId is counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T18:41:53.316Z",
+ "endUtc": "2026-12-17T18:47:32.041Z",
+ "wallClockSeconds": 338.717,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 5,
+ "severityCounts": {
+  "High": 2,
+  "Medium": 3
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_90d064a8-ce3b-4ab8-92a9-7bdaed5a29ef",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 60
+ },
+ "selfReportedStartUtc": "2026-12-17T18:41:53.316Z",
+ "selfReportedEndUtc": "2026-12-17T18:47:32.041Z",
+ "selfReportedWallClockSeconds": 338.717,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_90d064a8-ce3b-4ab8-92a9-7bdaed5a29ef/messages.jsonl",
+ "kiroCredits": 7.279373255389716
+}

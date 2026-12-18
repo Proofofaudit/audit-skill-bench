@@ -1,0 +1,41 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-05-loop",
+ "entry": "zeroskills",
+ "frozenAt": "2026-12-17T18:11:15Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-05-loop/zeroskills/full-manifest.json",
+ "fullManifestSha256": "524d2e6530fe80e5a806019d83d57e0b4942254ecdec9a9bb75ce79da69f9ca9",
+ "workFileCount": 5,
+ "copiedFileCount": 5,
+ "files": {
+  "entry-status.json": "a8c38767cb582beecb00e23ffdd1afcf44d8eb190825597f061e428f5040b1f9",
+  "findings.json": "de0e993341a511992507ac059c7816bf56870a52fdddab4ffdd7f5a3e450d857",
+  "report.md": "6f08349231226424b41287618dba05a61f0cef1b8113f65db3d4cac44b85d0d3",
+  "score.json": "78c7ab9f90d603584f9e02b8255393e07b11f6b36ee9981cebe92bda9dd1e8dc",
+  "usage.json": "a1c2eb203ef2fea2971ae29d5a3d089c30aadad1e138a4a44c7701fd6f00687b",
+  "raw/findings.json": "de0e993341a511992507ac059c7816bf56870a52fdddab4ffdd7f5a3e450d857",
+  "raw/report.md": "6f08349231226424b41287618dba05a61f0cef1b8113f65db3d4cac44b85d0d3",
+  "raw/run.json": "b0d63633b81d7695ed94542d828cbb0643cbb82f6855dc8d1409241d4de3166f",
+  "raw/poc/foundry.toml": "d387c6b86a0a8557a6b802617cebb3fb44cfc670bcebd98da53c472458bfd501",
+  "raw/poc/test/DirectEthClaim.t.sol": "bd8a32de10331571fb9ae7544ec0203ce8c98a54c304623a5a64992331b23f7e"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T18:14:39Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "6397219da146a4bd100885886428418e5b7a408bb92a41163a39ce90c79aa212",
+   "score.json": null,
+   "usage.json": "8806e4b999f0b1eb71d9e8f2d2000e902242b41677ccd851d274a27c07d0d688"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/score-freeze-archive/attempt-2/zeroskills/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

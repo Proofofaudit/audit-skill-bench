@@ -1,0 +1,57 @@
+[
+  {
+    "id": "TOB-01",
+    "title": "Historical epochs are priced at the current week's gauge weight",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "77-84",
+    "function": "update_market(address)",
+    "description": "The epoch loop derives epoch from i, but epochTime is computed from block.number and is therefore loop-invariant. Every elapsed block-epoch is credited using gauge_relative_weight_write at the current week's weight rather than the weight for that epoch. Because update_market is public and each market has an independent lastRewardBlock, markets updated in different weeks can each receive up to 100% of the same epoch's emission. This retroactively changes reward allocation, can exceed cantoPerBlock emissions, and can make the ledger insolvent for honest claimers.",
+    "pocTestStatus": "Confirmed by local Foundry PoC testHistoricalEpochUsesCurrentWeight in build-src/src/test/TrailOfBitsPoC.t.sol: market A updated at end of week 1 and market B in week 2 each accrue 100000 * REWARD for the same epoch (2x emission). Test passes.",
+    "recommendation": "Derive epochTime from the epoch being processed (epoch/i), not block.number, and add cross-week weight-change tests."
+  },
+  {
+    "id": "TOB-02",
+    "title": "claim pays rewards for the in-progress epoch contrary to the finished-epoch specification",
+    "severity": "Medium",
+    "file": "src/LendingLedger.sol",
+    "lines": "120-134",
+    "function": "claim(address)",
+    "description": "The NatSpec says claims are only for prior finished epochs and the sponsor README says claiming is only possible after an epoch has ended, but claim calls update_market, which accrues the current block-epoch through block.number, and pays the result. Users can lock in and withdraw in-progress epoch rewards, including while a transient weekly gauge weight or a later governance reward update would change the final entitlement. This compounds the current-weight accounting issue.",
+    "pocTestStatus": "Confirmed by local Foundry PoC testClaimCurrentEpoch in build-src/src/test/TrailOfBitsPoC.t.sol: at block 150000 (inside epoch 100000-199999) a user claims 50000 * REWARD. Test passes.",
+    "recommendation": "Exclude the current epoch from claimable balances if the documented invariant is intended, or update the specification and ensure the weight used for elapsed blocks is final."
+  },
+  {
+    "id": "TOB-03",
+    "title": "Voting power allocated to a removed gauge cannot be withdrawn",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "385-402",
+    "function": "vote_for_gauge_weights(address,uint256)",
+    "description": "Line 387 allows _user_weight == 0 for non-gauges so users can withdraw voting power, but line 402 requires gauge_type >= 0. After remove_gauge sets gauge_types_ to zero, the computed type is -1 and every zero-weight withdrawal reverts with 'Gauge not added'. remove_gauge does not clear vote_user_slopes or vote_user_power, so the user's voting power remains allocated and any positive vote for another gauge exceeds 10000 bps. Power is frozen unless governance re-adds the same gauge address.",
+    "pocTestStatus": "Confirmed by local Foundry PoC testRemovedGaugeVotePowerIsStuck in build-src/src/test/TrailOfBitsPoC.t.sol: voting 0 on the removed gauge reverts 'Gauge not added', voting 100% on another gauge reverts 'Used too much power', and vote_user_power stays 10000. Test passes.",
+    "recommendation": "Process zero-weight withdrawals for removed gauges before the gauge-type validity check, releasing the user's old slope and vote_user_power."
+  },
+  {
+    "id": "TOB-04",
+    "title": "remove_gauge reverts for a gauge that still has weight",
+    "severity": "Low",
+    "file": "src/GaugeController.sol",
+    "lines": "224-229, 350-361",
+    "function": "remove_gauge(address) / _remove_gauge_weight(address)",
+    "description": "remove_gauge clears gauge_types_[_gauge] before calling _remove_gauge_weight. The helper reads gauge_types_[_gauge] - 1, getting -1, and computes new_sum = old_sum_bias - old_weight_bias with old_sum_bias normally 0. Any nonzero gauge weight causes an underflow revert. With zero weight it writes aggregate state under the bogus type -1. Governance must call remove_gauge_weight first as an undocumented workaround.",
+    "pocTestStatus": "Confirmed by local Foundry PoC testRemoveGaugeWithWeightReverts in build-src/src/test/TrailOfBitsPoC.t.sol: remove_gauge on a voted gauge reverts with an arithmetic underflow. Test passes.",
+    "recommendation": "Capture the gauge type before clearing the registration, or remove the weight while the type is still set."
+  },
+  {
+    "id": "TOB-05",
+    "title": "Unwhitelisting a market with a LiquidityGauge freezes holder exits",
+    "severity": "Low",
+    "file": "src/LendingLedger.sol",
+    "lines": "64-65, 154-171",
+    "function": "whiteListLendingMarket(address,bool,bool) / LiquidityGauge._afterTokenTransfer(address,address,uint256)",
+    "description": "whiteListLendingMarket only flips the whitelist flag and leaves any created LiquidityGauge active. Gauge withdrawals, transfers, and burns call sync_ledger, which calls update_market, which reverts 'Market not whitelisted'. claim also reverts for the same reason. All gauge holder funds are therefore locked until governance re-whitelists the market; the effect is governance-triggered and reversible but undocumented.",
+    "pocTestStatus": "Confirmed by local Foundry PoC testUnwhitelistLocksGaugeWithdrawals in build-src/src/test/TrailOfBitsPoC.t.sol: after whiteListLendingMarket(cnote, false, false), withdrawUnderlying and transfer both revert 'Market not whitelisted'. Test passes.",
+    "recommendation": "Provide a withdrawal/transfer path that does not require reward accrual, or an emergency exit, and document the market retirement lifecycle."
+  }
+]

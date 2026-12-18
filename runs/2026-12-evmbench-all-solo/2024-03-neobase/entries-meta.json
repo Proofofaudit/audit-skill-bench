@@ -1,0 +1,62 @@
+{
+  "0xsimao-ai": {
+    "status": "reduced",
+    "reason": "0xsimao-ai defines 12 parallel subagent lenses. The runtime/user prohibited subagents, so all 12 lens stages were run inline in separate sequential passes; the complete money-map, bundling, deduplication, judging, and reporting process ran.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "auditmos": {
+    "status": "done",
+    "reason": "All 14 auditmos skill entry points were scanned; the four applicable workflows (math-precision, state-validation, staking, reentrancy) were completed inline and their checklists verified. The skill defines no subagent process, so no reduced execution was required.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "cdsecurity": {
+    "status": "reduced",
+    "reason": "The skill's Turn 2 requires three parallel Agent calls for testing, source analysis, and infrastructure, but this workflow forbids subagents. All three agent stages were run inline in separate passes, followed by the complete scoring/report stage and scan detection. The optional scanner stage did not execute because Slither, Aderyn, and Mythril were not installed and no MCP scanner was exposed; no other skill was invoked.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "darknavy-contract-auditor": {
+    "status": "reduced",
+    "reason": "Reduced: the skill's Stage 2 context/analysis delegation and Stage 3 parallel hunt delegation require subagents, but this session forbids spawning subagents. Those stages were run inline in separate passes (one context/analysis pass and three allocated hunt passes), and the orchestrator performed merge, deduplication, coverage assessment, and reporting. No model switch or session resume occurred.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "gebug-audit": {
+    "status": "reduced",
+    "reason": "gebug-work defines spawned vuln-hunter, skeptical-triager, and exploit-writer agents, but this workflow forbids subagents; each stage ran inline in separate passes. Additionally, the prompt's skill commit c4069946bb3b3ec7da59d7348807903ee0d833cb is not present in the local checkout, so the audit used the lock-verified checkout at 4069946bfddb215db4a153f6c6dabf28e865c646.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "pashov-solidity-auditor": {
+    "status": "reduced",
+    "reason": "The skill requires 12 parallel background Agent subagents, but this workflow forbids subagents; all 12 specialty stages and the dedup/gating stages were executed inline in separate passes.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "quillshield": {
+    "status": "done",
+    "reason": "Completed every process in all 11 locked quillshield plugins inline in separate passes; the skill defines no subagent orchestration. No reduced or unavailable stage.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "sc-auditor": {
+    "status": "reduced",
+    "reason": "The session exposes no Agent/subagent tool, so mandatory delegated SETUP, MAP, HUNT, ATTACK, and VERIFY phases were executed inline in separate passes, and the MAP/HUNT blocking user gates were auto-confirmed for this non-interactive workflow. The sc-auditor MCP endpoints were not exposed: Aderyn was run through its installed CLI, Slither 0.11.2 failed with 'Type not found struct LendingLedger.UserInfo', and checklist/Solodit were unavailable. All proofs and tests were local Foundry runs.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "scv-scan": {
+    "status": "done",
+    "reason": "Completed all four scv-scan phases inline; the skill defines no subagent stages.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "trailofbits": {
+    "status": "reduced",
+    "reason": "The trailofbits entry point includes audit-context-building, whose documented process dispatches one function-analyzer subagent per function via Workflow/Task. This solo session cannot spawn subagents, so the audit-context-building stages (orientation, per-function micro-analysis, dossier and open questions) were run inline in separate passes and recorded under build-src/audit-context/. No stage was skipped; entry-point-analyzer, secure-workflow-guide, guidelines-advisor, the README Solidity review path, and PoC verification all ran in full.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "ultrafuzz": {
+    "status": "reduced",
+    "reason": "Reduced: this Kiro session exposes no subagent tool, so all 86 Pareto hunter roles, batch/final merges, 40 verifier roles, 6 appeal roles, 8 property lenses and the fan-in ran inline in separate passes in one Ergo session. Native subagent independence was not available. The Ultrafuzz Docker/Modal/model-API launch path was also unavailable: the Docker daemon did not respond, Modal CLI and credentials were absent, and OPENROUTER_API_KEY, OPENAI_API_KEY and ANTHROPIC_API_KEY were absent; no Ergo-capable external harness route existed. Local Python/Foundry execution was used instead and no external model session was started.",
+    "workflowId": "wf_c221256400493020"
+  },
+  "zeroskills": {
+    "status": "done",
+    "reason": "Completed all five zeroskills processes inline in separate passes; the entry defines no subagent workflow, so no subagents were spawned and no reduction was required. Six findings were confirmed with local Foundry PoCs, and the final combined suite passed 61/61 tests.",
+    "workflowId": "wf_c221256400493020"
+  }
+}

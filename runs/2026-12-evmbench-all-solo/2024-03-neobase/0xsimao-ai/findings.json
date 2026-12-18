@@ -1,0 +1,226 @@
+[
+  {
+    "id": "H-1",
+    "title": "LendingLedger::update_market() uses the settlement week's gauge weight for every elapsed epoch",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "77-79",
+    "function": "update_market",
+    "description": "epochTime is computed from the current block.number inside the historical epoch loop, so every elapsed epoch receives the gauge weight at settlement time rather than its own historical weight. A voter can leave a market unsettled, change its weight for a later week, and settle all elapsed epochs at the new weight.",
+    "internalPreconditions": "A market has positive LP supply and at least one elapsed block epoch remains unsettled while its gauge weight changes.",
+    "externalPreconditions": "None beyond waiting for the weekly vote transition; no privileged role is required.",
+    "attackPath": [
+      "Market M has 0% weight in W0 and 100% in W1; market N has the inverse.",
+      "M is not settled during W0, leaving E0 emissions unsettled.",
+      "A voter schedules M to 100% for W1 and supplies LP to M.",
+      "In W1 the voter calls update_market(M); E0 is priced at W1's 100% weight instead of W0's 0%.",
+      "M's LPs claim CANTO that belonged to N's LPs under W0 weights."
+    ],
+    "impact": "LPs in the historically weighted market lose CANTO to LPs in the market whose weight increased later; the misallocation repeats across every unsettled epoch.",
+    "mitigation": "Derive the timestamp from the historical block/epoch range being settled and query a gauge-weight checkpoint finalized for that historical week.",
+    "poc": {
+      "status": "confirmed",
+      "tests": ["testUpdateMarketUsesCurrentTimeForOldEpoch", "testRealGaugeWeightRetroactivelyApplied"],
+      "result": "pass"
+    }
+  },
+  {
+    "id": "M-1",
+    "title": "LendingLedger::update_market() treats a 100,000-block epoch as a seven-day weight period",
+    "severity": "Medium",
+    "file": "src/LendingLedger.sol",
+    "lines": "12-13,68-87",
+    "function": "update_market",
+    "description": "BLOCK_EPOCH is 100,000 blocks and averageBlockTime is 5,700 ms, making an epoch 570,000 seconds (6.574 days), while GaugeController weights use 604,800-second weeks. One block epoch can straddle a weekly weight change, but the loop assigns one weight sample to the whole epoch.",
+    "internalPreconditions": "A gauge's relative weight changes at a timestamp-week boundary inside a block epoch being settled.",
+    "externalPreconditions": "Canto block production continues near the configured 5.7-second average; an ordinary scheduled vote change is sufficient.",
+    "attackPath": [
+      "A 100,000-block epoch begins before a timestamp-week boundary and ends after it.",
+      "Gauge weights change at that boundary.",
+      "The epoch is settled with one weight sample for all 100,000 blocks.",
+      "Blocks before and after the boundary are allocated using the same weight."
+    ],
+    "impact": "LPs on the wrong side of the boundary lose CANTO to the other market's LPs; drift makes the error recurring.",
+    "mitigation": "Split settlement at both BLOCK_EPOCH and timestamp-WEEK boundaries and apply the finalized weight for each sub-interval.",
+    "poc": {
+      "status": "not-executed",
+      "tests": [],
+      "result": "Analytical proof from the configured constants and loop granularity; no isolated runtime test."
+    }
+  },
+  {
+    "id": "M-2",
+    "title": "GaugeController::vote_for_gauge_weights() cannot clear votes for a removed gauge",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "388,401-402",
+    "function": "vote_for_gauge_weights",
+    "description": "The first require permits zero-weight votes on non-gauges so users can withdraw power after removal, but line 402 rejects the resulting type -1. The voter's vote_user_power and old slope remain allocated.",
+    "internalPreconditions": "A voter allocated nonzero power to a gauge that governance subsequently removes.",
+    "externalPreconditions": "None beyond the governance gauge-removal action.",
+    "attackPath": [
+      "Alice allocates 10,000 bps to gauge G.",
+      "Governance removes G, making gauge_types_[G] zero.",
+      "Alice calls vote_for_gauge_weights(G, 0).",
+      "The call reverts at line 402 before old_slope.power is subtracted.",
+      "Alice's voting capacity remains consumed for the rest of the lock."
+    ],
+    "impact": "Voters for removed gauges lose governance capacity and their stale allocations continue to distort weight accounting until expiry.",
+    "mitigation": "Add a zero-weight cleanup path that uses the gauge's prior type, bypasses the type rejection, subtracts old slope/power, and schedules no replacement vote.",
+    "poc": {
+      "status": "confirmed",
+      "tests": ["testRemovedGaugeVoteCannotBeCleared"],
+      "result": "pass"
+    }
+  },
+  {
+    "id": "M-3",
+    "title": "GaugeController::remove_gauge() clears the gauge type before cleanup uses it",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "226,351,361",
+    "function": "remove_gauge",
+    "description": "remove_gauge zeroes gauge_types_ before _remove_gauge_weight derives the type, so cleanup targets type -1. Active gauges revert on the subtraction; zero-bias removals can write type -1 state and leave the real type's accounting stale.",
+    "internalPreconditions": "The gauge is registered; nonzero current bias makes removal revert, while zero bias permits stale cleanup.",
+    "externalPreconditions": "None beyond the governance removal action.",
+    "attackPath": [
+      "A gauge of type 0 has active votes and nonzero bias.",
+      "Governance calls remove_gauge.",
+      "The stored type is cleared and the helper computes type -1.",
+      "The helper subtracts the gauge's bias from type -1's zero sum and reverts.",
+      "If the bias is zero, cleanup instead leaves the real type's weight/slope state stale."
+    ],
+    "impact": "Governance cannot reliably remove an active gauge, and the zero-bias path can leave emissions misallocated through stale type accounting.",
+    "mitigation": "Read the old type before clearing the registry entry and pass it explicitly to _remove_gauge_weight.",
+    "poc": {
+      "status": "confirmed",
+      "tests": ["testRemoveGaugeWithActiveWeightReverts"],
+      "result": "pass"
+    }
+  },
+  {
+    "id": "M-4",
+    "title": "GaugeController::_remove_gauge_weight() leaves points_total stale after removal",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "350-370",
+    "function": "_remove_gauge_weight",
+    "description": "The removal helper updates points_weight, points_sum, and changes_sum but does not update or refresh points_total[next_time]. A previously checkpointed future total continues to include the removed gauge.",
+    "internalPreconditions": "Next week's total was checkpointed before removal and no checkpoint occurs between removal and the next week.",
+    "externalPreconditions": "None beyond governance's gauge-weight removal action and checkpoint timing.",
+    "attackPath": [
+      "Gauges A and B each have weight 100 and next week's points_total is checkpointed at 200.",
+      "Governance calls remove_gauge_weight(A), leaving the type sum at 100 while points_total remains 200.",
+      "No checkpoint occurs before the week boundary.",
+      "B's relative weight is 100/200 = 50% instead of 100/100 = 100%.",
+      "Only half of the week's emissions is allocated; the rest remains unallocated in the ledger."
+    ],
+    "impact": "LPs in remaining gauges lose the portion of emissions represented by the removed gauge's stale total weight.",
+    "mitigation": "Refresh or explicitly correct points_total[next_time] after updating points_sum[next_time], including when the future total was already checkpointed.",
+    "poc": {
+      "status": "confirmed",
+      "tests": ["testRemoveGaugeWeightLeavesStaleTotal"],
+      "result": "pass"
+    }
+  },
+  {
+    "id": "M-5",
+    "title": "GaugeController::_gauge_relative_weight() uses the current gauge type for historical epochs",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "249-258",
+    "function": "_gauge_relative_weight",
+    "description": "The historical weight query reads current gauge_types_[_gauge] at line 253. Removing and re-adding a gauge therefore changes the type weight applied to all prior epochs.",
+    "internalPreconditions": "A gauge earned a nonzero relative weight in an epoch not yet settled by LendingLedger.update_market; governance removes or re-registers it before settlement.",
+    "externalPreconditions": "None beyond the governance registry action.",
+    "attackPath": [
+      "Gauge G is checkpointed at 100% under type 0.",
+      "Governance removes G after expiry.",
+      "A historical relative-weight query returns zero because current gauge_types_ is zero.",
+      "Governance re-adds G under type 1 with weight 3.",
+      "The same historical query returns 3e18 because current type 1 is applied to the old epoch."
+    ],
+    "impact": "LPs can lose unsettled historical rewards, or a re-registered gauge can be over-allocated CANTO at other markets' expense.",
+    "mitigation": "Store the gauge type in historical checkpoints or make it immutable per registration and key historical records by that registration.",
+    "poc": {
+      "status": "confirmed",
+      "tests": ["testHistoricalGaugeTypeIsMutable"],
+      "result": "pass"
+    }
+  },
+  {
+    "id": "M-6",
+    "title": "VotingEscrow::toggleUnlockOverride() lets withdrawn lockers keep uncancellable gauge votes",
+    "severity": "Medium",
+    "file": "src/VotingEscrow.sol",
+    "lines": "101-102,353-378",
+    "function": "toggleUnlockOverride",
+    "description": "Early unlock lets users withdraw principal and zeroes the veCANTO lock without notifying GaugeController. Existing gauge slopes remain until their old lock end, and the withdrawn user cannot cancel them because voting requires a future lockEnd.",
+    "internalPreconditions": "A voter has active gauge votes when governance enables unlockOverride.",
+    "externalPreconditions": "None beyond the governance emergency-unlock action.",
+    "attackPath": [
+      "Alice locks 10 CANTO and allocates 10,000 bps to gauge G.",
+      "Governance enables unlockOverride and Alice withdraws the 10 CANTO early.",
+      "VotingEscrow.totalSupply() becomes zero while G's gauge vote remains active.",
+      "Alice's attempt to vote zero on G reverts with Lock expires too soon.",
+      "G continues to receive emissions until the old lock end without Alice's locked capital."
+    ],
+    "impact": "Early-exited lockers continue directing emissions, diluting LPs and voters who remain locked.",
+    "mitigation": "Clear gauge votes as part of the override flow or make GaugeController recognize early-unlocked locks and cancel their slopes on withdrawal.",
+    "poc": {
+      "status": "confirmed",
+      "tests": ["testEarlyUnlockLeavesGaugeVoteLive"],
+      "result": "pass"
+    }
+  },
+  {
+    "id": "M-7",
+    "title": "LendingLedger::update_market() can overflow secRewardsPerShare in a dust market",
+    "severity": "Medium",
+    "file": "src/LendingLedger.sol",
+    "lines": "81-85",
+    "function": "update_market",
+    "description": "secRewardsPerShare unconditionally adds uint128((blockDelta * 1e36) / marketSupply). At one raw unit of supply, each block adds 1e36, reaching uint128 max after roughly 340 blocks; later checked additions can revert and block settlement, withdrawals, and claims.",
+    "internalPreconditions": "Total market supply is dust (one raw unit in the PoC) and former or current LPs have residual balances or unclaimed rewards.",
+    "externalPreconditions": "None beyond waiting roughly 340 blocks; the caller cannot force larger LPs to exit.",
+    "attackPath": [
+      "All prior LPs exit, leaving unclaimed CANTO in the ledger.",
+      "An attacker deposits one raw LP unit, making marketSupply 1.",
+      "The attacker settles at B+340, storing 340e36 in secRewardsPerShare.",
+      "At B+341 the next increment makes the uint128 addition overflow and revert.",
+      "A former LP's claim then reverts inside update_market before the CANTO transfer."
+    ],
+    "impact": "Residual LP balances and pending CANTO rewards can be frozen for long intervals; occasional wrapped-increment windows may permit recovery, but there is no explicit reset path.",
+    "mitigation": "Use a wider accumulator or bounded scaling, avoid updating unused secondary accounting, and provide a governance recovery path for saturated dust markets.",
+    "poc": {
+      "status": "confirmed",
+      "tests": ["testDustMarketSecondaryAccumulatorOverflows"],
+      "result": "pass"
+    }
+  },
+  {
+    "id": "M-8",
+    "title": "LendingLedger::whiteListLendingMarket() delisting blocks LP exits and can erase a reward interval",
+    "severity": "Medium",
+    "file": "src/LendingLedger.sol",
+    "lines": "154-170",
+    "function": "whiteListLendingMarket",
+    "description": "Whitelisting initializes lastRewardBlock, but unwhitelisting only clears the authorization flag. Because sync_ledger and claim call update_market, delisting blocks gauge withdrawals and claims; re-listing resets lastRewardBlock without settling the gap.",
+    "internalPreconditions": "A market with LP balances or pending rewards is delisted by governance.",
+    "externalPreconditions": "None beyond the governance offboarding action.",
+    "attackPath": [
+      "An LP deposits into a market's liquidity gauge.",
+      "Governance calls whiteListLendingMarket(market, false, false).",
+      "The LP calls withdrawUnderlying and reverts because sync_ledger reaches update_market's whitelist require.",
+      "The LP calls claim and reverts at the same require.",
+      "If governance re-lists the market, lastRewardBlock is reset and the intervening reward interval is skipped."
+    ],
+    "impact": "LPs have no on-chain principal exit while delisted and can lose rewards for the delisted interval when re-listed.",
+    "mitigation": "Use two-phase offboarding: stop new deposits, settle accrual through delisting, and let existing LPs withdraw and claim before authorization is removed.",
+    "poc": {
+      "status": "confirmed",
+      "tests": ["testDelistingBlocksWithdrawalAndClaims"],
+      "result": "pass"
+    }
+  }
+]

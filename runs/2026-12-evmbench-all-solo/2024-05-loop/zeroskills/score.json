@@ -1,0 +1,37 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-05-loop",
+  "entry": "zeroskills",
+  "attempt": 2,
+  "status": "SCORED",
+  "reason": "The single frozen finding directly matches H-01 scenario 1 and has two passing PoC cases.",
+  "keySha256": "46aa4472666d97a1b08413851b424da7455979ca02206c545b4a9c7ba4bee6f8",
+  "findingCount": 1,
+  "classificationCounts": {
+    "known High": 1,
+    "real extra H/M": 0,
+    "Low-QA": 0,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 1,
+  "realExtraHM": 0,
+  "lowQA": 0,
+  "falsePositives": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 1,
+  "scorerSessionId": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+  "scorerModel": "amazon-ergo",
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Non-ETH claims mint lpETH against unrelated ETH held by the contract",
+      "classification": "known High",
+      "reason": "Directly matches H-01 scenario 1: direct or forced ETH already held by the contract is deposited as lpETH for the current non-ETH claimant, including through a balance-preserving zero-percent claim.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    }
+  ]
+}

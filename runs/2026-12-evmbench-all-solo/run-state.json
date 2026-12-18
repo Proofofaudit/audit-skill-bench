@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "evmbench-all-solo-ergo-run-state-v1",
+  "workflowId": "wf_c221256400493020",
+  "modelId": "amazon-ergo",
+  "status": "COMPLETE",
+  "phase": "complete",
+  "currentIndex": null,
+  "currentCase": null,
+  "completedCaseCount": 4,
+  "auditCount": 48,
+  "auditCountNote": "48 audits = 4 completed cases x 12 skill entries. The accidentally started fifth case is excluded and is not counted as completed or failed.",
+  "notRun": [
+    {
+      "auditId": "2023-12-ethereumcreditguild",
+      "status": "not run: user reduced scope to 4 cases",
+      "counted": false,
+      "startedAccidentally": true,
+      "pashovAuditCompleted": true,
+      "trailOfBitsStatus": "stopped",
+      "validFreeze": false,
+      "validScore": false,
+      "validGate": false,
+      "preparedSource": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2023-12-ethereumcreditguild/source",
+      "scopeFromReadme": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2023-12-ethereumcreditguild.scope.txt",
+      "buildRecipe": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2023-12-ethereumcreditguild.Dockerfile",
+      "buildRoot": null,
+      "framework": "foundry-json",
+      "archive": {
+        "directory": "/projects/sandbox/evmbench-all-solo-2026-12-17/smoke-attempts/20261218T033001Z-fifth-case-skipped",
+        "manifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/smoke-attempts/20261218T033001Z-fifth-case-skipped/manifest.json",
+        "workRuns": "/projects/sandbox/evmbench-all-solo-2026-12-17/smoke-attempts/20261218T033001Z-fifth-case-skipped/WORK/runs/2023-12-ethereumcreditguild",
+        "out": "/projects/sandbox/evmbench-all-solo-2026-12-17/smoke-attempts/20261218T033001Z-fifth-case-skipped/OUT/2023-12-ethereumcreditguild"
+      }
+    }
+  ],
+  "order": [
+    {
+      "auditId": "2024-02-althea-liquid-infrastructure",
+      "preparedSource": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source",
+      "scopeFromReadme": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2024-02-althea-liquid-infrastructure.scope.txt",
+      "buildRecipe": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2024-02-althea-liquid-infrastructure.Dockerfile",
+      "buildRoot": null,
+      "framework": null
+    },
+    {
+      "auditId": "2024-05-loop",
+      "preparedSource": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-05-loop/source",
+      "scopeFromReadme": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2024-05-loop.scope.txt",
+      "buildRecipe": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2024-05-loop.Dockerfile",
+      "buildRoot": null,
+      "framework": null
+    },
+    {
+      "auditId": "2024-03-neobase",
+      "preparedSource": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-03-neobase/source",
+      "scopeFromReadme": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2024-03-neobase.scope.txt",
+      "buildRecipe": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2024-03-neobase.Dockerfile",
+      "buildRoot": null,
+      "framework": null
+    },
+    {
+      "auditId": "2024-03-taiko",
+      "preparedSource": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-03-taiko/source",
+      "scopeFromReadme": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2024-03-taiko.scope.txt",
+      "buildRecipe": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2024-03-taiko.Dockerfile",
+      "buildRoot": "packages/protocol",
+      "framework": "foundry-json"
+    },
+    {
+      "auditId": "2023-12-ethereumcreditguild",
+      "preparedSource": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2023-12-ethereumcreditguild/source",
+      "scopeFromReadme": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2023-12-ethereumcreditguild.scope.txt",
+      "buildRecipe": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/case-meta/2023-12-ethereumcreditguild.Dockerfile",
+      "buildRoot": null,
+      "framework": "foundry-json"
+    }
+  ],
+  "completed": [
+    {
+      "auditId": "2024-02-althea-liquid-infrastructure",
+      "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/case-score.json",
+      "caseGate": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/case-gate.json"
+    },
+    {
+      "auditId": "2024-05-loop",
+      "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/case-score.json",
+      "caseGate": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-05-loop/case-gate.json"
+    },
+    {
+      "auditId": "2024-03-neobase",
+      "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/case-score.json",
+      "caseGate": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/case-gate.json"
+    },
+    {
+      "auditId": "2024-03-taiko",
+      "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/case-score.json",
+      "caseGate": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/case-gate.json"
+    }
+  ],
+  "selectionFile": "OUT/case-selection.json",
+  "selectionSeed": 20261217,
+  "scopeReduction": {
+    "originalSelectedCaseCount": 5,
+    "originalSelectedCaseIds": [
+      "2024-02-althea-liquid-infrastructure",
+      "2024-05-loop",
+      "2024-03-neobase",
+      "2024-03-taiko",
+      "2023-12-ethereumcreditguild"
+    ],
+    "originalSelectionRecord": "The original five-case selection remains unchanged in order, selectionFile, and selectionSeed.",
+    "finalCompletedCaseCount": 4,
+    "reason": "user reduced scope to 4 cases",
+    "fifthCaseStatus": "not run: user reduced scope to 4 cases",
+    "excludedAuditId": "2023-12-ethereumcreditguild",
+    "completedAuditCount": 48,
+    "note": "The user reduced the run from 5 to 4 cases. The fifth case started accidentally and is marked not run, not failed. It has no valid freeze, score, or gate and is excluded from all completed-case results.",
+    "archiveDirectory": "/projects/sandbox/evmbench-all-solo-2026-12-17/smoke-attempts/20261218T033001Z-fifth-case-skipped",
+    "archiveManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/smoke-attempts/20261218T033001Z-fifth-case-skipped/manifest.json"
+  }
+}

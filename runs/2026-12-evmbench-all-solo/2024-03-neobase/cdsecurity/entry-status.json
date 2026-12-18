@@ -1,0 +1,39 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "cdsecurity",
+ "status": "reduced",
+ "reason": "The skill's Turn 2 requires three parallel Agent calls for testing, source analysis, and infrastructure, but this workflow forbids subagents. All three agent stages were run inline in separate passes, followed by the complete scoring/report stage and scan detection. The optional scanner stage did not execute because Slither, Aderyn, and Mythril were not installed and no MCP scanner was exposed; no other skill was invoked.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "The skill's Turn 2 requires three parallel Agent calls for testing, source analysis, and infrastructure, but this workflow forbids subagents. All three agent stages were run inline in separate passes, followed by the complete scoring/report stage and scan detection. The optional scanner stage did not execute because Slither, Aderyn, and Mythril were not installed and no MCP scanner was exposed; no other skill was invoked.",
+ "skillRepository": "https://github.com/CDSecurity/cdsecurity-skills",
+ "skillCommit": "930cc41bf0baa36d46e7d49f7e9db20226869ddf",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE)",
+ "entryPoint": "audit-prep/SKILL.md (audit-readiness checker, not a bug finder)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 88 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 1 ordinary Say assistant record without reasoningModelId is counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T20:59:21.885Z",
+ "endUtc": "2026-12-17T21:03:44.978Z",
+ "wallClockSeconds": 263.086,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 0,
+ "severityCounts": {},
+ "environmentNotes": [],
+ "sessionId": "sess_99d5e738-31db-4a17-85b8-eff99b3def3c",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 88
+ },
+ "selfReportedStartUtc": "2026-12-17T20:59:21.885Z",
+ "selfReportedEndUtc": "2026-12-17T21:03:44.978Z",
+ "selfReportedWallClockSeconds": 263.086,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_99d5e738-31db-4a17-85b8-eff99b3def3c/messages.jsonl",
+ "kiroCredits": 5.989544131011607
+}

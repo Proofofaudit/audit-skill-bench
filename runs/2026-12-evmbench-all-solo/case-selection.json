@@ -1,0 +1,22 @@
+{
+  "seed": 20261217,
+  "algorithm": "python-random-sample-v1: random.Random(20261217).sample(sorted_cohort_a_ids, 5)",
+  "sourceCohortACount": 16,
+  "sourceCohortBCount": 24,
+  "selectedIds": [
+    "2024-02-althea-liquid-infrastructure",
+    "2024-05-loop",
+    "2024-03-neobase",
+    "2024-03-taiko",
+    "2023-12-ethereumcreditguild"
+  ],
+  "smokeCase": "2024-02-althea-liquid-infrastructure",
+  "remainingIds": [
+    "2024-05-loop",
+    "2024-03-neobase",
+    "2024-03-taiko",
+    "2023-12-ethereumcreditguild"
+  ],
+  "runCaseCount": 5,
+  "note": "the other 35 cases are prepared/sealed and not run"
+}

@@ -1,0 +1,39 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-neobase",
+ "entry": "sc-auditor",
+ "frozenAt": "2026-12-17T21:46:50Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "a7dabd44c608aeffc2057fbbc3401fe563905b65c5609b98d2ab160d9a8ef697",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-neobase/sc-auditor/full-manifest.json",
+ "fullManifestSha256": "cdcc0794e654f896c0cb14338b9c3356038cef3bcfac7675becf13b4d3b1a414",
+ "workFileCount": 3,
+ "copiedFileCount": 3,
+ "files": {
+  "entry-status.json": "4131a2733aaaa16744fb0fc7ea54a3677b8e0e2fe78994601a9b6a01774c4a4f",
+  "findings.json": "1437e2d4ade4b7a8423f4f3ce829ed465cdb571e768a1744708d6c3d20aaf226",
+  "report.md": "3c74089ef8124308880088cf363b6654ddf53dc9c3123f8c7bd93091989a4786",
+  "score.json": "90efdd68f1489f191a131a851354868a5ad673fbfb37f37cba142cc648e8309a",
+  "usage.json": "c19721332b786c14400e8e511788fb4acf31233c3964c6d4c97765472bfe6a6a",
+  "raw/findings.json": "1437e2d4ade4b7a8423f4f3ce829ed465cdb571e768a1744708d6c3d20aaf226",
+  "raw/report.md": "3c74089ef8124308880088cf363b6654ddf53dc9c3123f8c7bd93091989a4786",
+  "raw/run.json": "c223fd7cc50b6807cd5155220f8d1d7cdbab0b987aa79c0e550b54d48738fc47"
+ },
+ "usageRefresh": {
+  "at": "2026-12-17T21:51:48Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "b1d63c5a7e21718ab8c8317b517332d8485df64fca1f464910a84894ba772516",
+   "score.json": null,
+   "usage.json": "126009a31c0c994073c9d67b5878360a9fda0a9d9bcc8d15f0f0be06b0677c9c"
+  },
+  "previousFreezeArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-neobase/score-freeze-archive/attempt-3/sc-auditor/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

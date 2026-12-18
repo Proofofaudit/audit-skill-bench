@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Delayed epochs use update-time gauge weight",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "77-84",
+    "function": "update_market",
+    "description": "epochTime is computed once from the current block before the loop and passed to gauge_relative_weight_write for every elapsed epoch. A delayed permissionless update therefore assigns earlier rewards using the current vote weight. In the PoC, market A has 1e18 historical weight at the first weekly checkpoint but receives zero accumulator while market B receives nonzero backfilled rewards. Other markets and their users lose CANTO rewards.",
+    "poc": "fuzzing/workspace/test/ultrafuzz-fuzz/UpdateMarketEpochWeight.t.sol::testBackfilledEpochsUseWeightAtUpdateTime",
+    "testStatus": "confirmed",
+    "candidateId": "C-001",
+    "propertyIds": ["P-009"]
+  },
+  {
+    "title": "remove_gauge clears type before cleanup",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "217-238,287-314",
+    "function": "remove_gauge / _remove_gauge_weight",
+    "description": "remove_gauge sets gauge_types_[_gauge] to zero before _remove_gauge_weight reads it, so the helper uses type -1 and reads points_sum[-1] and changes_sum[-1]. A registered gauge with nonzero weight causes an underflow and cannot be removed directly. A workaround exists: remove_gauge_weight first, then remove_gauge.",
+    "poc": "fuzzing/workspace/test/ultrafuzz-fuzz/GaugeRemoval.t.sol::testRemoveActiveGaugeReverts and testRemoveWeightFirstIsWorkaround",
+    "testStatus": "confirmed",
+    "candidateId": "C-002",
+    "propertyIds": ["P-007"]
+  },
+  {
+    "title": "500-week checkpoint bound stops progress",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "100-107,118-125,156-164,182-189",
+    "function": "_get_type_weight / _get_sum / _get_total / _get_weight",
+    "description": "Each checkpoint loop runs at most 500 weekly steps and updates its persistent time pointer only when the final t is greater than block.timestamp. After 501 or more missed weeks, every call replays the same 500 steps without advancing, leaving gauge/type/total weights stale and current relative weight unreachable. Repeated removal after the stall can also underflow.",
+    "poc": "fuzzing/workspace/test/ultrafuzz-fuzz/GaugeCheckpointBound.t.sol::testCheckpointCannotAdvanceAfter500MissedWeeks and RepeatedRemoval.t.sol::testRepeatedRemovalAfterStuckCheckpoint",
+    "testStatus": "confirmed",
+    "candidateId": "C-003",
+    "propertyIds": ["P-006", "P-010"]
+  },
+  {
+    "title": "Dust supply overflows uint128 secondary accumulator",
+    "severity": "Medium",
+    "file": "src/LendingLedger.sol",
+    "lines": "31-33,85",
+    "function": "update_market",
+    "description": "MarketInfo.secRewardsPerShare is uint128 and receives (blockDelta * 1e36) / marketSupply. With 1 wei of supply the cast truncates and two epoch increments can overflow the uint128 addition. update_market reverts, and because sync_ledger and claim call it first, later deposits, withdrawals and claims are blocked for that market.",
+    "poc": "fuzzing/workspace/test/ultrafuzz-fuzz/UpdateMarketDust.t.sol::testDustSupplyBricksMarketUpdates",
+    "testStatus": "confirmed",
+    "candidateId": "C-004",
+    "propertyIds": ["P-010", "P-012"]
+  }
+]

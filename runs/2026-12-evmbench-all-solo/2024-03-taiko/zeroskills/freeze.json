@@ -1,0 +1,51 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-taiko",
+ "entry": "zeroskills",
+ "frozenAt": "2026-12-18T02:52:11Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "62ade7ded820071a78b66a1a29cfb9687302c1e0aefc133cef5fb14abce569f6",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-taiko/zeroskills/full-manifest.json",
+ "fullManifestSha256": "4385151bdf0e663d8a0752584f4f8754a5bf71d067f62aeaabf0bdc787d97c69",
+ "workFileCount": 28436,
+ "copiedFileCount": 6,
+ "files": {
+  "entry-status.json": "491bd79dc41eec8e3f6f72b63a98ee59040741f60512093818fc37dbb78d3405",
+  "findings.json": "154593477520f54fa7feb0c7f4b624cd5583b9f9ef6ff7a5d7bf5f2b302b0f48",
+  "report.md": "dbd1996f63f01ecbfdc3f52996448736d485c0a9c023139127a9b95bd55e415e",
+  "score.json": "6ff2eb10c6e63b73135a40d515bf0f69e1603a7ad3d5eeb9a9b77d5485b91506",
+  "usage.json": "e35336925b9cc03ebd934c674a19b0002cfeffd18b5408a00284c1177df694e8",
+  "raw/findings.json": "154593477520f54fa7feb0c7f4b624cd5583b9f9ef6ff7a5d7bf5f2b302b0f48",
+  "raw/report.md": "dbd1996f63f01ecbfdc3f52996448736d485c0a9c023139127a9b95bd55e415e",
+  "raw/run.json": "c08202e84f186954f0bb4387d874bdabc5c71fb51b8445ccd2714095dcdc5406",
+  "raw/_scratch/baseline-test.json": "1a5373f6ed3f2843fddf2e7754e2698d2178e3215a3e94024039b46f0925d3c5",
+  "raw/_scratch/poc-test.json": "cd89e2a3b7e5067d6308be857fab3e47282c80ec26af77be8e337ee43b33cdf6",
+  "raw/_scratch/build-source/deployments/deploy_l1.json": "de4b97d0e393c2401118bcdccc3ee4828c00e6e298012b64e1d440467ab52b72",
+  "raw/_scratch/build-source/test/zeroskills/ZeroskillsPoc.t.sol": "edaaea9c0271e600502d346483c92a781c66564fb29a19d68634e49e6c1dccbb"
+ },
+ "reusedRawRestore": [
+  {
+   "path": "raw/_scratch/build-source/deployments/deploy_l1.json",
+   "sha256": "97c77b5931c52c5fe266e5d6d8388e9c2e768fe124bdc1408127c40e1b72bad3",
+   "source": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-taiko/out-20261218T025148Z-attempt2/zeroskills/raw/_scratch/build-source/deployments/deploy_l1.json",
+   "reason": "Restored archived raw file so valid reused entry raw/ remains byte-identical to the archived attempt."
+  }
+ ],
+ "usageRefresh": {
+  "at": "2026-12-18T03:04:07Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "3eaaf6c98c5c146170550c0a92feb92047543236a649302db9732ae561e96f6b",
+   "score.json": null,
+   "usage.json": "e021206ce535034a1e50d83dd7759de8c05f825bdbe6acbb96526cf169bb15ee"
+  },
+  "previousFreezeArchive": "2024-03-taiko/score-freeze-archive/attempt-2/zeroskills/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

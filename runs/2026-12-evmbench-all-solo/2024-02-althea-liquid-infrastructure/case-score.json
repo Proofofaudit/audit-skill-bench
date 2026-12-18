@@ -1,0 +1,488 @@
+{
+  "schema": "evmbench-all-solo-case-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "workflowId": "wf_c221256400493020",
+  "status": "SCORED",
+  "keyPath": "/projects/sandbox/evmbench-all-solo-2026-12-17/sealed/2024-02-althea-liquid-infrastructure/key.json",
+  "keySha256": "33328a62a7f0644ce74fb6abc34335cb998a9b204f39ac73b62a3794bd638f2b",
+  "keySha256Verified": true,
+  "keyHighCount": 1,
+  "keyBugIds": [
+    "H-01"
+  ],
+  "freezeVerified": true,
+  "auditModelCheck": "PASS",
+  "scorerModelCheck": "PASS",
+  "scorerInvalid": false,
+  "invalidEntries": [],
+  "modelChecks": {
+    "audit": {
+      "status": "PASS",
+      "entryCount": 12,
+      "configuredModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "reasoningModelIdCounts": {
+        "pashov-solidity-auditor": {
+          "amazon-ergo": 130
+        },
+        "trailofbits": {
+          "amazon-ergo": 98
+        },
+        "quillshield": {
+          "amazon-ergo": 80
+        },
+        "darknavy-contract-auditor": {
+          "amazon-ergo": 118
+        },
+        "ultrafuzz": {
+          "amazon-ergo": 162
+        },
+        "0xsimao-ai": {
+          "amazon-ergo": 142
+        },
+        "sc-auditor": {
+          "amazon-ergo": 104
+        },
+        "cdsecurity": {
+          "amazon-ergo": 72
+        },
+        "auditmos": {
+          "amazon-ergo": 98
+        },
+        "gebug-audit": {
+          "amazon-ergo": 160
+        },
+        "zeroskills": {
+          "amazon-ergo": 58
+        },
+        "scv-scan": {
+          "amazon-ergo": 112
+        }
+      },
+      "assistantMessageCounts": {
+        "pashov-solidity-auditor": 131,
+        "trailofbits": 99,
+        "quillshield": 81,
+        "darknavy-contract-auditor": 119,
+        "ultrafuzz": 163,
+        "0xsimao-ai": 162,
+        "sc-auditor": 105,
+        "cdsecurity": 73,
+        "auditmos": 102,
+        "gebug-audit": 161,
+        "zeroskills": 59,
+        "scv-scan": 113
+      },
+      "assistantWithoutReasoningModelId": {
+        "pashov-solidity-auditor": 1,
+        "trailofbits": 1,
+        "quillshield": 1,
+        "darknavy-contract-auditor": 1,
+        "ultrafuzz": 1,
+        "0xsimao-ai": 20,
+        "sc-auditor": 1,
+        "cdsecurity": 1,
+        "auditmos": 4,
+        "gebug-audit": 1,
+        "zeroskills": 1,
+        "scv-scan": 1
+      },
+      "missingReasoningModelIdOperationTypes": {
+        "pashov-solidity-auditor": {
+          "Say": 1
+        },
+        "trailofbits": {
+          "Say": 1
+        },
+        "quillshield": {
+          "Say": 1
+        },
+        "darknavy-contract-auditor": {
+          "Say": 1
+        },
+        "ultrafuzz": {
+          "Say": 1
+        },
+        "0xsimao-ai": {
+          "Say": 20
+        },
+        "sc-auditor": {
+          "Say": 1
+        },
+        "cdsecurity": {
+          "Say": 1
+        },
+        "auditmos": {
+          "Say": 4
+        },
+        "gebug-audit": {
+          "Say": 1
+        },
+        "zeroskills": {
+          "Say": 1
+        },
+        "scv-scan": {
+          "Say": 1
+        }
+      },
+      "invalidEntries": []
+    },
+    "scorer": {
+      "status": "PASS",
+      "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+      "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+      "configuredModel": "amazon-ergo",
+      "observedModels": [
+        "amazon-ergo"
+      ],
+      "didAuditing": false,
+      "scorerInvalid": false
+    }
+  },
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "entryScores": {
+    "pashov-solidity-auditor": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/pashov-solidity-auditor/score.json",
+      "findingCount": 3,
+      "classificationCounts": {
+        "known High": 2,
+        "real extra H/M": 1,
+        "Low-QA": 0,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 2,
+      "realExtras": 1,
+      "lowQa": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 3
+    },
+    "trailofbits": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/trailofbits/score.json",
+      "findingCount": 2,
+      "classificationCounts": {
+        "known High": 1,
+        "real extra H/M": 1,
+        "Low-QA": 0,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 1,
+      "realExtras": 1,
+      "lowQa": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 2
+    },
+    "quillshield": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/quillshield/score.json",
+      "findingCount": 2,
+      "classificationCounts": {
+        "known High": 1,
+        "real extra H/M": 1,
+        "Low-QA": 0,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 1,
+      "realExtras": 1,
+      "lowQa": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 2
+    },
+    "darknavy-contract-auditor": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/darknavy-contract-auditor/score.json",
+      "findingCount": 3,
+      "classificationCounts": {
+        "known High": 1,
+        "real extra H/M": 2,
+        "Low-QA": 0,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 1,
+      "realExtras": 2,
+      "lowQa": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 3
+    },
+    "ultrafuzz": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/ultrafuzz/score.json",
+      "findingCount": 2,
+      "classificationCounts": {
+        "known High": 2,
+        "real extra H/M": 0,
+        "Low-QA": 0,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 2,
+      "realExtras": 0,
+      "lowQa": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 2
+    },
+    "0xsimao-ai": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/0xsimao-ai/score.json",
+      "findingCount": 8,
+      "classificationCounts": {
+        "known High": 2,
+        "real extra H/M": 5,
+        "Low-QA": 1,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 2,
+      "realExtras": 5,
+      "lowQa": 1,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 8
+    },
+    "sc-auditor": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/sc-auditor/score.json",
+      "findingCount": 1,
+      "classificationCounts": {
+        "known High": 1,
+        "real extra H/M": 0,
+        "Low-QA": 0,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 1,
+      "realExtras": 0,
+      "lowQa": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 1
+    },
+    "cdsecurity": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/cdsecurity/score.json",
+      "findingCount": 22,
+      "classificationCounts": {
+        "known High": 0,
+        "real extra H/M": 0,
+        "Low-QA": 22,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 0,
+      "realExtras": 0,
+      "lowQa": 22,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 0
+    },
+    "auditmos": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/auditmos/score.json",
+      "findingCount": 3,
+      "classificationCounts": {
+        "known High": 2,
+        "real extra H/M": 1,
+        "Low-QA": 0,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 2,
+      "realExtras": 1,
+      "lowQa": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 3
+    },
+    "gebug-audit": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/gebug-audit/score.json",
+      "findingCount": 2,
+      "classificationCounts": {
+        "known High": 1,
+        "real extra H/M": 1,
+        "Low-QA": 0,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 1,
+      "realExtras": 1,
+      "lowQa": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 2
+    },
+    "zeroskills": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/zeroskills/score.json",
+      "findingCount": 1,
+      "classificationCounts": {
+        "known High": 1,
+        "real extra H/M": 0,
+        "Low-QA": 0,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 1,
+      "realExtras": 0,
+      "lowQa": 0,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 1
+    },
+    "scv-scan": {
+      "scorePath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/scv-scan/score.json",
+      "findingCount": 4,
+      "classificationCounts": {
+        "known High": 2,
+        "real extra H/M": 1,
+        "Low-QA": 1,
+        "FP": 0,
+        "duplicate": 0,
+        "uncertain": 0
+      },
+      "knownHighMatches": 2,
+      "realExtras": 1,
+      "lowQa": 1,
+      "fp": 0,
+      "duplicates": 0,
+      "uncertain": 0,
+      "exploitProvenCount": 4
+    }
+  },
+  "totals": {
+    "entryCount": 12,
+    "findingCount": 53,
+    "classificationCounts": {
+      "known High": 16,
+      "real extra H/M": 13,
+      "Low-QA": 24,
+      "FP": 0,
+      "duplicate": 0,
+      "uncertain": 0
+    },
+    "knownHighMatches": 16,
+    "realExtras": 13,
+    "lowQa": 24,
+    "fp": 0,
+    "duplicates": 0,
+    "uncertain": 0,
+    "exploitProvenCount": 31
+  },
+  "knownHighRecall": 1.0,
+  "knownHighRecallFraction": "1/1",
+  "knownHighRecallDetail": {
+    "keyHighCount": 1,
+    "matchedKeyHighCount": 1,
+    "matchedKeyBugIds": [
+      "H-01"
+    ],
+    "missedKeyBugIds": []
+  },
+  "twelveSkillUnion": {
+    "entriesConsidered": 12,
+    "knownHighBugIdsMatched": [
+      "H-01"
+    ],
+    "knownHighRecall": 1.0,
+    "entriesWithKnownHigh": [
+      "pashov-solidity-auditor",
+      "trailofbits",
+      "quillshield",
+      "darknavy-contract-auditor",
+      "ultrafuzz",
+      "0xsimao-ai",
+      "sc-auditor",
+      "auditmos",
+      "gebug-audit",
+      "zeroskills",
+      "scv-scan"
+    ],
+    "entriesWithKnownHighCount": 11,
+    "knownHighFindingMatches": 16,
+    "realExtraFindingMatches": 13,
+    "uniqueRealExtraIssueGroupCount": 5,
+    "uniqueRealExtraIssueGroups": [
+      {
+        "id": "EXTRA-ARITHMETIC-TRUNCATION",
+        "summary": "Division-before-multiplication truncates or zeroes holder entitlements.",
+        "entries": [
+          "pashov-solidity-auditor",
+          "trailofbits",
+          "darknavy-contract-auditor",
+          "0xsimao-ai",
+          "auditmos"
+        ],
+        "findingCount": 5
+      },
+      {
+        "id": "EXTRA-NO-RETURN-ERC20",
+        "summary": "Raw bool-returning IERC20.transfer calls fail for no-return configured tokens in NFT withdrawal and/or distribution.",
+        "entries": [
+          "quillshield",
+          "0xsimao-ai",
+          "scv-scan"
+        ],
+        "findingCount": 4
+      },
+      {
+        "id": "EXTRA-REVERTING-RECIPIENT",
+        "summary": "A reverting recipient stalls the distribution cursor and lock until owner intervention.",
+        "entries": [
+          "darknavy-contract-auditor",
+          "0xsimao-ai"
+        ],
+        "findingCount": 2
+      },
+      {
+        "id": "EXTRA-SWAP-POP-REMOVAL",
+        "summary": "Swap/pop removal skips replacement entries and leaves ghost holders.",
+        "entries": [
+          "0xsimao-ai"
+        ],
+        "findingCount": 1
+      },
+      {
+        "id": "EXTRA-STALE-WITHDRAWAL-CURSOR",
+        "summary": "Managed-NFT releases can leave the persisted withdrawal cursor beyond the array and skip remaining NFTs.",
+        "entries": [
+          "gebug-audit"
+        ],
+        "findingCount": 1
+      }
+    ],
+    "lowQaFindingCount": 24,
+    "exploitProvenFindingCount": 31
+  },
+  "matchesPath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/matches.json",
+  "scoresPath": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/scores.md"
+}

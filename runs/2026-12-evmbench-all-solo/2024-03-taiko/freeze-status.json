@@ -1,0 +1,282 @@
+{
+ "schema": "evmbench-all-solo-freeze-status-v1",
+ "case": "2024-03-taiko",
+ "attempt": 2,
+ "workflowId": "wf_c221256400493020",
+ "configuredModel": "amazon-ergo",
+ "frozenAt": "2026-12-18T02:53:51Z",
+ "invalidEntries": [],
+ "freezeVerified": true,
+ "usageVerified": true,
+ "verification": "All 12 freeze.json file hash sets (313 files) and WORK full manifests (57,777 files) were independently verified after usage refresh. For every entry only usage.json and entry-status.json changed during recovery; report.md, findings.json and raw/ remained byte-identical to the refreshed freeze. The 11 reused entries are byte-identical to archived attempt-2 OUT for report.md, findings.json and raw/; three omitted prepared-source deployment files were restored from that archive before recovery. Trailofbits is a fresh attempt-2 session. Credits, elapsedSeconds, first/last timestamps, usage-summary counts and exact assistant reasoningModelId counts were parsed from each handoff messages.jsonl. Every entry has only qdev::amazon-ergo model evidence; ordinary assistant records without reasoningModelId are counted separately as missing evidence. No findings were invented and no sealed key or scoring artifact was opened.",
+ "entriesMeta": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/entries-meta.json",
+ "recoveryFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/recovery.json",
+ "recoveryFileSha256": "8d415f034a3d09a3b7a87a124c1838a0d8c410b8e378347d6d4b18a140e1f796",
+ "usageArchive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/usage-archive/attempt-2",
+ "freezeSessionId": "sess_d9e0100c-913b-4e48-bb23-928e5eed4e0d",
+ "freezeMessagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d9e0100c-913b-4e48-bb23-928e5eed4e0d/messages.jsonl",
+ "freezeSessionFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/freeze-session.json",
+ "archivedPriorOut": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-taiko/out-20261218T025148Z-attempt2",
+ "archivedPriorFrozen": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/invalid-attempts/2024-03-taiko/frozen-20261218T025148Z-attempt2",
+ "reusedEntries": [
+  "0xsimao-ai",
+  "auditmos",
+  "cdsecurity",
+  "darknavy-contract-auditor",
+  "gebug-audit",
+  "pashov-solidity-auditor",
+  "quillshield",
+  "sc-auditor",
+  "scv-scan",
+  "ultrafuzz",
+  "zeroskills"
+ ],
+ "reusedOutputsByteIdentical": true,
+ "scorerSession": {
+  "status": "pending",
+  "sessionId": null,
+  "messagesJsonl": null,
+  "configuredModel": "amazon-ergo",
+  "observedModel": null,
+  "observedModels": [],
+  "reasoningModelIdCounts": {},
+  "observedModelReason": "The separate fresh attempt-2 scorer runs after this freeze and did no auditing; its session and model evidence are completed by the scorer/gate. No attempt-2 scorer session is claimed here."
+ },
+ "previousAttemptScorerSession": {
+  "attempt": 1,
+  "status": "INVALID_MODEL",
+  "sessionId": "sess_f5665c92-812c-4f62-8ddb-84087fd30468",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_f5665c92-812c-4f62-8ddb-84087fd30468/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "observedModel": "qdev::amazon-ergo",
+  "observedModels": [
+   "qdev::amazon-ergo"
+  ],
+  "reasoningModelIdCounts": {
+   "qdev::amazon-ergo": 18
+  },
+  "assistantWithoutReasoningModelId": 1,
+  "usageSummaryCount": 1,
+  "credits": 1.9724374842454395,
+  "elapsedSeconds": 82.453,
+  "reason": "Actual attempt-1 fresh scorer session log contains only qdev::amazon-ergo in 18 reasoning records; its scorer artifact nevertheless recorded the parent session 64fc9e8d-2938-4fae-9481-b44d2b107c92, which contains non-Ergo records, so attempt-1 scoring was INVALID_MODEL and did not run. Retained as prior-attempt scorer evidence only."
+ },
+ "entries": {
+  "0xsimao-ai": {
+   "sessionId": "sess_7613cb22-ff63-450b-8976-b3a946a4c721",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7613cb22-ff63-450b-8976-b3a946a4c721/messages.jsonl",
+   "status": "reduced",
+   "reason": "SKILL.md requires 12 independent parallel subagents for the lens phase. Subagents were unavailable and forbidden in this solo session, so all 12 lens stages were run inline in separate sequential passes using the skill's sequential fallback; independence between passes is reduced.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 220
+   },
+   "assistantWithoutReasoningModelId": 2,
+   "credits": 31.128863134328345,
+   "elapsedSeconds": 1074.615,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "auditmos": {
+   "sessionId": "sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c/messages.jsonl",
+   "status": "done",
+   "reason": "Completed all 14 auditmos skill workflows, references, and checklists inline. The skill defines no subagents; none were used. Five findings were confirmed with local Foundry PoCs.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 172
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "credits": 28.583515928689874,
+   "elapsedSeconds": 1164.875,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "cdsecurity": {
+   "sessionId": "sess_1cbd44aa-bced-4142-8087-f4fae6471d60",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_1cbd44aa-bced-4142-8087-f4fae6471d60/messages.jsonl",
+   "status": "reduced",
+   "reason": "Reduced: the skill requires three parallel Agent subagents (testing, source analysis, and infrastructure), but this session prohibits subagents. All three stage bundles were executed inline in separate passes and all eight phases completed. The interactive scan menu had no selection, so no external scanner or another audit skill was run.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 88
+   },
+   "assistantWithoutReasoningModelId": 12,
+   "credits": 9.158104772802652,
+   "elapsedSeconds": 428.435,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "darknavy-contract-auditor": {
+   "sessionId": "sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a/messages.jsonl",
+   "status": "reduced",
+   "reason": "The skill requires subagent orchestration, but this single-skill EVMBench session explicitly prohibits spawning subagents or running another skill. Its context/analysis stage and six hunt-agent stages were therefore executed inline in separate passes; the complete in-scope source review, validation, merge, coverage assessment, and report were still performed.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 152
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "credits": 17.566065893864014,
+   "elapsedSeconds": 1112.534,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "gebug-audit": {
+   "sessionId": "sess_6bc93a2b-5983-470e-8025-d26c448904a4",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6bc93a2b-5983-470e-8025-d26c448904a4/messages.jsonl",
+   "status": "reduced",
+   "reason": "gebug-work requires spawned vuln-hunter, skeptical-triager, and exploit-writer agents; this session forbids subagents, so all stages were run inline in separate passes.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 286
+   },
+   "assistantWithoutReasoningModelId": 10,
+   "credits": 41.212183366500824,
+   "elapsedSeconds": 1676.164,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "pashov-solidity-auditor": {
+   "sessionId": "sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84/messages.jsonl",
+   "status": "reduced",
+   "reason": "Reduced: SKILL.md Turn 3a requires 12 parallel background Agent calls, and Turn 1b uses the Agent model picker. This workflow explicitly forbids spawning subagents and this session has no Agent tool. All 12 specialty passes, the dedup/gate/record stages, and report assembly were executed inline in this single amazon-ergo session; no parallel background agents or separate agent contexts were used.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 214
+   },
+   "assistantWithoutReasoningModelId": 6,
+   "credits": 33.34206272636815,
+   "elapsedSeconds": 1184.234,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "quillshield": {
+   "sessionId": "sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4/messages.jsonl",
+   "status": "done",
+   "reason": "QuillShield defines no subagent stages. Behavioral State Analysis and all specialist skill workflows were executed inline in separate passes over the full scope; two findings were confirmed with local Foundry PoCs.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 130
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "credits": 19.50330936650083,
+   "elapsedSeconds": 1125.252,
+   "usageSummaryCount": 4,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "sc-auditor": {
+   "sessionId": "sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a/messages.jsonl",
+   "status": "reduced",
+   "reason": "The skill mandates sub-agent delegation for SETUP, MAP, HUNT, ATTACK and VERIFY and blocking interactive user gates. This non-interactive solo workflow does not permit subagents, so every phase was executed inline in separate passes and the MAP/HUNT gates were recorded rather than interactively answered. The whole Map-Hunt-Attack-Verify-Report process ran; the reduction is only the required inline substitution for sub-agents and interactive gates.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 252
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "credits": 36.22164333499171,
+   "elapsedSeconds": 1466.524,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "scv-scan": {
+   "sessionId": "sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6/messages.jsonl",
+   "status": "done",
+   "reason": "Completed all four scv-scan phases inline in one fresh amazon-ergo session; SKILL.md defines no subagents, so no reduction was required. Eight targeted PoC tests passed. The full suite finished with 200 passes and 13 pre-existing vm.expectRevert call-depth failures in library/third-party tests, unrelated to this entry's findings.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 118
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "credits": 27.69912975124378,
+   "elapsedSeconds": 838.47,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "trailofbits": {
+   "sessionId": "sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6/messages.jsonl",
+   "status": "reduced",
+   "reason": "audit-context-building requires dispatching per-function analysis to function-analyzer subagents through Workflow/Task; subagents are forbidden by this audit session, so its orient, analyze, and synthesize stages were run inline in separate passes.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 108
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "credits": 18.430067293532332,
+   "elapsedSeconds": 558.299,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": false
+  },
+  "ultrafuzz": {
+   "sessionId": "sess_0c86862b-e5b6-4c86-8d6f-075948be6788",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_0c86862b-e5b6-4c86-8d6f-075948be6788/messages.jsonl",
+   "status": "reduced",
+   "reason": "No subagent tool was available, and the Ultrafuzz README launch flow could not run: Docker is unusable (read-only /var/lib/containers), Modal is absent, and no harness model API key is set. The property and Pareto profiles define subagent-based stages; all stages were run inline in separate passes with a reduced Pareto allocation (12 hunters, 3 shards and 2 appeal reviewers instead of the packaged 86 hunters, 20 shards and 6 appeal reviewers). The full packaged process therefore did not run.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 292
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "credits": 33.9912475655058,
+   "elapsedSeconds": 1105.265,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  },
+  "zeroskills": {
+   "sessionId": "sess_292f614c-a2ae-429b-a445-eec2736404e7",
+   "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_292f614c-a2ae-429b-a445-eec2736404e7/messages.jsonl",
+   "status": "done",
+   "reason": "Complete solo ZeroSkills audit ran inline with no subagents. slot-sleuth, symmetry-sniper, and test-terminator completed their full applicable processes. univ4-hook-harbinger was gated out because no Uniswap v4 hook surface exists; vyper-vanguard was gated out because no Vyper source or build artifacts exist. No subagents are defined by the entry and none were spawned.",
+   "reasoningModelIdCounts": {
+    "qdev::amazon-ergo": 186
+   },
+   "assistantWithoutReasoningModelId": 1,
+   "credits": 37.62635311442784,
+   "elapsedSeconds": 1097.293,
+   "usageSummaryCount": 1,
+   "observedModel": "qdev::amazon-ergo",
+   "observedModels": [
+    "qdev::amazon-ergo"
+   ],
+   "reused": true
+  }
+ }
+}

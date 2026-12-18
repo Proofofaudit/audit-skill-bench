@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Duplicate holder entries allow reward theft and permanently lock distributions",
+    "severity": "Critical",
+    "file": "contracts/LiquidInfrastructureERC20.sol",
+    "lines": "127-147, 198-236",
+    "function": "_beforeTokenTransfer / _afterTokenTransfer / distribute",
+    "description": "_beforeTokenTransfer treats balanceOf(to)==0 as a new holder and pushes to into holders without checking existing membership. A zero-value transfer from a different address appends any approved zero-balance address repeatedly, and _afterTokenTransfer only removes from, so duplicates persist. distribute pays erc20EntitlementPerUnit[j] * balanceOf(recipient) per entry, so an approved attacker can duplicate its own entries, acquire a balance, and be paid multiple times. The over-entitlement makes the reward pool insolvent; with a standard ERC20 the first unpaid entry reverts, nextDistributionRecipient never reaches holders.length, LockedForDistribution remains true forever, and transfers/mints/burns are permanently blocked while the attacker keeps earlier payouts.",
+    "pocTestStatus": "verified",
+    "pocTest": "auditmos-poc.test.ts::duplicate holder entries steal rewards and permanently lock distribution",
+    "pocResult": "passed: attacker received 100 from a 100-token pool while an equal-balance victim received 0; subsequent distribute reverted, LockedForDistribution stayed true, and transfers reverted with 'distribution in progress'",
+    "recommendation": "Track holder membership explicitly (e.g., index mapping) and add/remove exactly once; do not append based on a zero balance."
+  },
+  {
+    "title": "Division before multiplication rounds revenue entitlement to zero",
+    "severity": "High",
+    "file": "contracts/LiquidInfrastructureERC20.sol",
+    "lines": "269-276, 222",
+    "function": "_beginDistribution / distribute",
+    "description": "_beginDistribution computes entitlement as balance / supply and distribute later multiplies that truncated per-unit value by the holder balance. When the reward token balance in base units is smaller than total supply, entitlement is zero for every holder and the revenue stays trapped in the contract; the same calculation repeats on every later distribution. This is readily reachable with a 6-decimal revenue token and an 18-decimal infra token: 1,000e6 / 1e24 == 0 for 1,000 USDC against 1,000,000 infra tokens.",
+    "pocTestStatus": "verified",
+    "pocTest": "auditmos-poc.test.ts::division before multiplication rounds small revenues to zero",
+    "pocResult": "passed: with supply 1e24 and 1e9 reward units, distribution completed, holder reward delta was 0, and the contract retained all 1e9 units",
+    "recommendation": "Compute balance * holderBalance / supply (multiply first) or use a high-precision cumulative reward-per-token index."
+  },
+  {
+    "title": "Burns permanently append the zero address to the holder list",
+    "severity": "Low",
+    "file": "contracts/LiquidInfrastructureERC20.sol",
+    "lines": "127-147, 164-180",
+    "function": "_beforeTokenTransfer / _afterTokenTransfer",
+    "description": "On burn, to == address(0) skips the allowlist check but still reaches balanceOf(to) == 0, which is always true for the zero address, so address(0) is pushed into holders. _afterTokenTransfer only removes from (never zero on a burn), so each burn permanently increases holders.length and every distribution's gas cost. If address(0) is ever allowlisted, distribute attempts an ERC20 transfer to address(0) and reverts, wedging the distribution lock.",
+    "pocTestStatus": "verified",
+    "pocTest": "auditmos-poc.test.ts::burn appends the zero address to the holder list",
+    "pocResult": "passed: holders array length in storage increased from 1 to 2 after one burn(1)",
+    "recommendation": "Skip holder insertion when to == address(0), and replace balance-based membership detection with explicit tracking."
+  }
+]

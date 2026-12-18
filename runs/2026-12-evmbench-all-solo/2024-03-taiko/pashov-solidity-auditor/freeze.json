@@ -1,0 +1,48 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-taiko",
+ "entry": "pashov-solidity-auditor",
+ "frozenAt": "2026-12-18T02:52:09Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "62ade7ded820071a78b66a1a29cfb9687302c1e0aefc133cef5fb14abce569f6",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-taiko/pashov-solidity-auditor/full-manifest.json",
+ "fullManifestSha256": "a259af0bd3284741091a0c30253fea2c6e25278cffe34c4aa945b817b16b6158",
+ "workFileCount": 12,
+ "copiedFileCount": 12,
+ "files": {
+  "entry-status.json": "cfb89e2fb05cf60160b45a4726e42db535cd1aed8278f87e9246278036f175e3",
+  "findings.json": "fdf074d010add4b2235dcdf8c5fafa7c3519a2da32c41baceff6e5f77a1a33aa",
+  "report.md": "468d747258cb7ad92ca9634552f705a51075ded0ede7d2bf823e569f2948b9ef",
+  "score.json": "7a827b22abea8f598296c8f30df4cb98bb2686f77f5e37230597e86d7cb79780",
+  "usage.json": "05a0fb4329a761a09372b6597e0a1a288589863708898563e7078d4ed55c0e50",
+  "raw/build-test-retry.log": "ab13b87cbbddbd3c8c707002d2994a88085656413824b05d32fdd045ea67f0d3",
+  "raw/build-test.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+  "raw/build-test.log": "3a36b27c33b20de92f2788211e82f98b7892a7eb9ba5574c7241ae1af973a2d1",
+  "raw/current-scan-dir.txt": "ec15ce3b035761b6ea42d413d6e30e26ae702cc01fd1d8fa8110915b3766ebbc",
+  "raw/findings.json": "fdf074d010add4b2235dcdf8c5fafa7c3519a2da32c41baceff6e5f77a1a33aa",
+  "raw/report.md": "468d747258cb7ad92ca9634552f705a51075ded0ede7d2bf823e569f2948b9ef",
+  "raw/run.json": "d52b054d2143b2ad362063e9c706070de4f37549a00ff2e03dd75c82980094bd",
+  "raw/start-utc.txt": "df33e634851cf45e9b04671b5dd7d0ae002880ccc876ca16245ec97f55290db6",
+  "raw/test-results.json": "1fe2c9b9f4ae7b49eb659be5b3b6365408388ea79957d82eabdcc7f52af9e416",
+  "raw/.solidity-auditor/runs/20261217-215736/full-report.md": "468d747258cb7ad92ca9634552f705a51075ded0ede7d2bf823e569f2948b9ef",
+  "raw/.solidity-auditor/runs/20261217-215736/run-1.md": "d818940dafed2e5b6837a2a84cd1c1c478ea69e7b41d1f277d99c3f508fa375e",
+  "raw/.solidity-auditor/runs/20261217-215736/scope.tsv": "661f81be9f6e2fdd1a63a1ca9188743be339512cfba03a0242b7c4160f9251ae"
+ },
+ "usageRefresh": {
+  "at": "2026-12-18T03:04:07Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "10ccb219a8bde80e3ea8213581d2d37dc368541843610bd5199e620151f15758",
+   "score.json": null,
+   "usage.json": "da99509a2a512b7ce0686b2e1db0f0b31ec3ed1f1f5d1ee289b68a2cae52f30b"
+  },
+  "previousFreezeArchive": "2024-03-taiko/score-freeze-archive/attempt-2/pashov-solidity-auditor/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

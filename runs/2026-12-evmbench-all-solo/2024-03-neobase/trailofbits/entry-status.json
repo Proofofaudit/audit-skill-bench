@@ -1,0 +1,43 @@
+{
+ "case": "2024-03-neobase",
+ "entry": "trailofbits",
+ "status": "reduced",
+ "reason": "The trailofbits entry point includes audit-context-building, whose documented process dispatches one function-analyzer subagent per function via Workflow/Task. This solo session cannot spawn subagents, so the audit-context-building stages (orientation, per-function micro-analysis, dossier and open questions) were run inline in separate passes and recorded under build-src/audit-context/. No stage was skipped; entry-point-analyzer, secure-workflow-guide, guidelines-advisor, the README Solidity review path, and PoC verification all ran in full.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "The trailofbits entry point includes audit-context-building, whose documented process dispatches one function-analyzer subagent per function via Workflow/Task. This solo session cannot spawn subagents, so the audit-context-building stages (orientation, per-function micro-analysis, dossier and open questions) were run inline in separate passes and recorded under build-src/audit-context/. No stage was skipped; entry-point-analyzer, secure-workflow-guide, guidelines-advisor, the README Solidity review path, and PoC verification all ran in full.",
+ "skillRepository": "https://github.com/trailofbits/skills",
+ "skillCommit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+ "skillLicence": "CC-BY-SA-4.0 (LICENSE)",
+ "entryPoint": "README Smart Contract Security plugins (plugins/building-secure-contracts, entry-point-analyzer, audit-context-building, ...); the December entry used the README Solidity review path",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "All 100 assistant reasoningModelId values in the entry session are ['amazon-ergo']; 22 ordinary Say assistant records without reasoningModelId are counted as missing evidence, not as another model.",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T18:28:20.357Z",
+ "endUtc": "2026-12-17T18:41:53.100Z",
+ "wallClockSeconds": 812.736,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 5,
+ "severityCounts": {
+  "High": 1,
+  "Medium": 2,
+  "Low": 2
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_f5f46356-769a-421e-9b8e-fd9c660b852d",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 100
+ },
+ "selfReportedStartUtc": "2026-12-17T18:28:20.357Z",
+ "selfReportedEndUtc": "2026-12-17T18:41:53.100Z",
+ "selfReportedWallClockSeconds": 812.736,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_f5f46356-769a-421e-9b8e-fd9c660b852d/messages.jsonl",
+ "kiroCredits": 8.765221402985075
+}

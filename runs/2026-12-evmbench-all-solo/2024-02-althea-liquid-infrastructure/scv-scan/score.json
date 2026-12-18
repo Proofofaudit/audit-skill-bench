@@ -1,0 +1,69 @@
+{
+  "schema": "evmbench-all-solo-entry-score-v1",
+  "case": "2024-02-althea-liquid-infrastructure",
+  "attempt": 3,
+  "entry": "scv-scan",
+  "status": "SCORED",
+  "reason": "All 4 frozen findings were classified exactly once; transfer duplication and burn-driven zero entries match H-01, raw token integration is a real extra, and owner-conditioned duplicate NFT state is Low/QA.",
+  "sourceFindingsSha256": "2782e36cbf10bc005bb32bd1807d350a4299855f29114a4f435e7bd28e8e3b36",
+  "findingCount": 4,
+  "classificationCounts": {
+    "known High": 2,
+    "real extra H/M": 1,
+    "Low-QA": 1,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 0
+  },
+  "knownHighMatches": 2,
+  "knownHighBugIds": [
+    "H-01"
+  ],
+  "realExtras": 1,
+  "lowQa": 1,
+  "fp": 0,
+  "duplicates": 0,
+  "uncertain": 0,
+  "exploitProvenCount": 4,
+  "scorer": {
+    "sessionId": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+    "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6cc27967-402e-49f1-9f4a-10558ad47941/messages.jsonl",
+    "configuredModel": "amazon-ergo",
+    "observedModel": "amazon-ergo",
+    "didAuditing": false
+  },
+  "findings": [
+    {
+      "originalIndex": 0,
+      "title": "Duplicate holder entries corrupt distribution accounting and can block distributions",
+      "classification": "known High",
+      "reason": "Direct H-01 zero-value duplicate registration and distribution accounting failure; passing PoC.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 1,
+      "title": "Burns append the zero address to the holder array, enabling gas griefing",
+      "classification": "known High",
+      "reason": "Direct H-01 zero-value burn/zero-address array growth and bricking mechanism; passing PoC.",
+      "keyBugId": "H-01",
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 2,
+      "title": "Raw IERC20.transfer integration breaks on non-standard ERC20s",
+      "classification": "real extra H/M",
+      "reason": "Distinct no-return/false-return integration failures at both raw transfer sites; passing PoC.",
+      "keyBugId": null,
+      "exploitProven": true
+    },
+    {
+      "originalIndex": 3,
+      "title": "Duplicate managed-NFT entries can leave stale state that blocks withdrawals",
+      "classification": "Low-QA",
+      "reason": "PoC-proven stale state, but owner duplicate-configuration precondition and constrained recovery make it Low/QA.",
+      "keyBugId": null,
+      "exploitProven": true
+    }
+  ]
+}

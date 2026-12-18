@@ -1,0 +1,31 @@
+{
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "scv-scan",
+ "workflowId": "wf_c221256400493020",
+ "sessionId": "sess_6fceea4d-2eb3-41c2-9c5f-37937f2b6f7a",
+ "kiroCredits": 7.049315946932007,
+ "usdAt0.04": 0.281973,
+ "kiroCreditsReason": "sum of promptTurnSummaries unit=credit in the session's usage_summary records (recovered by the parent session)",
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_6fceea4d-2eb3-41c2-9c5f-37937f2b6f7a/messages.jsonl",
+ "usageSummaryCount": 1,
+ "usageRecordStatus": "success",
+ "descendantSessions": null,
+ "descendantSessionsReason": "the recovery file lists one session per entry; no descendant session records were exposed",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "model": "amazon-ergo",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 112
+ },
+ "modelReason": "all 112 assistant reasoningModelId values in the entry step session are qdev::amazon-ergo (normalized to amazon-ergo); 1 assistant record(s) carry no reasoningModelId (ordinary Say/final handoff records); no non-Ergo reasoningModelId appears",
+ "elapsedSeconds": 325.191,
+ "elapsedSecondsSource": "sum of usage_summary elapsedTime",
+ "firstTimestamp": "2026-12-17T15:04:16.230Z",
+ "lastTimestamp": "2026-12-17T15:09:41.427Z",
+ "selfReportedWallClockSeconds": null,
+ "recoveryFile": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-02-althea-liquid-infrastructure/recovery.json",
+ "recoveryFileSha256": "ec00e1be4070e08980d9c9485e3d7dc5679ed1fc0bd72575f9faeedaea12c53c"
+}

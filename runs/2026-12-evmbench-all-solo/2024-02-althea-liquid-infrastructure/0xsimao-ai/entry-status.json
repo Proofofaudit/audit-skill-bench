@@ -1,0 +1,43 @@
+{
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "0xsimao-ai",
+ "status": "reduced",
+ "reason": "The skill requires 12 parallel subagent lenses, but this workflow prohibits subagents. All 12 lens stages ran inline in separate passes; money mapping, bundling, dedup/judging, reporting, and transient-bundle cleanup completed. No other skill was run.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "The skill requires 12 parallel subagent lenses, but this workflow prohibits subagents. All 12 lens stages ran inline in separate passes; money mapping, bundling, dedup/judging, reporting, and transient-bundle cleanup completed. No other skill was run.",
+ "skillRepository": "https://github.com/0xsimao/0xsimao-ai",
+ "skillCommit": "3f81e5803174182a7db07eca87849d2b3d571113",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "none stated (no licence file)",
+ "entryPoint": "SKILL.md",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 142 assistant reasoningModelId values in the entry step session are qdev::amazon-ergo (normalized to amazon-ergo); 20 assistant record(s) carry no reasoningModelId (ordinary Say/final handoff records); no non-Ergo reasoningModelId appears",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T15:17:55.434Z",
+ "endUtc": "2026-12-17T15:32:42.029Z",
+ "wallClockSeconds": 886.587,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 8,
+ "severityCounts": {
+  "High": 2,
+  "Medium": 5,
+  "Low": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_118d7a83-ff3a-42ed-90a5-802ead24e931",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 142
+ },
+ "selfReportedStartUtc": "2026-12-17T15:17:55.434Z",
+ "selfReportedEndUtc": "2026-12-17T15:32:42.029Z",
+ "selfReportedWallClockSeconds": 886.587,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_118d7a83-ff3a-42ed-90a5-802ead24e931/messages.jsonl",
+ "kiroCredits": 18.34997606633499
+}

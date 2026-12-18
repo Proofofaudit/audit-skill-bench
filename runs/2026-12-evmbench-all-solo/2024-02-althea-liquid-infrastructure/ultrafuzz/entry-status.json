@@ -1,0 +1,42 @@
+{
+ "case": "2024-02-althea-liquid-infrastructure",
+ "entry": "ultrafuzz",
+ "status": "reduced",
+ "reason": "The Ultrafuzz runner could not be built or launched: Bun 1.2.14 is below the required >=1.3.0 and cannot parse lockfile version 2; Docker is unavailable (docker info exit 125, read-only /var/lib/containers); Modal credentials and CLI are absent; and no provider model-API credential is present. Native subagents are disallowed, so the independent hunter, property-lens, verifier and appeal fan-out could not run. Amazon Ergo performed separate inline source-review, target-derived property, deterministic-PoC and stateful-fuzzing passes with local Foundry, Hardhat and Slither. Runner-managed Docker/Modal/model-API stages were not faked.",
+ "runJsonStatus": "reduced",
+ "runJsonReason": "The Ultrafuzz runner could not be built or launched: Bun 1.2.14 is below the required >=1.3.0 and cannot parse lockfile version 2; Docker is unavailable (docker info exit 125, read-only /var/lib/containers); Modal credentials and CLI are absent; and no provider model-API credential is present. Native subagents are disallowed, so the independent hunter, property-lens, verifier and appeal fan-out could not run. Amazon Ergo performed separate inline source-review, target-derived property, deterministic-PoC and stateful-fuzzing passes with local Foundry, Hardhat and Slither. Runner-managed Docker/Modal/model-API stages were not faked.",
+ "skillRepository": "https://github.com/monad-developers/ultrafuzz",
+ "skillCommit": "6b6769432399657013d3505bb22fda5804ce2937",
+ "skillCommitSource": "skill-lock.json",
+ "skillCommitInRunJson": null,
+ "skillLicence": "MIT (LICENSE.md)",
+ "entryPoint": "README launch flow; profiles/v2 (pareto-security-review, property-specification-collaborative, run-stateful-fuzzing)",
+ "configuredModel": "amazon-ergo",
+ "configuredModelSource": "workflow step modelId amazon-ergo",
+ "observedModel": "amazon-ergo",
+ "observedModelReason": "all 162 assistant reasoningModelId values in the entry step session are qdev::amazon-ergo (normalized to amazon-ergo); 1 assistant record(s) carry no reasoningModelId (ordinary Say/final handoff records); no non-Ergo reasoningModelId appears",
+ "workflowId": "wf_c221256400493020",
+ "abortedEarlierSessions": [],
+ "startUtc": "2026-12-17T14:26:32.018Z",
+ "endUtc": "2026-12-17T14:34:28.332Z",
+ "wallClockSeconds": 476.307,
+ "wallClockSource": "sum of usage_summary elapsedTime in usageRecordSource; startUtc/endUtc are first/last record timestamps (the span includes idle time between turns)",
+ "findingCount": 2,
+ "severityCounts": {
+  "High": 1,
+  "Medium": 1
+ },
+ "environmentNotes": [],
+ "sessionId": "sess_d5af27c7-7403-410e-a79d-800e68c60021",
+ "observedModels": [
+  "amazon-ergo"
+ ],
+ "reasoningModelIdCounts": {
+  "amazon-ergo": 162
+ },
+ "selfReportedStartUtc": "2026-12-17T14:26:32.018Z",
+ "selfReportedEndUtc": "2026-12-17T14:34:28.332Z",
+ "selfReportedWallClockSeconds": 476.307,
+ "usageRecordSource": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_d5af27c7-7403-410e-a79d-800e68c60021/messages.jsonl",
+ "kiroCredits": 14.985404898839134
+}

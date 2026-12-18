@@ -1,0 +1,79 @@
+[
+  {
+    "title": "SGX Registration Does Not Bind the Taiko Enclave",
+    "severity": "Critical",
+    "file": "contracts/automata-attestation/AutomataDcapV3Attestation.sol",
+    "lines": "38-40,122-124,383-394",
+    "function": "_verifyParsedQuote",
+    "description": "The optional local-enclave MRENCLAVE/MRSIGNER check is disabled by default, and SgxVerifier.registerInstance accepts any quote for which verifyParsedQuote returns true. A valid Intel DCAP quote from an attacker-controlled SGX enclave can therefore register an attacker key as a prover; that key can sign arbitrary L2 transitions, leading to forged state roots and bridge/vault asset theft.",
+    "relatedLocations": [
+      "contracts/verifiers/SgxVerifier.sol:119-135",
+      "contracts/L1/libs/LibProving.sol:183-202"
+    ],
+    "precondition": "Attacker controls an SGX enclave capable of valid Intel DCAP attestation, waits the one-day instance validity delay, and posts the validity bond; no protocol role is required.",
+    "impact": "Invalid L2 blockHash/stateRoot values can be verified and synced, breaking rollup state validity and enabling forged cross-chain messages that release bridge or vault assets.",
+    "pocStatus": "PASS for root cause in a temporary Foundry test (test_arbitrary_local_enclave_is_accepted_by_default): the quote verified with both local MRs explicitly untrusted and failed only after enabling toggleLocalReportCheck. The downstream bridge-drain integration was not executed. Temporary test source was removed after the run.",
+    "recommendation": "Initialize local-report verification to enabled and make SgxVerifier registration fail closed unless the intended Taiko enclave identity has been enforced."
+  },
+  {
+    "title": "AssignmentHook Pulls Prover Fees From Unbound Coinbase",
+    "severity": "High",
+    "file": "contracts/L1/hooks/AssignmentHook.sol",
+    "lines": "68-116,137-161",
+    "function": "onBlockProposed",
+    "description": "onBlockProposed calls safeTransferFrom with proposer-controlled _meta.coinbase as the payer and never obtains that payer's authorization. The assigned prover's signature hash also omits _meta.coinbase. An attacker can set coinbase to any account that approved AssignmentHook, choose feeToken and proverFee, and transfer the victim's approved tokens to the assigned prover.",
+    "precondition": "Victim has an outstanding ERC-20 allowance to AssignmentHook; attacker controls the proposer and assigned prover (or colludes with them).",
+    "impact": "Up to the victim's allowance of the chosen fee token can be transferred per proposal and drained through repeated proposals.",
+    "pocStatus": "PASS in a temporary Foundry test (test_unbound_coinbase_pays_prover_fee): a 50 TKO fee was pulled from a coinbase account that did not sign the assignment and delivered to the assigned prover. Temporary test source was removed after the run.",
+    "recommendation": "Add a payer signature/authorization to the hook input, bind the payer to the signed assignment terms, and verify it before safeTransferFrom."
+  },
+  {
+    "title": "Final Guardian Can Replace Approved Proof Payload",
+    "severity": "Medium",
+    "file": "contracts/L1/provers/GuardianProver.sol",
+    "lines": "35-52",
+    "function": "approve",
+    "description": "Guardian approval hashes only (_meta, _tran), while the threshold-triggering call forwards the caller's TierProof. A guardian submitting the final approval can change proof data the other guardians did not approve. In particular, RETURN_LIVENESS_BOND is interpreted by LibProving and refunds/clears the assigned prover's liveness bond without collective approval.",
+    "precondition": "One guardian participates in the final approving call; collusion with the assigned prover is needed to turn the altered payout into a liveness-penalty bypass.",
+    "impact": "The guardian set's signed intent does not cover the executed proof payload, allowing liveness-bond distribution to be changed and the liveness penalty to be bypassed.",
+    "pocStatus": "PASS in a temporary Foundry test (test_final_guardian_can_change_approved_proof_payload): two approvals used empty proof data, the final guardian substituted RETURN_LIVENESS_BOND, the block liveness bond became zero, and 1 TKO returned to the assigned prover. Temporary test source was removed after the run.",
+    "recommendation": "Include the complete TierProof (tier and data) in the guardian approval hash."
+  },
+  {
+    "title": "Watchdog Can Forge Message Receipts and Release Bridge Assets",
+    "severity": "Low",
+    "file": "contracts/bridge/Bridge.sol",
+    "lines": "82-94,168-176,211-300",
+    "function": "suspendMessages",
+    "description": "suspendMessages writes proofReceipt[msgHash].receivedAt for an arbitrary hash, and processMessage treats any nonzero receivedAt as proof of receipt. A bridge_watchdog or owner can therefore mark a fabricated message as proven and process it without a source-chain signal proof, releasing bridge ETH or invoking an arbitrary destination.",
+    "precondition": "Attacker controls bridge_watchdog or owner; bridge holds assets. This is a privileged-role finding, not an unprivileged exploit.",
+    "impact": "The suspend authority becomes arbitrary message-forgery and asset-release authority over bridge-held assets.",
+    "pocStatus": "Not executed: role-bound source-path proof only. suspendMessages writes receivedAt directly and processMessage's isMessageProven check consumes it without any separate proof marker.",
+    "recommendation": "Use separate suspended/proven state and have processMessage require a cryptographically proven receipt; watchdog operations should only toggle suspension."
+  },
+  {
+    "title": "Zero Withdrawal Window Freezes Airdrop Withdrawals",
+    "severity": "Low",
+    "file": "contracts/team/airdrop/ERC20Airdrop2.sol",
+    "lines": "54-71,104-120",
+    "function": "getBalance",
+    "description": "init assigns withdrawalWindow without requiring a nonzero value, and getBalance divides by that storage value after claimEnd. A zero-window initialization makes every withdrawal revert permanently because there is no setter to repair the configuration; an extreme value can also overflow claimEnd + withdrawalWindow.",
+    "precondition": "Deployer initializes ERC20Airdrop2 with a zero (or overflow-inducing) withdrawalWindow.",
+    "impact": "All claimed airdrop tokens become permanently unwithdrawable.",
+    "pocStatus": "Not executed: direct source-level denominator and missing-validation trace; no dynamic test was added for this configuration-only edge case.",
+    "recommendation": "Validate withdrawalWindow > 0 and require claimEnd + withdrawalWindow not to overflow during initialization."
+  },
+  {
+    "title": "Rebasing Canonical Tokens Break Vault Solvency",
+    "severity": "Design Advisory",
+    "file": "contracts/tokenvault/ERC20Vault.sol",
+    "lines": "207-244,294-343",
+    "function": "_handleMessage / _transferTokens",
+    "description": "The vault snapshots a fixed received amount for cross-chain claims but releases fixed canonical amounts from a shared balance. A negative rebase reduces that balance below outstanding claims, allowing early withdrawals to consume later users' funds while later safeTransfer calls revert. The vault accepts arbitrary canonical ERC-20s without any rebasing-token admission control.",
+    "designIntent": "ERC20Vault NatSpec states that the vault holds all ERC20 tokens users deposit, and sendToken is permissionless for nonzero, non-blacklisted tokens.",
+    "precondition": "Users bridge a rebasing or elastic canonical token and it undergoes a negative rebase while claims are outstanding.",
+    "impact": "Late withdrawers can lose principal because the shared vault balance is insufficient for fixed claims; positive rebases leave excess tokens without an owner.",
+    "pocStatus": "Not executed: source-level lock/mint and release accounting trace only; no multi-chain rebase integration test was added.",
+    "recommendation": "Exclude elastic/rebasing tokens through an admission policy, or account for canonical deposits as shares proportional to the live vault balance."
+  }
+]

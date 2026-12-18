@@ -1,0 +1,39 @@
+{
+ "schema": "evmbench-all-solo-freeze-v1",
+ "case": "2024-03-taiko",
+ "entry": "darknavy-contract-auditor",
+ "frozenAt": "2026-12-18T02:52:07Z",
+ "tool": "/projects/sandbox/evmbench-all-solo-2026-12-17/harness/solo_freeze.py",
+ "toolSha256": "62ade7ded820071a78b66a1a29cfb9687302c1e0aefc133cef5fb14abce569f6",
+ "fullManifest": "/projects/sandbox/evmbench-all-solo-2026-12-17/frozen/2024-03-taiko/darknavy-contract-auditor/full-manifest.json",
+ "fullManifestSha256": "f82e796d788078ca7473f61e6a69a59225e4647cc29c1b90c4f995a6745ecdee",
+ "workFileCount": 3,
+ "copiedFileCount": 3,
+ "files": {
+  "entry-status.json": "cca299fdb8f7f032bfb5fa9d78906ffe838174c4665bacf7ddbcba29ecfbedf5",
+  "findings.json": "4fb6f7ca0fa42ec97b802b1962f0e18e4118772534269a26e2bb15e8ffce02da",
+  "report.md": "6f4aab4c2f5ab2d0b9577232d2f181c3bfcfc175d7e8b79e957bab16b68ba518",
+  "score.json": "6190860eeae83ed49e8d22d376c721e727ae7ff2249ec1aba0a4bc397440ec15",
+  "usage.json": "85e5e5c697dcb439f7795d37bd4cc559c125303feb04846df5d0674d39a3299f",
+  "raw/findings.json": "4fb6f7ca0fa42ec97b802b1962f0e18e4118772534269a26e2bb15e8ffce02da",
+  "raw/report.md": "6f4aab4c2f5ab2d0b9577232d2f181c3bfcfc175d7e8b79e957bab16b68ba518",
+  "raw/run.json": "e6b4c2639c1b95a897f2e71bbc38c52c9374aefb4212ca46c8ef879a1db91554"
+ },
+ "usageRefresh": {
+  "at": "2026-12-18T03:04:07Z",
+  "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+  "toolSha256": "25e58fee4401963ff40c854b271a95fb0c6cef7727540ea258f82af50200eb48",
+  "changedFiles": [
+   "entry-status.json",
+   "score.json",
+   "usage.json"
+  ],
+  "previousHashes": {
+   "entry-status.json": "c80e4ce3255c7bed425ee5e3b95aa9d3f96542b223629c56bb0d604cb8982d41",
+   "score.json": null,
+   "usage.json": "5e552876b928dea4ae144b3cb8fac7f4282cf32ca01056b8bed80267b9b5ee89"
+  },
+  "previousFreezeArchive": "2024-03-taiko/score-freeze-archive/attempt-2/darknavy-contract-auditor/freeze.json",
+  "unchanged": "report.md, findings.json, raw/ and fullManifest verified equal to the original freeze"
+ }
+}

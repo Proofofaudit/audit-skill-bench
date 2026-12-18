@@ -1,0 +1,16 @@
+{
+  "verdict": "APPROVED",
+  "findings": [],
+  "reviewDoc": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/current-case-review.md",
+  "checks": {
+    "model": "PASS",
+    "freeze": "PASS",
+    "scoring": "PASS",
+    "usage": "PASS"
+  },
+  "invalidEntries": [],
+  "scorerInvalid": false,
+  "freezeInvalid": false,
+  "attempt": 3,
+  "advanced": true
+}

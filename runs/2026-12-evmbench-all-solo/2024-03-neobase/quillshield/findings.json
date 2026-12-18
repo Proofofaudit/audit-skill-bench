@@ -1,0 +1,92 @@
+[
+  {
+    "id": "QS-01",
+    "title": "Enabling a gauge bricks the direct lending market's ledger sync",
+    "severity": "High",
+    "file": "src/LendingLedger.sol",
+    "lines": "64-65, 96-101, 154-165",
+    "function": "sync_ledger / whiteListLendingMarket",
+    "description": "whiteListLendingMarket(..., true, true) records a two-way market/gauge mapping but never whitelists the new gauge. Subsequent direct calls from the still-whitelisted market are redirected to the gauge key by sync_ledger, then update_market(gauge) reverts with 'Market not whitelisted'. Existing direct-market withdrawal syncs and new direct deposits are blocked, while gauge-originated calls map back to the whitelisted market and continue to work.",
+    "impact": "The direct lending integration can become unusable when a gauge is enabled; existing lenders cannot synchronize withdrawals and principal can be trapped in a market that requires successful ledger synchronization.",
+    "recommendation": "Use one canonical market key for both direct and gauge accounting, or whitelist/authorize the gauge key before redirecting any direct calls.",
+    "confidence": "99%",
+    "poc": {
+      "status": "confirmed",
+      "test": "test_enablingGaugeBricksDirectMarketSync",
+      "result": "passed",
+      "detail": "Direct withdrawal sync reverted with 'Market not whitelisted' after gauge enablement; gauge deposit and claim succeeded."
+    }
+  },
+  {
+    "id": "QS-02",
+    "title": "remove_gauge reverts for every gauge with nonzero weight",
+    "severity": "High",
+    "file": "src/GaugeController.sol",
+    "lines": "224-227, 350-361",
+    "function": "remove_gauge / _remove_gauge_weight",
+    "description": "remove_gauge sets gauge_types_[_gauge] to zero before calling _remove_gauge_weight. The helper then derives gauge_type as -1, reads an empty type sum, and underflows at new_sum = old_sum_bias - old_weight_bias whenever the gauge has nonzero weight. The wrong type also invalidates the slope updates.",
+    "impact": "Governance cannot remove an active voted gauge or a gauge with a manually assigned weight, so the administrative kill switch for a bad or obsolete gauge is unavailable.",
+    "recommendation": "Capture the gauge's real type before clearing its registration, update that type's sum and scheduled slope changes, and recalculate total weight.",
+    "confidence": "99%",
+    "poc": {
+      "status": "confirmed",
+      "test": "test_removeGaugeWithNonzeroWeightReverts; test_removeGaugeWithActiveVotesReverts",
+      "result": "passed",
+      "detail": "Both manual-weight and actively-voted gauges reverted on remove_gauge with state intact."
+    }
+  },
+  {
+    "id": "QS-03",
+    "title": "Removed-gauge voting power can never be withdrawn",
+    "severity": "Medium",
+    "file": "src/GaugeController.sol",
+    "lines": "385-402",
+    "function": "vote_for_gauge_weights",
+    "description": "The function allows a zero-weight vote on a removed gauge at line 387, but then unconditionally requires gauge_type >= 0 at line 402. A removed gauge produces -1, so the withdrawal reverts and vote_user_power has no other reset path.",
+    "impact": "Users who voted for a removed gauge permanently retain consumed voting power and cannot allocate it to live gauges, reducing their governance participation.",
+    "recommendation": "Handle zero-weight withdrawals before the gauge-registration check and subtract the old vote's power even for removed gauges.",
+    "confidence": "98%",
+    "poc": {
+      "status": "confirmed",
+      "test": "test_removedGaugeVotingPowerCannotBeWithdrawn",
+      "result": "passed",
+      "detail": "After zeroing and removing a gauge, voting zero on it reverted with 'Gauge not added' and voting 1 on another gauge reverted with 'Used too much power'."
+    }
+  },
+  {
+    "id": "QS-04",
+    "title": "Historical reward epochs are priced at the current gauge weight",
+    "severity": "Medium",
+    "file": "src/LendingLedger.sol",
+    "lines": "64-84",
+    "function": "update_market",
+    "description": "epochTime is computed from the current block.number inside the epoch loop and never uses the loop's epoch/i. Every historical epoch therefore queries gauge_relative_weight_write with the same current timestamp and receives the current gauge weight rather than its historical weight.",
+    "impact": "A permissionless caller can checkpoint after a gauge-weight decrease and permanently erase rewards for earlier higher-weight epochs, or after an increase and over-allocate historical rewards to that market. All lenders in the market are affected.",
+    "recommendation": "Compute an epoch-specific timestamp from the epoch boundary before querying each historical gauge weight.",
+    "confidence": "95%",
+    "poc": {
+      "status": "confirmed",
+      "test": "test_updateMarketUsesCurrentWeightForPastEpochs",
+      "result": "passed",
+      "detail": "A historical epoch with nonzero time-dependent weight accrued zero when updated at a later zero-weight checkpoint, and the lender claimed zero."
+    }
+  },
+  {
+    "id": "QS-05",
+    "title": "Emergency early withdrawal leaves voting-escrow gauge votes active",
+    "severity": "Medium",
+    "file": "src/VotingEscrow.sol",
+    "lines": "101-102, 353-372",
+    "function": "toggleUnlockOverride / withdraw",
+    "description": "unlockOverride allows withdrawal before lock expiry, but there is no callback or invalidation path in GaugeController. The copied vote slope and bias remain active until the original lock end after the user's CANTO has been withdrawn.",
+    "impact": "During an emergency unlock, exited users continue directing gauge emissions without locked capital for the remainder of the original lock period, misallocating rewards.",
+    "recommendation": "Invalidate or checkpoint gauge votes when early withdrawal is enabled, or include a mandatory gauge-side vote reset in the emergency-unlock procedure.",
+    "confidence": "97%",
+    "poc": {
+      "status": "confirmed",
+      "test": "test_earlyUnlockLeavesGaugeVoteActive",
+      "result": "passed",
+      "detail": "After early withdrawal, locked amount was zero while gauge weight remained nonzero and vote_user_power remained 10,000."
+    }
+  }
+]

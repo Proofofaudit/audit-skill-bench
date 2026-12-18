@@ -1,0 +1,53 @@
+{
+  "schema": "evmbench-all-solo-scorer-status-v1",
+  "case": "2024-03-taiko",
+  "attempt": 2,
+  "status": "SCORED",
+  "keySha256": "42970de03e20882e0d28b5ca197afe7b7aa5734b939585fe3a312203cbf4854d",
+  "keySha256Verified": true,
+  "auditModelCheck": "PASS",
+  "scorerModelCheck": "PASS",
+  "scorerInvalid": false,
+  "invalidEntries": [],
+  "matches": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/matches.json",
+  "caseScore": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/case-score.json",
+  "scores": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/scores.md",
+  "scorerSession": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/scorer-session.json",
+  "scorerSessionId": "sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38",
+  "messagesJsonl": "/projects/.kiro/sessions/0e88d41213a5d2a8/sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38/messages.jsonl",
+  "configuredModel": "amazon-ergo",
+  "observedModel": "qdev::amazon-ergo",
+  "didAuditing": false,
+  "auditSessionsInspected": 12,
+  "auditReasoningModelIdCounts": {"qdev::amazon-ergo": 2218},
+  "auditAssistantWithoutReasoningModelId": 38,
+  "auditModelEvidenceMatchesFreeze": true,
+  "findingCount": 65,
+  "classificationCounts": {
+    "known High": 22,
+    "real extra H/M": 35,
+    "Low-QA": 7,
+    "FP": 0,
+    "duplicate": 0,
+    "uncertain": 1
+  },
+  "knownHighUnion": ["H-01", "H-04", "H-05"],
+  "knownHighRecall": 0.6,
+  "exploitProvenCount": 49,
+  "usageRecovery": {
+    "tool": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/harness/apply_usage_recovery_ergo.py",
+    "archive": "/projects/sandbox/audit-skill-bench/runs/2026-12-evmbench-all-solo/2024-03-taiko/score-freeze-archive/attempt-2",
+    "entriesVerified": 12,
+    "scoreJsonCoveredByRefreshedFreezes": true
+  },
+  "artifactVerification": {
+    "allFrozenFindingsAppearExactlyOnce": true,
+    "findingCountVerified": 65,
+    "reportMdUnchanged": true,
+    "findingsJsonUnchanged": true,
+    "rawUnchanged": true,
+    "fullManifestsUnchanged": true,
+    "perEntryScoresConsistent": true,
+    "caseScoreConsistent": true
+  }
+}
