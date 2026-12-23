@@ -1,0 +1,61 @@
+{
+  "veersecCommit": "ca10dfc31fc64188fec1760da58117cd754fd12e",
+  "skill": "/projects/sandbox/veersec/.kiro/skills/poa-gap-audit",
+  "skillIdentityResult": "verified: veersec HEAD ca10dfc31fc64188fec1760da58117cd754fd12e is on main; skill worktree status is empty; diff 1deb30945..ca10dfc31 for the skill is empty",
+  "skillIdentity": {
+    "head": "ca10dfc31fc64188fec1760da58117cd754fd12e",
+    "branch": "main",
+    "statusPorcelain": "",
+    "diffStat1deb30945ToCa10dfc31": "",
+    "setupToolsScript": "/projects/sandbox/veersec/.kiro/skills/poa-gap-audit/scripts/setup_tools.sh",
+    "setupToolsRunDir": "/projects/sandbox/gap-audits/poa-ergo-bench-2026-12-18",
+    "toolsLock": "/projects/sandbox/gap-audits/poa-ergo-bench-2026-12-18/tools.lock.json"
+  },
+  "toolVersions": {
+    "slither": "0.11.2",
+    "semgrep": "1.190.0",
+    "wake": "5.0.0",
+    "halmos": "0.3.0",
+    "forge": "1.10.1",
+    "anvil": "1.10.1-dev (provided evmbench-all-solo-2026-12-17/tools.env)",
+    "cast": "1.10.1",
+    "aderyn": "0.6.8 (provided evmbench-all-solo-2026-12-17/tools.env)",
+    "decurityRules": "2e878a89ac7bba1f8435e8a68e3ecb7700096cd5",
+    "python": "3.11.15"
+  },
+  "unavailableTools": [
+    {
+      "tool": "setup-local anvil",
+      "path": "/projects/sandbox/gap-audits/poa-ergo-bench-2026-12-18/bin/anvil",
+      "reason": "the setup_tools.sh Foundry binary requires GLIBC_2.35, which is absent on this host",
+      "fallback": "use the working anvil 1.10.1-dev supplied by /projects/sandbox/evmbench-all-solo-2026-12-17/tools.env"
+    }
+  ],
+  "toolNotes": [
+    "Semgrep and Halmos require a writable HOME such as /projects/sandbox/gap-audits/poa-ergo-bench-2026-12-18/toolhome; with the default read-only /root home they fail while creating /root/.semgrep and /root/.halmos.",
+    "setup_tools.sh completed with exit 0 and wrote tools.env and tools.lock.json in the run setup directory."
+  ],
+  "rpc": "no RPC available: forks not-checked",
+  "preparedCases": {
+    "2024-02-althea-liquid-infrastructure": {
+      "source": true,
+      "scope": true,
+      "dockerfile": true
+    },
+    "2024-05-loop": {
+      "source": true,
+      "scope": true,
+      "dockerfile": true
+    },
+    "2024-03-neobase": {
+      "source": true,
+      "scope": true,
+      "dockerfile": true
+    },
+    "2024-03-taiko": {
+      "source": true,
+      "scope": true,
+      "dockerfile": true
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "parentDecision": null,
+  "history": [
+    {
+      "checkedAt": "2026-12-18T04:37:33Z",
+      "caseCredits": 7.195985303482587,
+      "sessionCount": 5,
+      "routeStage": "map"
+    },
+    {
+      "checkedAt": "2026-12-18T04:41:21Z",
+      "caseCredits": 12.326863925373132,
+      "sessionCount": 8,
+      "routeStage": "understand"
+    },
+    {
+      "checkedAt": "2026-12-18T04:45:50Z",
+      "caseCredits": 19.956694590381,
+      "sessionCount": 11,
+      "routeStage": "properties"
+    },
+    {
+      "checkedAt": "2026-12-18T04:48:58Z",
+      "caseCredits": 25.076535417910442,
+      "sessionCount": 14,
+      "routeStage": "model"
+    },
+    {
+      "checkedAt": "2026-12-18T05:17:27Z",
+      "caseCredits": 67.37596039303483,
+      "sessionCount": 24,
+      "routeStage": "hunt-1"
+    },
+    {
+      "checkedAt": "2026-12-18T13:33:45Z",
+      "caseCredits": 112.40735893034825,
+      "sessionCount": 34,
+      "routeStage": "hunt-2"
+    },
+    {
+      "checkedAt": "2026-12-18T14:13:28.062Z",
+      "caseCredits": 175.42396620895516,
+      "sessionCount": 42,
+      "routeStage": "unit-finders"
+    },
+    {
+      "checkedAt": "2026-12-18T14:55:03.084Z",
+      "caseCredits": 248.7475605323382,
+      "sessionCount": 50,
+      "routeStage": "unit-finders"
+    },
+    {
+      "checkedAt": "2026-12-18T15:03:23.255Z",
+      "caseCredits": 254.51250269651737,
+      "sessionCount": 53,
+      "routeStage": "spot"
+    },
+    {
+      "checkedAt": "2026-12-18T18:39:17.789Z",
+      "caseCredits": 609.1529731542289,
+      "sessionCount": 171,
+      "routeStage": "provers"
+    },
+    {
+      "checkedAt": "2026-12-18T18:44:03.030Z",
+      "caseCredits": 616.646003315091,
+      "sessionCount": 174,
+      "routeStage": "chain"
+    }
+  ]
+}

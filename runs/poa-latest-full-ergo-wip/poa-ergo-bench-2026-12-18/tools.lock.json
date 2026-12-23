@@ -1,0 +1,9 @@
+{
+  "slither": "0.11.2",
+  "semgrep": "1.190.0",
+  "wake": "5.0.0",
+  "halmos": "halmos 0.3.0",
+  "forge": "forge Version: 1.10.1",
+  "aderyn": "aderyn 0.6.8",
+  "decurityRules": "2e878a89ac7bba1f8435e8a68e3ecb7700096cd5"
+}

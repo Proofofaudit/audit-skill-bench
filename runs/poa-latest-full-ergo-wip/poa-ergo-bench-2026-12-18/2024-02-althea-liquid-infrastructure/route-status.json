@@ -1,0 +1,22 @@
+{
+ "state": "running",
+ "stage": "reask",
+ "history": [
+  "prepare",
+  "map",
+  "understand",
+  "properties",
+  "model",
+  "hunt-1",
+  "hunt-2",
+  "fork",
+  "canary",
+  "similar",
+  "units",
+  "unit-finders",
+  "spot",
+  "provers",
+  "chain",
+  "reask"
+ ]
+}

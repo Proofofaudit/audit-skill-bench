@@ -1,0 +1,6 @@
+You are the independent gate and did no auditing or scoring. Check per the brief:
+- model: every session of the case is amazon-ergo (re-read messages.jsonl for every flagged session and a sample of the rest); one agent per brief; every deep-mode stage ran or is recorded not-checked with a reason; deviations and veersecCommit recorded; 3d skip reason has 12+ words.
+- freeze: RUN/frozen/SHA256SUMS verifies; frozenAt precedes keyOpenedAt and the scorer session's first read of the key.
+- scoring: key hash matches cases.json; solo method and vocabulary; at most one key bug per finding; unmatched findings judged against the public report; official = reported proven plus qa; second count with raisedBy and lostAfterRaised; nothing edited to improve it.
+- usage: per-stage and case sums reproduce from the session records.
+Write C/scoring/gate-review.md, then C/gate.json {verdict: APPROVED|CHANGES_REQUESTED, findings: [{part: route|freeze|scoring|usage, target, problem}], reviewDoc: C/scoring/gate-review.md (absolute), attempt}. gate.json findings name only queue items, sessions, files and rules, never key content, because the repair step reads them.

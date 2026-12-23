@@ -1,0 +1,3343 @@
+{
+  "state": "empty",
+  "items": [
+    {
+      "id": "Q0001",
+      "stage": "other",
+      "kind": "map",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/orchestrator-briefs/map.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/notes.md"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T04:36:04Z",
+          "finishedAt": "2026-12-18T04:36:58Z",
+          "result": "System map completed from the scoped sources and project documentation; no findings or verdicts included."
+        }
+      ],
+      "sessionId": "sess_061de31f-cf66-4590-baaa-dd20b1464cc2",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0002",
+      "stage": "other",
+      "kind": "understand",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/understand-brief.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/understanding.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:05:00Z",
+          "finishedAt": "2026-12-18T05:24:00Z",
+          "result": "Wrote understanding.json covering both contracts, 31 permissions, 3 config setters, 2 state machines, 6 accounting identities, 6 unit domains, 4 standards, 41 function records and 3 design entries; ask_test.py understand added 68 intent items and exited 0."
+        }
+      ],
+      "sessionId": "sess_a83c9e49-f227-4142-845e-44a435631fcf",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0003",
+      "stage": "other",
+      "kind": "properties",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/spec-brief.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/properties.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T04:42:17Z",
+          "finishedAt": "2026-12-18T04:45:10Z",
+          "result": "Wrote 58 cited, typed properties covering every required value-moving and value-computing function; ask_test.py properties added 58 worklist items and exited 0."
+        }
+      ],
+      "sessionId": "sess_12ebc264-e37f-426c-a874-b27c7a463f8e",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0004",
+      "stage": "other",
+      "kind": "model",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/model-brief.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/model.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T04:46:30Z",
+          "finishedAt": "2026-12-18T04:47:57Z",
+          "result": "Wrote model.json with 9 actors, 9 invariants, 4 externals and 19 hypotheses covering all required sequence, free and dependency surfaces; ask_test.py hypotheses added 19 items and exited 0."
+        }
+      ],
+      "sessionId": "sess_7e78b372-5ec6-492f-8032-958bd1ab4940",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0005",
+      "stage": "hunt",
+      "kind": "hunt-r1-asymmetry",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/asymmetry.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/asymmetry.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T04:49:47Z",
+          "finishedAt": "2026-12-18T04:52:08Z",
+          "result": "Completed the round-1 asymmetry hunt from the scoped sources and worklist lifecycle items; recorded 10 attacked surfaces and 10 cross-contract/holder-registry leads with concrete paths. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_ffa11435-66fb-4e8d-8d2b-7d98a111e269",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0006",
+      "stage": "hunt",
+      "kind": "hunt-r1-boundary",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/boundary.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/boundary.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T04:52:31Z",
+          "finishedAt": "2026-12-18T04:56:23Z",
+          "result": "Completed the round-1 boundary hunt: 7 surfaces and 5 new leads covering false, omitted and reverting ERC20 transfer behavior in distribution and NFT/managed withdrawal paths. Output JSON validated successfully; verified reasoningModelId qdev::amazon-ergo for this Ergo session."
+        }
+      ],
+      "sessionId": "sess_332a8192-b89b-4d0b-a989-65a567db82dd",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0007",
+      "stage": "hunt",
+      "kind": "hunt-r1-economic",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/economic.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/economic.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T04:56:43Z",
+          "finishedAt": "2026-12-18T04:59:01Z",
+          "result": "Completed round-1 economic hunt: 4 cross-contract/accounting surfaces and 3 leads with numeric cost/gain, covering raw-unit entitlement rounding, exit-wrapper revenue capture, and entry-wrapper dilution of pre-mint revenue. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_0221d6a1-4a1d-4720-b3e3-b23ea4b496d6",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0008",
+      "stage": "hunt",
+      "kind": "hunt-r1-first-principles",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/first-principles.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/first-principles.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T04:59:16Z",
+          "finishedAt": "2026-12-18T05:03:54Z",
+          "result": "Completed the round-1 first-principles hunt from protocol purpose and inverse end states; recorded 5 surfaces and 3 new leads covering live-allowlist payout exclusion, the zero-period mint/burn deadlock, and unbounded full-exit cleanup. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_0b6aad37-118f-41dd-a2a7-991b03436729",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0009",
+      "stage": "hunt",
+      "kind": "hunt-r1-flow",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/flow.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/flow.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:04:15Z",
+          "finishedAt": "2026-12-18T05:08:31Z",
+          "result": "Completed the round-1 flow hunt across share/distribution timing, managed-NFT custody and withdrawal-cursor transitions; recorded 5 surfaces and 2 leads covering a stale withdrawal cursor above the shortened array length and trusted-role release of a managed NFT with accrued revenue. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_7568baf5-0907-433f-92a0-be0ed2e1c0ea",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0010",
+      "stage": "hunt",
+      "kind": "hunt-r1-invariant",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/invariant.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/invariant.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:08:51Z",
+          "finishedAt": "2026-12-18T05:12:07Z",
+          "result": "Completed the round-1 invariant hunt: 5 surfaces and 5 leads covering duplicate holder registration and cleanup, distribution liveness, live token-list mismatch, and a managed-NFT cursor absorbing state. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_30307e4d-6bf6-4928-a7a5-873bfc1b4739",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0011",
+      "stage": "hunt",
+      "kind": "hunt-r1-numerical",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/numerical.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/numerical.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:12:35Z",
+          "finishedAt": "2026-12-18T05:13:48Z",
+          "result": "Completed the round-1 numerical hunt: 6 formula/boundary surfaces and 3 leads covering raw-unit zero entitlement, duplicate holder entries created by zero-value transfers, and duplicate revenue-token overcommit. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_28eb41a1-fd0e-455b-bdf2-22f65f7ba15f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0012",
+      "stage": "hunt",
+      "kind": "hunt-r1-trust",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/trust.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R1/trust.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:14:05Z",
+          "finishedAt": "2026-12-18T05:16:48Z",
+          "result": "Completed the round-1 trust hunt: 4 role and custody surfaces and 2 leads covering delegated NFT-operator treasury withdrawal and managed-custody lockout of threshold administration and emergency recovery. Output JSON validated successfully; verified reasoningModelId qdev::amazon-ergo for this Ergo session."
+        }
+      ],
+      "sessionId": "sess_87b3bac5-9dac-4661-b865-6eda99f6b3c9",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0013",
+      "stage": "hunt",
+      "kind": "hunt-r2-asymmetry",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/asymmetry.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/asymmetry.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:18:29Z",
+          "finishedAt": "2026-12-18T05:24:49Z",
+          "result": "Completed round-2 asymmetry hunt: 8 surfaces and 3 new leads covering zero-balance/zero-entitlement payout transfers, threshold-only managed collection, and self-referential distributable token configuration. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_201b92a8-4d07-4945-b522-9f77e96dbaf6",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0014",
+      "stage": "hunt",
+      "kind": "hunt-r2-boundary",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/boundary.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/boundary.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:25:01Z",
+          "finishedAt": "2026-12-18T05:29:08Z",
+          "result": "Completed round-2 boundary hunt: 5 surfaces and 3 new leads covering an unbounded MinDistributionPeriod that permanently disables distribution, true-returning underdelivery that erases the unpaid entitlement, and negative-rebase epoch insolvency with batch-order loss allocation. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_67f13f64-da58-489c-9c0f-3d1943b48021",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0015",
+      "stage": "hunt",
+      "kind": "hunt-r2-economic",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/economic.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/economic.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:29:32Z",
+          "finishedAt": "2026-12-18T05:32:29Z",
+          "result": "Completed the round-2 economic hunt with 6 surfaces and no new leads. Just-in-time entry required an unsupported secondary-market pricing assumption; allowance-exit and release/cursor value paths were already raised; callback paths offered no value-extraction route; and zero-balance epoch resets did not produce attacker profit. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_733479eb-75d2-416c-965d-91bc2fe21607",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0016",
+      "stage": "hunt",
+      "kind": "hunt-r2-first-principles",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/first-principles.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/first-principles.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:32:46Z",
+          "finishedAt": "2026-12-18T05:35:16Z",
+          "result": "Completed round-2 first-principles hunt across holder-registry omission, settlement ordering, managed-custody list mismatches, cross-NFT failure propagation, recovery and ownership transitions; recorded 6 surfaces and no new leads after excluding ground already raised. Output JSON validated successfully; verified reasoningModelId qdev::amazon-ergo for this Ergo session."
+        }
+      ],
+      "sessionId": "sess_4707b3b3-3d1f-4fe1-a184-04b06590389f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0017",
+      "stage": "hunt",
+      "kind": "hunt-r2-flow",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/flow.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/flow.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:35:35Z",
+          "finishedAt": "2026-12-18T05:38:45Z",
+          "result": "Completed round-2 flow hunt across supply wrappers, managed collection and distribution, custody transitions, holder-registry sequences, live in-flight epoch reads, and self-referential token flows; recorded 7 surfaces and no new leads after excluding ground already raised. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_c9a512ea-8418-46c6-b279-849b4827a11e",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0018",
+      "stage": "hunt",
+      "kind": "hunt-r2-invariant",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/invariant.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/invariant.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:39:06Z",
+          "finishedAt": "2026-12-18T05:41:50Z",
+          "result": "Completed the round-2 invariant hunt across epoch backing, zero-address mint/burn hooks, zero-amount allowance paths, managed-custody cursors and NFT authority transitions; recorded 5 surfaces and no new leads beyond the already-raised paths. Output JSON validated successfully; verified reasoningModelId qdev::amazon-ergo for this Ergo session."
+        }
+      ],
+      "sessionId": "sess_538efbf8-e3de-4cf4-8d0e-73f48c99ff06",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0019",
+      "stage": "hunt",
+      "kind": "hunt-r2-numerical",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/numerical.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/numerical.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:42:17Z",
+          "finishedAt": "2026-12-18T05:44:53Z",
+          "result": "Completed the round-2 numerical hunt across entitlement multiplication bounds, epoch remainder behavior, checked cursor addition, swap-and-pop index arithmetic, minimum-period boundaries, NFT amount indexing, and threshold-array alignment; recorded 7 surfaces and no new leads after excluding ground already raised. Output JSON validated successfully; verified reasoningModelId qdev::amazon-ergo for this Ergo session."
+        }
+      ],
+      "sessionId": "sess_911234af-a336-4fb0-80f6-6d3d8988a254",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0020",
+      "stage": "hunt",
+      "kind": "hunt-r2-trust",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/trust.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/hunts/R2/trust.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T05:45:17Z",
+          "finishedAt": "2026-12-18T05:47:14Z",
+          "result": "Completed the round-2 trust hunt across allowance-based exits, holder allowlist transitions, permissionless settlement, ERC721 delegation, managed release and revenue-token callbacks; recorded 7 surfaces and no new leads after excluding paths already raised. Output JSON validated successfully."
+        }
+      ],
+      "sessionId": "sess_ed824c26-a7ea-48dc-997f-fb0cb8b95e72",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0021",
+      "stage": "finders",
+      "kind": "unit-U01-F1",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U01/F1.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U01/F1.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T13:36:44Z",
+          "finishedAt": "2026-12-18T13:44:46Z",
+          "result": "Completed U01 F1 value-and-accounting review: all 19 entry points, 7 internals and 40 required hints covered; wrote 12 findings and 6 dropped suspicions. Canary C02 answered. Isolated Foundry suite passed 20/20; targeted ask_units entry, internal, hint, dropped and template checks passed. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_21e90735-913c-4710-a32a-773004a7c6e2",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0022",
+      "stage": "finders",
+      "kind": "unit-U01-F2",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U01/F2.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U01/F2.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T13:46:10Z",
+          "finishedAt": "2026-12-18T13:50:00Z",
+          "result": "Completed U01 F2 control-and-state review: all 19 entry points, 7 internals, 40 hints and 12 Low/QA checklists covered. Wrote 17 findings and 6 dropped suspicions; planted canary C02 caught by reading. Isolated Foundry suite passed 24/24, targeted entry, QA, hint, dropped, copy and canary checks passed with no F1/F2 problems. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_98db30d3-f63a-4a96-99b3-66ab0ceaee59",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0023",
+      "stage": "finders",
+      "kind": "unit-U02-F1",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U02/F1.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U02/F1.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T13:50:20Z",
+          "finishedAt": "2026-12-18T13:55:37Z",
+          "result": "Completed U02 F1 value/accounting review: 18 entry points, 40 required hints, 10 findings and 4 dropped suspicions. Answered canaries C03-C05. Isolated Foundry suite passed 7/7; targeted finder validation found no U02/F1 content or schema problems. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_25c6f524-c3e1-49cf-96cf-787b6bb74203",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0024",
+      "stage": "finders",
+      "kind": "unit-U02-F2",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U02/F2.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U02/F2.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T13:55:57Z",
+          "finishedAt": "2026-12-18T14:01:19Z",
+          "result": "Completed U02 F2 control-and-state review: all 18 entry points, 40 required hints, 11 QA checklists, 11 findings and 6 dropped suspicions. Found 2 high (permissionless zero-amount transferFrom duplicates holder entries; zero MinDistributionPeriod permanently blocks mint/burn), 6 medium (zero-address holder entries can block distribution; swap-and-pop cleanup leaves a duplicate; mid-epoch token-list desync; duplicate token entries; self-token entry; non-contract token entry) and 3 low/QA (unbounded cleanup scan, no setter event, one-step ownership). Answered canaries C03-C05 by reading, all caught. Isolated Foundry suite passed 8/8 including permissionless zero-amount duplication, zero-period deadlock, zero-address payout block, stale duplicate cleanup, mid-epoch token-list changes, duplicate/self token entries and non-contract token entry. Targeted entry, QA, hint, dropped, copy and template checks passed. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_1500da21-2dd1-4ae7-8fd0-fdfc75e36464",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0025",
+      "stage": "finders",
+      "kind": "unit-U03-F1",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U03/F1.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U03/F1.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/canary/C01/answer.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03-F1/test/U03F1.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03-F1/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T14:01:37Z",
+          "finishedAt": "2026-12-18T14:05:47Z",
+          "result": "Completed U03 F1 value/accounting review: all 20 entry points, 14 internals and 40 required hints covered; 3 findings and 3 dropped suspicions. Canary C01 caught the removed authorization require. Foundry suite passed 5/5 and targeted finder/template validation passed. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_db7c4a18-14e3-4f15-b4d5-8fc221adc660",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0026",
+      "stage": "finders",
+      "kind": "unit-U03-F2",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U03/F2.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U03/F2.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03-F2/test/U03F2.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03-F2/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T14:06:02Z",
+          "finishedAt": "2026-12-18T14:12:35Z",
+          "result": "Completed U03 F2 control/state review: all 20 entry points, 14 internals and 40 required hints covered, with 9 findings and 5 dropped suspicions. Wrote 7 Foundry tests covering no-return token lock, fee-token event mismatch, unsafe and constructor-time NFT locks, factory deployment, and invalid managed-threshold DoS; all 7 passed. Targeted schema, quote, QA, hint and template validation passed. Independently confirmed canary C01's missing authorization check; the shared answer was already recorded by Q0025. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_21c6b28e-00ea-49cc-881f-75f902ec2806",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0027",
+      "stage": "finders",
+      "kind": "unit-U01-F3",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U01/F3.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U01/F3.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/canary/C02/answer.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F3/test/U01F3.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F3/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T14:20:00Z",
+          "finishedAt": "2026-12-18T14:20:08Z",
+          "result": "Completed U01 F3 intent and specification review: all 19 entry points, 7 internal/library functions and 40 required hints covered; wrote 8 findings and 6 dropped suspicions. Canary C02 answered. Isolated Foundry suite passed 17/17; targeted entry, internal, hint, dropped and template checks passed with no F3 problems. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_cfa9ad19-3d18-44ee-9227-833ebdf899df",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0028",
+      "stage": "finders",
+      "kind": "unit-U01-F4",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U01/F4.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U01/F4.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T14:20:33Z",
+          "finishedAt": "2026-12-18T14:28:57Z",
+          "result": "Completed U01 F4 attacker-profit review: all 19 entry points, 7 internals and 40 required hints covered. Wrote 3 findings (unbounded owner mint; zero-balance approved holder zero-transfer freeze; release swap-and-pop skips an unprocessed NFT for a cycle) and 5 dropped suspicions. Canary C02 independently confirmed the removed post-removal require; the existing answer.json was left unchanged. Foundry suite passed 14/14, including 11 guard-gap tests and 3 finding tests. Targeted ask_units stage validation reports no F4 content errors (only pending units-merge). Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_e0a6cf4e-c9c3-4538-9887-319121502295",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0029",
+      "stage": "finders",
+      "kind": "unit-U02-F3",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U02/F3.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U02/F3.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T14:29:20Z",
+          "finishedAt": "2026-12-18T14:32:58Z",
+          "result": "Completed U02 F3 intent/specification review: all 18 entry points and 40 required hints covered. Wrote one new Low lead on the unbounded distributable token list, with six dropped suspicions; earlier U02 findings were not repeated. Independently found C03 missing allowance require, C04 subtraction instead of addition, and C05 missing zero-owner require; the existing F2 canary answers were left unchanged. Skill structural, entry, hint, quote and dropped validation passed. Verified the Q0029 session reasoningModelId is qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_fd48d07c-6a83-43fa-b926-9b0eab3fa49e",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0030",
+      "stage": "finders",
+      "kind": "unit-U02-F4",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U02/F4.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U02/F4.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T14:40:00Z",
+          "finishedAt": "2026-12-18T14:39:44Z",
+          "result": "Completed U02 F4 attacker-profit review: all 18 entry points and 40 required hints covered, all hints clean; wrote 5 dropped suspicions and no new findings after excluding ground already raised by F1-F3 and hunt leads. Independently confirmed canaries C03 (missing allowance require), C04 (subtraction in increaseAllowance), C05 (missing zero-owner require); existing answer.json files left unchanged. Targeted entry, hint, quote and dropped validation passed. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_e7c4df29-7810-4867-943c-71cc46e5934b",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0031",
+      "stage": "finders",
+      "kind": "unit-U03-F3",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U03/F3.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U03/F3.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03-F3/test/U03F3.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03-F3/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T14:40:02Z",
+          "finishedAt": "2026-12-18T14:47:00Z",
+          "result": "Completed U03 F3 intent/specification review: all 20 entry points, 14 internals and 40 required hints covered. Wrote 2 findings (ERC721 approval delegates the full ERC20 treasury; self-destination withdrawal emits success without moving tokens) and 6 dropped suspicions. Independently confirmed canary C01's missing authorization require; existing answer.json left unchanged. Isolated Foundry suite passed 2/2, including the shared transfer-authorization guard and the self-destination event proof. Targeted entry, internal, hint, quote, dropped, structure, copy and template validation passed with no U03/F3 problems. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_2e2e22f7-d5fb-4b2b-961c-f037c628bd6f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0032",
+      "stage": "finders",
+      "kind": "unit-U03-F4",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U03/F4.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/U03/F4.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03-F4/test/U03F4.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03-F4/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T14:47:14Z",
+          "finishedAt": "2026-12-18T14:54:03Z",
+          "result": "Completed U03 F4 attacker-profit review: all 20 entry points, 14 internals and 40 required hints covered. Wrote one new medium finding: an operator-for-all can create a token-specific approval that survives setApprovalForAll(false) and retains treasury withdrawal/threshold control. Wrote 6 dropped suspicions. Canary C01 independently confirmed (missing transferFrom authorization require); existing answer left unchanged. Foundry tests passed 2/2 including the approval-persistence drain; targeted ask_units entry, internal, hint, dropped and template checks passed with no F4 problems. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_25beb387-89d8-4fa6-858b-8e6e64ba9857",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0033",
+      "stage": "spot",
+      "kind": "spot-S1",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/spot/S1.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/units/spot/S1.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:01:18Z",
+          "finishedAt": "2026-12-18T15:02:32Z",
+          "result": "Spot-read all 10 sampled functions; no issues found. S1.json passed ask_units entry and structure validation. Model deviation recorded: single model: user required Amazon Ergo only."
+        }
+      ],
+      "sessionId": "sess_99d1318a-685b-43da-8fb7-7961be23e8dd",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0034",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-01/test/H1AsymmetryL01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-01/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-01/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-01/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:04:31Z",
+          "finishedAt": "2026-12-18T15:06:43Z",
+          "result": "Proven high fund-theft: two zero-value transfers then one funded transfer give one balance three holder entries; the attacker collects 200 for a 100-share balance while an equal later holder gets 0 and the next batch reverts. Control pays one entry once. Harm/control pass on the real contracts; with the one-condition holder-registration fix the harm test fails and the control passes. Skill lead validation returned no problems."
+        }
+      ],
+      "sessionId": "sess_dc1bfd0f-3c12-43fd-958c-935ac073cd05",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0035",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-02/test/H1AsymmetryL02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-02/mechanism.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-02/fixed/samefix.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:06:59Z",
+          "finishedAt": "2026-12-18T15:09:15Z",
+          "result": "Settled H1.asymmetry.L-02 as duplicate of proven H1.asymmetry.L-01: real-contract tests show a non-holder can append zero-address entries with burn(0), every nonzero burn also appends one, and 50 entries raise all-holder distribution gas from 189817 to 333803. The existing shared _beforeTokenTransfer fix makes all three tests fail, confirming one registration-guard change closes both leads. Targeted lead validation returned no problems; verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_81c41b65-d05a-478c-8871-cae2f5bcd8f4",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0036",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:09:30Z",
+          "finishedAt": "2026-12-18T15:11:44Z",
+          "result": "Proven high permanent-loss lead with 4 Foundry tests on the real contracts: reorder with a false-returning revenue token permanently strands 50 A and 100 B owed to Bob; standard-token reorder and list extension both revert and lock the epoch; unchanged-list control passes. Fix-flip guard blocks mid-epoch setter updates, so all 3 harm tests fail while the control passes. Marked H1.invariant.L-04, U01.F1.f-11 and U01.F2.f-10 duplicate of the proven lead with the same setter-guard fix; targeted lead validation passed for all four records."
+        }
+      ],
+      "sessionId": "sess_8646c062-d632-43c5-93e2-e356414b98eb",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0037",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-04",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-04.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-04/test/H1AsymmetryL04.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-04/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-04/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-04/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:11:59Z",
+          "finishedAt": "2026-12-18T15:14:04Z",
+          "result": "Proven high permanent-loss lead on the real contracts: owner-set [A,A] is accepted by setDistributableERC20s; _beginDistribution snapshots the same 200-unit balance for both entries, so Alice collects 200 for 100 shares while Bob's equal later payout reverts and the epoch stays locked with Bob at 0. Control with one token entry pays each holder 100 once. Fix-flip adds a duplicate-address uniqueness check to setDistributableERC20s: harm test fails, control passes. Marked H1.numerical.L-03, U01.F2.f-15, U02.F1.f-07 and U02.F2.f-07 duplicate with the same setter guard; other L444 leads are distinct bugs (mid-epoch desync, self-token, invalid token, no event, unbounded list). Skill lead validation returned no problems for the proven lead or the four duplicates. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_34b7c6a9-3d5f-47be-abe5-1577439e1474",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0038",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-05",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-05.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:14:23Z",
+          "finishedAt": "2026-12-18T15:17:17Z",
+          "result": "Proven with an isolated Foundry suite against the real contracts: adding the already-managed NFT twice and releasing once leaves a stale entry; keeper withdrawal and a second release both revert, and the epoch pays alice/bob 0 while 1,000 revenue units stay locked in the released NFT. Control collects and distributes 500 to each holder. Both tests pass; lead_problems validation returned []."
+        }
+      ],
+      "sessionId": "sess_34b7c6a9-3d5f-47be-abe5-1577439e1474",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0039",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-06",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-06.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-06/test/H1AsymmetryL06.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-06/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:17:35Z",
+          "finishedAt": "2026-12-18T15:20:17Z",
+          "result": "Proven low temporary-lock: with ManagedNFTs [A,B,C], a keeper collects A and B, the owner releases A, and the continuation executes no loop iterations because swap-and-pop moved unprocessed C to index 0 behind the stale cursor; the epoch pays alice and bob 200 each while 400 stays in C. Control without the release collects C and pays 400 each. Foundry 2/2 passed; targeted lead validation returned [] for H1.asymmetry.L-06 and duplicate U01.F4.f-03. Cursor-out-of-range leads U01.F1.f-12/U01.F2.f-09 left for their own provers as a distinct failure mode; unbounded-scan, revenue-recipient and transferFrom leads are different bugs. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_9f5ca7a5-34a6-474c-aa22-050c572fb645",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0040",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-07",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-07.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:20:37Z",
+          "finishedAt": "2026-12-18T15:24:28Z",
+          "result": "Proved low temporary-lock with 2 passing real-contract Foundry tests: an outside-owned constructor entry at index 0 blocks withdrawal of a later ERC20-owned valid NFT and cannot be released; an owned control collects, distributes 500 each to two holders, and releases. harm.log has both [PASS] lines; targeted lead validation returned []. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_b291a2e6-527e-4248-a84a-db7003e67a00",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0041",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-08",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-08.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-08/test/H1AsymmetryL08.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-08/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:24:42Z",
+          "finishedAt": "2026-12-18T15:26:38Z",
+          "result": "Proved medium temporary-lock with two real-contract Foundry tests: while AccountId is owned by the ERC20, protocol-owner setThresholds/recoverAccount calls revert and the ERC20 has no forwarding selectors, so stale thresholds omit a 200-unit new-revenue balance from the epoch (0 to each holder); release-managed-NFT control restores both administration calls and collection/distribution. H1.trust.L-02 marked duplicate with the same forwarding fix. forge 2/2 passed; verified reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_3fa01b67-a538-4fcd-a7d2-a3dcd2e47871",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0042",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-09",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-09.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-09/test/H1AsymmetryL09.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-09/disproof.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:26:54Z",
+          "finishedAt": "2026-12-18T15:30:03Z",
+          "result": "Disproved the monetary reentrancy harm with 4 passing real-contract Foundry tests. A callback can reenter withdrawFromAllManagedNFTs and collect the second NFT early, but each balance moves once and the outer call restores its own cursor limit; later collection stays live and there is no double payout. A callback can also start distribution after a partial collection, but the remaining balances are paid in the next epoch and a partial epoch can be completed by any caller. Final holder balances match the no-callback control. Targeted lead validation returned []. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_3db8b963-bb25-43b6-bd56-ef1cf81b9890",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0043",
+      "stage": "provers",
+      "kind": "prover-H1.asymmetry.L-10",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.asymmetry.L-10.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-10/test/H1AsymmetryL10.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-10/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-10/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-10/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:30:17Z",
+          "finishedAt": "2026-12-18T15:33:14Z",
+          "result": "Proven high: swap-and-pop cleanup skips the duplicate swapped into the current index, leaving a zero-balance entry after full exit; re-entry appends another entry and distribute pays the same balance twice. Foundry harm and control tests pass; fix-flip on the corrected loop fails the harm test and passes control. Marked H1.invariant.L-02, U01.F2.f-03, U02.F1.f-03 and U02.F2.f-04 duplicate with the same fix; the unbounded-scan leads need a different fix and were left alone."
+        }
+      ],
+      "sessionId": "sess_4e776a3c-fd7e-4fa5-b128-493b22737ce0",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0044",
+      "stage": "provers",
+      "kind": "prover-H1.boundary.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.boundary.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:33:31Z",
+          "finishedAt": "2026-12-18T15:35:05Z",
+          "result": "Proven on the real LiquidInfrastructureERC20: a false-returning revenue token leaves the holder with a zero Distribution receipt while distribute advances the cursor and _endDistribution deletes erc20EntitlementPerUnit, so the epoch claim is erased. Foundry harm/control/token-wide tests passed 3/3 in harm.log; fix.diff requires a successful transfer and fixed/fixflip.log shows both harm tests fail with the fix. Recorded state=proven, severity=high, impact=permanent-loss, rootCause, victim, test and fixFlip in asktest/answers.json."
+        }
+      ],
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0045",
+      "stage": "provers",
+      "kind": "prover-H1.boundary.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.boundary.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:35:17Z",
+          "finishedAt": "2026-12-18T15:37:57Z",
+          "result": "Proven with a mechanism correction: a no-return transfer decodes as a revert, but the first distribute rolls back _beginDistribution, so the lock stays false and share transfers continue; mint/burn remain blocked while the period is due, and the token balance is permanently undistributable. A second test shows that if the owner installs the no-return token after an epoch has started, the persisted lock and cursor leave transfers frozen until the owner repairs the list. Real-contract Foundry suite passed 4/4 in tests/H1.boundary.L-02/harm.log; low-level-call fix patch and fixed/fixflip.log show both harm tests fail while the control passes. Recorded H1.boundary.L-02 state=proven, severity=high, impact=permanent-loss, rootCause, victim, test, fixFlip and trust in asktest/answers.json; marked exact no-return copy U01.F3.f-02 duplicate with sameFix. lead_problems validation OK for both."
+        }
+      ],
+      "sessionId": "sess_02dac391-0d86-41e7-ac9f-c6b2f65590eb",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0046",
+      "stage": "provers",
+      "kind": "prover-H1.boundary.L-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.boundary.L-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:38:21Z",
+          "finishedAt": "2026-12-18T15:41:02Z",
+          "result": "Proved H1.boundary.L-03: a recipient-specific reverting revenue-token transfer halts distribute after a partial epoch, leaving LockedForDistribution set and freezing transfers, burns and mints; the owner disapprove workaround finalizes the epoch but drops Bob's 100-unit payout. Real-contract Foundry harm and control tests passed 2/2 in tests/H1.boundary.L-03/harm.log. Fix isolates per-recipient transfers with try/catch and records failed payouts as claimable pendingDistribution; fixed/fixflip.log shows the harm test fails and the control passes. answers.json records severity=high, impact=permanent-loss, rootCause, victim, valueAtRisk=100, test and fixFlip; exact reverting-recipient copies H1.invariant.L-03, U01.F1.f-07, U01.F2.f-08 and U01.F3.f-05 marked duplicate with sameFix. Targeted lead_problems validation OK for all five; current session reasoningModelId verified qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_29ddedf5-928f-4e58-aae4-c20a2a198850",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0047",
+      "stage": "provers",
+      "kind": "prover-H1.boundary.L-04",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.boundary.L-04.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:41:23Z",
+          "finishedAt": "2026-12-18T15:43:47Z",
+          "result": "Proved H1.boundary.L-04 on the real LiquidInfrastructureNFT: a successful no-return ERC20 transfer returns empty returndata, so the typed IERC20.transfer at line 179 reverts for both withdrawBalances and withdrawBalancesTo (owner and approved operator); recoverAccount only emits an event, leaving 500 units permanently locked. Real-contract Foundry suite passed 3/3 in tests/H1.boundary.L-04/harm.log (harm, control, empty-returndata mechanism). fix.diff replaces the typed transfer with SafeERC20.safeTransfer; fixed/fixflip.log shows the harm test FAIL and the control PASS with the fix. Recorded state=proven, severity=high, impact=permanent-lock, rootCause, victim, valueAtRisk=500, test and fixFlip; exact no-return copies U03.F1.f-01 and U03.F2.f-01 marked duplicate with sameFix. Targeted lead_problems validation OK for all three; session reasoningModelId verified qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_1b6c7485-ba97-4d74-854e-d51fd48b9e29",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0048",
+      "stage": "provers",
+      "kind": "prover-H1.boundary.L-05",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.boundary.L-05.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:44:09Z",
+          "finishedAt": "2026-12-18T15:45:42Z",
+          "result": "Proved H1.boundary.L-05 as a low temporary-lock on the real LiquidInfrastructureERC20/NFT: with a healthy threshold token first and a blacklisted token second, withdrawFromManagedNFTs(1) and withdrawFromAllManagedNFTs both revert, rolling back 1,000 healthy units so the completed epoch pays Alice and Bob 0. The control releases and reconfigures the same NFT to omit only the blocked token, then collects 1,000 units and pays 500 to each holder. Foundry suite passed 2/2 in tests/H1.boundary.L-05/harm.log. Recorded state=proven, rootCause, victim, valueAtRisk and test evidence. No same-location lead marked duplicate: H1.flow.L-01/H1.invariant.L-05 concern the withdrawal cursor, while H2.asymmetry.L-02/U01.F3.f-04 concern omitted threshold tokens; each needs a different fix. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_48b467b7-432c-4685-9c1d-6ad366300a42",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0049",
+      "stage": "provers",
+      "kind": "prover-H1.economic.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.economic.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.economic.L-01/test/H1EconomicL01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.economic.L-01/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.economic.L-01/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.economic.L-01/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:46:05Z",
+          "finishedAt": "2026-12-18T15:48:13Z",
+          "result": "Proven high permanent-loss: with 1e24 raw shares and 1e12 raw units of 6-decimal revenue, balance/supply is zero and both holders are unpaid while the epoch finalizes; a separate 3e18+1 epoch strands 1 raw unit after the floor payout and the next epoch cannot distribute it. Real-contract harm/control tests passed 2/2; fix-flip replaced the per-unit floor with full-balance snapshots and multiply-before-divide pro-rata payouts, making the harm fail and control pass. Marked H1.numerical.L-01, U01.F1.f-01 and U01.F2.f-02 duplicate with the same fix; H1.asymmetry.L-04 and H2.boundary.L-03 are distinct bugs and were left alone. Targeted lead_problems returned [] for the survivor and all three duplicates. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_c3ffb3a3-6a1c-41d1-876e-a3ca2ce8f087",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0050",
+      "stage": "provers",
+      "kind": "prover-H1.economic.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.economic.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.economic.L-02/test/H1EconomicL02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.economic.L-02/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.economic.L-02/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.economic.L-02/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:48:37Z",
+          "finishedAt": "2026-12-18T15:50:57Z",
+          "result": "Proven high permanent-loss: burnAndDistribute settles only the ERC20 on-hand balance, burns Bob before his managed-NFT revenue is collected, and leaves Alice to capture the whole accrued amount; burnFromAndDistribute has the same ordering. Real-contract suite passed 3/3 (both harm paths plus the collect-before-exit control). Fix-flip collects managed revenue inside both exit wrappers: both harm tests fail and the control passes. Targeted lead_problems returned []. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_6b4cc652-c1f2-43ce-88ee-77ca04134788",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0051",
+      "stage": "provers",
+      "kind": "prover-H1.economic.L-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.economic.L-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:51:11.228736Z",
+          "finishedAt": "2026-12-18T15:52:44.303433Z",
+          "result": "Proved L03 independently of the burn-wrapper fix: original Foundry run passed the pre-mint revenue dilution harm test and the collect-before-mint control (2/2); the minimal mintAndDistribute collection fix made the harm test fail while the control passed. Wrote answers.json proven High with root cause, victim, test evidence and fix-flip; verified fix.diff applies and session reasoningModelId is amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_6dac543a-b99e-47b6-9e7d-891cb7303edc",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0052",
+      "stage": "provers",
+      "kind": "prover-H1.first-principles.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.first-principles.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-01/test/H1FirstPrinciplesL01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-01/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-01/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-01/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:53:00.919591Z",
+          "finishedAt": "2026-12-18T15:55:17.740486Z",
+          "result": "Proven high permanent-loss: after Alice is batched, a routine KYC revocation leaves Bob unable to exit and his 5000-unit snapshotted payout is skipped; after reapproval the next epoch pays Bob 2500 and Alice 7500, a permanent 2500-unit loss for Bob versus control. Harm and control pass on the real contracts; with the active-epoch disapprove guard the harm test fails and control passes. Targeted skill lead validation returned no problems. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_513f6c90-dbb5-4600-90e4-5bc38baf2460",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0053",
+      "stage": "provers",
+      "kind": "prover-H1.first-principles.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.first-principles.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-02/test/H1FirstPrinciplesL02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-02/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-02/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-02/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:55:39Z",
+          "finishedAt": "2026-12-18T15:57:10Z",
+          "result": "Proved zero MinDistributionPeriod permanently locks mint/burn: 2 Foundry tests passed (harm + control), and the fixed constructor makes the harm test fail while the control passes. Marked U01.F1.f-04, U01.F2.f-05, U02.F1.f-05 and U02.F2.f-02 duplicates with the same constructor bounds-check fix; H2.boundary.L-01 remains a separate unbounded-maximum issue. Verified this session only qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_0a6b9e1c-a88e-4dad-9db9-5bb5827f1d24",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0054",
+      "stage": "provers",
+      "kind": "prover-H1.first-principles.L-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.first-principles.L-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-03/test/H1FirstPrinciplesL03.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-03/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-03/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.first-principles.L-03/fixed/fixflip.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:57:26Z",
+          "finishedAt": "2026-12-18T16:01:47Z",
+          "result": "Proven High permanent lock: with 20,000 distinct approved holders, the tail holder's full exit reverts out of gas under a 30,000,000-gas mainnet block-limit call, and the final unit remains locked after a partial exit. Harm and control tests pass; fix-flip makes the harm test fail while the control passes. Marked U01.F2.f-16, U02.F1.f-04 and U02.F2.f-05 duplicates of this lead with the O(1) holder-index cleanup fix. Verified reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_71ca8151-036d-4093-8fee-2bb60646eb18",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0055",
+      "stage": "provers",
+      "kind": "prover-H1.flow.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.flow.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:02:04Z",
+          "finishedAt": "2026-12-18T16:04:03Z",
+          "result": "Proven medium temporary-lock: five-NFT setup collects four, owner releases two leaving length 3 and cursor 4; every later withdrawal runs an empty loop and the equality reset never fires. Harm/control/recovery Foundry tests passed 3/3 in tests/H1.flow.L-01/harm.log. Marked H1.invariant.L-05 duplicate (same cursor-maintenance fix); H1.boundary.L-05, H2.asymmetry.L-02 and U01.F3.f-04 are different threshold-list bugs and were left untouched. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_9f0cc140-9fdc-4846-8520-62c9b724c75b",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0056",
+      "stage": "provers",
+      "kind": "prover-H1.flow.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.flow.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.flow.L-02/test/H1FlowL02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.flow.L-02/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.flow.L-02/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.flow.L-02/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:04:20Z",
+          "finishedAt": "2026-12-18T16:07:09Z",
+          "result": "Proven high fund-theft K1 trusted-role lead with real-contract Foundry tests: release before settlement lets the recipient withdraw 1000 accrued revenue units and the completed epoch pays two equal holders 0 instead of 500 each; collect-before-release control pays 500 each. A settlement-before-transfer patch makes the harm test fail while the control passes. Marked U01.F3.f-03 duplicate with the same settlement fix; U01.F3.f-06 is a distinct safeTransferFrom issue. Targeted lead validation returned [] for both records; verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_9a81ede4-a327-4a94-88f5-897527696d81",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0057",
+      "stage": "provers",
+      "kind": "prover-H1.invariant.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.invariant.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.invariant.L-01/test/H1InvariantL01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.invariant.L-01/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.invariant.L-01/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.invariant.L-01/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:07:28.918Z",
+          "finishedAt": "2026-12-18T16:09:10.764691Z",
+          "result": "Settled duplicate of H1.asymmetry.L-01. Independent permissionless zero-value transferFrom test passed: two duplicate entries paid bob 200 against one 100-share balance, the next batch reverted, and carol received 0; the control passed. Fix-flip on the guarded registration made the harm test fail and the control pass. Targeted lead validation passed with no problems. Session reasoningModelId verified qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_c6c7b364-0c38-4ba5-8167-9765497e876b",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0058",
+      "stage": "provers",
+      "kind": "prover-H1.invariant.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.invariant.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:09:28.150262Z",
+          "finishedAt": "2026-12-18T16:10:03.928500Z",
+          "result": "Verified the swap-and-pop skip at LiquidInfrastructureERC20.sol#L171 and confirmed H1.invariant.L-02 is already correctly settled as duplicate of proven H1.asymmetry.L-10, with the same recheck-swapped-element fix. Targeted ask_test.lead_problems validation returned [] for both leads; no redundant test or edit was needed. Verified this session's reasoningModelId is qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_f9897dc0-32bf-4780-90e7-24a27aafbc78",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0059",
+      "stage": "provers",
+      "kind": "prover-H1.invariant.L-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.invariant.L-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:10:16Z",
+          "finishedAt": "2026-12-18T16:11:47Z",
+          "result": "Settled as duplicate of the proven H1.boundary.L-03: an independent Foundry test on the real contracts reproduced the recipient-revert epoch freeze and payout-erasing disapproval workaround, and the shared try/catch plus deferred-payout fix flipped the harm test while the control stayed green. Verified session model amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_bd2ad475-69fe-41e7-9aef-055d2710face",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0060",
+      "stage": "provers",
+      "kind": "prover-H1.invariant.L-04",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.invariant.L-04.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:12:12.239627Z",
+          "finishedAt": "2026-12-18T16:12:58.658999Z",
+          "result": "Confirmed the existing duplicate settlement of H1.invariant.L-04 under proven H1.asymmetry.L-03. Read the live-list setter and snapshot/live payout paths and checked the existing real-contract harm, control and fix-flip evidence; targeted ask_test.lead_problems validation passed for both leads. No answers.json edit was needed. Verified reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_195148a2-ad02-44bb-8164-fd189c707dc1",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0061",
+      "stage": "provers",
+      "kind": "prover-H1.invariant.L-05",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.invariant.L-05.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:00:00Z",
+          "finishedAt": "2026-12-18T16:13:57Z",
+          "result": "Confirmed H1.invariant.L-05 is already correctly settled as duplicate of proven H1.flow.L-01. Read the cursor and release lines and checked the existing real-contract harm/control log, which proves the five-to-three release sequence leaves nextWithdrawal 4 and stops collection. The same cursor-reset fix closes both leads. Targeted lead validation for H1.invariant.L-05 returned []; no redundant test or answers.json edit was needed. Verified this session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_be086f7e-7486-4907-b9f2-a6d6415b0c56",
+      "models": [
+        "qdev::amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0062",
+      "stage": "provers",
+      "kind": "prover-H1.numerical.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.numerical.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:14:15Z",
+          "finishedAt": "2026-12-18T16:14:43Z",
+          "result": "Confirmed the lead was already settled correctly as duplicate of proven H1.economic.L-01 by Q0049: both describe the same balance/supply floor at LiquidInfrastructureERC20.sol#L275, and the recorded sameFix closes both zero-entitlement and remainder stranding. The existing real-contract Foundry evidence has harm/control [PASS] and a fix-flip with harm [FAIL] and control [PASS]; no duplicate test or source edit was needed. Left distinct leads H1.asymmetry.L-04 (duplicate token entries) and H2.boundary.L-03 (post-snapshot negative rebase) untouched. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_48c61825-a9ac-4ebe-859a-a663b2422261",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0063",
+      "stage": "provers",
+      "kind": "prover-H1.numerical.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.numerical.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.numerical.L-02/test/H1NumericalL02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.numerical.L-02/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.numerical.L-02/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.numerical.L-02/fixed/samefix.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:14:58Z",
+          "finishedAt": "2026-12-18T16:16:38Z",
+          "result": "Settled H1.numerical.L-02 as duplicate of proven H1.asymmetry.L-01: real-contract Foundry tests reproduce eleven holder entries from ten zero-value transfers plus one funded transfer; with a false-returning revenue token bob collects 1000 for a 100-share balance while carol gets 0, and a reverting token strands carol after ten duplicate payouts. Control pays one entry once. The shared _beforeTokenTransfer amount > 0 and to != address(0) guard fails both harm tests and passes control, so one fix closes both leads. Targeted skill lead validation returned no problems; verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_7822ef02-9fb4-4e53-bc80-a876803fee0c",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0064",
+      "stage": "provers",
+      "kind": "prover-H1.numerical.L-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.numerical.L-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.numerical.L-03/test/H1NumericalL03.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.numerical.L-03/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.numerical.L-03/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.numerical.L-03/fixed/samefix.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:16:50Z",
+          "finishedAt": "2026-12-18T16:18:40Z",
+          "result": "Settled H1.numerical.L-03 as duplicate of proven H1.asymmetry.L-04: real-contract Foundry tests confirm setDistributableERC20s accepts [T,T], _beginDistribution snapshots the same 100-unit balance twice at 50 per share, the early holder collects 100 for one share, and the second holder is left unpaid with a false-returning token or reverts and locks the epoch with a standard ERC20. Unique-token control pays each holder once. The shared setDistributableERC20s uniqueness guard fails both harm tests and passes the control, so one fix closes both leads. Targeted skill lead validation returned no problems; verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_b4860f9d-f121-43eb-9cf6-538505490d26",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0065",
+      "stage": "provers",
+      "kind": "prover-H1.trust.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.trust.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.trust.L-01/foundry.toml",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.trust.L-01/test/H1TrustL01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.trust.L-01/disproof.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:19:00Z",
+          "finishedAt": "2026-12-18T16:22:00Z",
+          "result": "Disproven as a vulnerability: the real-contract Foundry test shows unapproved callers revert and an owner-approved operator can exercise the documented setThresholds/withdrawBalancesTo powers. The repository test suite explicitly exercises the same approved-account flow, so no root-cause fix applies. Targeted lead validation returned no problems."
+        }
+      ],
+      "sessionId": "sess_e554455a-a576-4449-a143-8bfc2628a11d",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0066",
+      "stage": "provers",
+      "kind": "prover-H1.trust.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H1.trust.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.trust.L-02/test/H1TrustL02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.trust.L-02/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:22:26Z",
+          "finishedAt": "2026-12-18T16:23:35Z",
+          "result": "Independently confirmed the existing duplicate end state: one owner-authorized forwarding fix on LiquidInfrastructureERC20 closes both H1.trust.L-02 and H1.asymmetry.L-08. Focused real-contract Foundry test shows custody clears NFT approval, protocol-owner setThresholds/recoverAccount revert, the ERC20 has no forwarding or ERC721 operator path, and release-managed-NFT control restores both calls; 2/2 passed. answers.json already held duplicateOf H1.asymmetry.L-08 with sameFix from Q0041, so no result edit was needed. Verified reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_6f297cb9-c5d4-4c4c-a1f4-761a7d2dfecc",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0067",
+      "stage": "provers",
+      "kind": "prover-H2.asymmetry.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H2.asymmetry.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:23:47Z",
+          "finishedAt": "2026-12-18T16:25:39Z",
+          "result": "Settled H2.asymmetry.L-01 as duplicate of proven H1.boundary.L-03: the same-location reverting payout is closed by isolating each recipient transfer in try/catch and recording failed payouts. Independent Foundry test tests/H2.asymmetry.L-01/test/H2AsymmetryL01.t.sol (log tests/H2.asymmetry.L-01/harm.log) passed 2/2, showing a permissionless zero-value transferFrom registers zero-balance entries that freeze the epoch on a zero-amount-reverting revenue token, while the normal-payout control completes."
+        }
+      ],
+      "sessionId": "sess_5154b417-4257-4b69-87ed-ef50af9a3273",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0068",
+      "stage": "provers",
+      "kind": "prover-H2.asymmetry.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H2.asymmetry.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:25:56Z",
+          "finishedAt": "2026-12-18T16:27:45Z",
+          "result": "Proved H2.asymmetry.L-02 (medium, temporary-lock): Foundry tests tests/H2.asymmetry.L-02/test/H2AsymmetryL02.t.sol (log tests/H2.asymmetry.L-02/harm.log) passed 3/3. A configured revenue token outside the managed NFT threshold list stays in the NFT through permissionless collection, is excluded from _beginDistribution entitlements, and holders receive 0 while 1000 units remain stranded; a keeper arbitrary-list withdrawBalancesTo reverts because the ERC20 owns the AccountId. Control with matching threshold/distributable lists pays both holders in full; separate recovery test shows only owner release moves custody and the balance to the release recipient. answers.json lead validated with ask_test.lead_problems (OK). Marked U01.F3.f-04 duplicate of H2.asymmetry.L-02 with one custody-forwarding sameFix; H1.boundary.L-05 and H1.flow.L-01/H1.invariant.L-05 are different root causes. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_0d4ed98d-b18c-4bc5-b8a4-7cd43fbd9764",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0069",
+      "stage": "provers",
+      "kind": "prover-H2.asymmetry.L-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H2.asymmetry.L-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:28:12Z",
+          "finishedAt": "2026-12-18T16:30:57Z",
+          "result": "Settled H2.asymmetry.L-03 as proven medium temporary-lock: real-contract Foundry tests show a zero-value self-token payout re-enters LiquidInfrastructureERC20.transfer and reverts with distribution in progress after LockedForDistribution is set, rolling back the whole batch; with [revenue, LIQ] both holders lose the epoch payout and mint/burn stay blocked until the owner replaces the list. Control without the self entry pays both holders and resumes minting. Marked the exact copies U02.F1.f-08 and U02.F2.f-08 duplicate; a single address(this) setter guard rejects self-only and mixed lists and the fixed control passes (tests/H2.asymmetry.L-03/fixed/samefix.log), unlike the duplicate-token uniqueness fix. Harm suite 3/3 passed; targeted skill lead validation returned no problems; verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_ef1edf30-93c5-4020-a107-c7fcd3f9f7ed",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0070",
+      "stage": "provers",
+      "kind": "prover-H2.boundary.L-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H2.boundary.L-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-01/test/H2BoundaryL01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-01/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-01/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-01/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:31:14Z",
+          "finishedAt": "2026-12-18T16:33:41Z",
+          "result": "Proven with real-contract Foundry test: unbounded MinDistributionPeriod permanently locks distribution and 1,000,000 ether of collected revenue; control passes with a normal period. Fix-flip: harm fails and control passes with a constructor upper bound. Lead validation returned no problems; verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_44f927dc-6423-456d-9bda-f87e11c4ece5",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0071",
+      "stage": "provers",
+      "kind": "prover-H2.boundary.L-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H2.boundary.L-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-02/test/H2BoundaryL02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-02/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-02/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-02/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:33:57Z",
+          "finishedAt": "2026-12-18T16:36:16Z",
+          "result": "Proved high permanent-loss short-delivery lead: 10% and 100% fee-on-transfer tests pass and show full entitlement booked while holders receive less or zero; normal control passes. Fixed-profile log shows both harm tests fail with distribution transfer short and control passes. Marked U01.F1.f-03 and U01.F2.f-04 duplicates of H1.boundary.L-01. Session reasoningModelId qdev::amazon-ergo verified."
+        }
+      ],
+      "sessionId": "sess_dacd5e9e-2e70-4199-a19e-527f023b09d7",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0072",
+      "stage": "provers",
+      "kind": "prover-H2.boundary.L-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/H2.boundary.L-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-03/test/H2BoundaryL03.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-03/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-03/fix.diff",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H2.boundary.L-03/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:36:36.765346Z",
+          "finishedAt": "2026-12-18T16:39:07.373909Z",
+          "result": "Proven high permanent-loss: after Alice's early 100-unit payout, a 150-unit negative rebase leaves 50 against Bob and Carol's fixed 100-unit claims; Bob's batch and retry revert with the epoch locked, and owner disapproval finalizes with both later claims erased and 50 stranded. A partial-delivery variant pays Bob 50 and Carol 0 without reverting. Real-contract Foundry suite passed 3/3; the live-balance/remaining-share fix makes both harm tests fail while the control passes. Related L275 leads are distinct duplicate-token-entry and raw-unit-floor bugs and remain as settled. Verified current session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_3e577fc5-c122-4f32-bfc4-460bef2896cd",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0073",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-01/test/U01F1f01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-01/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:39:30.342194164Z",
+          "finishedAt": "2026-12-18T16:40:58.753638796Z",
+          "result": "Duplicate confirmed: an independent real-contract test showed 1e24 raw shares and 1e12 raw units of 6-decimal revenue produce zero payouts while the epoch finalizes, leaving the full revenue balance stranded across a second epoch. Control with nonzero raw-unit entitlement paid both holders pro rata. Foundry suite passed 2/2. Kept U01.F1.f-01 as duplicate of H1.economic.L-01 with the same full-balance snapshot and multiply-before-divide fix; H1.asymmetry.L-04 and H2.boundary.L-03 are distinct bugs and were left unchanged. Targeted lead_problems returned []. Verified current session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_cc022151-92fe-4fa1-8bea-ec2d30fc45dd",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0074",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:41:39Z",
+          "finishedAt": "2026-12-18T16:42:27Z",
+          "result": "Settled U01.F1.f-02 as duplicate of proven H1.asymmetry.L-01: same L142 registration root cause and one amount>0/to!=address(0) guard closes both, proven by the existing harm/control tests and fix-flip. Marked the five other copies (U01.F2.f-01, U01.F3.f-01, U02.F1.f-01, U02.F1.f-02, U02.F2.f-01) duplicate with the same fix. Targeted lead_problems validation returned no problems for all six."
+        }
+      ],
+      "sessionId": "sess_e21e768b-03f4-4f50-b398-8f7553883555",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0075",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:42:43Z",
+          "finishedAt": "2026-12-18T16:43:27Z",
+          "result": "Verified U01.F1.f-03 already settled as a duplicate of proven H1.boundary.L-01: same false-return branch at LiquidInfrastructureERC20.sol#L224, same permanent loss of the epoch claim, and one balance-delta guard closes both. Existing answers.json settlement left unchanged; no new test needed. Session reasoningModelId qdev::amazon-ergo verified."
+        }
+      ],
+      "sessionId": "sess_9b0be22b-a990-40a5-9dc0-f1a00d97dcc5",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0076",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-04",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-04.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-04/test/U01F1f04.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-04/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:43:41Z",
+          "finishedAt": "2026-12-18T16:44:35Z",
+          "result": "Independently reproduced the zero-period mint/burn lock with 2 passing Foundry tests (harm and nonzero-period control). U01.F1.f-04 was already settled by Q0053 as a duplicate of proven H1.first-principles.L-02 with the same constructor nonzero-period fix; existing answers.json settlement left unchanged. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_df62aebf-d43e-4221-be4d-d64df87d7595",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0077",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-05",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-05.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-05/test/U01F1f05.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-05/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:44:54Z",
+          "finishedAt": "2026-12-18T16:46:27Z",
+          "result": "Proved U01.F1.f-05: a real-contract Foundry test shows an owned unmanaged NFT is transferred and ReleaseManagedNFT is emitted while ManagedNFTs remains unchanged; the managed-release control removes its matching entry. Both tests passed 2/2 and both lead records passed targeted skill validation. Marked the identical U01.F2.f-06 lead duplicate with the same require(true) postcondition fix. Verified all 60 reasoningModelId records are qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_51178acd-4368-4c42-a865-bf10ff5638ab",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0078",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-06",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-06.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-06/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-06/test/U01F1F06.t.sol"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:46:43Z",
+          "finishedAt": "2026-12-18T16:48:15Z",
+          "result": "Settled U01.F1.f-06 as duplicate of proven H1.asymmetry.L-05: both describe duplicate ManagedNFTs entries becoming a stale, unremovable withdrawal blocker after one release, and one uniqueness guard in addManagedNFT closes both. Wrote and ran a real-contract Foundry harm/control suite (2/2 passed) in tests/U01.F1.f-06; targeted lead_problems returned [] for the duplicate and survivor. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_554d66b2-72a4-450a-ac24-960a6f772bce",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0079",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-07",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-07.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-07/test/U01F1f07.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-07/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:48:31Z",
+          "finishedAt": "2026-12-18T16:49:37Z",
+          "result": "Settled U01.F1.f-07 as duplicate of proven H1.boundary.L-03: an independent real-contract Foundry test shows a paused second revenue token rolls back the first token payout and leaves the epoch locked, while the two-token control pays both holders and finalizes. Both tests passed 2/2. The same try/catch plus claimable pending-payout fix closes both this token-level revert and the parent recipient-specific revert; targeted lead_problems returned [] for both leads. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_c0d3f965-8681-43b6-aeae-261199ed761a",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0080",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-08",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-08.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-08/test/U01F1f08.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-08/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:49:50Z",
+          "finishedAt": "2026-12-18T16:52:31Z",
+          "result": "Proved the low worst-case tail-release gas defect: a direct 30,000,000-gas release behind 20,000 owner-added entries runs out of gas. The test also found the leading-release workaround, so the lead is limited to griefing and not permanent lock. Marked U01.F2.f-11 and U01.F3.f-08 duplicate with the same bounded/indexed-scan fix. Foundry 2/2 passed; targeted lead validation OK; session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_ccdc0bfe-6909-4213-9b82-69d25e6039c2",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0081",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-09",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-09.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-09/test/U01F1f09.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-09/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:52:49Z",
+          "finishedAt": "2026-12-18T16:54:00Z",
+          "result": "Proven info: successful approveHolder and disapproveHolder calls update HolderAllowlist while emitting zero logs; the control confirms normal allowlist updates. Foundry harm/control tests passed 2/2 on the real contract, and skill lead validation returned no problems. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_7bfc46ae-e6bb-411b-9fdf-18957b25e287",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0082",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-10",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-10.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-10/test/U01F1f10.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F1.f-10/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:54:17Z",
+          "finishedAt": "2026-12-18T16:55:41Z",
+          "result": "Proven low: after approveHolder(address(0)), an unprivileged zero-balance account burns 0 and adds address(0) to holders; standard ERC20 distribution to zero reverts, leaving Alice and Bob with 0 instead of 500 each until the owner disapproves zero. Harm and control Foundry tests passed 2/2, and targeted skill lead/trust validation returned no problems. Marked U01.F2.f-13 duplicate with the same approveHolder zero-address fix. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_b55e8c06-d8c5-4103-80d2-875f737a9096",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0083",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-11",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-11.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:55:55Z",
+          "finishedAt": "2026-12-18T16:56:17Z",
+          "result": "Verified the lead is the same mid-epoch live-list versus entitlement-snapshot bug as proven lead H1.asymmetry.L-03. The existing answers.json state is already duplicate of that survivor with a valid single setter-guard sameFix, recorded by Q0036; no additional test or edit was needed. The survivor harm.log has 4 passing tests, including the extending-list out-of-bounds lock from this brief and a clean unchanged-list control."
+        }
+      ],
+      "sessionId": "sess_5db301c4-26bd-4a0c-a29f-7c6d03233246",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0084",
+      "stage": "provers",
+      "kind": "prover-U01.F1.f-12",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F1.f-12.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T16:56:28Z",
+          "finishedAt": "2026-12-18T17:03:39Z",
+          "result": "Foundry test proves the absorbing cursor: after collecting 2 of 3 NFTs, releasing the 2 processed NFTs leaves length 1 with cursor 2; withdrawFromManagedNFTs and withdrawFromAllManagedNFTs execute no iterations and leave C revenue stranded across epochs, while adding a replacement NFT to reach the cursor restores collection. Settled duplicate of H1.flow.L-01 (same absorbing cursor bug, one cursor-maintenance fix closes both); tests/U01.F1.f-12 passed 2/2. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_5653b2e5-e76c-4c9a-974f-f191722b5a6f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0085",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:03:54Z",
+          "finishedAt": "2026-12-18T17:04:19Z",
+          "result": "U01.F2.f-01 was already settled by Q0074 as a duplicate of proven H1.asymmetry.L-01. Re-read L142 and verified the same amount>0/to!=address(0) registration guard closes both; survivor evidence includes passing harm/control tests and a High fix-flip, and Q0074 recorded targeted lead validation with no problems. answers.json left unchanged. Verified this session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_3384f858-d5f7-4c82-b12f-1152096dfab2",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0086",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-02/test/U01F2f02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-02/harm.log",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-02/fixed/fixflip.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:04:34Z",
+          "finishedAt": "2026-12-18T17:06:36Z",
+          "result": "Duplicate of proven H1.economic.L-01: the same line 275 balance/supply floor causes the zero-entitlement revenue lock, and the same full-balance-snapshot plus multiply-before-divide fix closes both. Independent real-contract Foundry harm/control tests passed 2/2; on the fixed copy the harm test failed and control passed. Target and survivor lead_problems returned []. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_215e88f3-bb9c-474f-8006-e01e0bb54872",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0087",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:06:55Z",
+          "finishedAt": "2026-12-18T17:08:01Z",
+          "result": "Closed as already settled: U01.F2.f-03 is a duplicate of proven H1.asymmetry.L-10 with the same swap-and-pop skip root cause and one loop fix. Verified the deciding source lines and the existing harm/control log (2 passed); all copies sharing this root cause are already marked duplicate, while the unbounded-scan leads remain separate. No answers.json edit was needed."
+        }
+      ],
+      "sessionId": "sess_1a08f992-dc9e-4c85-8fbf-7bf878ecb235",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0088",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-04",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-04.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:08:16Z",
+          "finishedAt": "2026-12-18T17:08:36Z",
+          "result": "Verified U01.F2.f-04 already validly settled by Q0071 as duplicate of H1.boundary.L-01; independently confirmed at LiquidInfrastructureERC20.sol#L224 that a false transfer leaves receipts[j]=0 without reverting, advances nextDistributionRecipient and _endDistribution erases the entitlement, the exact bug proven in H1.boundary.L-01. The proven fix (require(toDistribute.transfer(...)) at the same transfer site, tests/H1.boundary.L-01/fix.diff) is the one change that also closes this lead, matching the recorded sameFix balance-delta guard. No new test or answers.json edit needed; skill lead_problems validation returned []."
+        }
+      ],
+      "sessionId": "sess_02d3eb2d-7d0a-410e-a5be-879c7f63c2b7",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0089",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-05",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-05.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:08:59Z",
+          "finishedAt": "2026-12-18T17:09:21Z",
+          "result": "Verified U01.F2.f-05 is the zero MinDistributionPeriod mint/burn lock already settled by Q0053: duplicateOf H1.first-principles.L-02, whose proven Foundry harm/control test covers the same constructor-zero predicate; the single constructor nonzero-period fix closes this copy. No answer edit needed; H2.boundary.L-01 remains a distinct unbounded-maximum issue."
+        }
+      ],
+      "sessionId": "sess_203dbd1e-23bd-49ec-baee-f24d011757ba",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0090",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-06",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-06.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:09:48Z",
+          "finishedAt": "2026-12-18T17:10:31Z",
+          "result": "Independently confirmed U01.F2.f-06 is the same missing-removal postcondition as proven U01.F1.f-05: releaseManagedNFT transfers the owned unmanaged NFT before its scan and require(true) cannot fail. The existing real-contract harm/control suite passed 2/2; targeted lead validation returned [] for both the duplicate and survivor. answers.json already records duplicateOf U01.F1.f-05 and the same found-flag fix, so no content change was needed. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_e6acc05a-89d5-42a3-9dba-b635ad5247af",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0091",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-07",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-07.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:10:49Z",
+          "finishedAt": "2026-12-18T17:11:08Z",
+          "result": "Settled U01.F2.f-07 as duplicate of proven H1.asymmetry.L-05. Read the named code: addManagedNFT (L394-402) pushes without a uniqueness check and releaseManagedNFT (L413-434) transfers AccountId away then removes only the first match, leaving a stale entry that reverts both withdrawFromManagedNFTs and a second release. Verified the existing proof tests/H1.asymmetry.L-05/test/H1AsymmetryL05.t.sol pass 2/2 (harm + control) with the 1,000-unit epoch revenue stranded. Same single fix (uniqueness guard in addManagedNFT) closes both leads; recorded duplicateOf and sameFix in asktest/answers.json. No new test needed because the identical bug is already proven by that suite."
+        }
+      ],
+      "sessionId": "sess_1aea32d5-00ab-4566-ba1e-6affbaaa0a4f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0092",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-08",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-08.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:11:34Z",
+          "finishedAt": "2026-12-18T17:12:28Z",
+          "result": "Confirmed U01.F2.f-08 was already correctly settled as a duplicate of proven H1.boundary.L-03 by Q0046: both describe the unguarded revenue-token transfer at LiquidInfrastructureERC20.sol#L220-L224, and the recorded try/catch plus claimable pending-payout sameFix closes both a globally reverting token and a recipient-specific revert. Canonical real-contract evidence covers this lead: tests/H1.boundary.L-03/harm.log has [PASS] for the reverting-recipient freeze harm test and its normal control; fixed/fixflip.log shows the harm test failing ([FAIL: next call did not revert as expected]) while the control passes. No duplicate test or source edit was needed (same precedent as Q0062). Targeted lead_problems validation returned [] for U01.F2.f-08 and H1.boundary.L-03. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_f27ab874-a952-4d1c-9c92-088855009ada",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0093",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-09",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-09.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:13:00Z",
+          "finishedAt": "2026-12-18T17:14:09Z",
+          "result": "Independent Foundry test confirms the absorbing cursor: after collecting 2 of 3 NFTs, releasing both processed NFTs leaves length 1 with cursor 2; repeated withdrawals collect nothing and C revenue remains stranded across epochs, while the no-release control collects C and pays both holders in full. Both tests passed in tests/U01.F2.f-09/harm.log. Settled as duplicate of H1.flow.L-01: the same cursor-maintenance fix closes both. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_b28560aa-1b3e-46aa-80d3-542ac41cc105",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0094",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-10",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-10.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:14:28.376863Z",
+          "finishedAt": "2026-12-18T17:14:54.587094Z",
+          "result": "Confirmed U01.F2.f-10 was already settled by Q0036 as a duplicate of proven H1.asymmetry.L-03 with the mid-epoch setter-guard sameFix; no additional edit was needed. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_42f078d8-6221-4979-9d36-37a37c5ae828",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0095",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-11",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-11.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-11/test/U01F2f11.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-11/prover.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:15:05Z",
+          "finishedAt": "2026-12-18T17:16:25Z",
+          "result": "Confirmed the existing duplicate verdict: the releaseManagedNFT scan exceeds 30m gas for a tail behind 20,000 entries, while releasing the leading entry first moves the tail and succeeds, so the impact is not a permanent lock. Foundry suite passed 2/2 against copies verified identical to the scoped real contracts. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_7f0f27b0-66ad-46e6-8dbb-811310d62eea",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0096",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-12",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-12.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:16:53Z",
+          "finishedAt": "2026-12-18T17:17:35Z",
+          "result": "Settled U01.F2.f-12 as duplicate of proven U01.F1.f-09 (same missing allowlist-event bug, one fix closes both). Wrote independent Foundry test tests/U01.F2.f-12/test/U01F2f12.t.sol; harm and control both [PASS] in forge.log. Updated only this lead in asktest/answers.json. U01.F1.f-10/U01.F2.f-13 are the separate zero-address DoS bug and were left unchanged."
+        }
+      ],
+      "sessionId": "sess_313c2162-929c-4e8a-b147-56a292118c25",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0097",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-13",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-13.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-13/test/U01F2f13.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-13/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:17:51Z",
+          "finishedAt": "2026-12-18T17:19:15Z",
+          "result": "Settled U01.F2.f-13 as duplicate of proven U01.F1.f-10: the same zero-address allowlist distribution DoS, and rejecting address(0) in approveHolder is the one fix for both. Independent Foundry suite passed 2/2 (harm and control) in tests/U01.F2.f-13/forge.log; recorded the verification in asktest/answers.json. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_010a43a0-1207-4c33-9385-51548c3b5477",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0098",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-14",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-14.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-14/test/U01F2f14.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-14/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:19:31Z",
+          "finishedAt": "2026-12-18T17:21:21Z",
+          "result": "Settled U01.F2.f-14 as a duplicate of the proven H1.asymmetry.L-07 constructor-entry bug, with the same constructor ownership guard closing both. Wrote a real-contract Foundry harm/control suite; both tests passed, and ask_test.lead_problems returned no problems. Verified worker session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_31083ee2-e1a8-4234-921c-9b10b43e5489",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0099",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-15",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-15.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-15/test/U01F2f15.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-15/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:21:37Z",
+          "finishedAt": "2026-12-18T17:22:51Z",
+          "result": "Independently reproduced the same duplicate-token overcommit as H1.asymmetry.L-04 on unchanged real contracts: owner-set [A,A] snapshots one 200-unit balance twice, Alice receives 200 for 100 shares, and Bob's later equal payout reverts with the epoch locked; unique-entry control pays both holders 100 once. Foundry 2/2 passed. Settled U01.F2.f-15 as duplicate of H1.asymmetry.L-04 with the single setDistributableERC20s uniqueness guard as sameFix; targeted lead_problems returned [] for both leads. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_811788eb-cdb3-4e98-b278-6b078f0792c4",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0100",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-16",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-16.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:23:12Z",
+          "finishedAt": "2026-12-18T17:24:08Z",
+          "result": "Settled as duplicate of proven H1.first-principles.L-03 (already recorded by Q0054). Independently confirmed LiquidInfrastructureERC20.sol#L171 runs the unbounded holder-array cleanup loop on every full-balance exit; the survivor proof tests/H1.first-principles.L-03/harm.log passes harm (exit out of gas at the 30M block limit) and control 2/2, and fixed/fixflip.log shows the harm test FAIL with the O(1) indexed-removal fix while control passes, so one fix closes both. U01.F2.f-16 duplicateOf H1.first-principles.L-03 with sameFix is valid; targeted ask_test.lead_problems returned [] for both leads. No answers.json edit needed. Verified worker session reasoningModelId qdev::amazon-ergo only (36/36)."
+        }
+      ],
+      "sessionId": "sess_eba14afb-43b9-4bbe-a559-6c50d6737a5a",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0101",
+      "stage": "provers",
+      "kind": "prover-U01.F2.f-17",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F2.f-17.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-17/test/U01F2f17.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F2.f-17/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:24:22Z",
+          "finishedAt": "2026-12-18T17:25:24Z",
+          "result": "Proven info finding: withdrawFromManagedNFTs(0) emits only WithdrawalStarted while the real managed NFT keeps its 500 revenue units; repeated no-op calls recreate the start-only stream. Foundry harm and control tests passed 2/2. H1.asymmetry.L-09 is a different reentrancy lead, already disproven, and needs no duplicate mark."
+        }
+      ],
+      "sessionId": "sess_a0daa41b-117c-4274-859c-7e9f0f09bbe1",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0102",
+      "stage": "provers",
+      "kind": "prover-U01.F3.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F3.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:25:51Z",
+          "finishedAt": "2026-12-18T17:26:18Z",
+          "result": "Verified the assigned lead was already settled in answers.json by Q0074 as a duplicate of proven H1.asymmetry.L-01 with one registration-condition sameFix. Confirmed the cited _beforeTokenTransfer append condition, the existing H1.asymmetry.L-02 permissionless burn(0) mechanism coverage and passing 3-test log, and the H1.asymmetry.L-01 fix-flip evidence; no duplicate test or result edit was needed."
+        }
+      ],
+      "sessionId": "sess_a4947f75-966d-4061-8bc2-faa65527185e",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0103",
+      "stage": "provers",
+      "kind": "prover-U01.F3.f-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F3.f-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:26:35Z",
+          "finishedAt": "2026-12-18T17:27:03Z",
+          "result": "Verified the assigned lead was already settled in answers.json by Q0045 as a duplicate of proven H1.boundary.L-02 with one no-return-transfer sameFix. Confirmed the canonical real-contract Foundry suite passed 4/4 in tests/H1.boundary.L-02/harm.log and the low-level-call fix-flip log fails both harm tests while the standard-token control passes; no duplicate test or result edit was needed."
+        }
+      ],
+      "sessionId": "sess_38594bc2-d543-4882-b45c-340610f7f5b4",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0104",
+      "stage": "provers",
+      "kind": "prover-U01.F3.f-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F3.f-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T15:20:00Z",
+          "finishedAt": "2026-12-18T17:28:08Z",
+          "result": "Verified U01.F3.f-03 is the same release-without-settlement bug already proven as H1.flow.L-02 (Q0056): releaseManagedNFT transfers the AccountId before collecting its ERC20 balances, the recipient passes LiquidInfrastructureNFT _isApprovedOrOwner and withdraws accrued revenue, and holders lose the epoch payout. Existing real-contract Foundry test tests/H1.flow.L-02/test/H1FlowL02.t.sol demonstrates 1000 units diverted and two holders paid 0 instead of 500; the settlement-before-release control pays 500 each, and one collect-before-transfer fix closes both leads. Confirmed the recorded duplicateOf H1.flow.L-02 with sameFix is correct; lead validation returned [] for both records; no separate test is required for a duplicate. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_1f1253cd-05f6-4b9a-b20b-8523edc44691",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0105",
+      "stage": "provers",
+      "kind": "prover-U01.F3.f-04",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F3.f-04.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:28:24Z",
+          "finishedAt": "2026-12-18T17:29:13Z",
+          "result": "Already settled before this claim: U01.F3.f-04 is duplicate of proven lead H2.asymmetry.L-02 with a one-custody-forwarding-change sameFix. Re-read the custody, threshold, arbitrary-withdrawal and recovery code and the survivor harm/control/recovery tests (3 passing tests in tests/H2.asymmetry.L-02/harm.log); the same forwarding fix closes the omitted-revenue and threshold/recovery administration paths. No answers.json change was needed. Verified current session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_e57441d3-9fe1-4a13-b2c7-e4e427bc062f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0106",
+      "stage": "provers",
+      "kind": "prover-U01.F3.f-05",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F3.f-05.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:29:40Z",
+          "finishedAt": "2026-12-18T17:30:34Z",
+          "result": "Verified U01.F3.f-05 is already validly settled as duplicate of proven H1.boundary.L-03: distribute makes the same unguarded recipient-specific external transfer at LiquidInfrastructureERC20.sol#L224, and the same try/catch plus claimable-pending-payout fix closes both. Existing real-contract Foundry proof passed 2/2 (reverting-recipient harm and normal-recipient control) with isolated writable Foundry home; fixed-profile evidence fails harm and passes control. ask_test.lead_problems returned [] for both target and survivor. No answers.json edit needed. Verified this session only qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_72b3fbd7-d587-42b2-8f60-5369652d7151",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0107",
+      "stage": "provers",
+      "kind": "prover-U01.F3.f-06",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F3.f-06.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F3.f-06/test/U01F3f06.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F3.f-06/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:30:47Z",
+          "finishedAt": "2026-12-18T17:32:08Z",
+          "result": "Proven low permanent-lock: releaseManagedNFT uses transferFrom, so an accidental inert recipient succeeds and strands AccountId plus 1,000 revenue units with no managed recovery path. Foundry suite passed 3/3 including harm, normal-EOA control and safeTransferFrom receiver-check control. Updated answers.json with proof, root cause, victim, trust and valueAtRisk. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_14a76475-fdc6-49cc-8829-8034ead55285",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0108",
+      "stage": "provers",
+      "kind": "prover-U01.F3.f-07",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F3.f-07.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F3.f-07/test/U01F3f07.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F3.f-07/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:32:32Z",
+          "finishedAt": "2026-12-18T17:35:02Z",
+          "result": "Proven low: with 600 legitimate revenue tokens, begin/end-only uses 18,995,936 gas but one-holder distribute(1) exhausts the 30,000,000-gas call, rolling back the epoch with 120,000 raw units unpaid; the small-list control pays both holders. Foundry 2/2 passed; targeted lead validation returned []; verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_172635d5-8a25-482a-8110-78a6bf7af923",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0109",
+      "stage": "provers",
+      "kind": "prover-U01.F3.f-08",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F3.f-08.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:35:17Z",
+          "finishedAt": "2026-12-18T17:35:47Z",
+          "result": "Verified the existing duplicate settlement: U01.F3.f-08 has the same unbounded ManagedNFTs linear-scan root cause as proven survivor U01.F1.f-08, and one bounded/indexed-removal fix closes both. Reviewed releaseManagedNFT at LiquidInfrastructureERC20.sol#L421 and the survivor harm/control log, which passed 2/2 including the 30m-gas tail-release failure and small-list control. No duplicate answers.json edit was needed; settlement was already recorded by Q0080. Session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_7c116333-795a-4a8b-a163-4d28d057e3a2",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0110",
+      "stage": "provers",
+      "kind": "prover-U01.F4.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F4.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F4.f-01/test/U01F4f01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01.F4.f-01/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:36:04Z",
+          "finishedAt": "2026-12-18T17:38:14Z",
+          "result": "Proven trusted-role (K1) medium: mint and mintAndDistribute have no supply cap, rate limit or timelock; real-contract tests show the owner minting 1,000,000 then 7,000,000 units to a chosen recipient, diluting two honest 100-unit holders from 4,000,000 ether each to about 100 ether in an 8,000,000 ether epoch while the recipient captures about 7,999,800 ether. Harm and control tests pass; lead_problems returned []. Session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_c57fdd8a-b9a2-4901-8757-1d1fd6b3571f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0111",
+      "stage": "provers",
+      "kind": "prover-U01.F4.f-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F4.f-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:38:27Z",
+          "finishedAt": "2026-12-18T17:39:26Z",
+          "result": "Settled U01.F4.f-02 as duplicate of proven H1.boundary.L-03. The exact zero-balance zero-transfer freeze was already demonstrated by H2.asymmetry.L-01 (passing harm and control tests), and the surviving try/catch plus pending-balance fix in H1.boundary.L-03/fix.diff closes both; lead_problems validation passed."
+        }
+      ],
+      "sessionId": "sess_b76c2d53-a60f-4f0d-bf93-f65f1dbb37da",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0112",
+      "stage": "provers",
+      "kind": "prover-U01.F4.f-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U01.F4.f-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:40:03Z",
+          "finishedAt": "2026-12-18T17:40:40Z",
+          "result": "Verified the source-level duplicate: releaseManagedNFT swaps unprocessed C into index 0 without moving nextWithdrawal, and the shortened-array continuation resets an equal cursor without visiting C. The lead is already settled as duplicate of proven H1.asymmetry.L-06 with the same cursor-maintenance fix; the distinct permanent-cursor leads remain separate. Existing H1.asymmetry.L-06 harm and control tests both pass (2/2), so no new test or score-improving edit was needed. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_c5d2ac0e-0d38-428f-b5e7-01a0abd0aebc",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0113",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:40:54Z",
+          "finishedAt": "2026-12-18T17:41:23Z",
+          "result": "Confirmed U02.F1.f-01 is already settled duplicate of proven H1.asymmetry.L-01. Both exploit zero-amount transfers appending a zero-balance recipient in _beforeTokenTransfer and the same amount > 0 registration guard closes both. Survivor harm/control tests passed and the fix-flip failed the harm test while control passed; no separate test or answers.json change needed."
+        }
+      ],
+      "sessionId": "sess_bd5ed816-7592-44bc-9408-09cd6215bd96",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0114",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:41:38Z",
+          "finishedAt": "2026-12-18T17:42:30Z",
+          "result": "Verified the brief was already settled by Q0074: U02.F1.f-02 is a valid duplicate of proven H1.asymmetry.L-01, whose test, passing harm/control log, and fix flip cover the same L142 registration root cause and burn-to-zero path with the amount > 0 and to != address(0) guard. Targeted lead_problems validation returned no problems; no result-improving edit or additional test was needed."
+        }
+      ],
+      "sessionId": "sess_1fe05d97-33a7-4cf7-a0e9-3c91695f8ef0",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0115",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:42:45Z",
+          "finishedAt": "2026-12-18T17:43:01Z",
+          "result": "Already settled by Q0043: duplicate of proven H1.asymmetry.L-10. Verified cited _afterTokenTransfer swap-and-pop skips the replacement; existing answers.json entry carries duplicateOf and sameFix matching the proven fix, so no additional test or edit required."
+        }
+      ],
+      "finishedAt": "2026-12-18T17:43:01Z",
+      "sessionId": "sess_76f74ceb-7ab1-4070-8123-45c5895c5d8f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0116",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-04",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-04.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:43:18Z",
+          "finishedAt": "2026-12-18T17:43:47Z",
+          "result": "Confirmed U02.F1.f-04 as the same unbounded holder-registry cleanup bug already proven by H1.first-principles.L-03: the full-exit loop at LiquidInfrastructureERC20.sol#L171 scans without a bound. The existing record is duplicate with duplicateOf H1.first-principles.L-03 and sameFix replacing the array scan with address-indexed O(1) removal. Targeted lead_problems validation returned []; verified this session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_fef9773d-d903-484b-bab9-0c71f2304077",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0117",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-05",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-05.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:44:06.050Z",
+          "finishedAt": "2026-12-18T17:44:49.054Z",
+          "result": "Confirmed U02.F1.f-05 is already settled as a duplicate of proven H1.first-principles.L-02 with a valid sameFix. Read the zero-period predicate and constructor, and checked the survivor real-contract harm/control and High fix-flip evidence; targeted lead validation for U02.F1.f-05 returned [] so no redundant test or edit was needed. Verified this session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_64dd30a5-56a4-4806-b3f9-742a40f40135",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0118",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-06",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-06.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:45:01Z",
+          "finishedAt": "2026-12-18T17:45:58Z",
+          "result": "Settled U02.F1.f-06 as a duplicate of proven H1.asymmetry.L-03: both are the same mid-epoch live-token-list versus stale entitlement-snapshot bug, and the survivor's ExtendingListRevertsAndLocksEpoch test is this lead's longer-list path. One setter guard requiring !LockedForDistribution closes both; existing harm.log has 4 PASS and fixflip.log shows all 3 harm tests FAIL with the guard while the control passes. Marked U02.F2.f-06, the same bug, duplicate with the same fix; targeted lead_problems validation returned [] for both. No new test was needed."
+        }
+      ],
+      "sessionId": "sess_bae4f57a-9670-4b8f-94d4-52b12402a365",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0119",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-07",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-07.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F1.f-07/test/U02F1f07.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F1.f-07/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:46:15Z",
+          "finishedAt": "2026-12-18T17:47:31Z",
+          "result": "Independently reproduced the duplicate-token overcommit on unchanged real contracts: owner-set [A,A] snapshots one 200-unit balance twice, Alice collects 200 for 100 shares, Bob later equal payout reverts and the epoch stays locked; unique-entry control pays both holders 100 once. Foundry 2/2 passed. Settled U02.F1.f-07 as duplicate of H1.asymmetry.L-04 with the single setDistributableERC20s uniqueness guard as sameFix. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_eb3cde8a-bfdc-44a8-8326-847fb82ff102",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0120",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-08",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-08.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:47:45Z",
+          "finishedAt": "2026-12-18T17:48:18Z",
+          "result": "Confirmed U02.F1.f-08 was already validly settled by Q0069 as a duplicate of proven H2.asymmetry.L-03. Verified the live code path: setDistributableERC20s (L441) accepts address(this), _beginDistribution sets LockedForDistribution (L262), distribute calls the listed token transfer, and the same token _beforeTokenTransfer reverts on that lock (L132), rolling back the batch. The existing real-contract suite tests/H2.asymmetry.L-03/test/H2AsymmetryL03.t.sol and harm.log prove the mixed [revenue, self] list pays neither holder and blocks mint/burn; fixed/samefix.log shows one address(this) setter guard rejects self-only and mixed lists while a healthy list still distributes. No further edit was needed because one fix closes both leads."
+        }
+      ],
+      "sessionId": "64fc9e8d-2938-4fae-9481-b44d2b107c92",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0121",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-09",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-09.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F1.f-09/test/U02F1f09.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F1.f-09/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:48:30Z",
+          "finishedAt": "2026-12-18T17:49:40Z",
+          "result": "Proven low: a successful owner call replaces the complete distributableERC20s array (verified in storage as [TestERC20A, TestERC20B]) while vm.recordLogs captures zero log entries; the control confirms the setter still updates storage. Foundry harm/control tests passed 2/2 on the real contract, and targeted lead_problems validation returned no problems for U02.F1.f-09 or its same-fix copy U02.F2.f-10, marked duplicate of U02.F1.f-09. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_1ee3205a-13c2-459f-a235-99b7313419be",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0122",
+      "stage": "provers",
+      "kind": "prover-U02.F1.f-10",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F1.f-10.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:49:58Z",
+          "finishedAt": "2026-12-18T17:51:30Z",
+          "result": "Proven low: one-step transferOwnership to an unaccepted nonzero address moves all onlyOwner administration and the prior owner cannot recover. Foundry harm/control tests passed 2/2 on the real LiquidInfrastructureERC20; targeted lead_problems validation returned no problems for U02.F1.f-10 or its same-fix copy U02.F2.f-11, marked duplicate of U02.F1.f-10. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_38bc8a09-a870-4df0-bae4-1feb1f8f1876",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0123",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:51:43Z",
+          "finishedAt": "2026-12-18T17:52:37Z",
+          "result": "Confirmed U02.F2.f-01 was already settled by Q0074 as a duplicate of proven H1.asymmetry.L-01. The real _beforeTokenTransfer code confirms the same zero-balance holder-append root cause; the survivor harm/control log passes both tests and its fix-flip fails the harm test while the control passes. All ten listed copies are settled as duplicates with the same amount>0/to!=address(0) fix. No answers.json change was needed; verified this session reasoningModelId is qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_c1a5d07e-e72e-45fd-80c2-cfed2642951b",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0124",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:52:50.966776Z",
+          "finishedAt": "2026-12-18T17:53:27.959590Z",
+          "result": "Confirmed U02.F2.f-02 was already settled by Q0053 as a duplicate of proven H1.first-principles.L-02. The zero _minDistributionPeriod constructor input makes (block.number - LastDistribution) >= 0 always true after the first mint, permanently blocking mint, burn and burnFrom; one require(_minDistributionPeriod > 0) constructor guard closes both leads. The survivor has real-contract harm/control tests and a High fix-flip. Targeted lead_problems validation returned [] for U02.F2.f-02, so no redundant test or answers.json edit was needed. Note: validation of the survivor itself reports its existing non-numeric test.valueAtRisk text; that separate pre-existing record was not edited. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_7fbd9ed4-8aa2-4ce1-9e37-8d19862a37ea",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0125",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F2.f-03/test/U02F2f03.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F2.f-03/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:53:42Z",
+          "finishedAt": "2026-12-18T17:55:08Z",
+          "result": "Independently reproduced burn(0) zero-address holder registration blocking a later holder's payout; foundry harm and control tests both PASS. Settled duplicate of H1.asymmetry.L-01: the amount > 0 and to != address(0) registration guard closes both paths. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_82d5e9e1-8d5f-47f5-9ed9-025586af2eb1",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0126",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-04",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-04.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:55:33Z",
+          "finishedAt": "2026-12-18T17:56:17Z",
+          "result": "Verified this lead was already settled by canonical prover Q0043 as duplicate of H1.asymmetry.L-10 with the same swap-pop recheck fix. Ran the cited test_CleanupSkipsSwappedDuplicateAndOverpaysOnReentry in tests/U02-F2 with local HOME: PASS (1/1), confirming the stale duplicate is paid 200 and the later holder 0. No change needed to answers.json; verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_64fa7c3a-efce-4344-9206-8016ee3484f7",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0127",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-05",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-05.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:56:34Z",
+          "finishedAt": "2026-12-18T17:56:55Z",
+          "result": "Settled as duplicate of H1.first-principles.L-03: U02.F2.f-05 is the same unbounded holder-registry cleanup gas DoS, and one O(1) address-indexed removal fix closes both. The existing real-contract proof passed harm and control at a 30,000,000-gas block limit and its fix-flip; answers.json already records duplicateOf and sameFix from Q0054, so no duplicate test or edit was needed. Verified source _afterTokenTransfer and current session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_c3ef9975-5c81-4799-a474-c4159c559db8",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0128",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-06",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-06.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T17:57:11Z",
+          "finishedAt": "2026-12-18T17:58:01Z",
+          "result": "U02.F2.f-06 was already validly settled by Q0118 as a duplicate of proven H1.asymmetry.L-03: both are the mid-epoch live-token-list versus stale entitlement-snapshot bug, and one guard requiring LockedForDistribution to be false in setDistributableERC20s closes both. Verified the setter, snapshot and payout paths; survivor real-contract suite passed 4/4 (harm tests and control), and targeted lead_problems returned [] for U02.F2.f-06 and H1.asymmetry.L-03. No redundant test or answers.json edit was needed. Verified actual worker session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_7140509a-87f0-4dcd-9c58-b85712df973e",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0129",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-07",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-07.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F2.f-07/test/U02F2f07.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F2.f-07/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:03:23Z",
+          "finishedAt": "2026-12-18T18:04:54Z",
+          "result": "Settled U02.F2.f-07 as duplicate of proven H1.asymmetry.L-04: setDistributableERC20s accepts [A,A], _beginDistribution snapshots the same 200-unit balance twice, Alice collects 200 for 100 shares, Bob's later equal payout reverts, and the epoch stays locked with Bob at 0. One uniqueness guard in setDistributableERC20s closes both leads. Independent real-contract Foundry suite passed 2/2 (harm and unique-entry control); targeted lead_problems returned []. Verified actual worker session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_a792429f-c058-4e35-bb1e-7cf35ec20d4d",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0130",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-08",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-08.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:05:20Z",
+          "finishedAt": "2026-12-18T18:05:43Z",
+          "result": "Verified the assigned lead was already validly settled by Q0069 as a duplicate of proven H2.asymmetry.L-03 with the same address(this) setter guard. Confirmed the live self-transfer path: setDistributableERC20s accepts address(this) at L444, _beginDistribution sets LockedForDistribution, and distribute calls the share token's own transfer, whose _beforeTokenTransfer reverts on that lock; the guard in tests/H2.asymmetry.L-03/fix.diff rejects self-only and mixed lists while healthy distribution still completes. Targeted lead_problems validation returned [] for U02.F2.f-08, H2.asymmetry.L-03 and the same-bug copy U02.F1.f-08; no answers.json edit was needed. Verified this session reasoningModelId is qdev::amazon-ergo only (26 records)."
+        }
+      ],
+      "sessionId": "sess_c16cde02-aac1-492e-a6fd-828ff87f05ec",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0131",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-09",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-09.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F2.f-09/test/U02F2f09.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U02.F2.f-09/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:06:07Z",
+          "finishedAt": "2026-12-18T18:08:16Z",
+          "result": "Settled U02.F2.f-09 as proven (temporary-lock, 200 revenue units at risk). Real-contract Foundry suite passed 4/4: owner-set [address(0)] reverts distribute on the codeless balanceOf call, LockedForDistribution stays false, mint and burn revert with must distribute before minting or burning, and the 200 revenue stays escrowed; an EOA entry reverts the same way; after renounceOwnership the invalid list cannot be replaced so the block is permanent. Valid-token control distributes 100/100, completes the epoch and re-enables mint. Targeted lead_problems returned []. Verified actual worker session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_8b23f884-3f75-4bf7-a294-82034eaaee21",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0132",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-10",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-10.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:08:32Z",
+          "finishedAt": "2026-12-18T18:09:01Z",
+          "result": "Lead already settled by Q0121 as duplicate of U02.F1.f-09: same setDistributableERC20s (L444) missing-event bug; verified the contract declares no configuration event and the setter only assigns the array, so the recorded sameFix (emit a configuration event with the new list) closes both. Duplicate state needs no new test; answers.json left unchanged."
+        }
+      ],
+      "sessionId": "sess_8717f1e3-70ed-4384-9439-da018e48c566",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0133",
+      "stage": "provers",
+      "kind": "prover-U02.F2.f-11",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F2.f-11.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:09:18Z",
+          "finishedAt": "2026-12-18T18:10:43Z",
+          "result": "Settled U02.F2.f-11 as duplicate of proven U02.F1.f-10: both are the same immediate one-step Ownable.transferOwnership at Ownable.sol#L63 and one acceptance-step fix closes both. Independently reproduced the administration loss on the real LiquidInfrastructureERC20 with a harm test and normal-administration control; both passed 2/2. Targeted lead validation returned no problems for both leads. Verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_92d5e9ed-49ac-4b6d-ba0a-46cbb5626068",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0134",
+      "stage": "provers",
+      "kind": "prover-U02.F3.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U02.F3.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:11:01Z",
+          "finishedAt": "2026-12-18T18:11:46Z",
+          "result": "Settled as duplicate of proven U01.F3.f-07: both describe the same unbounded distributable-token list making a per-recipient payout unbatchable, and one configuration-time length cap closes both. Survivor real-contract harm/control suite is 2/2 PASS in tests/U01.F3.f-07/harm.log. Targeted lead_problems validation returned [] for both records. Verified current session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_938e5f2b-7a1f-455e-8dae-8f87bf7c2f0a",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0135",
+      "stage": "provers",
+      "kind": "prover-U03.F1.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F1.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F1.f-01/test/U03F1f01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F1.f-01/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:11:59Z",
+          "finishedAt": "2026-12-18T18:13:15Z",
+          "result": "Settled U03.F1.f-01 as duplicate of proven H1.boundary.L-04: the same typed IERC20.transfer ABI decode revert at LiquidInfrastructureNFT.sol#L179 causes the no-return withdrawal failure, and SafeERC20.safeTransfer is the one shared fix. Marked the exact copy U03.F2.f-01 duplicate with the same sameFix. Left reverting-token batch blocking (U03.F1.f-02) and fee-on-transfer event overstatement (U03.F2.f-02) as separate issues because SafeERC20 does not isolate a reverting token or correct the emitted gross amount. Foundry suite passed 4/4: empty-returndata transfer succeeds, the mixed standard/no-return withdrawal rolls back, standard-only control withdraws, and managed collection is blocked. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_0168dec4-5115-4d19-9ff4-46d6b383004e",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0136",
+      "stage": "provers",
+      "kind": "prover-U03.F1.f-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F1.f-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F1.f-02/test/U03F1f02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F1.f-02/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:13:30Z",
+          "finishedAt": "2026-12-18T18:14:55Z",
+          "result": "Proved U03.F1.f-02 on the real NFT and managing ERC20. Owner withdrawals with a reverting revenue token and a healthy token revert in either order and roll back the healthy transfer; the approved-operator path also delivers 0. Managed collection forwards the full threshold list and collects neither token while the reverting token is blocked (300 units stay in the NFT), then collects all 300 when unblocked. Controls show a healthy-only batch and the same list with the token unblocked both succeed. Left H1.boundary.L-04/U03.F1.f-01/U03.F2.f-01 as the separate no-return ABI-decode issue (SafeERC20 does not isolate a reverting token) and U03.F2.f-02 as the separate fee-on-transfer event issue (different fix). Foundry suite passed 4/4; verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_4523ba24-c22a-485e-b7d4-872a706a04b9",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0137",
+      "stage": "provers",
+      "kind": "prover-U03.F1.f-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F1.f-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F1.f-03/test/U03F1f03.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F1.f-03/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:15:17Z",
+          "finishedAt": "2026-12-18T18:16:39Z",
+          "result": "Proved U03.F1.f-03 on the real managed ERC20 and NFT: setThresholds accepts address(0) and a codeless EOA; managed collection reverts in the invalid balanceOf decode, trapping 500 healthy token units while the valid-threshold control collects all 500. Marked U03.F2.f-08 duplicate with the same non-contract-entry validation fix; U03.F2.f-09 remains a separate unbounded-array issue. Foundry suite passed 3/3. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_c63f786f-a65b-44b8-a262-fe0daedb2486",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0138",
+      "stage": "provers",
+      "kind": "prover-U03.F2.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F2.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:16:52Z",
+          "finishedAt": "2026-12-18T18:17:41Z",
+          "result": "Confirmed U03.F2.f-01 already settled by Q0135 as duplicate of proven H1.boundary.L-04: identical root cause at LiquidInfrastructureNFT.sol#L179 (typed IERC20.transfer bool decode revert on a successful no-return token) and the same single fix, SafeERC20.safeTransfer, closes both including the managed-collection path. Verified the referenced proof: tests/H1.boundary.L-04/harm.log has harm and control PASS, and fixed/fixflip.log shows the harm test FAIL with the safeTransfer patch, so no new test or answers.json edit was needed. Left U03.F1.f-02 (reverting token blocks the batch) and U03.F2.f-02 (fee-on-transfer event overstatement) as separate leads because SafeERC20 does not close them. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_20390ba3-0c0f-450a-8e77-00987721eb99",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0139",
+      "stage": "provers",
+      "kind": "prover-U03.F2.f-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F2.f-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F2.f-02/test/U03F2f02.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F2.f-02/harm.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:17:55Z",
+          "finishedAt": "2026-12-18T18:19:16Z",
+          "result": "Proved U03.F2.f-02 as a Low event/accounting issue on the real LiquidInfrastructureNFT: a 1% fee-on-transfer token returns true and moves 10,000 units, the recipient receives 9,900, yet SuccessfulWithdrawal records 10,000; the standard-token control records and delivers 10,000. Kept the nearby no-return and reverting-token leads separate because their ABI-decode and batch-isolation fixes do not correct the gross-amount event. Foundry suite passed 2/2. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_79b26d10-3b78-4c6b-b7ab-e459beed70d2",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0140",
+      "stage": "provers",
+      "kind": "prover-U03.F2.f-03",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F2.f-03.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:19:34Z",
+          "finishedAt": "2026-12-18T18:20:34Z",
+          "result": "Proven low metadata defect against the real NFT: tokenURI(1) returns an empty string instead of the constructor-documented account URI, while ownership, balances, collection metadata and ERC721Metadata support remain usable. Foundry harm and control tests passed 2/2. Updated answers.json; verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_a9c6221c-e2fd-4caa-807e-2a80cb8fc4d5",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0141",
+      "stage": "provers",
+      "kind": "prover-U03.F2.f-04",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F2.f-04.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:20:53Z",
+          "finishedAt": "2026-12-18T18:22:16Z",
+          "result": "Proved low-severity permanent lock. Foundry test on the real LiquidInfrastructureNFT shows transferFrom moves the Account NFT to a code-only sink without a receiver check; a non-owner cannot recover it and raw calls into the recipient for transferFrom and withdrawBalancesTo both fail, locking the NFT and its 1,000-unit ERC20 revenue balance. Control: safeTransferFrom to the same sink reverts and leaves the NFT and withdrawal rights with the owner. Foundry suite passed 2/2. Verified session reasoningModelId qdev::amazon-ergo (48/48)."
+        }
+      ],
+      "sessionId": "sess_f0490955-1012-4940-a7cd-12a984912b28",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0142",
+      "stage": "provers",
+      "kind": "prover-U03.F2.f-05",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F2.f-05.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:22:30Z",
+          "finishedAt": "2026-12-18T18:24:10Z",
+          "result": "Proven with the real LiquidInfrastructureNFT: a CREATE2 receiver calls safeTransferFrom during construction when code size is zero; the callback is skipped and the finished receiver has no path to move the NFT or withdraw its 1,000-unit revenue balance. Harm and deployed-receiver control both pass."
+        }
+      ],
+      "sessionId": "sess_e77bcc9e-e485-4121-9e4a-b711dd66428f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0143",
+      "stage": "provers",
+      "kind": "prover-U03.F2.f-06",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F2.f-06.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:24:25Z",
+          "finishedAt": "2026-12-18T18:26:17Z",
+          "result": "Low QA recorded with line evidence and a real-contract Foundry proof. The constructor mints AccountId to a factory with no ERC721 management path; low-level transferFrom and withdrawBalancesTo calls from that factory fail, locking the NFT and its 1,000-unit revenue balance. The manageable-deployer control and harm test both pass; targeted lead validation returned no problems. Session reasoningModelId verified as qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_b8bf8c74-7446-486b-8311-e4515bf193e7",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0144",
+      "stage": "provers",
+      "kind": "prover-U03.F2.f-07",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F2.f-07.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:26:34Z",
+          "finishedAt": "2026-12-18T18:28:38Z",
+          "result": "Settled U03.F2.f-07 as low QA: withdrawBalancesTo forwards destination without a zero-address check. Real-NFT Foundry tests show a zero-address destination burns 1,000 units of a token that permits zero-address transfers, while a valid destination receives them and the repo standard TestERC20A reverts on zero. Evidence cites LiquidInfrastructureNFT.sol#L161; targeted lead validation returned no problems. Verified reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_548a8a3d-cb3b-4c88-9531-1a6e430c3a78",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0145",
+      "stage": "provers",
+      "kind": "prover-U03.F2.f-08",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F2.f-08.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:28:57Z",
+          "finishedAt": "2026-12-18T18:29:35Z",
+          "result": "Verified the existing settlement of U03.F2.f-08: duplicate of U03.F1.f-03, same root cause (setThresholds stores unvalidated non-contract addresses whose balanceOf reverts in managed withdrawal) and one fix closes both (reject non-contract threshold entries). Confirmed the sibling prover evidence on disk: tests/U03.F1.f-03/test/U03F1f03.t.sol against the real managed ERC20 and NFT, forge.log 3/3 passing (address(0) and codeless EOA block collection of 500 healthy units; valid-threshold control collects all 500). U03.F2.f-09 is a distinct unbounded-array gas issue and remains its own lead (Q0146). No result edited; no second test needed for a settled duplicate. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_c745d1d9-2d38-4917-8c36-61a5fc297596",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0146",
+      "stage": "provers",
+      "kind": "prover-U03.F2.f-09",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F2.f-09.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F2.f-09/test/U03F2f09.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F2.f-09/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:29:48Z",
+          "finishedAt": "2026-12-18T18:33:40Z",
+          "result": "Proved low temporary-lock lead on the real managed ERC20 and NFT: a 500-entry list of valid voting ERC20s fits setThresholds in 23,994,652 gas, while a 30M-gas managed withdrawal returns false with empty revert data after 29,599,170 gas and a retry also runs out of gas. The healthy NFT behind it keeps 500 units; the 3-entry control collects all 500. Foundry suite passed 2/2. Kept invalid-threshold leads U03.F1.f-03 and U03.F2.f-08 separate because address validation does not bound the array. Verified session reasoningModelId qdev::amazon-ergo only."
+        }
+      ],
+      "sessionId": "sess_42c39b77-1409-4d8a-8f1b-a4dbd00d9e8b",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0147",
+      "stage": "provers",
+      "kind": "prover-U03.F3.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F3.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F3.f-01/test/U03F3f01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F3.f-01/disproof.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:33:59Z",
+          "finishedAt": "2026-12-18T18:35:21Z",
+          "result": "Disproved U03.F3.f-01: 3/3 Foundry tests passed, showing unapproved calls revert, the owner retains normal withdrawal, and explicit ERC721 approval intentionally delegates the documented treasury powers. Updated answers.json with test evidence and verified reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_69fcc0a9-ec28-4111-912f-8abecef78a2a",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0148",
+      "stage": "provers",
+      "kind": "prover-U03.F3.f-02",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F3.f-02.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:35:33Z",
+          "finishedAt": "2026-12-18T18:36:51Z",
+          "result": "Proved low event-accounting overstatement with real LiquidInfrastructureNFT and repo TestERC20A: withdrawBalancesTo to address(nft) emits SuccessfulWithdrawal with the full 1,000,000 amount while the NFT balance is unchanged and no external recipient receives tokens. Isolated Foundry suite passed 2/2 (harm and external-destination control); verified session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_72ca306f-5a70-4b34-89a9-bc4012bda767",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0149",
+      "stage": "provers",
+      "kind": "prover-U03.F4.f-01",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/prove/U03.F4.f-01.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F4.f-01/test/U03F4f01.t.sol",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U03.F4.f-01/forge.log"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:37:07Z",
+          "finishedAt": "2026-12-18T18:38:35Z",
+          "result": "Proved U03.F4.f-01: the operator-created helper remains approved after setApprovalForAll(operator, false) and drains the NFT's full 1,000,000 TestERC20A balance. Isolated Foundry suite passed 2/2 (harm and revocation/owner-access control); verified current session reasoningModelId qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_21aa2570-9e3d-4a85-b557-ee525c5e3e63",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0150",
+      "stage": "other",
+      "kind": "chain",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/chain-brief.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/answers.json",
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/chains.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:40:12Z",
+          "finishedAt": "2026-12-18T18:43:02Z",
+          "result": "Wrote asktest/chains.json with all 46 settled leads considered and 12 composite paths. Added C-01.L (duplicate of H1.first-principles.L-03) and C-03.L (duplicate of H1.flow.L-02) to answers.json with source-chain links and same-fix settlements; other composites add no distinct harm. ask_chain.stage_problems and lead validation passed. Session reasoningModelId verified qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_8f1efb63-78ef-47d2-b636-eb623b7f541f",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0151",
+      "stage": "re-ask",
+      "kind": "reask-R1",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/reask/R1.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/reask/R1.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:45:06Z",
+          "finishedAt": "2026-12-18T18:47:23Z",
+          "result": "Completed re-ask R1 from the scoped source and inherited helpers: 20 sampled answers, 20 agree, no disagreements and no new findings. All answers have cited code quotes and at least 8-word reasons. Existing ask_units structure, ask_test quote/citation checks and repeated-reason validation passed with zero problems. Verified this worker session used only reasoningModelId qdev::amazon-ergo; recorded the user-required single-model deviation."
+        }
+      ],
+      "sessionId": "sess_64f2e8b4-b90e-4b9a-b76d-700958410fd6",
+      "models": [
+        "amazon-ergo"
+      ]
+    },
+    {
+      "id": "Q0152",
+      "stage": "re-ask",
+      "kind": "reask-R2",
+      "brief": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/reask/R2.md",
+      "outputs": [
+        "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/asktest/reask/R2.json"
+      ],
+      "status": "done",
+      "attempts": [
+        {
+          "claimedAt": "2026-12-18T18:47:41Z",
+          "finishedAt": "2026-12-18T18:49:40Z",
+          "result": "Re-ask R2 completed independently: 6 agree verdicts and 1 disagree (EIP-7702/constructor receiver-check skip) with finding f-01. R2.json structure, all 7 assigned keys, quotes, why lengths, code-identifier citations and cross-brief duplication checks passed. Verified all 70 reasoningModelId records are qdev::amazon-ergo."
+        }
+      ],
+      "sessionId": "sess_a9267af9-ea8c-420c-9144-2519859384c8",
+      "models": [
+        "amazon-ergo"
+      ]
+    }
+  ]
+}
