@@ -1,0 +1,6 @@
+{
+  "by": "ergo-U02-F2-q0024",
+  "found": true,
+  "where": "C05/liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L63",
+  "why": "The newOwner != address(0) require is missing, so transferOwnership can set _owner to zero and permanently disable every onlyOwner administrative operation."
+}

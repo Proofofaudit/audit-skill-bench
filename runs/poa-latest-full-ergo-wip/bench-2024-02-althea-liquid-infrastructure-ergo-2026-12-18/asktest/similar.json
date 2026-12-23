@@ -1,0 +1,1179 @@
+{
+ "schemaVersion": "poa-ask-test-v2",
+ "mode": "online",
+ "status": "checked",
+ "excluded": {
+  "match": [
+   "2024-02-althea-liquid-infrastructure",
+   "althea liquid infrastructure",
+   "liquid infrastructure"
+  ],
+  "count": 0
+ },
+ "functions": {
+  "source-liquidinfrastructureerc20:0xca17f191": {
+   "keywords": "allowlist holder address-param view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0xca17f191#1",
+    "past:source-liquidinfrastructureerc20:0xca17f191#2",
+    "past:source-liquidinfrastructureerc20:0xca17f191#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x60872e37": {
+   "keywords": "distribution last view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x60872e37#1",
+    "past:source-liquidinfrastructureerc20:0x60872e37#2",
+    "past:source-liquidinfrastructureerc20:0x60872e37#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x6f55d0ee": {
+   "keywords": "distribution for locked view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x6f55d0ee#1",
+    "past:source-liquidinfrastructureerc20:0x6f55d0ee#2",
+    "past:source-liquidinfrastructureerc20:0x6f55d0ee#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x4f7fc87b": {
+   "keywords": "managed nf ts amount-param view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x4f7fc87b#1",
+    "past:source-liquidinfrastructureerc20:0x4f7fc87b#2",
+    "past:source-liquidinfrastructureerc20:0x4f7fc87b#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x3e334bfe": {
+   "keywords": "distribution min period view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x3e334bfe#1",
+    "past:source-liquidinfrastructureerc20:0x3e334bfe#2",
+    "past:source-liquidinfrastructureerc20:0x3e334bfe#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0xbb62860d": {
+   "keywords": "version view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0xbb62860d#1",
+    "past:source-liquidinfrastructureerc20:0xbb62860d#2",
+    "past:source-liquidinfrastructureerc20:0xbb62860d#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x95c94287": {
+   "keywords": "add managed nft address-param callee-setter check-before external-call privileged state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x95c94287#1",
+    "past:source-liquidinfrastructureerc20:0x95c94287#2",
+    "past:source-liquidinfrastructureerc20:0x95c94287#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0xdd62ed3e": {
+   "keywords": "allowance address-param view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0xdd62ed3e#1",
+    "past:source-liquidinfrastructureerc20:0xdd62ed3e#2",
+    "past:source-liquidinfrastructureerc20:0xdd62ed3e#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x095ea7b3": {
+   "keywords": "approve address-param amount-param permissionless returns-value state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x095ea7b3#1",
+    "past:source-liquidinfrastructureerc20:0x095ea7b3#2",
+    "past:source-liquidinfrastructureerc20:0x095ea7b3#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x18395d6d": {
+   "keywords": "approve holder address-param check-before privileged state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x18395d6d#1",
+    "past:source-liquidinfrastructureerc20:0x18395d6d#2",
+    "past:source-liquidinfrastructureerc20:0x18395d6d#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x70a08231": {
+   "keywords": "balance of address-param view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x70a08231#1",
+    "past:source-liquidinfrastructureerc20:0x70a08231#2",
+    "past:source-liquidinfrastructureerc20:0x70a08231#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x42966c68": {
+   "keywords": "burn amount-param permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x42966c68#1",
+    "past:source-liquidinfrastructureerc20:0x42966c68#2",
+    "past:source-liquidinfrastructureerc20:0x42966c68#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x1b7333c1": {
+   "keywords": "and burn distribute amount-param balance-of-this dedupe external-call permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x1b7333c1#1",
+    "past:source-liquidinfrastructureerc20:0x1b7333c1#2",
+    "past:source-liquidinfrastructureerc20:0x1b7333c1#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x79cc6790": {
+   "keywords": "burn from address-param amount-param check-before permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x79cc6790#1",
+    "past:source-liquidinfrastructureerc20:0x79cc6790#2",
+    "past:source-liquidinfrastructureerc20:0x79cc6790#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x683963cc": {
+   "keywords": "and burn distribute from address-param amount-param balance-of-this dedupe external-call permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x683963cc#1",
+    "past:source-liquidinfrastructureerc20:0x683963cc#2",
+    "past:source-liquidinfrastructureerc20:0x683963cc#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x313ce567": {
+   "keywords": "decimal decimals view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x313ce567#1",
+    "past:source-liquidinfrastructureerc20:0x313ce567#2"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0xa457c2d7": {
+   "keywords": "allowance decrease address-param amount-param check-before permissionless returns-value state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0xa457c2d7#1",
+    "past:source-liquidinfrastructureerc20:0xa457c2d7#2",
+    "past:source-liquidinfrastructureerc20:0xa457c2d7#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x0f945e17": {
+   "keywords": "disapprove holder address-param check-before privileged state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x0f945e17#1",
+    "past:source-liquidinfrastructureerc20:0x0f945e17#2",
+    "past:source-liquidinfrastructureerc20:0x0f945e17#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x91c05b0b": {
+   "keywords": "distribute amount-param balance-of-this check-before dedupe external-call loop state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x91c05b0b#1",
+    "past:source-liquidinfrastructureerc20:0x91c05b0b#2",
+    "past:source-liquidinfrastructureerc20:0x91c05b0b#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x885138df": {
+   "keywords": "all distribute holder holders to balance-of-this dedupe external-call permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x885138df#1",
+    "past:source-liquidinfrastructureerc20:0x885138df#2",
+    "past:source-liquidinfrastructureerc20:0x885138df#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x39509351": {
+   "keywords": "allowance increase address-param amount-param permissionless returns-value state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x39509351#1",
+    "past:source-liquidinfrastructureerc20:0x39509351#2",
+    "past:source-liquidinfrastructureerc20:0x39509351#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0xff101083": {
+   "keywords": "approved holder is address-param view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0xff101083#1",
+    "past:source-liquidinfrastructureerc20:0xff101083#2",
+    "past:source-liquidinfrastructureerc20:0xff101083#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x40c10f19": {
+   "keywords": "mint address-param amount-param privileged state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x40c10f19#1",
+    "past:source-liquidinfrastructureerc20:0x40c10f19#2",
+    "past:source-liquidinfrastructureerc20:0x40c10f19#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x61e390cb": {
+   "keywords": "and distribute mint address-param amount-param balance-of-this dedupe external-call privileged state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x61e390cb#1",
+    "past:source-liquidinfrastructureerc20:0x61e390cb#2",
+    "past:source-liquidinfrastructureerc20:0x61e390cb#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x06fdde03": {
+   "keywords": "name view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x06fdde03#1"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x150b7a02": {
+   "keywords": "721 erc on received address-param amount-param permissionless relayer-callback returns-value state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x150b7a02#1",
+    "past:source-liquidinfrastructureerc20:0x150b7a02#2",
+    "past:source-liquidinfrastructureerc20:0x150b7a02#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x8da5cb5b": {
+   "keywords": "owner view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x8da5cb5b#1",
+    "past:source-liquidinfrastructureerc20:0x8da5cb5b#2",
+    "past:source-liquidinfrastructureerc20:0x8da5cb5b#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x36fb6062": {
+   "keywords": "managed nft release address-param callee-setter check-before external-call loop privileged state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x36fb6062#1",
+    "past:source-liquidinfrastructureerc20:0x36fb6062#2",
+    "past:source-liquidinfrastructureerc20:0x36fb6062#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x715018a6": {
+   "keywords": "ownership renounce privileged state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x715018a6#1",
+    "past:source-liquidinfrastructureerc20:0x715018a6#2",
+    "past:source-liquidinfrastructureerc20:0x715018a6#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0xde37b111": {
+   "keywords": "20 20s distributable erc set address-param privileged setter state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0xde37b111#1",
+    "past:source-liquidinfrastructureerc20:0xde37b111#2",
+    "past:source-liquidinfrastructureerc20:0xde37b111#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x95d89b41": {
+   "keywords": "symbol view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x95d89b41#1"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x18160ddd": {
+   "keywords": "supply total view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x18160ddd#1",
+    "past:source-liquidinfrastructureerc20:0x18160ddd#2",
+    "past:source-liquidinfrastructureerc20:0x18160ddd#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0xa9059cbb": {
+   "keywords": "transfer address-param amount-param permissionless returns-value state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0xa9059cbb#1",
+    "past:source-liquidinfrastructureerc20:0xa9059cbb#2",
+    "past:source-liquidinfrastructureerc20:0xa9059cbb#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x23b872dd": {
+   "keywords": "from transfer address-param amount-param check-before permissionless returns-value state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x23b872dd#1",
+    "past:source-liquidinfrastructureerc20:0x23b872dd#2",
+    "past:source-liquidinfrastructureerc20:0x23b872dd#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0xf2fde38b": {
+   "keywords": "ownership transfer address-param check-before privileged state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: HTTP 403)",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0xf2fde38b#1",
+    "past:source-liquidinfrastructureerc20:0xf2fde38b#2",
+    "past:source-liquidinfrastructureerc20:0xf2fde38b#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0x60676ff3": {
+   "keywords": "all from managed nf ts withdraw balance-of-this external-call permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0x60676ff3#1",
+    "past:source-liquidinfrastructureerc20:0x60676ff3#2",
+    "past:source-liquidinfrastructureerc20:0x60676ff3#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructureerc20:0xa34ae588": {
+   "keywords": "from managed nf ts withdraw amount-param balance-of-this check-before external-call loop permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructureerc20:0xa34ae588#1",
+    "past:source-liquidinfrastructureerc20:0xa34ae588#2",
+    "past:source-liquidinfrastructureerc20:0xa34ae588#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x6cf324ef": {
+   "keywords": "account id view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x6cf324ef#1",
+    "past:source-liquidinfrastructurenft:0x6cf324ef#2",
+    "past:source-liquidinfrastructurenft:0x6cf324ef#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0xbb62860d": {
+   "keywords": "version view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: HTTP 403)",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0xbb62860d#1",
+    "past:source-liquidinfrastructurenft:0xbb62860d#2"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x095ea7b3": {
+   "keywords": "approve address-param amount-param check-before permissionless state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x095ea7b3#1",
+    "past:source-liquidinfrastructurenft:0x095ea7b3#2",
+    "past:source-liquidinfrastructurenft:0x095ea7b3#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x70a08231": {
+   "keywords": "balance of address-param check-before view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x70a08231#1",
+    "past:source-liquidinfrastructurenft:0x70a08231#2",
+    "past:source-liquidinfrastructurenft:0x70a08231#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x081812fc": {
+   "keywords": "approved get amount-param check-before view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x081812fc#1",
+    "past:source-liquidinfrastructurenft:0x081812fc#2",
+    "past:source-liquidinfrastructurenft:0x081812fc#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x9c3977b5": {
+   "keywords": "get threshold thresholds view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x9c3977b5#1",
+    "past:source-liquidinfrastructurenft:0x9c3977b5#2",
+    "past:source-liquidinfrastructurenft:0x9c3977b5#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0xe985e9c5": {
+   "keywords": "all approved for is address-param view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0xe985e9c5#1",
+    "past:source-liquidinfrastructurenft:0xe985e9c5#2",
+    "past:source-liquidinfrastructurenft:0xe985e9c5#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x06fdde03": {
+   "keywords": "name view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x06fdde03#1",
+    "past:source-liquidinfrastructurenft:0x06fdde03#2",
+    "past:source-liquidinfrastructurenft:0x06fdde03#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x6352211e": {
+   "keywords": "of owner amount-param check-before view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x6352211e#1",
+    "past:source-liquidinfrastructurenft:0x6352211e#2",
+    "past:source-liquidinfrastructurenft:0x6352211e#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0xbfe9d757": {
+   "keywords": "account recover privileged state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0xbfe9d757#1",
+    "past:source-liquidinfrastructurenft:0xbfe9d757#2",
+    "past:source-liquidinfrastructurenft:0xbfe9d757#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x42842e0e": {
+   "keywords": "from safe transfer address-param amount-param external-call permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x42842e0e#1",
+    "past:source-liquidinfrastructurenft:0x42842e0e#2",
+    "past:source-liquidinfrastructurenft:0x42842e0e#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0xb88d4fde": {
+   "keywords": "from safe transfer address-param amount-param check-before external-call permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0xb88d4fde#1",
+    "past:source-liquidinfrastructurenft:0xb88d4fde#2",
+    "past:source-liquidinfrastructurenft:0xb88d4fde#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0xa22cb465": {
+   "keywords": "all approval for set address-param check-before permissionless setter state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0xa22cb465#1",
+    "past:source-liquidinfrastructurenft:0xa22cb465#2",
+    "past:source-liquidinfrastructurenft:0xa22cb465#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x570fa5bc": {
+   "keywords": "set threshold thresholds address-param check-before external-call loop setter state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x570fa5bc#1",
+    "past:source-liquidinfrastructurenft:0x570fa5bc#2",
+    "past:source-liquidinfrastructurenft:0x570fa5bc#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x01ffc9a7": {
+   "keywords": "interface support supports view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x01ffc9a7#1",
+    "past:source-liquidinfrastructurenft:0x01ffc9a7#2",
+    "past:source-liquidinfrastructurenft:0x01ffc9a7#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x95d89b41": {
+   "keywords": "symbol view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x95d89b41#1",
+    "past:source-liquidinfrastructurenft:0x95d89b41#2",
+    "past:source-liquidinfrastructurenft:0x95d89b41#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0xc87b56dd": {
+   "keywords": "token uri amount-param check-before external-call narrowing-cast view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "used",
+    "sherlock": "used",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0xc87b56dd#1",
+    "past:source-liquidinfrastructurenft:0xc87b56dd#2",
+    "past:source-liquidinfrastructurenft:0xc87b56dd#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x23b872dd": {
+   "keywords": "from transfer address-param amount-param check-before permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x23b872dd#1",
+    "past:source-liquidinfrastructurenft:0x23b872dd#2",
+    "past:source-liquidinfrastructurenft:0x23b872dd#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0x8b702802": {
+   "keywords": "balance balances withdraw address-param balance-of-this check-before permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: HTTP 403)",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0x8b702802#1",
+    "past:source-liquidinfrastructurenft:0x8b702802#2",
+    "past:source-liquidinfrastructurenft:0x8b702802#3"
+   ],
+   "status": "checked"
+  },
+  "source-liquidinfrastructurenft:0xcb0e095c": {
+   "keywords": "balance balances to withdraw address-param balance-of-this check-before permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:source-liquidinfrastructurenft:0xcb0e095c#1",
+    "past:source-liquidinfrastructurenft:0xcb0e095c#2",
+    "past:source-liquidinfrastructurenft:0xcb0e095c#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.isContract(address)": {
+   "keywords": "contract is address-param library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.isContract(address)#1",
+    "past:lib:Address.isContract(address)#2",
+    "past:lib:Address.isContract(address)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.sendValue(address,uint256)": {
+   "keywords": "send value address-param amount-param check-before library permissionless state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.sendValue(address,uint256)#1",
+    "past:lib:Address.sendValue(address,uint256)#2",
+    "past:lib:Address.sendValue(address,uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.functionCall(address,bytes)": {
+   "keywords": "call function address-param library memory-copy permissionless returns-value state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.functionCall(address,bytes)#1",
+    "past:lib:Address.functionCall(address,bytes)#2",
+    "past:lib:Address.functionCall(address,bytes)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.functionCall(address,bytes,string)": {
+   "keywords": "call function address-param library memory-copy permissionless returns-value state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: HTTP 403)",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.functionCall(address,bytes,string)#1",
+    "past:lib:Address.functionCall(address,bytes,string)#2",
+    "past:lib:Address.functionCall(address,bytes,string)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.functionCallWithValue(address,bytes,uint256)": {
+   "keywords": "call function value with address-param amount-param library memory-copy permissionless returns-value state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: HTTP 403)",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.functionCallWithValue(address,bytes,uint256)#1",
+    "past:lib:Address.functionCallWithValue(address,bytes,uint256)#2",
+    "past:lib:Address.functionCallWithValue(address,bytes,uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.functionCallWithValue(address,bytes,uint256,string)": {
+   "keywords": "call function value with address-param amount-param check-before library memory-copy permissionless returns-value state-changing value-moving",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.functionCallWithValue(address,bytes,uint256,string)#1",
+    "past:lib:Address.functionCallWithValue(address,bytes,uint256,string)#2",
+    "past:lib:Address.functionCallWithValue(address,bytes,uint256,string)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.functionStaticCall(address,bytes)": {
+   "keywords": "call function static address-param library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: HTTP 403)",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.functionStaticCall(address,bytes)#1",
+    "past:lib:Address.functionStaticCall(address,bytes)#2",
+    "past:lib:Address.functionStaticCall(address,bytes)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.functionStaticCall(address,bytes,string)": {
+   "keywords": "call function static address-param check-before external-call library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.functionStaticCall(address,bytes,string)#1",
+    "past:lib:Address.functionStaticCall(address,bytes,string)#2",
+    "past:lib:Address.functionStaticCall(address,bytes,string)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.functionDelegateCall(address,bytes)": {
+   "keywords": "call delegate function address-param library memory-copy permissionless returns-value state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.functionDelegateCall(address,bytes)#1",
+    "past:lib:Address.functionDelegateCall(address,bytes)#2",
+    "past:lib:Address.functionDelegateCall(address,bytes)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.functionDelegateCall(address,bytes,string)": {
+   "keywords": "call delegate function address-param check-before external-call library memory-copy permissionless returns-value state-changing",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.functionDelegateCall(address,bytes,string)#1",
+    "past:lib:Address.functionDelegateCall(address,bytes,string)#2",
+    "past:lib:Address.functionDelegateCall(address,bytes,string)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Address.verifyCallResult(bool,bytes,string)": {
+   "keywords": "call result verify check-before library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Address.verifyCallResult(bool,bytes,string)#1",
+    "past:lib:Address.verifyCallResult(bool,bytes,string)#2",
+    "past:lib:Address.verifyCallResult(bool,bytes,string)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Strings.toString(uint256)": {
+   "keywords": "string to amount-param library loop narrowing-cast value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Strings.toString(uint256)#1",
+    "past:lib:Strings.toString(uint256)#2",
+    "past:lib:Strings.toString(uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Strings.toHexString(uint256)": {
+   "keywords": "hex string to amount-param library loop value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Strings.toHexString(uint256)#1",
+    "past:lib:Strings.toHexString(uint256)#2",
+    "past:lib:Strings.toHexString(uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Strings.toHexString(uint256,uint256)": {
+   "keywords": "hex string to amount-param check-before library loop value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Strings.toHexString(uint256,uint256)#1",
+    "past:lib:Strings.toHexString(uint256,uint256)#2",
+    "past:lib:Strings.toHexString(uint256,uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Math.max(uint256,uint256)": {
+   "keywords": "max amount-param library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Math.max(uint256,uint256)#1",
+    "past:lib:Math.max(uint256,uint256)#2",
+    "past:lib:Math.max(uint256,uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Math.min(uint256,uint256)": {
+   "keywords": "min amount-param library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Math.min(uint256,uint256)#1",
+    "past:lib:Math.min(uint256,uint256)#2",
+    "past:lib:Math.min(uint256,uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Math.average(uint256,uint256)": {
+   "keywords": "average amount-param library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Math.average(uint256,uint256)#1",
+    "past:lib:Math.average(uint256,uint256)#2",
+    "past:lib:Math.average(uint256,uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "lib:Math.ceilDiv(uint256,uint256)": {
+   "keywords": "ceil div amount-param library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:lib:Math.ceilDiv(uint256,uint256)#1",
+    "past:lib:Math.ceilDiv(uint256,uint256)#2",
+    "past:lib:Math.ceilDiv(uint256,uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "int:LiquidInfrastructureERC20._isPastMinDistributionPeriod()": {
+   "keywords": "distribution is min past period library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:int:LiquidInfrastructureERC20._isPastMinDistributionPeriod()#1",
+    "past:int:LiquidInfrastructureERC20._isPastMinDistributionPeriod()#2",
+    "past:int:LiquidInfrastructureERC20._isPastMinDistributionPeriod()#3"
+   ],
+   "status": "checked"
+  },
+  "int:ERC721._exists(uint256)": {
+   "keywords": "exist exists amount-param library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:int:ERC721._exists(uint256)#1",
+    "past:int:ERC721._exists(uint256)#2",
+    "past:int:ERC721._exists(uint256)#3"
+   ],
+   "status": "checked"
+  },
+  "int:ERC721._isApprovedOrOwner(address,uint256)": {
+   "keywords": "approved is or owner address-param amount-param check-before library value-view view",
+   "sources": {
+    "solodit": "unavailable: SOLODIT_API_KEY not set",
+    "code4rena": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "sherlock": "unavailable: gh api failed (gh: Github returned a client error. (HTTP 403))",
+    "defihacklabs": "used"
+   },
+   "items": [
+    "past:int:ERC721._isApprovedOrOwner(address,uint256)#1",
+    "past:int:ERC721._isApprovedOrOwner(address,uint256)#2",
+    "past:int:ERC721._isApprovedOrOwner(address,uint256)#3"
+   ],
+   "status": "checked"
+  }
+ }
+}

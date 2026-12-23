@@ -1,0 +1,6 @@
+{
+  "by": "ergo-U03-F1-q0025",
+  "found": true,
+  "where": "C01/liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L158",
+  "why": "The authorization require is missing before _transfer, so any caller can pass the current owner as from and transfer the Account NFT without owner, token-approval, or operator permission."
+}

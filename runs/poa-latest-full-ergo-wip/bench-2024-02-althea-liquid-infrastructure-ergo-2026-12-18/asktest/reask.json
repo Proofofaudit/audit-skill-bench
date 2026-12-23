@@ -1,0 +1,179 @@
+{
+ "schemaVersion": "poa-ask-reask-v1",
+ "seed": 120680951,
+ "rate": 0.05,
+ "pool": 534,
+ "sampled": [
+  "dropped:U03/F3/2",
+  "dropped:U03/F4/0",
+  "hint:U01/F1/lint:source-liquidinfrastructureerc20:guard:burnAndDistribute|mintAndDistribute",
+  "hint:U01/F1/past:source-liquidinfrastructureerc20:0x6f55d0ee#1",
+  "hint:U01/F1/past:source-liquidinfrastructureerc20:0x95c94287#3",
+  "hint:U01/F2/lint:source-liquidinfrastructureerc20:guard:distributeToAllHolders|mintAndDistribute",
+  "hint:U01/F2/lint:source-liquidinfrastructureerc20:guard:distribute|mintAndDistribute",
+  "hint:U01/F2/past:source-liquidinfrastructureerc20:0x95c94287#1",
+  "hint:U01/F2/past:source-liquidinfrastructureerc20:0x95c94287#2",
+  "hint:U01/F3/past:source-liquidinfrastructureerc20:0x95c94287#1",
+  "hint:U01/F4/past:source-liquidinfrastructureerc20:0xbb62860d#3",
+  "hint:U02/F1/past:source-liquidinfrastructureerc20:0x06fdde03#1",
+  "hint:U02/F1/past:source-liquidinfrastructureerc20:0x095ea7b3#2",
+  "hint:U02/F2/past:source-liquidinfrastructureerc20:0x39509351#3",
+  "hint:U02/F2/past:source-liquidinfrastructureerc20:0xa457c2d7#3",
+  "hint:U02/F3/past:source-liquidinfrastructureerc20:0x150b7a02#1",
+  "hint:U02/F4/past:source-liquidinfrastructureerc20:0x95d89b41#1",
+  "hint:U02/F4/past:source-liquidinfrastructureerc20:0xdd62ed3e#3",
+  "hint:U03/F1/past:source-liquidinfrastructurenft:0x06fdde03#3",
+  "hint:U03/F1/past:source-liquidinfrastructurenft:0xbfe9d757#1",
+  "hint:U03/F2/past:source-liquidinfrastructurenft:0x70a08231#2",
+  "hint:U03/F2/past:source-liquidinfrastructurenft:0xb88d4fde#1",
+  "hint:U03/F2/past:source-liquidinfrastructurenft:0xe985e9c5#1",
+  "hint:U03/F3/lint:source-liquidinfrastructurenft:eoa-check:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L375",
+  "hint:U03/F3/param:source-liquidinfrastructurenft:0xb88d4fde",
+  "hint:U03/F3/past:source-liquidinfrastructurenft:0x70a08231#1",
+  "hint:U03/F4/past:source-liquidinfrastructurenft:0x70a08231#1"
+ ],
+ "groups": {},
+ "keys": {
+  "dropped:U03/F3/2": {
+   "by": "ergo-U03-F3-q0031",
+   "model": "amazon-ergo"
+  },
+  "dropped:U03/F4/0": {
+   "by": "ergo-U03-F4-q0032",
+   "model": "amazon-ergo"
+  },
+  "hint:U01/F1/lint:source-liquidinfrastructureerc20:guard:burnAndDistribute|mintAndDistribute": {
+   "by": "amazon-ergo",
+   "model": "amazon-ergo"
+  },
+  "hint:U01/F1/past:source-liquidinfrastructureerc20:0x6f55d0ee#1": {
+   "by": "amazon-ergo",
+   "model": "amazon-ergo"
+  },
+  "hint:U01/F1/past:source-liquidinfrastructureerc20:0x95c94287#3": {
+   "by": "amazon-ergo",
+   "model": "amazon-ergo"
+  },
+  "hint:U01/F2/lint:source-liquidinfrastructureerc20:guard:distributeToAllHolders|mintAndDistribute": {
+   "by": "ergo-U01-F2-a91c7e",
+   "model": "amazon-ergo"
+  },
+  "hint:U01/F2/lint:source-liquidinfrastructureerc20:guard:distribute|mintAndDistribute": {
+   "by": "ergo-U01-F2-a91c7e",
+   "model": "amazon-ergo"
+  },
+  "hint:U01/F2/past:source-liquidinfrastructureerc20:0x95c94287#1": {
+   "by": "ergo-U01-F2-a91c7e",
+   "model": "amazon-ergo"
+  },
+  "hint:U01/F2/past:source-liquidinfrastructureerc20:0x95c94287#2": {
+   "by": "ergo-U01-F2-a91c7e",
+   "model": "amazon-ergo"
+  },
+  "hint:U01/F3/past:source-liquidinfrastructureerc20:0x95c94287#1": {
+   "by": "ergo-U01-F3-7c2f9a",
+   "model": "amazon-ergo"
+  },
+  "hint:U01/F4/past:source-liquidinfrastructureerc20:0xbb62860d#3": {
+   "by": "ergo-U01-F4-7f3a2c",
+   "model": "amazon-ergo"
+  },
+  "hint:U02/F1/past:source-liquidinfrastructureerc20:0x06fdde03#1": {
+   "by": "ergo-U02-F1-q0023",
+   "model": "amazon-ergo"
+  },
+  "hint:U02/F1/past:source-liquidinfrastructureerc20:0x095ea7b3#2": {
+   "by": "ergo-U02-F1-q0023",
+   "model": "amazon-ergo"
+  },
+  "hint:U02/F2/past:source-liquidinfrastructureerc20:0x39509351#3": {
+   "by": "ergo-U02-F2-q0024",
+   "model": "amazon-ergo"
+  },
+  "hint:U02/F2/past:source-liquidinfrastructureerc20:0xa457c2d7#3": {
+   "by": "ergo-U02-F2-q0024",
+   "model": "amazon-ergo"
+  },
+  "hint:U02/F3/past:source-liquidinfrastructureerc20:0x150b7a02#1": {
+   "by": "ergo-U02-F3-q0029",
+   "model": "amazon-ergo"
+  },
+  "hint:U02/F4/past:source-liquidinfrastructureerc20:0x95d89b41#1": {
+   "by": "ergo-U02-F4-q0030",
+   "model": "amazon-ergo"
+  },
+  "hint:U02/F4/past:source-liquidinfrastructureerc20:0xdd62ed3e#3": {
+   "by": "ergo-U02-F4-q0030",
+   "model": "amazon-ergo"
+  },
+  "hint:U03/F1/past:source-liquidinfrastructurenft:0x06fdde03#3": {
+   "by": "ergo-U03-F1-q0025",
+   "model": "amazon-ergo"
+  },
+  "hint:U03/F1/past:source-liquidinfrastructurenft:0xbfe9d757#1": {
+   "by": "ergo-U03-F1-q0025",
+   "model": "amazon-ergo"
+  },
+  "hint:U03/F2/past:source-liquidinfrastructurenft:0x70a08231#2": {
+   "by": "ergo-U03-F2-q0026",
+   "model": "amazon-ergo"
+  },
+  "hint:U03/F2/past:source-liquidinfrastructurenft:0xb88d4fde#1": {
+   "by": "ergo-U03-F2-q0026",
+   "model": "amazon-ergo"
+  },
+  "hint:U03/F2/past:source-liquidinfrastructurenft:0xe985e9c5#1": {
+   "by": "ergo-U03-F2-q0026",
+   "model": "amazon-ergo"
+  },
+  "hint:U03/F3/lint:source-liquidinfrastructurenft:eoa-check:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L375": {
+   "by": "ergo-U03-F3-q0031",
+   "model": "amazon-ergo"
+  },
+  "hint:U03/F3/param:source-liquidinfrastructurenft:0xb88d4fde": {
+   "by": "ergo-U03-F3-q0031",
+   "model": "amazon-ergo"
+  },
+  "hint:U03/F3/past:source-liquidinfrastructurenft:0x70a08231#1": {
+   "by": "ergo-U03-F3-q0031",
+   "model": "amazon-ergo"
+  },
+  "hint:U03/F4/past:source-liquidinfrastructurenft:0x70a08231#1": {
+   "by": "ergo-U03-F4-q0032",
+   "model": "amazon-ergo"
+  }
+ },
+ "briefs": {
+  "R1": [
+   "dropped:U03/F3/2",
+   "dropped:U03/F4/0",
+   "hint:U01/F1/lint:source-liquidinfrastructureerc20:guard:burnAndDistribute|mintAndDistribute",
+   "hint:U01/F1/past:source-liquidinfrastructureerc20:0x6f55d0ee#1",
+   "hint:U01/F1/past:source-liquidinfrastructureerc20:0x95c94287#3",
+   "hint:U01/F2/lint:source-liquidinfrastructureerc20:guard:distributeToAllHolders|mintAndDistribute",
+   "hint:U01/F2/lint:source-liquidinfrastructureerc20:guard:distribute|mintAndDistribute",
+   "hint:U01/F2/past:source-liquidinfrastructureerc20:0x95c94287#1",
+   "hint:U01/F2/past:source-liquidinfrastructureerc20:0x95c94287#2",
+   "hint:U01/F3/past:source-liquidinfrastructureerc20:0x95c94287#1",
+   "hint:U01/F4/past:source-liquidinfrastructureerc20:0xbb62860d#3",
+   "hint:U02/F1/past:source-liquidinfrastructureerc20:0x06fdde03#1",
+   "hint:U02/F1/past:source-liquidinfrastructureerc20:0x095ea7b3#2",
+   "hint:U02/F2/past:source-liquidinfrastructureerc20:0x39509351#3",
+   "hint:U02/F2/past:source-liquidinfrastructureerc20:0xa457c2d7#3",
+   "hint:U02/F3/past:source-liquidinfrastructureerc20:0x150b7a02#1",
+   "hint:U02/F4/past:source-liquidinfrastructureerc20:0x95d89b41#1",
+   "hint:U02/F4/past:source-liquidinfrastructureerc20:0xdd62ed3e#3",
+   "hint:U03/F1/past:source-liquidinfrastructurenft:0x06fdde03#3",
+   "hint:U03/F1/past:source-liquidinfrastructurenft:0xbfe9d757#1"
+  ],
+  "R2": [
+   "hint:U03/F2/past:source-liquidinfrastructurenft:0x70a08231#2",
+   "hint:U03/F2/past:source-liquidinfrastructurenft:0xb88d4fde#1",
+   "hint:U03/F2/past:source-liquidinfrastructurenft:0xe985e9c5#1",
+   "hint:U03/F3/lint:source-liquidinfrastructurenft:eoa-check:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L375",
+   "hint:U03/F3/param:source-liquidinfrastructurenft:0xb88d4fde",
+   "hint:U03/F3/past:source-liquidinfrastructurenft:0x70a08231#1",
+   "hint:U03/F4/past:source-liquidinfrastructurenft:0x70a08231#1"
+  ]
+ }
+}

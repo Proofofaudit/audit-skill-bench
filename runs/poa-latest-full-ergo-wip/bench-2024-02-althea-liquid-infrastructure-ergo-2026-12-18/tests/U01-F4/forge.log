@@ -1,0 +1,59 @@
+Compiling 47 files with Solc 0.8.12
+Solc 0.8.12 finished in 462.48ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> /projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> /projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> /projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 14 tests for test/U01F4.t.sol:U01F4Test
+[PASS] test_GuardBurnAndDistributeCompletesEpochBeforeBurn() (gas: 395271)
+[PASS] test_GuardBurnAndDistributePermissionlessMintAndDistributeOwnerOnly() (gas: 228459)
+[PASS] test_GuardBurnFromAndDistributeCompletesEpochBeforeBurn() (gas: 470434)
+[PASS] test_GuardBurnFromAndDistributePermissionlessMintAndDistributeOwnerOnly() (gas: 291777)
+[PASS] test_GuardDistributePermissionlessMintAndDistributeOwnerOnly() (gas: 399918)
+[PASS] test_GuardDistributeToAllHoldersUsesDistributeDueCheck() (gas: 181181)
+[PASS] test_GuardDistributeToAllPermissionlessMintAndDistributeOwnerOnly() (gas: 399552)
+[PASS] test_GuardReleaseNFTOwnerOnlyWhilePartialWithdrawPermissionless() (gas: 98919)
+[PASS] test_GuardReleaseNFTOwnerOnlyWhileTransferFromUsesAllowance() (gas: 329220)
+[PASS] test_GuardReleaseNFTOwnerOnlyWhileTransferPermissionless() (gas: 274839)
+[PASS] test_GuardReleaseNFTOwnerOnlyWhileWithdrawAllPermissionless() (gas: 98444)
+[PASS] test_OwnerMintAndMintAndDistributeHaveNoSupplyCap() (gas: 422786)
+[PASS] test_ReleaseProcessedNFTCanSkipUnprocessedNFTForOneCycle() (gas: 15552084)
+[PASS] test_ZeroBalanceApprovedHolderFreezesEpochOnZeroRevertToken() (gas: 5734048)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 2.86ms (5.86ms CPU time)
+
+Ran 1 test suite in 3.71ms (2.86ms CPU time): 14 tests passed, 0 failed, 0 skipped (14 total tests)

@@ -1,0 +1,111 @@
+Compiling 1 files with Solc 0.8.12
+Solc 0.8.12 finished in 378.27ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 3 tests for test/H2BoundaryL02.t.sol:H2BoundaryL02Test
+[PASS] test_H2BoundaryL02_Control_FullDeliveryPaysAndFinalizes() (gas: 6933691)
+[FAIL: distribution transfer short] test_H2BoundaryL02_FullFeeReceivesZeroWhileRecordedPaid() (gas: 295382)
+Traces:
+  [295382] H2BoundaryL02Test::test_H2BoundaryL02_FullFeeReceivesZeroWhileRecordedPaid()
+    ├─ [55064] FeeOnTransferERC20::transfer(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 200)
+    │   ├─ emit Transfer(from: H2BoundaryL02Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 200)
+    │   └─ ← [Return] true
+    ├─ [2540] LiquidInfrastructureERC20::LastDistribution() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::roll(6)
+    │   └─ ← [Return]
+    ├─ [43825] FeeOnTransferERC20::setFeeBps(10000 [1e4])
+    │   └─ ← [Stop]
+    ├─ [0] VM::recordLogs()
+    │   └─ ← [Return]
+    ├─ [168857] LiquidInfrastructureERC20::distribute(2)
+    │   ├─ [483] LiquidInfrastructureERC20::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 200
+    │   ├─ [2908] FeeOnTransferERC20::balanceOf(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   │   └─ ← [Return] 200
+    │   ├─ emit DistributionStarted()
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   ├─ [2908] FeeOnTransferERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [34687] FeeOnTransferERC20::transfer(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], 100)
+    │   │   ├─ emit Transfer(from: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: feeSink: [0xDb4cc2eBF3C38ce6773393BbE6AC10AD9AA28d4E], amount: 100)
+    │   │   ├─ emit Transfer(from: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], amount: 0)
+    │   │   └─ ← [Return] true
+    │   ├─ [908] FeeOnTransferERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Revert] distribution transfer short
+    └─ ← [Revert] distribution transfer short
+
+Backtrace:
+  at LiquidInfrastructureERC20.distribute
+  at H2BoundaryL02Test.test_H2BoundaryL02_FullFeeReceivesZeroWhileRecordedPaid
+
+[FAIL: distribution transfer short] test_H2BoundaryL02_ShortDeliveryBookedInFullAndClaimErased() (gas: 315305)
+Traces:
+  [315305] H2BoundaryL02Test::test_H2BoundaryL02_ShortDeliveryBookedInFullAndClaimErased()
+    ├─ [55064] FeeOnTransferERC20::transfer(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 200)
+    │   ├─ emit Transfer(from: H2BoundaryL02Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 200)
+    │   └─ ← [Return] true
+    ├─ [2540] LiquidInfrastructureERC20::LastDistribution() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::roll(6)
+    │   └─ ← [Return]
+    ├─ [43825] FeeOnTransferERC20::setFeeBps(1000)
+    │   └─ ← [Stop]
+    ├─ [0] VM::recordLogs()
+    │   └─ ← [Return]
+    ├─ [188757] LiquidInfrastructureERC20::distribute(2)
+    │   ├─ [483] LiquidInfrastructureERC20::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 200
+    │   ├─ [2908] FeeOnTransferERC20::balanceOf(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   │   └─ ← [Return] 200
+    │   ├─ emit DistributionStarted()
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   ├─ [2908] FeeOnTransferERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ [54587] FeeOnTransferERC20::transfer(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], 100)
+    │   │   ├─ emit Transfer(from: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: feeSink: [0xDb4cc2eBF3C38ce6773393BbE6AC10AD9AA28d4E], amount: 10)
+    │   │   ├─ emit Transfer(from: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], amount: 90)
+    │   │   └─ ← [Return] true
+    │   ├─ [908] FeeOnTransferERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 90
+    │   └─ ← [Revert] distribution transfer short
+    └─ ← [Revert] distribution transfer short
+
+Backtrace:
+  at LiquidInfrastructureERC20.distribute
+  at H2BoundaryL02Test.test_H2BoundaryL02_ShortDeliveryBookedInFullAndClaimErased
+
+Suite result: FAILED. 1 passed; 2 failed; 0 skipped; finished in 1.48ms (1.06ms CPU time)
+
+Ran 1 test suite in 6.08ms (1.48ms CPU time): 1 tests passed, 2 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/H2BoundaryL02.t.sol:H2BoundaryL02Test
+[FAIL: distribution transfer short] test_H2BoundaryL02_FullFeeReceivesZeroWhileRecordedPaid() (gas: 295382)
+[FAIL: distribution transfer short] test_H2BoundaryL02_ShortDeliveryBookedInFullAndClaimErased() (gas: 315305)
+
+Encountered a total of 2 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

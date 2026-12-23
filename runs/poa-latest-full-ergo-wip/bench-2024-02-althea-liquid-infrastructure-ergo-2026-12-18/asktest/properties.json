@@ -1,0 +1,563 @@
+{
+  "by": "amazon-ergo",
+  "model": "amazon-ergo",
+  "sources": [
+    "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/README.md",
+    "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/README.md",
+    "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+    "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+    "liquid-infrastructure/contracts/OwnableApprovableERC721.sol",
+    "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+    "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+    "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+    "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+    "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol",
+    "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+    "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol"
+  ],
+  "properties": [
+    {
+      "id": "P-01",
+      "kind": "economic",
+      "text": "Holding LiquidInfrastructureERC20 represents a proportional claim on revenue aggregated from the managed infrastructure NFTs.",
+      "source": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/README.md#L38",
+      "functions": ["LiquidInfrastructureERC20.distribute", "LiquidInfrastructureERC20.distributeToAllHolders"],
+      "breakIf": "Two holders with the same share balance and eligibility receive different revenue, or one holder can take revenue attributable to another holder."
+    },
+    {
+      "id": "P-02",
+      "kind": "economic",
+      "text": "Each distribution epoch pays holders directly at their token-holding addresses rather than requiring a separate holder claim.",
+      "source": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/README.md#L5",
+      "functions": ["LiquidInfrastructureERC20.distribute", "LiquidInfrastructureERC20.distributeToAllHolders"],
+      "breakIf": "An eligible holder that never calls a claim function is omitted from an otherwise completed epoch."
+    },
+    {
+      "id": "P-03",
+      "kind": "invariant",
+      "text": "Managed LiquidInfrastructureNFTs periodically generate revenue whose token balances are gathered into LiquidInfrastructureERC20 custody.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L57",
+      "functions": ["LiquidInfrastructureERC20.withdrawFromManagedNFTs", "LiquidInfrastructureERC20.withdrawFromAllManagedNFTs"],
+      "breakIf": "A managed NFT is skipped by the collection flow, or its withdrawn balances are sent somewhere other than the ERC20 contract."
+    },
+    {
+      "id": "P-04",
+      "kind": "ordering",
+      "text": "A new distribution can begin only after the minimum block period has elapsed since the previous distribution, and cannot be forced with zero supply or no holders.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L25",
+      "functions": ["LiquidInfrastructureERC20.distribute", "LiquidInfrastructureERC20.distributeToAllHolders", "LiquidInfrastructureERC20._isPastMinDistributionPeriod"],
+      "breakIf": "A caller starts an epoch early, or starts one while total supply is zero or the holder registry is empty."
+    },
+    {
+      "id": "P-05",
+      "kind": "pre",
+      "text": "Every distribute call must request at least one holder distribution and must not advance the recipient cursor when given a zero batch size.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L199",
+      "functions": ["LiquidInfrastructureERC20.distribute"],
+      "breakIf": "A zero numDistributions value executes successfully or changes distribution state."
+    },
+    {
+      "id": "P-06",
+      "kind": "invariant",
+      "text": "While a revenue distribution is active, every share transfer, mint and burn must be blocked, including allowance-based and convenience entry points.",
+      "source": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/README.md#L30",
+      "functions": [
+        "LiquidInfrastructureERC20.transfer",
+        "LiquidInfrastructureERC20.transferFrom",
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.burn",
+        "LiquidInfrastructureERC20.burnFrom",
+        "LiquidInfrastructureERC20.mintAndDistribute",
+        "LiquidInfrastructureERC20.burnAndDistribute",
+        "LiquidInfrastructureERC20.burnFromAndDistribute",
+        "LiquidInfrastructureERC20.distribute"
+      ],
+      "breakIf": "Any holder balance or the share total supply changes after an epoch starts and before its final holder is processed."
+    },
+    {
+      "id": "P-07",
+      "kind": "ordering",
+      "text": "Once the minimum distribution period has elapsed, minting and burning stay blocked until a new distribution has completed.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L27",
+      "functions": [
+        "LiquidInfrastructureERC20._isPastMinDistributionPeriod",
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.burn",
+        "LiquidInfrastructureERC20.burnFrom",
+        "LiquidInfrastructureERC20.mintAndDistribute",
+        "LiquidInfrastructureERC20.burnAndDistribute",
+        "LiquidInfrastructureERC20.burnFromAndDistribute",
+        "LiquidInfrastructureERC20.distribute"
+      ],
+      "breakIf": "A mint or burn succeeds while a distribution is due, or remains blocked after the due distribution has finished."
+    },
+    {
+      "id": "P-08",
+      "kind": "access",
+      "text": "Only the LiquidInfrastructureERC20 owner may mint new shares, including through mintAndDistribute.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L314",
+      "functions": ["LiquidInfrastructureERC20.mint", "LiquidInfrastructureERC20.mintAndDistribute"],
+      "breakIf": "A caller other than the current ERC20 owner increases the share supply or its own balance through either mint entry point."
+    },
+    {
+      "id": "P-09",
+      "kind": "access",
+      "text": "Every nonzero recipient of LiquidInfrastructureERC20 shares must be on the holder allowlist, which enforces the documented KYC restriction on balances.",
+      "source": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/README.md#L66",
+      "functions": [
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.mintAndDistribute",
+        "LiquidInfrastructureERC20.transfer",
+        "LiquidInfrastructureERC20.transferFrom"
+      ],
+      "breakIf": "An unapproved nonzero address receives a share balance by mint or transfer, including through an allowance."
+    },
+    {
+      "id": "P-10",
+      "kind": "access",
+      "text": "A holder may burn only its own shares, while burnFrom and its convenience wrapper require the caller to spend sufficient allowance from the token account.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L24",
+      "functions": [
+        "LiquidInfrastructureERC20.burn",
+        "LiquidInfrastructureERC20.burnFrom",
+        "LiquidInfrastructureERC20.burnAndDistribute",
+        "LiquidInfrastructureERC20.burnFromAndDistribute"
+      ],
+      "breakIf": "A caller burns another account's shares without enough allowance, burns more than that allowance, or burns more than the account balance."
+    },
+    {
+      "id": "P-11",
+      "kind": "ordering",
+      "text": "The mintAndDistribute, burnAndDistribute and burnFromAndDistribute wrappers must finish a due all-holder distribution before changing supply, and must not bypass a failed distribution.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L298",
+      "functions": [
+        "LiquidInfrastructureERC20.mintAndDistribute",
+        "LiquidInfrastructureERC20.burnAndDistribute",
+        "LiquidInfrastructureERC20.burnFromAndDistribute",
+        "LiquidInfrastructureERC20.distributeToAllHolders"
+      ],
+      "breakIf": "A wrapper changes supply while an earlier due epoch remains unfinished, or catches and ignores a distribution failure."
+    },
+    {
+      "id": "P-12",
+      "kind": "pre",
+      "text": "Ordinary ERC20 transfers require a nonzero recipient, sufficient sender balance, an approved receiver and an unlocked distribution state.",
+      "source": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/README.md#L69",
+      "functions": ["LiquidInfrastructureERC20.transfer", "LiquidInfrastructureERC20.transferFrom"],
+      "breakIf": "A transfer succeeds to zero, from an insufficient balance, to an unapproved receiver, or during an active distribution."
+    },
+    {
+      "id": "P-13",
+      "kind": "post",
+      "text": "A successful transferFrom moves exactly the requested amount from the stated sender and reduces that sender's allowance to the caller by the same amount.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L149",
+      "functions": ["LiquidInfrastructureERC20.transferFrom"],
+      "breakIf": "The caller can spend more than its allowance, the allowance is not reduced by exactly amount, or balances move by another amount."
+    },
+    {
+      "id": "P-14",
+      "kind": "invariant",
+      "text": "ERC20 transfers conserve total supply and move exactly amount from sender to recipient without changing any third-party balance.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L220",
+      "functions": ["LiquidInfrastructureERC20.transfer", "LiquidInfrastructureERC20.transferFrom"],
+      "breakIf": "Total supply changes during a transfer, the sender and recipient balance deltas differ from amount, or another account's balance changes."
+    },
+    {
+      "id": "P-15",
+      "kind": "invariant",
+      "text": "Minting increases total supply and the recipient balance by the same amount, while burning decreases total supply and the burned account balance by the same amount.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L251",
+      "functions": [
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.mintAndDistribute",
+        "LiquidInfrastructureERC20.burn",
+        "LiquidInfrastructureERC20.burnFrom",
+        "LiquidInfrastructureERC20.burnAndDistribute",
+        "LiquidInfrastructureERC20.burnFromAndDistribute"
+      ],
+      "breakIf": "A mint or burn changes supply and balances by different amounts, or changes the balance of an account other than the mint receiver or burn subject."
+    },
+    {
+      "id": "P-16",
+      "kind": "invariant",
+      "text": "The holders registry contains each nonzero-balance holder exactly once and no zero-balance address, with zero-to-nonzero and nonzero-to-zero transitions updating it.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L122",
+      "functions": [
+        "LiquidInfrastructureERC20.transfer",
+        "LiquidInfrastructureERC20.transferFrom",
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.burn",
+        "LiquidInfrastructureERC20.burnFrom",
+        "LiquidInfrastructureERC20.distribute",
+        "LiquidInfrastructureERC20.distributeToAllHolders"
+      ],
+      "breakIf": "After any transfer, mint or burn, the registry omits an entitled holder, repeats one, or includes an address with zero shares."
+    },
+    {
+      "id": "P-17",
+      "kind": "post",
+      "text": "Starting an epoch locks transfers, clears prior entitlements, snapshots each configured token balance and total supply, and fixes entitlement to floor(balance divided by supply) with the cursor reset.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L253",
+      "functions": ["LiquidInfrastructureERC20.distribute", "LiquidInfrastructureERC20.distributeToAllHolders"],
+      "breakIf": "The rate uses balances or supply from after the snapshot, stale entitlement entries survive, or the epoch starts unlocked or at a nonzero cursor."
+    },
+    {
+      "id": "P-18",
+      "kind": "economic",
+      "text": "Each processed allowlisted holder receives the fixed per-unit entitlement multiplied by its frozen share balance for every configured token whose transfer returns true, with receipts matching the credited amounts.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L222",
+      "functions": ["LiquidInfrastructureERC20.distribute", "LiquidInfrastructureERC20.distributeToAllHolders"],
+      "breakIf": "A holder receives more or less than entitlement times its frozen balance, an allowlisted holder is skipped, or receipts record a payment that was not delivered."
+    },
+    {
+      "id": "P-19",
+      "kind": "invariant",
+      "text": "Across a complete epoch, entitlement payouts for a revenue token cannot exceed the token balance snapshotted for that epoch, and integer-division dust may remain undistributed.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L270",
+      "functions": ["LiquidInfrastructureERC20.distribute", "LiquidInfrastructureERC20.distributeToAllHolders"],
+      "breakIf": "The sum of payouts exceeds the epoch-start token balance or a full epoch reverts solely because floor-division dust remains."
+    },
+    {
+      "id": "P-20",
+      "kind": "ordering",
+      "text": "The distribution lock and entitlement array clear, and LastDistribution advances, only when the recipient cursor has reached the full holder registry length.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L284",
+      "functions": ["LiquidInfrastructureERC20.distribute", "LiquidInfrastructureERC20.distributeToAllHolders"],
+      "breakIf": "An early or partial batch unlocks transfers, deletes active entitlements, or records a completed epoch before every holder entry is visited."
+    },
+    {
+      "id": "P-21",
+      "kind": "liveness",
+      "text": "Anyone must be able to advance a due distribution in caller-selected positive batches until all current holder entries have been processed.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L192",
+      "functions": ["LiquidInfrastructureERC20.distribute", "LiquidInfrastructureERC20.distributeToAllHolders"],
+      "breakIf": "No sequence of positive-batch calls can start or finish a due epoch, or a valid continuation reverts for every caller."
+    },
+    {
+      "id": "P-22",
+      "kind": "access",
+      "text": "Only the ERC20 owner may approve a new holder, and approving an already approved holder must fail rather than silently duplicate administration.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L101",
+      "functions": ["LiquidInfrastructureERC20.approveHolder"],
+      "breakIf": "A non-owner changes HolderAllowlist, or a repeated approval succeeds and obscures the holder's actual state transition."
+    },
+    {
+      "id": "P-23",
+      "kind": "access",
+      "text": "Only the ERC20 owner may disapprove a currently approved holder, and disapproving an unapproved holder must fail.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L112",
+      "functions": ["LiquidInfrastructureERC20.disapproveHolder"],
+      "breakIf": "A non-owner removes approval, or a repeated disapproval succeeds without a preceding approval."
+    },
+    {
+      "id": "P-24",
+      "kind": "access",
+      "text": "Only the ERC20 owner may add a managed NFT, and the ERC20 contract must already own that NFT's AccountId token before registration.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L390",
+      "functions": ["LiquidInfrastructureERC20.addManagedNFT"],
+      "breakIf": "A non-owner adds an entry, or an NFT whose account token is owned by another address enters ManagedNFTs."
+    },
+    {
+      "id": "P-25",
+      "kind": "invariant",
+      "text": "Every entry retained in ManagedNFTs must be an account NFT whose AccountId token remains owned by the ERC20 contract until an owner-authorized release.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L390",
+      "functions": [
+        "LiquidInfrastructureERC20.addManagedNFT",
+        "LiquidInfrastructureERC20.releaseManagedNFT",
+        "LiquidInfrastructureERC20.withdrawFromManagedNFTs"
+      ],
+      "breakIf": "The ERC20 loses account-token ownership while the NFT remains listed as managed, or a release leaves a stale managed entry."
+    },
+    {
+      "id": "P-26",
+      "kind": "ordering",
+      "text": "Only the ERC20 owner may release a managed NFT, and a successful release must transfer its AccountId token to the selected recipient before removing the matching managed entry.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L406",
+      "functions": ["LiquidInfrastructureERC20.releaseManagedNFT"],
+      "breakIf": "A non-owner releases an NFT, the entry is removed without the token transfer, the wrong token ID moves, or an unmanaged NFT can be released."
+    },
+    {
+      "id": "P-27",
+      "kind": "access",
+      "text": "Only the ERC20 owner may replace distributableERC20s, and later distributions must use exactly that vetted revenue-token list rather than the NFT threshold list.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441",
+      "functions": [
+        "LiquidInfrastructureERC20.setDistributableERC20s",
+        "LiquidInfrastructureERC20.distribute",
+        "LiquidInfrastructureERC20.distributeToAllHolders"
+      ],
+      "breakIf": "A non-owner changes the list, or an epoch distributes tokens absent from the configured list or from a stale prior list."
+    },
+    {
+      "id": "P-28",
+      "kind": "liveness",
+      "text": "Outside an active distribution, anyone must be able to advance managed-NFT withdrawals in batches, with the cursor resuming correctly and resetting only after the final managed NFT.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L356",
+      "functions": ["LiquidInfrastructureERC20.withdrawFromManagedNFTs", "LiquidInfrastructureERC20.withdrawFromAllManagedNFTs"],
+      "breakIf": "A valid collection call is blocked while unlocked, skips an NFT, repeats an NFT unexpectedly, or leaves the cursor unable to complete."
+    },
+    {
+      "id": "P-29",
+      "kind": "economic",
+      "text": "Managed-NFT collection must ask each NFT for its threshold token-address list and transfer the full listed token balances into LiquidInfrastructureERC20 custody without treating threshold amounts as EVM caps.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L356",
+      "functions": [
+        "LiquidInfrastructureERC20.withdrawFromManagedNFTs",
+        "LiquidInfrastructureERC20.withdrawFromAllManagedNFTs",
+        "LiquidInfrastructureNFT.withdrawBalancesTo"
+      ],
+      "breakIf": "Collection omits a threshold-listed token, withdraws only the threshold amount, sends revenue elsewhere, or uses the ERC20's distributable list instead."
+    },
+    {
+      "id": "P-30",
+      "kind": "invariant",
+      "text": "The NFT threshold token addresses and amounts must remain index-aligned, and getThresholds must return those same two arrays.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L113",
+      "functions": ["LiquidInfrastructureNFT.setThresholds", "LiquidInfrastructureNFT.withdrawBalancesTo"],
+      "breakIf": "The arrays have different lengths after a successful update, entries shift out of alignment, or getThresholds returns stale data."
+    },
+    {
+      "id": "P-31",
+      "kind": "access",
+      "text": "Only the account-token owner, its token-approved address or an approved operator may replace thresholds with equal-length token and amount arrays.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L106",
+      "functions": ["LiquidInfrastructureNFT.setThresholds"],
+      "breakIf": "An unauthorized caller updates thresholds, or unequal input arrays leave partially updated state instead of reverting."
+    },
+    {
+      "id": "P-32",
+      "kind": "invariant",
+      "text": "Each LiquidInfrastructureNFT contains exactly one account token with ID 1, minted to its deployer, and no other token can exist.",
+      "source": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/README.md#L70",
+      "functions": [
+        "LiquidInfrastructureNFT.transferFrom",
+        "LiquidInfrastructureNFT.safeTransferFrom"
+      ],
+      "breakIf": "A token ID other than 1 exists, token 1 has no owner, or construction mints the sole account token to someone other than the deployer."
+    },
+    {
+      "id": "P-33",
+      "kind": "access",
+      "text": "ERC721 transfers require the stated owner to match token ownership and the caller to be that owner, its token-approved address or an approved operator.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L152",
+      "functions": [
+        "LiquidInfrastructureNFT.transferFrom",
+        "LiquidInfrastructureNFT.safeTransferFrom",
+        "ERC721._isApprovedOrOwner"
+      ],
+      "breakIf": "An unauthorized caller transfers the token, or a wrong from argument succeeds despite the actual owner differing."
+    },
+    {
+      "id": "P-34",
+      "kind": "post",
+      "text": "A safe ERC721 transfer must reject a zero destination and a contract recipient that does not acknowledge the ERC721 receiver callback, preventing accidental permanent locks.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L188",
+      "functions": ["LiquidInfrastructureNFT.safeTransferFrom"],
+      "breakIf": "A safe transfer to zero or to a non-receiver contract succeeds and leaves the account token owned by that destination."
+    },
+    {
+      "id": "P-35",
+      "kind": "invariant",
+      "text": "ERC721 token existence must mean exactly that the token has a nonzero owner, beginning at mint and ending at burn.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L216",
+      "functions": ["ERC721._exists", "ERC721._isApprovedOrOwner"],
+      "breakIf": "A never-minted or burned token reports as existing, or a token with a nonzero owner reports as nonexistent."
+    },
+    {
+      "id": "P-36",
+      "kind": "access",
+      "text": "The ERC721 approval helper must revert for a nonexistent token and return true only for its owner, token-approved address or approved operator.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L228",
+      "functions": [
+        "ERC721._isApprovedOrOwner",
+        "LiquidInfrastructureNFT.transferFrom",
+        "LiquidInfrastructureNFT.safeTransferFrom",
+        "LiquidInfrastructureNFT.setThresholds",
+        "LiquidInfrastructureNFT.withdrawBalances",
+        "LiquidInfrastructureNFT.withdrawBalancesTo"
+      ],
+      "breakIf": "An unrelated caller is authorized, an approved address is rejected, or a nonexistent token produces an authorization result instead of reverting."
+    },
+    {
+      "id": "P-37",
+      "kind": "access",
+      "text": "Only the account-token owner, its token-approved address or an approved operator may withdraw NFT balances, through either withdrawal entry point.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L133",
+      "functions": ["LiquidInfrastructureNFT.withdrawBalances", "LiquidInfrastructureNFT.withdrawBalancesTo"],
+      "breakIf": "An unauthorized account withdraws tokens, changes their destination, or causes a balance movement from the NFT."
+    },
+    {
+      "id": "P-38",
+      "kind": "post",
+      "text": "withdrawBalances must send proceeds to the current account-token owner, while withdrawBalancesTo must send them to the caller-selected destination.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L140",
+      "functions": ["LiquidInfrastructureNFT.withdrawBalances", "LiquidInfrastructureNFT.withdrawBalancesTo"],
+      "breakIf": "The default withdrawal pays anyone other than ownerOf(AccountId), or the explicit withdrawal ignores the supplied destination."
+    },
+    {
+      "id": "P-39",
+      "kind": "economic",
+      "text": "Each NFT withdrawal must transfer the NFT contract's full pre-call balance of every requested token, skip zero balances and leave only tokens whose standard transfer delivers the full amount.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L177",
+      "functions": ["LiquidInfrastructureNFT.withdrawBalances", "LiquidInfrastructureNFT.withdrawBalancesTo"],
+      "breakIf": "A requested positive balance remains after a successful withdrawal, a zero-balance token causes a failure, or a partial-delivery token is treated as fully withdrawn."
+    },
+    {
+      "id": "P-40",
+      "kind": "post",
+      "text": "An NFT withdrawal must revert when any requested nonzero token transfer returns false, and SuccessfulWithdrawal must report the destination, requested tokens and actual credited amounts.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L179",
+      "functions": ["LiquidInfrastructureNFT.withdrawBalances", "LiquidInfrastructureNFT.withdrawBalancesTo"],
+      "breakIf": "A false ERC20 transfer result is ignored, or the emitted amounts differ from the balances recorded for the requested token list."
+    },
+    {
+      "id": "P-41",
+      "kind": "liveness",
+      "text": "The owner of a Liquid Infrastructure account must remain able to withdraw balances held by its NFT through the documented withdrawal path.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L26",
+      "functions": ["LiquidInfrastructureNFT.withdrawBalances", "LiquidInfrastructureNFT.withdrawBalancesTo"],
+      "breakIf": "An authorized caller is permanently prevented by protocol state from withdrawing an otherwise transferable NFT token balance."
+    },
+    {
+      "id": "P-42",
+      "kind": "access",
+      "text": "Only the account-token owner, not merely an approved operator, may begin account recovery through recoverAccount.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L201",
+      "functions": ["LiquidInfrastructureNFT.recoverAccount"],
+      "breakIf": "An approved operator or unrelated caller can emit the recovery request and initiate the account recovery process."
+    },
+    {
+      "id": "P-43",
+      "kind": "ordering",
+      "text": "Recovery is asynchronous: recoverAccount only emits the request, recovered balances arrive after transaction resolution, and the owner must later withdraw them normally.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L197",
+      "functions": [
+        "LiquidInfrastructureNFT.recoverAccount",
+        "LiquidInfrastructureNFT.withdrawBalances",
+        "LiquidInfrastructureNFT.withdrawBalancesTo"
+      ],
+      "breakIf": "The recovery call itself moves EVM tokens, or recovered balances are assumed withdrawable in the same transaction as the request."
+    },
+    {
+      "id": "P-44",
+      "kind": "access",
+      "text": "Only the current ERC20 owner may transfer ownership, and the new owner must be nonzero so administration is not accidentally burned.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L61",
+      "functions": ["LiquidInfrastructureERC20.transferOwnership"],
+      "breakIf": "A non-owner changes the owner, or the current owner can set the zero address through transferOwnership."
+    },
+    {
+      "id": "P-45",
+      "kind": "post",
+      "text": "increaseAllowance must add exactly addedValue to the caller's allowance for the named spender and leave every other allowance unchanged.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L177",
+      "functions": ["LiquidInfrastructureERC20.increaseAllowance"],
+      "breakIf": "The allowance increases by another amount, another owner's allowance changes, or overflow wraps the result."
+    },
+    {
+      "id": "P-46",
+      "kind": "post",
+      "text": "decreaseAllowance must subtract exactly subtractedValue from the caller's allowance and revert rather than underflow below zero.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L196",
+      "functions": ["LiquidInfrastructureERC20.decreaseAllowance"],
+      "breakIf": "The allowance decreases by another amount or a subtraction larger than the current allowance succeeds."
+    },
+    {
+      "id": "P-47",
+      "kind": "invariant",
+      "text": "Address.isContract must reflect current extcodesize exactly and must not be treated as proving that a false result is an EOA.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L26",
+      "functions": ["Address.isContract"],
+      "breakIf": "The result differs from whether the account has code, or a contract in construction is assumed impossible merely because the result is false."
+    },
+    {
+      "id": "P-48",
+      "kind": "post",
+      "text": "Address.sendValue must forward exactly amount with all available gas and revert when the contract balance is insufficient or the recipient rejects value.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L54",
+      "functions": ["Address.sendValue"],
+      "breakIf": "The recipient receives another amount, gas is capped at 2300, or a failed transfer returns success to its caller."
+    },
+    {
+      "id": "P-49",
+      "kind": "post",
+      "text": "Address.functionCallWithValue requires sufficient contract ETH and a contract target, forwards exactly value, and returns target returndata or bubbles its failure.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L101",
+      "functions": ["Address.functionCallWithValue", "Address.verifyCallResult"],
+      "breakIf": "It calls an EOA, sends value without sufficient balance, swallows a target revert, or returns data different from the target result."
+    },
+    {
+      "id": "P-50",
+      "kind": "post",
+      "text": "Address.functionStaticCall must require a contract target, execute through staticcall so target state cannot change, and return returndata or bubble failure.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L141",
+      "functions": ["Address.functionStaticCall", "Address.verifyCallResult"],
+      "breakIf": "The helper uses a state-changing call, permits target storage changes, calls an EOA, or hides a failed static call."
+    },
+    {
+      "id": "P-51",
+      "kind": "post",
+      "text": "Address.verifyCallResult must return returndata on success and on failure bubble supplied revert bytes or use errorMessage when no bytes exist.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L190",
+      "functions": ["Address.verifyCallResult"],
+      "breakIf": "A failed call returns normally, the wrong revert data is surfaced, or the fallback error is lost."
+    },
+    {
+      "id": "P-52",
+      "kind": "invariant",
+      "text": "Math.max must return the larger operand, returning either operand when both are equal.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L10",
+      "functions": ["Math.max"],
+      "breakIf": "The result is smaller than either operand or is not one of the two supplied values."
+    },
+    {
+      "id": "P-53",
+      "kind": "invariant",
+      "text": "Math.min must return the smaller operand, returning either operand when both are equal.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L17",
+      "functions": ["Math.min"],
+      "breakIf": "The result is larger than either operand or is not one of the two supplied values."
+    },
+    {
+      "id": "P-54",
+      "kind": "invariant",
+      "text": "Math.average must equal floor((a+b)/2) for every uint256 pair without overflowing on the intermediate sum.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L24",
+      "functions": ["Math.average"],
+      "breakIf": "The result differs from the mathematical floor average for equal, odd-sum, zero or maximum-valued inputs."
+    },
+    {
+      "id": "P-55",
+      "kind": "invariant",
+      "text": "Math.ceilDiv must return mathematical ceiling division for a nonzero divisor without overflowing on an incremented numerator.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L33",
+      "functions": ["Math.ceilDiv"],
+      "breakIf": "An exact division is rounded up, a remainder does not round up, or large inputs overflow and change the quotient."
+    },
+    {
+      "id": "P-56",
+      "kind": "invariant",
+      "text": "Strings.toString must produce the exact ASCII decimal representation of every uint256, including the single character 0 for zero.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol#L12",
+      "functions": ["Strings.toString"],
+      "breakIf": "Zero, a power of ten, a multi-digit value or uint256.max produces missing, extra, reversed or non-decimal characters."
+    },
+    {
+      "id": "P-57",
+      "kind": "invariant",
+      "text": "The dynamic Strings.toHexString conversion must produce the exact unpadded ASCII hexadecimal representation, with zero represented as 0x00.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol#L37",
+      "functions": ["Strings.toHexString"],
+      "breakIf": "Zero or another value yields the wrong prefix, digit count, case or hexadecimal digits."
+    },
+    {
+      "id": "P-58",
+      "kind": "invariant",
+      "text": "The fixed-length Strings.toHexString conversion must emit exactly length bytes of lowercase hexadecimal and revert rather than truncate a value that does not fit.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol#L53",
+      "functions": ["Strings.toHexString"],
+      "breakIf": "The output length or digits are wrong, or a value requiring more than the supplied length is silently truncated instead of reverting."
+    }
+  ]
+}

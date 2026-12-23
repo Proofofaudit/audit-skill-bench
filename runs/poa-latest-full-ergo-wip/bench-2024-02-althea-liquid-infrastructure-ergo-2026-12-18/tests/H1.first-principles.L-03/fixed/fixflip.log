@@ -1,0 +1,63 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 427.76ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:131:9:
+    |
+131 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:168:9:
+    |
+168 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:169:9:
+    |
+169 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/H1FirstPrinciplesL03.t.sol:H1FirstPrinciplesL03Test
+[PASS] test_H1FirstPrinciplesL03_Control_FullExitWithSmallRegistry() (gas: 77221)
+[FAIL] test_H1FirstPrinciplesL03_LastHolderExitRunsOutOfGasAtMainnetBlockLimit() (gas: 259347)
+Logs:
+  Error: full exit fits under the mainnet block gas limit
+  Error: Assertion Failed
+  Error: not an out-of-gas revert
+  Error: a == b not satisfied [uint]
+        Left: 32
+       Right: 0
+  Error: failed exit is atomic
+  Error: a == b not satisfied [uint]
+        Left: 0
+       Right: 2
+  Error: partial transfer should avoid cleanup
+  Error: Assertion Failed
+  Error: victim is left with one unit
+  Error: a == b not satisfied [uint]
+        Left: 0
+       Right: 1
+  Error: not an out-of-gas revert
+  Error: a == b not satisfied [uint]
+        Left: 132
+       Right: 0
+  Error: last unit remains locked
+  Error: a == b not satisfied [uint]
+        Left: 0
+       Right: 1
+
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 68.14s (68.14s CPU time)
+
+Ran 1 test suite in 68.14s (68.14s CPU time): 1 tests passed, 1 failed, 0 skipped (2 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/H1FirstPrinciplesL03.t.sol:H1FirstPrinciplesL03Test
+[FAIL] test_H1FirstPrinciplesL03_LastHolderExitRunsOutOfGasAtMainnetBlockLimit() (gas: 259347)
+
+Encountered a total of 1 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

@@ -1,0 +1,28 @@
+Compiling 1 files with Solc 0.8.12
+Solc 0.8.12 finished in 375.97ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/U01F1f12.t.sol:U01F1f12Test
+[PASS] test_U01F1f12_Control_AddingReplacementNFTRestoresCollection() (gas: 3994654)
+[PASS] test_U01F1f12_ReleaseBelowCursorStrandsWithdrawalForever() (gas: 988867)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.26ms (1.40ms CPU time)
+
+Ran 1 test suite in 3.28ms (2.26ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

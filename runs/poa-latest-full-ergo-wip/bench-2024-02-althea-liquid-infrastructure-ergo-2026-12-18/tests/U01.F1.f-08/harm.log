@@ -1,0 +1,28 @@
+Compiling 1 files with Solc 0.8.12
+Solc 0.8.12 finished in 359.77ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/U01F1f08.t.sol:U01F1f08Test
+[PASS] test_U01F1f08_Control_TailReleaseWithSmallManagedList() (gas: 11508975)
+[PASS] test_U01F1f08_TailReleaseExceedsBlockGasInLargeManagedList() (gas: 30245619)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 6.45s (6.45s CPU time)
+
+Ran 1 test suite in 6.45s (6.45s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

@@ -1,0 +1,4479 @@
+{
+ "schemaVersion": "poa-gap-list-v1",
+ "protocolId": "source",
+ "name": "source",
+ "version": "benchmark",
+ "buildId": "459541fbbb54d7f68874d68bb08014df0f68aefb4fdb712732e63bc006b23a40",
+ "snapshotBlock": null,
+ "snapshotHash": null,
+ "benchmark": true,
+ "totals": {
+  "functions": 57,
+  "firmCredited": 0,
+  "gap": 57,
+  "contracts": 2,
+  "gapContracts": 2
+ },
+ "reports": [],
+ "credited": [],
+ "contracts": [
+  {
+   "id": "source-liquidinfrastructureerc20",
+   "name": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "compiler": "0.8.12",
+   "sourceUri": null,
+   "runtimeHash": null,
+   "routing": null,
+   "upgradeAuthority": null
+  },
+  {
+   "id": "source-liquidinfrastructurenft",
+   "name": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "compiler": "0.8.12",
+   "sourceUri": null,
+   "runtimeHash": null,
+   "routing": null,
+   "upgradeAuthority": null
+  }
+ ],
+ "functions": [
+  {
+   "id": "source-liquidinfrastructureerc20:0xca17f191",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "HolderAllowlist(address)",
+   "selector": "0xca17f191",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    65,
+    65
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x60872e37",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "LastDistribution()",
+   "selector": "0x60872e37",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    70,
+    70
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x6f55d0ee",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "LockedForDistribution()",
+   "selector": "0x6f55d0ee",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    80,
+    80
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x4f7fc87b",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "ManagedNFTs(uint256)",
+   "selector": "0x4f7fc87b",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    60,
+    60
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x3e334bfe",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "MinDistributionPeriod()",
+   "selector": "0x3e334bfe",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    75,
+    75
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0xbb62860d",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "Version()",
+   "selector": "0xbb62860d",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    54,
+    54
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x95c94287",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "addManagedNFT(address)",
+   "selector": "0x95c94287",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    394,
+    403
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "71",
+     "name": "ManagedNFTs",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      60,
+      60
+     ]
+    },
+    {
+     "id": "1039",
+     "name": "AccountId",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      53,
+      53
+     ]
+    },
+    {
+     "id": "1375",
+     "name": "owner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "id": "1389",
+     "name": "onlyOwner",
+     "contract": "Ownable",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0xdd62ed3e",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "allowance(address,address)",
+   "selector": "0xdd62ed3e",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    120,
+    122
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x095ea7b3",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "approve(address,uint256)",
+   "selector": "0x095ea7b3",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    131,
+    134
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "2009",
+     "name": "_approve",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      304,
+      314
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x18395d6d",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "approveHolder(address)",
+   "selector": "0x18395d6d",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    106,
+    109
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "76",
+     "name": "HolderAllowlist",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "id": "104",
+     "name": "isApprovedHolder",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      96,
+      98
+     ]
+    },
+    {
+     "id": "1375",
+     "name": "owner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "id": "1389",
+     "name": "onlyOwner",
+     "contract": "Ownable",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x70a08231",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "balanceOf(address)",
+   "selector": "0x70a08231",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    100,
+    102
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x42966c68",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "burn(uint256)",
+   "selector": "0x42966c68",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+   "lines": [
+    19,
+    21
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1964",
+     "name": "_burn",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      274,
+      289
+     ]
+    },
+    {
+     "id": "2020",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      330,
+      334
+     ]
+    },
+    {
+     "id": "2031",
+     "name": "_afterTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      350,
+      354
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x1b7333c1",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "burnAndDistribute(uint256)",
+   "selector": "0x1b7333c1",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    331,
+    336
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "76",
+     "name": "HolderAllowlist",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "id": "79",
+     "name": "LastDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      70,
+      70
+     ]
+    },
+    {
+     "id": "82",
+     "name": "MinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      75,
+      75
+     ]
+    },
+    {
+     "id": "85",
+     "name": "LockedForDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      80,
+      80
+     ]
+    },
+    {
+     "id": "104",
+     "name": "isApprovedHolder",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      96,
+      98
+     ]
+    },
+    {
+     "id": "316",
+     "name": "distributeToAllHolders",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      184,
+      189
+     ]
+    },
+    {
+     "id": "459",
+     "name": "distribute",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      198,
+      237
+     ]
+    },
+    {
+     "id": "487",
+     "name": "_isPastMinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      243,
+      250
+     ]
+    },
+    {
+     "id": "563",
+     "name": "_beginDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      257,
+      281
+     ]
+    },
+    {
+     "id": "588",
+     "name": "_endDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      286,
+      295
+     ]
+    },
+    {
+     "id": "1485",
+     "name": "nonReentrant",
+     "contract": "ReentrancyGuard",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol",
+     "lines": [
+      49,
+      61
+     ]
+    },
+    {
+     "id": "1571",
+     "name": "totalSupply",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      93,
+      95
+     ]
+    },
+    {
+     "id": "1585",
+     "name": "balanceOf",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      100,
+      102
+     ]
+    },
+    {
+     "id": "1964",
+     "name": "_burn",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      274,
+      289
+     ]
+    },
+    {
+     "id": "2020",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      330,
+      334
+     ]
+    },
+    {
+     "id": "2031",
+     "name": "_afterTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      350,
+      354
+     ]
+    },
+    {
+     "id": "2049",
+     "name": "balanceOf",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "2059",
+     "name": "transfer",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "id": "2132",
+     "name": "burn",
+     "contract": "ERC20Burnable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+     "lines": [
+      19,
+      21
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    },
+    {
+     "id": "3798",
+     "name": "min",
+     "contract": "Math",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+     "lines": [
+      19,
+      21
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x79cc6790",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "burnFrom(address,uint256)",
+   "selector": "0x79cc6790",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+   "lines": [
+    34,
+    41
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1624",
+     "name": "allowance",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      120,
+      122
+     ]
+    },
+    {
+     "id": "1964",
+     "name": "_burn",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      274,
+      289
+     ]
+    },
+    {
+     "id": "2009",
+     "name": "_approve",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      304,
+      314
+     ]
+    },
+    {
+     "id": "2020",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      330,
+      334
+     ]
+    },
+    {
+     "id": "2031",
+     "name": "_afterTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      350,
+      354
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x683963cc",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "burnFromAndDistribute(address,uint256)",
+   "selector": "0x683963cc",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    344,
+    349
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "76",
+     "name": "HolderAllowlist",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "id": "79",
+     "name": "LastDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      70,
+      70
+     ]
+    },
+    {
+     "id": "82",
+     "name": "MinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      75,
+      75
+     ]
+    },
+    {
+     "id": "85",
+     "name": "LockedForDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      80,
+      80
+     ]
+    },
+    {
+     "id": "104",
+     "name": "isApprovedHolder",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      96,
+      98
+     ]
+    },
+    {
+     "id": "316",
+     "name": "distributeToAllHolders",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      184,
+      189
+     ]
+    },
+    {
+     "id": "459",
+     "name": "distribute",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      198,
+      237
+     ]
+    },
+    {
+     "id": "487",
+     "name": "_isPastMinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      243,
+      250
+     ]
+    },
+    {
+     "id": "563",
+     "name": "_beginDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      257,
+      281
+     ]
+    },
+    {
+     "id": "588",
+     "name": "_endDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      286,
+      295
+     ]
+    },
+    {
+     "id": "1485",
+     "name": "nonReentrant",
+     "contract": "ReentrancyGuard",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol",
+     "lines": [
+      49,
+      61
+     ]
+    },
+    {
+     "id": "1571",
+     "name": "totalSupply",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      93,
+      95
+     ]
+    },
+    {
+     "id": "1585",
+     "name": "balanceOf",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      100,
+      102
+     ]
+    },
+    {
+     "id": "1624",
+     "name": "allowance",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      120,
+      122
+     ]
+    },
+    {
+     "id": "1964",
+     "name": "_burn",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      274,
+      289
+     ]
+    },
+    {
+     "id": "2009",
+     "name": "_approve",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      304,
+      314
+     ]
+    },
+    {
+     "id": "2020",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      330,
+      334
+     ]
+    },
+    {
+     "id": "2031",
+     "name": "_afterTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      350,
+      354
+     ]
+    },
+    {
+     "id": "2049",
+     "name": "balanceOf",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "2059",
+     "name": "transfer",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "id": "2171",
+     "name": "burnFrom",
+     "contract": "ERC20Burnable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+     "lines": [
+      34,
+      41
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    },
+    {
+     "id": "3798",
+     "name": "min",
+     "contract": "Math",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+     "lines": [
+      19,
+      21
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x313ce567",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "decimals()",
+   "selector": "0x313ce567",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    86,
+    88
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0xa457c2d7",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "decreaseAllowance(address,uint256)",
+   "selector": "0xa457c2d7",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    196,
+    204
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "2009",
+     "name": "_approve",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      304,
+      314
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x0f945e17",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "disapproveHolder(address)",
+   "selector": "0x0f945e17",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    116,
+    119
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "76",
+     "name": "HolderAllowlist",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "id": "104",
+     "name": "isApprovedHolder",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      96,
+      98
+     ]
+    },
+    {
+     "id": "1375",
+     "name": "owner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "id": "1389",
+     "name": "onlyOwner",
+     "contract": "Ownable",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x91c05b0b",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "distribute(uint256)",
+   "selector": "0x91c05b0b",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    198,
+    237
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "76",
+     "name": "HolderAllowlist",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "id": "79",
+     "name": "LastDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      70,
+      70
+     ]
+    },
+    {
+     "id": "82",
+     "name": "MinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      75,
+      75
+     ]
+    },
+    {
+     "id": "85",
+     "name": "LockedForDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      80,
+      80
+     ]
+    },
+    {
+     "id": "104",
+     "name": "isApprovedHolder",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      96,
+      98
+     ]
+    },
+    {
+     "id": "487",
+     "name": "_isPastMinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      243,
+      250
+     ]
+    },
+    {
+     "id": "563",
+     "name": "_beginDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      257,
+      281
+     ]
+    },
+    {
+     "id": "588",
+     "name": "_endDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      286,
+      295
+     ]
+    },
+    {
+     "id": "1485",
+     "name": "nonReentrant",
+     "contract": "ReentrancyGuard",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol",
+     "lines": [
+      49,
+      61
+     ]
+    },
+    {
+     "id": "1571",
+     "name": "totalSupply",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      93,
+      95
+     ]
+    },
+    {
+     "id": "1585",
+     "name": "balanceOf",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      100,
+      102
+     ]
+    },
+    {
+     "id": "2049",
+     "name": "balanceOf",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "2059",
+     "name": "transfer",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "id": "3798",
+     "name": "min",
+     "contract": "Math",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+     "lines": [
+      19,
+      21
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x885138df",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "distributeToAllHolders()",
+   "selector": "0x885138df",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    184,
+    189
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "76",
+     "name": "HolderAllowlist",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "id": "79",
+     "name": "LastDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      70,
+      70
+     ]
+    },
+    {
+     "id": "82",
+     "name": "MinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      75,
+      75
+     ]
+    },
+    {
+     "id": "85",
+     "name": "LockedForDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      80,
+      80
+     ]
+    },
+    {
+     "id": "104",
+     "name": "isApprovedHolder",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      96,
+      98
+     ]
+    },
+    {
+     "id": "459",
+     "name": "distribute",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      198,
+      237
+     ]
+    },
+    {
+     "id": "487",
+     "name": "_isPastMinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      243,
+      250
+     ]
+    },
+    {
+     "id": "563",
+     "name": "_beginDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      257,
+      281
+     ]
+    },
+    {
+     "id": "588",
+     "name": "_endDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      286,
+      295
+     ]
+    },
+    {
+     "id": "1485",
+     "name": "nonReentrant",
+     "contract": "ReentrancyGuard",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol",
+     "lines": [
+      49,
+      61
+     ]
+    },
+    {
+     "id": "1571",
+     "name": "totalSupply",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      93,
+      95
+     ]
+    },
+    {
+     "id": "1585",
+     "name": "balanceOf",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      100,
+      102
+     ]
+    },
+    {
+     "id": "2049",
+     "name": "balanceOf",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "2059",
+     "name": "transfer",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "id": "3798",
+     "name": "min",
+     "contract": "Math",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+     "lines": [
+      19,
+      21
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x39509351",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "increaseAllowance(address,uint256)",
+   "selector": "0x39509351",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    177,
+    180
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "2009",
+     "name": "_approve",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      304,
+      314
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0xff101083",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "isApprovedHolder(address)",
+   "selector": "0xff101083",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    96,
+    98
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "76",
+     "name": "HolderAllowlist",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      65,
+      65
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x40c10f19",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "mint(address,uint256)",
+   "selector": "0x40c10f19",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    318,
+    323
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1375",
+     "name": "owner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "id": "1389",
+     "name": "onlyOwner",
+     "contract": "Ownable",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "id": "1485",
+     "name": "nonReentrant",
+     "contract": "ReentrancyGuard",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol",
+     "lines": [
+      49,
+      61
+     ]
+    },
+    {
+     "id": "1892",
+     "name": "_mint",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      251,
+      261
+     ]
+    },
+    {
+     "id": "2020",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      330,
+      334
+     ]
+    },
+    {
+     "id": "2031",
+     "name": "_afterTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      350,
+      354
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x61e390cb",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "mintAndDistribute(address,uint256)",
+   "selector": "0x61e390cb",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    303,
+    311
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "76",
+     "name": "HolderAllowlist",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      65,
+      65
+     ]
+    },
+    {
+     "id": "79",
+     "name": "LastDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      70,
+      70
+     ]
+    },
+    {
+     "id": "82",
+     "name": "MinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      75,
+      75
+     ]
+    },
+    {
+     "id": "85",
+     "name": "LockedForDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      80,
+      80
+     ]
+    },
+    {
+     "id": "104",
+     "name": "isApprovedHolder",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      96,
+      98
+     ]
+    },
+    {
+     "id": "316",
+     "name": "distributeToAllHolders",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      184,
+      189
+     ]
+    },
+    {
+     "id": "459",
+     "name": "distribute",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      198,
+      237
+     ]
+    },
+    {
+     "id": "487",
+     "name": "_isPastMinDistributionPeriod",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      243,
+      250
+     ]
+    },
+    {
+     "id": "563",
+     "name": "_beginDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      257,
+      281
+     ]
+    },
+    {
+     "id": "588",
+     "name": "_endDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      286,
+      295
+     ]
+    },
+    {
+     "id": "629",
+     "name": "mint",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      318,
+      323
+     ]
+    },
+    {
+     "id": "1375",
+     "name": "owner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "id": "1389",
+     "name": "onlyOwner",
+     "contract": "Ownable",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "id": "1485",
+     "name": "nonReentrant",
+     "contract": "ReentrancyGuard",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol",
+     "lines": [
+      49,
+      61
+     ]
+    },
+    {
+     "id": "1571",
+     "name": "totalSupply",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      93,
+      95
+     ]
+    },
+    {
+     "id": "1585",
+     "name": "balanceOf",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      100,
+      102
+     ]
+    },
+    {
+     "id": "1892",
+     "name": "_mint",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      251,
+      261
+     ]
+    },
+    {
+     "id": "2020",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      330,
+      334
+     ]
+    },
+    {
+     "id": "2031",
+     "name": "_afterTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      350,
+      354
+     ]
+    },
+    {
+     "id": "2049",
+     "name": "balanceOf",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "2059",
+     "name": "transfer",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    },
+    {
+     "id": "3798",
+     "name": "min",
+     "contract": "Math",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+     "lines": [
+      19,
+      21
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x06fdde03",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "name()",
+   "selector": "0x06fdde03",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    61,
+    63
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x150b7a02",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "onERC721Received(address,address,uint256,bytes)",
+   "selector": "0x150b7a02",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol",
+   "lines": [
+    19,
+    26
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x8da5cb5b",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "owner()",
+   "selector": "0x8da5cb5b",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+   "lines": [
+    34,
+    36
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x36fb6062",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "releaseManagedNFT(address,address)",
+   "selector": "0x36fb6062",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    413,
+    434
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "71",
+     "name": "ManagedNFTs",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      60,
+      60
+     ]
+    },
+    {
+     "id": "1039",
+     "name": "AccountId",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      53,
+      53
+     ]
+    },
+    {
+     "id": "1375",
+     "name": "owner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "id": "1389",
+     "name": "onlyOwner",
+     "contract": "Ownable",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "id": "1485",
+     "name": "nonReentrant",
+     "contract": "ReentrancyGuard",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/security/ReentrancyGuard.sol",
+     "lines": [
+      49,
+      61
+     ]
+    },
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2478",
+     "name": "getApproved",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2557",
+     "name": "transferFrom",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      152,
+      161
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "2694",
+     "name": "_isApprovedOrOwner",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      234,
+      238
+     ]
+    },
+    {
+     "id": "2915",
+     "name": "_transfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      329,
+      347
+     ]
+    },
+    {
+     "id": "2939",
+     "name": "_approve",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      354,
+      357
+     ]
+    },
+    {
+     "id": "3012",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      406,
+      410
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x715018a6",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "renounceOwnership()",
+   "selector": "0x715018a6",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+   "lines": [
+    53,
+    55
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1375",
+     "name": "owner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "id": "1389",
+     "name": "onlyOwner",
+     "contract": "Ownable",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "id": "1445",
+     "name": "_setOwner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      66,
+      70
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0xde37b111",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "setDistributableERC20s(address[])",
+   "selector": "0xde37b111",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    441,
+    445
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1375",
+     "name": "owner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "id": "1389",
+     "name": "onlyOwner",
+     "contract": "Ownable",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x95d89b41",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "symbol()",
+   "selector": "0x95d89b41",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    69,
+    71
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x18160ddd",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "totalSupply()",
+   "selector": "0x18160ddd",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    93,
+    95
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0xa9059cbb",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "transfer(address,uint256)",
+   "selector": "0xa9059cbb",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    112,
+    115
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1836",
+     "name": "_transfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      220,
+      240
+     ]
+    },
+    {
+     "id": "2020",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      330,
+      334
+     ]
+    },
+    {
+     "id": "2031",
+     "name": "_afterTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      350,
+      354
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x23b872dd",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "transferFrom(address,address,uint256)",
+   "selector": "0x23b872dd",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "lines": [
+    149,
+    163
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1836",
+     "name": "_transfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      220,
+      240
+     ]
+    },
+    {
+     "id": "2009",
+     "name": "_approve",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      304,
+      314
+     ]
+    },
+    {
+     "id": "2020",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      330,
+      334
+     ]
+    },
+    {
+     "id": "2031",
+     "name": "_afterTokenTransfer",
+     "contract": "ERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "lines": [
+      350,
+      354
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0xf2fde38b",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "transferOwnership(address)",
+   "selector": "0xf2fde38b",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+   "lines": [
+    61,
+    64
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1375",
+     "name": "owner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      34,
+      36
+     ]
+    },
+    {
+     "id": "1389",
+     "name": "onlyOwner",
+     "contract": "Ownable",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      41,
+      44
+     ]
+    },
+    {
+     "id": "1445",
+     "name": "_setOwner",
+     "contract": "Ownable",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "lines": [
+      66,
+      70
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0x60676ff3",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "withdrawFromAllManagedNFTs()",
+   "selector": "0x60676ff3",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    351,
+    353
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "71",
+     "name": "ManagedNFTs",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      60,
+      60
+     ]
+    },
+    {
+     "id": "85",
+     "name": "LockedForDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      80,
+      80
+     ]
+    },
+    {
+     "id": "776",
+     "name": "withdrawFromManagedNFTs",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      359,
+      386
+     ]
+    },
+    {
+     "id": "1039",
+     "name": "AccountId",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      53,
+      53
+     ]
+    },
+    {
+     "id": "1081",
+     "name": "getThresholds",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      84,
+      91
+     ]
+    },
+    {
+     "id": "1196",
+     "name": "withdrawBalancesTo",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      153,
+      162
+     ]
+    },
+    {
+     "id": "1281",
+     "name": "_withdrawBalancesTo",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      170,
+      185
+     ]
+    },
+    {
+     "id": "2049",
+     "name": "balanceOf",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "2059",
+     "name": "transfer",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2478",
+     "name": "getApproved",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "2694",
+     "name": "_isApprovedOrOwner",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      234,
+      238
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    },
+    {
+     "id": "3798",
+     "name": "min",
+     "contract": "Math",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+     "lines": [
+      19,
+      21
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructureerc20:0xa34ae588",
+   "contractId": "source-liquidinfrastructureerc20",
+   "contract": "LiquidInfrastructureERC20",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0x854ac36077dd74ea724572923a85371ddf9486a9c0a636e261e695e85afe2203",
+   "sourceUri": null,
+   "signature": "withdrawFromManagedNFTs(uint256)",
+   "selector": "0xa34ae588",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "lines": [
+    359,
+    386
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "71",
+     "name": "ManagedNFTs",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      60,
+      60
+     ]
+    },
+    {
+     "id": "85",
+     "name": "LockedForDistribution",
+     "contract": "LiquidInfrastructureERC20",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+     "lines": [
+      80,
+      80
+     ]
+    },
+    {
+     "id": "1039",
+     "name": "AccountId",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      53,
+      53
+     ]
+    },
+    {
+     "id": "1081",
+     "name": "getThresholds",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      84,
+      91
+     ]
+    },
+    {
+     "id": "1196",
+     "name": "withdrawBalancesTo",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      153,
+      162
+     ]
+    },
+    {
+     "id": "1281",
+     "name": "_withdrawBalancesTo",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      170,
+      185
+     ]
+    },
+    {
+     "id": "2049",
+     "name": "balanceOf",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "2059",
+     "name": "transfer",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2478",
+     "name": "getApproved",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "2694",
+     "name": "_isApprovedOrOwner",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      234,
+      238
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    },
+    {
+     "id": "3798",
+     "name": "min",
+     "contract": "Math",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol",
+     "lines": [
+      19,
+      21
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x6cf324ef",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "AccountId()",
+   "selector": "0x6cf324ef",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+   "lines": [
+    53,
+    53
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0xbb62860d",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "Version()",
+   "selector": "0xbb62860d",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+   "lines": [
+    46,
+    46
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x095ea7b3",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "approve(address,uint256)",
+   "selector": "0x095ea7b3",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    111,
+    121
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2939",
+     "name": "_approve",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      354,
+      357
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x70a08231",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "balanceOf(address)",
+   "selector": "0x70a08231",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    61,
+    64
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x081812fc",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "getApproved(uint256)",
+   "selector": "0x081812fc",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    126,
+    130
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x9c3977b5",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "getThresholds()",
+   "selector": "0x9c3977b5",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+   "lines": [
+    84,
+    91
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0xe985e9c5",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "isApprovedForAll(address,address)",
+   "selector": "0xe985e9c5",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    145,
+    147
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x06fdde03",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "name()",
+   "selector": "0x06fdde03",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    78,
+    80
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x6352211e",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "ownerOf(uint256)",
+   "selector": "0x6352211e",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    69,
+    73
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0xbfe9d757",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "recoverAccount()",
+   "selector": "0xbfe9d757",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+   "lines": [
+    203,
+    205
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1039",
+     "name": "AccountId",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      53,
+      53
+     ]
+    },
+    {
+     "id": "1322",
+     "name": "onlyOwner",
+     "contract": "OwnableApprovableERC721",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/contracts/OwnableApprovableERC721.sol",
+     "lines": [
+      24,
+      30
+     ]
+    },
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x42842e0e",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "safeTransferFrom(address,address,uint256)",
+   "selector": "0x42842e0e",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    166,
+    172
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2478",
+     "name": "getApproved",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2606",
+     "name": "safeTransferFrom",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      177,
+      185
+     ]
+    },
+    {
+     "id": "2635",
+     "name": "_safeTransfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      205,
+      213
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "2694",
+     "name": "_isApprovedOrOwner",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      234,
+      238
+     ]
+    },
+    {
+     "id": "2915",
+     "name": "_transfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      329,
+      347
+     ]
+    },
+    {
+     "id": "2939",
+     "name": "_approve",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      354,
+      357
+     ]
+    },
+    {
+     "id": "3001",
+     "name": "_checkOnERC721Received",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      369,
+      390
+     ]
+    },
+    {
+     "id": "3012",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      406,
+      410
+     ]
+    },
+    {
+     "id": "3146",
+     "name": "onERC721Received",
+     "contract": "IERC721Receiver",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+     "lines": [
+      20,
+      25
+     ]
+    },
+    {
+     "id": "3221",
+     "name": "isContract",
+     "contract": "Address",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol",
+     "lines": [
+      26,
+      36
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0xb88d4fde",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "safeTransferFrom(address,address,uint256,bytes)",
+   "selector": "0xb88d4fde",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    177,
+    185
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2478",
+     "name": "getApproved",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2635",
+     "name": "_safeTransfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      205,
+      213
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "2694",
+     "name": "_isApprovedOrOwner",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      234,
+      238
+     ]
+    },
+    {
+     "id": "2915",
+     "name": "_transfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      329,
+      347
+     ]
+    },
+    {
+     "id": "2939",
+     "name": "_approve",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      354,
+      357
+     ]
+    },
+    {
+     "id": "3001",
+     "name": "_checkOnERC721Received",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      369,
+      390
+     ]
+    },
+    {
+     "id": "3012",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      406,
+      410
+     ]
+    },
+    {
+     "id": "3146",
+     "name": "onERC721Received",
+     "contract": "IERC721Receiver",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+     "lines": [
+      20,
+      25
+     ]
+    },
+    {
+     "id": "3221",
+     "name": "isContract",
+     "contract": "Address",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol",
+     "lines": [
+      26,
+      36
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0xa22cb465",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "setApprovalForAll(address,bool)",
+   "selector": "0xa22cb465",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    135,
+    140
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x570fa5bc",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "setThresholds(address[],uint256[])",
+   "selector": "0x570fa5bc",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+   "lines": [
+    108,
+    125
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1039",
+     "name": "AccountId",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      53,
+      53
+     ]
+    },
+    {
+     "id": "1341",
+     "name": "onlyOwnerOrApproved",
+     "contract": "OwnableApprovableERC721",
+     "kind": "modifier",
+     "sourcePath": "liquid-infrastructure/contracts/OwnableApprovableERC721.sol",
+     "lines": [
+      35,
+      42
+     ]
+    },
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2478",
+     "name": "getApproved",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "2694",
+     "name": "_isApprovedOrOwner",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      234,
+      238
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x01ffc9a7",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "supportsInterface(bytes4)",
+   "selector": "0x01ffc9a7",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    51,
+    56
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "3746",
+     "name": "supportsInterface",
+     "contract": "ERC165",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/introspection/ERC165.sol",
+     "lines": [
+      25,
+      27
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x95d89b41",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "symbol()",
+   "selector": "0x95d89b41",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    85,
+    87
+   ],
+   "modifiers": [],
+   "reaches": [],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0xc87b56dd",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "tokenURI(uint256)",
+   "selector": "0xc87b56dd",
+   "mutability": "view",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    92,
+    97
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "2414",
+     "name": "_baseURI",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      104,
+      106
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "3605",
+     "name": "toString",
+     "contract": "Strings",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol",
+     "lines": [
+      14,
+      34
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x23b872dd",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "transferFrom(address,address,uint256)",
+   "selector": "0x23b872dd",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "lines": [
+    152,
+    161
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2478",
+     "name": "getApproved",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "2694",
+     "name": "_isApprovedOrOwner",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      234,
+      238
+     ]
+    },
+    {
+     "id": "2915",
+     "name": "_transfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      329,
+      347
+     ]
+    },
+    {
+     "id": "2939",
+     "name": "_approve",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      354,
+      357
+     ]
+    },
+    {
+     "id": "3012",
+     "name": "_beforeTokenTransfer",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      406,
+      410
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0x8b702802",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "withdrawBalances(address[])",
+   "selector": "0x8b702802",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+   "lines": [
+    135,
+    142
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1039",
+     "name": "AccountId",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      53,
+      53
+     ]
+    },
+    {
+     "id": "1281",
+     "name": "_withdrawBalancesTo",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      170,
+      185
+     ]
+    },
+    {
+     "id": "2049",
+     "name": "balanceOf",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "2059",
+     "name": "transfer",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2478",
+     "name": "getApproved",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "2694",
+     "name": "_isApprovedOrOwner",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      234,
+      238
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  },
+  {
+   "id": "source-liquidinfrastructurenft:0xcb0e095c",
+   "contractId": "source-liquidinfrastructurenft",
+   "contract": "LiquidInfrastructureNFT",
+   "address": null,
+   "storageAddress": null,
+   "role": "bench",
+   "runtimeHash": "0xe71be352ec31a0dadf7026b7757af4be08cd603dac594114370aea7dc2d445a4",
+   "sourceUri": null,
+   "signature": "withdrawBalancesTo(address[],address)",
+   "selector": "0xcb0e095c",
+   "mutability": "nonpayable",
+   "status": "no-audit",
+   "group": "no-report",
+   "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+   "lines": [
+    153,
+    162
+   ],
+   "modifiers": [],
+   "reaches": [
+    {
+     "id": "1039",
+     "name": "AccountId",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "getter",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      53,
+      53
+     ]
+    },
+    {
+     "id": "1281",
+     "name": "_withdrawBalancesTo",
+     "contract": "LiquidInfrastructureNFT",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+     "lines": [
+      170,
+      185
+     ]
+    },
+    {
+     "id": "2049",
+     "name": "balanceOf",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      17,
+      17
+     ]
+    },
+    {
+     "id": "2059",
+     "name": "transfer",
+     "contract": "IERC20",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/IERC20.sol",
+     "lines": [
+      26,
+      26
+     ]
+    },
+    {
+     "id": "2343",
+     "name": "ownerOf",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      69,
+      73
+     ]
+    },
+    {
+     "id": "2478",
+     "name": "getApproved",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "2530",
+     "name": "isApprovedForAll",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      145,
+      147
+     ]
+    },
+    {
+     "id": "2653",
+     "name": "_exists",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      223,
+      225
+     ]
+    },
+    {
+     "id": "2694",
+     "name": "_isApprovedOrOwner",
+     "contract": "ERC721",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "lines": [
+      234,
+      238
+     ]
+    },
+    {
+     "id": "3510",
+     "name": "_msgSender",
+     "contract": "Context",
+     "kind": "function",
+     "sourcePath": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Context.sol",
+     "lines": [
+      16,
+      18
+     ]
+    }
+   ],
+   "externalCalls": []
+  }
+ ],
+ "repoRoot": "/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source",
+ "scopeFiles": [
+  "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+  "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+  "liquid-infrastructure/contracts/OwnableApprovableERC721.sol"
+ ]
+}

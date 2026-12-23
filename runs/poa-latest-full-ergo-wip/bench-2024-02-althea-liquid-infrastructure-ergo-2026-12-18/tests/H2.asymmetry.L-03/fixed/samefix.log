@@ -1,0 +1,28 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 430.54ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/H2AsymmetryL03Fix.t.sol:H2AsymmetryL03FixTest
+[PASS] test_FixHealthyRevenueListStillDistributes() (gas: 245756)
+[PASS] test_FixRejectsSelfOnlyAndMixedLists() (gas: 66711)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.30ms (399.02µs CPU time)
+
+Ran 1 test suite in 4.07ms (1.30ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

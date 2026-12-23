@@ -1,0 +1,467 @@
+{
+  "by": "ergo-U01-F4-7f3a2c",
+  "model": "amazon-ergo",
+  "deviation": "single model: user required Amazon Ergo only",
+  "unit": "U01",
+  "finder": "F4",
+  "entryPoints": {
+    "source-liquidinfrastructureerc20:0xbb62860d": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L54-L54",
+      "note": "Version is the compile-time constant 1 with no storage, arithmetic or external call, so a caller cannot change distribution accounting through this accessor."
+    },
+    "source-liquidinfrastructureerc20:0x4f7fc87b": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L60-L60",
+      "note": "The generated ManagedNFTs getter returns one array element; withdrawFromManagedNFTs supplies the index and casts that address to LiquidInfrastructureNFT, so bounds and custody validity decide safety."
+    },
+    "source-liquidinfrastructureerc20:0xca17f191": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L65-L65",
+      "note": "HolderAllowlist is a public mapping from account to boolean KYC state; the getter itself performs no write, transfer or external call and only exposes the flag used by isApprovedHolder."
+    },
+    "source-liquidinfrastructureerc20:0x60872e37": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L70-L70",
+      "note": "LastDistribution stores the block number written by _endDistribution; _isPastMinDistributionPeriod subtracts it from block.number to decide whether mint, burn and a new epoch are allowed."
+    },
+    "source-liquidinfrastructureerc20:0x3e334bfe": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L75-L75",
+      "note": "MinDistributionPeriod is the constructor-set block interval consumed by _isPastMinDistributionPeriod; zero makes the due predicate true after every epoch and an unbounded value can prevent every epoch."
+    },
+    "source-liquidinfrastructureerc20:0x6f55d0ee": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L80-L80",
+      "note": "LockedForDistribution is the boolean epoch lock read by _beforeTokenTransfer and withdrawFromManagedNFTs; _beginDistribution sets it and _endDistribution clears it after the cursor reaches holders.length."
+    },
+    "source-liquidinfrastructureerc20:0xff101083": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L96-L98",
+      "note": "isApprovedHolder returns HolderAllowlist[account] directly with no state change or external call, so it cannot alter KYC state or distribution accounting."
+    },
+    "source-liquidinfrastructureerc20:0x18395d6d": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L106-L109",
+      "note": "approveHolder is onlyOwner and rejects an already approved holder before writing HolderAllowlist[holder] = true; there is no zero-address check and no event, so off-chain KYC tracking must read storage."
+    },
+    "source-liquidinfrastructureerc20:0x0f945e17": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L116-L119",
+      "note": "disapproveHolder is onlyOwner and requires the holder to be approved before clearing HolderAllowlist[holder]; a later distribute reads this live flag at payout and can skip the revoked address."
+    },
+    "source-liquidinfrastructureerc20:0x885138df": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L184-L189",
+      "note": "distributeToAllHolders copies holders.length into num and calls distribute(holders.length) only when nonzero; it inherits the due and lock checks but offers no token-range batching for a large registry."
+    },
+    "source-liquidinfrastructureerc20:0x91c05b0b": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198-L237",
+      "note": "distribute is nonReentrant, starts an epoch through _beginDistribution, pays erc20EntitlementPerUnit[j] times balanceOf(recipient) through a live allowlist check, and advances nextDistributionRecipient even when a transfer returns false."
+    },
+    "source-liquidinfrastructureerc20:0x61e390cb": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L303-L311",
+      "note": "mintAndDistribute is onlyOwner, calls distributeToAllHolders when _isPastMinDistributionPeriod is true, then calls mint(account, amount); it does not collect managed NFT revenue and places no cap on amount."
+    },
+    "source-liquidinfrastructureerc20:0x40c10f19": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L318-L323",
+      "note": "mint is onlyOwner and nonReentrant and passes the full amount to _mint, whose transfer hook enforces the receiver allowlist and distribution timing; there is no supply cap or nonzero amount check."
+    },
+    "source-liquidinfrastructureerc20:0x1b7333c1": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L331-L336",
+      "note": "burnAndDistribute lets any caller optionally finish a due epoch through distributeToAllHolders and then burn its own balance; an insufficient burn reverts the whole transaction, including the distribution."
+    },
+    "source-liquidinfrastructureerc20:0x683963cc": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L344-L349",
+      "note": "burnFromAndDistribute optionally finishes a due epoch and then calls burnFrom(account, amount), which requires the caller's allowance for a nonzero amount; a failed burn rolls back the epoch as well."
+    },
+    "source-liquidinfrastructureerc20:0x60676ff3": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L351-L353",
+      "note": "withdrawFromAllManagedNFTs forwards ManagedNFTs.length to withdrawFromManagedNFTs with no access restriction or nonempty check, so any keeper can request a full collection pass."
+    },
+    "source-liquidinfrastructureerc20:0xa34ae588": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L359-L386",
+      "note": "withdrawFromManagedNFTs checks LockedForDistribution but has no reentrancy guard; it reads getThresholds, calls withdrawBalancesTo to address(this), and advances nextWithdrawal only after the external calls."
+    },
+    "source-liquidinfrastructureerc20:0x95c94287": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394-L403",
+      "note": "addManagedNFT is onlyOwner and requires ownerOf(AccountId()) to equal address(this) before ManagedNFTs.push(nftContract); it does not reject a duplicate address or verify that the entry is a genuine LiquidInfrastructureNFT."
+    },
+    "source-liquidinfrastructureerc20:0x36fb6062": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L413-L434",
+      "note": "releaseManagedNFT is onlyOwner and nonReentrant, transfers AccountId with plain transferFrom before a linear ManagedNFTs scan, uses swap-and-pop removal, and ends with require(true) without adjusting nextWithdrawal."
+    }
+  },
+  "internals": {
+    "lib:Math.max(uint256,uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L12-L14"
+    },
+    "lib:Math.min(uint256,uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L19-L21"
+    },
+    "lib:Math.average(uint256,uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L27-L30"
+    },
+    "lib:Math.ceilDiv(uint256,uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L38-L41"
+    },
+    "int:LiquidInfrastructureERC20._isPastMinDistributionPeriod()": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L243-L250"
+    },
+    "int:ERC721._exists(uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L223-L225"
+    },
+    "int:ERC721._isApprovedOrOwner(address,uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L234-L238"
+    }
+  },
+  "hints": {
+    "fork:source-liquidinfrastructureerc20:constructor": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L27",
+      "quote": "constructor() {\n        _setOwner(_msgSender());",
+      "why": "The constructor assigns the deployer directly by _setOwner, so this fork has no caller-supplied owner argument and cannot initialize ownership to the zero address."
+    },
+    "fork:source-liquidinfrastructureerc20:onlyOwner": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L41",
+      "quote": "modifier onlyOwner() {\n        require(owner() == _msgSender(), \"Ownable: caller is not the owner\");",
+      "why": "The inline require compares owner() with _msgSender() before the modifier body, preserving the same access boundary as the removed _checkOwner helper."
+    },
+    "fork:source-liquidinfrastructureerc20:_checkOwner": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L41",
+      "quote": "modifier onlyOwner() {\n        require(owner() == _msgSender(), \"Ownable: caller is not the owner\");",
+      "why": "Removing _checkOwner does not remove the check: onlyOwner performs the equivalent owner comparison inline and reverts every non-owner before the protected function runs."
+    },
+    "fork:source-liquidinfrastructureerc20:_transferOwnership": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L66",
+      "quote": "function _setOwner(address newOwner) private {\n        address oldOwner = _owner;\n        _owner = newOwner;\n        emit OwnershipTransferred(oldOwner, newOwner);",
+      "why": "transferOwnership still rejects address zero and calls _setOwner, which writes _owner and emits OwnershipTransferred, so the removed helper's guarantees remain on the only ownership-change path."
+    },
+    "fork:source-liquidinfrastructureerc20:Ownable.declarations": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L3",
+      "quote": "pragma solidity ^0.8.0;",
+      "why": "The older pragma compiles under the pinned 0.8.12 compiler and the removed custom errors only change revert encoding; the owner comparison, storage write and event are unchanged."
+    },
+    "lint:source-liquidinfrastructureerc20:guard:burnAndDistribute|distribute": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L332",
+      "quote": "if (_isPastMinDistributionPeriod()) {\n            distributeToAllHolders();\n        }",
+      "why": "The wrapper only enters distribution when _isPastMinDistributionPeriod says an epoch is due; when it is not due, burning is permitted just as distribute would refuse to start, and the executed test completes the epoch before the burn.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardBurnAndDistributeCompletesEpochBeforeBurn",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:burnAndDistribute|mintAndDistribute": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L331",
+      "quote": "function burnAndDistribute(uint256 amount) public {",
+      "why": "The permissionless burnAndDistribute wrapper burns only the caller's own amount through burn at line 335 and has no mint path; the test shows Bob burning while a non-owner cannot call mintAndDistribute.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardBurnAndDistributePermissionlessMintAndDistributeOwnerOnly",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:burnFromAndDistribute|distribute": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L345",
+      "quote": "if (_isPastMinDistributionPeriod()) {\n            distributeToAllHolders();\n        }",
+      "why": "The wrapper enters all-holder distribution only when _isPastMinDistributionPeriod says it is due and then consumes the caller's allowance in burnFrom at line 348; the test completes the epoch and observes the reduced balance and allowance.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardBurnFromAndDistributeCompletesEpochBeforeBurn",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:burnFromAndDistribute|mintAndDistribute": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L344",
+      "quote": "function burnFromAndDistribute(address account, uint256 amount) public {",
+      "why": "Anyone can use this wrapper only with an ERC20 allowance for a nonzero amount, and it cannot issue supply; the test shows an approved spender burning while a non-owner mintAndDistribute reverts.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardBurnFromAndDistributePermissionlessMintAndDistributeOwnerOnly",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:distribute|distributeToAllHolders": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L187",
+      "quote": "distribute(holders.length);",
+      "why": "The wrapper delegates to distribute and inherits its MinDistributionPeriod and nonReentrant checks; with no holders it does nothing rather than starting an epoch, and the test confirms the due check cannot be bypassed.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardDistributeToAllHoldersUsesDistributeDueCheck",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:distribute|mintAndDistribute": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198",
+      "quote": "function distribute(uint256 numDistributions) public nonReentrant {",
+      "why": "distribute is a permissionless keeper path that only pays frozen entitlements and has no mint call; mintAndDistribute remains onlyOwner at line 306, as the test shows for Alice.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardDistributePermissionlessMintAndDistributeOwnerOnly",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:distributeToAllHolders|mintAndDistribute": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L184",
+      "quote": "function distributeToAllHolders() public {",
+      "why": "The distributeToAllHolders wrapper only forwards to distribute and cannot issue supply; the owner-only modifier on mintAndDistribute still rejects Alice in the test while the wrapper itself is permissionless.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardDistributeToAllPermissionlessMintAndDistributeOwnerOnly",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:releaseManagedNFT|transfer": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L416",
+      "quote": ") public onlyOwner nonReentrant {",
+      "why": "releaseManagedNFT moves managed custody and is onlyOwner, while ordinary transfer moves only the caller's share balance; the test shows Bob transferring shares but not releasing the NFT.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardReleaseNFTOwnerOnlyWhileTransferPermissionless",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:releaseManagedNFT|transferFrom": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L416",
+      "quote": ") public onlyOwner nonReentrant {",
+      "why": "transferFrom spends the caller's allowance on share tokens and has no path to ERC20-owned NFT custody; the test shows Alice using an allowance while the onlyOwner releaseManagedNFT still rejects her.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardReleaseNFTOwnerOnlyWhileTransferFromUsesAllowance",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:releaseManagedNFT|withdrawFromAllManagedNFTs": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L351",
+      "quote": "function withdrawFromAllManagedNFTs() public {",
+      "why": "The permissionless withdrawFromAllManagedNFTs path only moves ERC20 balances into this contract and never transfers AccountId ownership; the test shows Alice collecting while releaseManagedNFT still rejects her.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardReleaseNFTOwnerOnlyWhileWithdrawAllPermissionless",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:guard:releaseManagedNFT|withdrawFromManagedNFTs": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L359",
+      "quote": "function withdrawFromManagedNFTs(uint256 numWithdrawals) public {",
+      "why": "The partial withdrawFromManagedNFTs path sends threshold token balances to address(this) at line 377 and cannot move the NFT itself; the test shows Alice withdrawing while the owner-only release remains closed.",
+      "testPath": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/test/U01F4.t.sol",
+      "test": "test_GuardReleaseNFTOwnerOnlyWhilePartialWithdrawPermissionless",
+      "evidence": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/U01-F4/forge.log"
+    },
+    "lint:source-liquidinfrastructureerc20:loop-dos:liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L220": {
+      "verdict": "issue",
+      "finding": "f-02"
+    },
+    "lint:source-liquidinfrastructureerc20:loop-dos:liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L421": {
+      "verdict": "issue",
+      "finding": "f-03"
+    },
+    "past:source-liquidinfrastructureerc20:0xca17f191#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L65",
+      "quote": "mapping(address => bool) public HolderAllowlist;",
+      "why": "This is a local boolean KYC flag, not an NFT with permit or rental rights; the getter returns HolderAllowlist[account] and cannot transfer ownership or install a borrower."
+    },
+    "past:source-liquidinfrastructureerc20:0xca17f191#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L65",
+      "quote": "mapping(address => bool) public HolderAllowlist;",
+      "why": "No dividend or LP balance is tracked in HolderAllowlist; a fresh address reads its own allowlist slot, so moving LP tokens cannot create another claim through this getter."
+    },
+    "past:source-liquidinfrastructureerc20:0xca17f191#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L65",
+      "quote": "mapping(address => bool) public HolderAllowlist;",
+      "why": "The mapping is native storage in this contract, not an imported ERC20 implementation; a spoofed token source cannot change the boolean returned for an account."
+    },
+    "past:source-liquidinfrastructureerc20:0x60872e37#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L70",
+      "quote": "uint256 public LastDistribution;",
+      "why": "LastDistribution stores only a block number written at epoch end; there is no weekly gauge queue, slashing condition, or external reward manager that can penalize a missed update."
+    },
+    "past:source-liquidinfrastructureerc20:0x60872e37#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L70",
+      "quote": "uint256 public LastDistribution;",
+      "why": "This getter exposes one block number and performs no token balance allocation or transfer; double-entry token balances cannot be drained through LastDistribution."
+    },
+    "past:source-liquidinfrastructureerc20:0x60872e37#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L70",
+      "quote": "uint256 public LastDistribution;",
+      "why": "The stored LastDistribution value is a block marker, not a dust-sensitive accumulator; distribution progress is controlled by nextDistributionRecipient, so tiny token amounts do not change this getter."
+    },
+    "past:source-liquidinfrastructureerc20:0x6f55d0ee#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L80",
+      "quote": "bool public LockedForDistribution;",
+      "why": "LockedForDistribution is a boolean lock, not a reward amount; it is set true in _beginDistribution and cleared in _endDistribution, so a zero value cannot strand funds by itself."
+    },
+    "past:source-liquidinfrastructureerc20:0x6f55d0ee#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L80",
+      "quote": "bool public LockedForDistribution;",
+      "why": "There is no weighted-value calculation or division in LockedForDistribution; the boolean is only read by the transfer hook and written by the epoch lifecycle functions."
+    },
+    "past:source-liquidinfrastructureerc20:0x6f55d0ee#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L80",
+      "quote": "bool public LockedForDistribution;",
+      "why": "The LockedForDistribution flag holds no dust balance or accumulator; distribution timing depends on holder batches and MinDistributionPeriod, not on the amount of tokens sent to the contract."
+    },
+    "past:source-liquidinfrastructureerc20:0x4f7fc87b#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L60",
+      "quote": "address[] public ManagedNFTs;",
+      "why": "ManagedNFTs is an address array for custody, not a lending market or AMM position; the getter returns an NFT address and performs no spot-price read or borrow valuation."
+    },
+    "past:source-liquidinfrastructureerc20:0x4f7fc87b#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L60",
+      "quote": "address[] public ManagedNFTs;",
+      "why": "The ManagedNFTs getter returns an element of a local address array and executes no imported token code; a counterfeit ERC20 source cannot alter its result."
+    },
+    "past:source-liquidinfrastructureerc20:0x4f7fc87b#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L60",
+      "quote": "address[] public ManagedNFTs;",
+      "why": "There is no FX pool, parity oracle, or swap logic in this accessor; it only exposes ManagedNFTs[index] for the withdrawal path."
+    },
+    "past:source-liquidinfrastructureerc20:0x3e334bfe#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L75",
+      "quote": "uint256 public MinDistributionPeriod;",
+      "why": "MinDistributionPeriod is a block interval for epochs, not a voting window; there are no votes, screening phases, or per-voter balances that change at a boundary."
+    },
+    "past:source-liquidinfrastructureerc20:0x3e334bfe#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L75",
+      "quote": "uint256 public MinDistributionPeriod;",
+      "why": "The MinDistributionPeriod value is set once in the constructor and only read by _isPastMinDistributionPeriod; no runtime setter or boundary branch can alter holder voting power."
+    },
+    "past:source-liquidinfrastructureerc20:0x3e334bfe#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L75",
+      "quote": "uint256 public MinDistributionPeriod;",
+      "why": "No vote snapshots or historical balances exist; the MinDistributionPeriod interval is a single stored uint256 used in block.number - LastDistribution."
+    },
+    "past:source-liquidinfrastructureerc20:0xbb62860d#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L54",
+      "quote": "uint256 public constant Version = 1;",
+      "why": "Version is a compile-time constant 1 with no cost-basis, balance, or internal/external variant; there is no state to compute."
+    },
+    "past:source-liquidinfrastructureerc20:0xbb62860d#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L54",
+      "quote": "uint256 public constant Version = 1;",
+      "why": "The getter returns a literal constant and calls no library math, so Solidity 0.8 arithmetic reverts cannot occur."
+    },
+    "past:source-liquidinfrastructureerc20:0xbb62860d#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L54",
+      "quote": "uint256 public constant Version = 1;",
+      "why": "There is no forked Uniswap library or loop in this constant accessor; returning 1 cannot consume unbounded gas."
+    },
+    "past:source-liquidinfrastructureerc20:0x95c94287#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L397",
+      "quote": "require(\n            nftOwner == address(this),\n            \"this contract does not own the new ManagedNFT\"\n        );",
+      "why": "addManagedNFT stores only an NFT address after checking AccountId ownership; it has no strike, maturity, base, quote, or oracle fields to validate."
+    },
+    "past:source-liquidinfrastructureerc20:0x95c94287#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L397",
+      "quote": "require(\n            nftOwner == address(this),\n            \"this contract does not own the new ManagedNFT\"\n        );",
+      "why": "There is no swap, liquidity module, or balance delta math; the only external reads are AccountId and ownerOf before the ManagedNFTs push."
+    },
+    "past:source-liquidinfrastructureerc20:0x95c94287#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L397",
+      "quote": "require(\n            nftOwner == address(this),\n            \"this contract does not own the new ManagedNFT\"\n        );",
+      "why": "No message proof, source-chain id, or claim payload is accepted; the function only verifies current NFT custody and appends the address."
+    },
+    "past:source-liquidinfrastructureerc20:0x18395d6d#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L108",
+      "quote": "HolderAllowlist[holder] = true;",
+      "why": "approveHolder writes a local HolderAllowlist boolean under onlyOwner and calls no token code; a spoofed ERC20 source cannot replace this contract's allowlist logic."
+    }
+  },
+  "findings": {
+    "f-01": {
+      "title": "Unbounded owner mint can dilute every existing holder",
+      "severity": "medium",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L322",
+      "rootCause": "mint and mintAndDistribute pass the owner-supplied amount directly to _mint with no supply cap, per-mint limit, rate limit or timelock; the only checks are the receiver allowlist and distribution timing.",
+      "functions": [
+        "source-liquidinfrastructureerc20:0x40c10f19",
+        "source-liquidinfrastructureerc20:0x61e390cb"
+      ],
+      "path": [
+        "The owner approves itself or an attacker-controlled address with approveHolder, then calls mint with an arbitrary amount whenever distribution timing permits.",
+        "No on-chain rule bounds the amount: the test mints 1,000,000,000 ether and later mints 7,000,000,000 ether through mintAndDistribute, increasing totalSupply by the full amount each time.",
+        "The new supply owns almost all future entitlement snapshots, so existing holders' share of subsequent revenue approaches zero while the minter captures it."
+      ],
+      "impact": "A compromised or malicious owner can mint arbitrary supply to a chosen allowlisted address, permanently diluting existing holders and capturing future distributions; no on-chain bound limits this power."
+    },
+    "f-02": {
+      "title": "Zero-balance approved holders can freeze epochs on zero-transfer-reverting tokens",
+      "severity": "medium",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224",
+      "rootCause": "_beforeTokenTransfer registers a recipient on a zero-amount transfer because it checks only the pre-transfer balance, while distribute pays every approved registry entry, including a zero-balance entry, with an unconditional token transfer.",
+      "functions": [
+        "source-liquidinfrastructureerc20:0x91c05b0b",
+        "source-liquidinfrastructureerc20:0x885138df",
+        "source-liquidinfrastructureerc20:0x40c10f19",
+        "source-liquidinfrastructureerc20:0x1b7333c1",
+        "source-liquidinfrastructureerc20:0x683963cc"
+      ],
+      "path": [
+        "An attacker picks an allowlisted address V with zero shares and calls transferFrom(X, V, 0) without an allowance, or transfer(V, 0) from a zero-balance account; _beforeTokenTransfer appends V because balanceOf(V) is zero and the amount is not checked.",
+        "A keeper starts an epoch and processes earlier holders. When the cursor reaches V, distribute computes a zero entitlement but still calls IERC20(token).transfer(V, 0) at line 224.",
+        "If the revenue token reverts on zero-amount transfers, the batch reverts after LockedForDistribution was set. The cursor never advances and retries hit V again, freezing share transfers, mints and burns until the owner disapproves V.",
+        "The test uses a token that requires amount > 0: the first batch locks the epoch, the zero-value payout reverts, Bob cannot transfer, and only disapproving V restores liveness."
+      ],
+      "impact": "A non-holder can turn permissionless zero-value registration into a protocol-wide liveness failure for any token with zero-amount or recipient-specific transfer restrictions; all share movements and payouts stop until governance intervenes."
+    },
+    "f-03": {
+      "title": "Releasing a processed NFT can skip an unprocessed NFT for a cycle",
+      "severity": "low",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L425",
+      "rootCause": "releaseManagedNFT removes an entry with swap-and-pop but leaves nextWithdrawal unchanged; when the removed index is below the cursor, the last NFT moves into the already-processed prefix and the next withdrawal starts at the cursor without visiting it.",
+      "functions": [
+        "source-liquidinfrastructureerc20:0x36fb6062",
+        "source-liquidinfrastructureerc20:0xa34ae588",
+        "source-liquidinfrastructureerc20:0x60676ff3"
+      ],
+      "path": [
+        "ManagedNFTs is [A, B, C]; a keeper calls withdrawFromManagedNFTs(2), collecting A and B and leaving nextWithdrawal == 2.",
+        "The owner calls releaseManagedNFT(A, recipient); the swap-and-pop changes the array to [C, B] while nextWithdrawal stays at 2.",
+        "The next withdrawFromManagedNFTs call computes limit 2, executes no iterations, and resets nextWithdrawal to 0; unprocessed C at index 0 was skipped for that collection cycle.",
+        "The test confirms C's 500-token balance is absent after that call and is collected only when the following cycle reaches index 0."
+      ],
+      "impact": "A routine owner release can defer an unprocessed NFT's revenue by a full collection cycle, reducing the balance available to the current epoch and making holder payouts depend on collection timing."
+    }
+  },
+  "dropped": [
+    {
+      "title": "Prior NFT operator approvals can still drain managed revenue",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L237",
+      "quote": "return (spender == owner || getApproved(tokenId) == spender || isApprovedForAll(owner, spender));",
+      "why": "_isApprovedOrOwner evaluates approvals against the current owner, which is the ERC20 after custody transfer, and transferFrom clears the token approval; an old owner's operator approval no longer authorizes withdrawal."
+    },
+    {
+      "title": "Managed withdrawal reentrancy can withdraw the same NFT twice",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L380",
+      "quote": "nextWithdrawal = i;",
+      "why": "Each withdrawBalancesTo transfers the NFT's actual token balance to address(this), so a reentrant call finds already-processed NFTs empty; the outer call then writes nextWithdrawal to its own limit, and no duplicate payout is created."
+    },
+    {
+      "title": "Starting an epoch before managed revenue collection steals that revenue",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275",
+      "quote": "uint256 entitlement = balance / supply;",
+      "why": "The snapshot divides only the on-hand balance by frozen supply, and revenue withdrawn later remains in the contract for the next epoch; a caller cannot take it without owning a larger share."
+    },
+    {
+      "title": "All-holder wrapper gas failure permanently blocks minting",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L208",
+      "quote": "uint256 limit = Math.min(\n            nextDistributionRecipient + numDistributions,\n            holders.length\n        );",
+      "why": "Callers can pass a bounded numDistributions to advance the limit and finish the epoch in pieces, then mint directly; mintAndDistribute is only a convenience and is not the sole supply path."
+    },
+    {
+      "title": "Distribute callback reentrancy advances the cursor twice",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198",
+      "quote": "function distribute(uint256 numDistributions) public nonReentrant {",
+      "why": "nonReentrant covers the entire function including the cursor write at line 232, so a token callback cannot reenter distribute and move nextDistributionRecipient."
+    }
+  ]
+}

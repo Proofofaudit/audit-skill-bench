@@ -1,0 +1,47 @@
+Compiling 48 files with Solc 0.8.12
+Solc 0.8.12 finished in 469.48ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> /projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> /projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> /projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 2 tests for test/H1BoundaryL05.t.sol:H1BoundaryL05Test
+[PASS] test_H1BoundaryL05_BlockedThresholdRollsBackHealthyCollectionAndEpoch() (gas: 472513)
+[PASS] test_H1BoundaryL05_Control_UnblockedThresholdCollectsAndDistributes() (gas: 659315)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 1.61ms (730.58µs CPU time)
+
+Ran 1 test suite in 4.42ms (1.61ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

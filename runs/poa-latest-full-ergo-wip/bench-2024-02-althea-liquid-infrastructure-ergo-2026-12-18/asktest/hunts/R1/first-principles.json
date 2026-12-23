@@ -1,0 +1,62 @@
+{
+  "by": "amazon-ergo",
+  "lens": "first-principles",
+  "round": 1,
+  "surfaces": [
+    {
+      "what": "LiquidInfrastructureERC20 is meant to turn a holder's share balance into a proportional revenue payout. Test whether a holder that is approved when the epoch is snapshotted can lose payout eligibility before its batch without its shares leaving the supply denominator.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L216"
+    },
+    {
+      "what": "The distribution snapshot fixes entitlement for all holders, while the payout loop reads live state. Trace the effect of the live HolderAllowlist check after the snapshot and after the transfer lock has prevented the affected holder from exiting.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L257"
+    },
+    {
+      "what": "The mint/burn gate is meant to allow supply changes after the latest completed epoch. Test the allowed boundary MinDistributionPeriod == 0, where the due predicate may be true even immediately after a distribution.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L249"
+    },
+    {
+      "what": "A full transfer or burn is meant to let a holder exit and remove its registry entry. Exercise the cleanup loop with a large registry and determine whether the final unit of balance can always be moved.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L171"
+    },
+    {
+      "what": "Managed custody is meant to preserve NFT revenue for the ERC20 holders until permissionless collection. Trace an NFT that already holds ERC20 revenue through releaseManagedNFT and a later withdrawal by the new account-token owner.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L413"
+    }
+  ],
+  "leads": {
+    "L-01": {
+      "title": "A routine KYC revocation between epoch start and a holder's batch erases that holder's already-snapshotted revenue",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L216",
+      "path": [
+        "Holder H is allowlisted and owns 50 of 100 shares when an epoch starts with 100 USDC in the ERC20. _beginDistribution snapshots the balance and totalSupply, so the entitlement is 1 USDC per share; H's 50 shares are part of the denominator.",
+        "Before H's batch executes, the owner processes a routine KYC revocation with disapproveHolder(H). The distribution lock prevents H from transferring its shares out while the epoch is active.",
+        "When distribute reaches H, it evaluates the live isApprovedHolder(H) check, skips H without emitting a Distribution receipt, and advances the cursor. _endDistribution then deletes the entitlement array and unlocks transfers.",
+        "In the next epoch the skipped 50 USDC is still in the contract. If H has been reapproved, the new entitlement is 50/100 = 0.5 USDC per share: H receives 25 USDC and the other holder receives 25 USDC. If H remains disapproved, its proportional share continues to accumulate and is never paid to H."
+      ],
+      "why": "Holding LiquidInfrastructureERC20 is documented as the source of the revenue claim, but payout eligibility is a live allowlist read that is not snapshotted with balances and supply. A holder can therefore be approved for the entire snapshot and still lose an epoch to an ordinary revocation race. The lock also prevents exit after the revocation. The skipped value does not simply vanish: later snapshots divide the leftover balance by a supply that still includes the skipped holder, letting other approved holders capture part of it while the rest can remain stranded."
+    },
+    "L-02": {
+      "title": "Deploying with MinDistributionPeriod == 0 permanently disables every mint and burn after the first supply",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L249",
+      "path": [
+        "The deployer supplies _minDistributionPeriod = 0. The constructor stores it at line 471 without requiring a nonzero value.",
+        "The owner makes the first mint while totalSupply() is zero. _isPastMinDistributionPeriod returns false for that call, so the mint succeeds and creates both nonzero supply and a holder entry.",
+        "For every later mint or burn, totalSupply() and holders.length are nonzero and (block.number - LastDistribution) >= 0 is always true. _beforeMintOrBurn therefore always reverts with 'must distribute before minting or burning'.",
+        "Completing a distribution does not reopen the gate: _endDistribution sets LastDistribution to the current block, and the zero-period comparison remains true in that same block and every later block. Direct distribute and transfers still work, but mint, burn, burnFrom, mintAndDistribute, burnAndDistribute and burnFromAndDistribute are permanently unusable; the wrappers also revert their distribution step when their final mint or burn reverts."
+      ],
+      "why": "The constructor accepts a boundary value that makes the post-distribution mint/burn state unreachable. This is not an owner-only runtime misconfiguration: the zero value is a valid constructor input, and the resulting supply freeze is enforced on every holder as well as the owner. The protocol can still transfer existing shares and distribute revenue, but it can never issue new supply or let a holder burn an existing position."
+    },
+    "L-03": {
+      "title": "A sufficiently large holder registry makes every full exit revert in the unbounded cleanup loop",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L171",
+      "path": [
+        "The holders array grows to N distinct approved holders through ordinary mints and transfers. No duplicate entries, malicious token or distribution in progress is required.",
+        "A holder whose balance is small, or any holder attempting to close its entire position, calls transfer or burn with its full balance. The balance reaches zero and _afterTokenTransfer enters its cleanup branch.",
+        "The loop scans from index 0 through the current holders.length and performs storage reads for every entry. It has no batch bound and does not stop when the exiting address is found and removed.",
+        "Once N is large enough that the scan exceeds the block gas limit, every transfer or burn that would bring this holder's balance to zero reverts. Leaving one raw unit behind avoids the cleanup branch, but that final unit cannot be transferred or burned, and a holder whose entire balance is one raw unit has no exit at all."
+      ],
+      "why": "Holder exit has an unbounded O(N) cleanup cost even when the registry contains one entry per real holder. Distribution can be batched and duplicate-entry registration can be fixed independently, but neither makes the exit loop bounded. A large legitimate holder set can therefore permanently prevent full exits and lock the residual balance of small holders, contrary to the ERC20's purpose of letting holders move or burn their shares."
+    }
+  }
+}

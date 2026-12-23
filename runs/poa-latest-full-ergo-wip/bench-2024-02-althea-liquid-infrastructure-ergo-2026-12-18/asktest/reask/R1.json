@@ -1,0 +1,128 @@
+{
+  "by": "ergo-reask-R1-q0151",
+  "model": "amazon-ergo",
+  "modelDeviation": "single model: user required Amazon Ergo only",
+  "answers": {
+    "dropped:U03/F3/2": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L112-L115",
+      "quote": "require(\n    newErc20s.length == newAmounts.length,\n    \"threshold values must have the same length\"\n);",
+      "why": "A caller cannot desynchronize newErc20s and newAmounts: the equality require reverts before either storage array is cleared or pushed."
+    },
+    "dropped:U03/F4/0": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L177-L180",
+      "quote": "uint256 balance = IERC20(erc20).balanceOf(address(this));\nif (balance > 0) {\n    bool result = IERC20(erc20).transfer(destination, balance);",
+      "why": "There is no depositor ledger: this reads the NFT's aggregate balanceOf and sends it to destination, never crediting the account that donated."
+    },
+    "hint:U01/F1/lint:source-liquidinfrastructureerc20:guard:burnAndDistribute|mintAndDistribute": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L19-L20",
+      "quote": "function burn(uint256 amount) public virtual {\n    _burn(_msgSender(), amount);",
+      "why": "The public wrapper bottoms out in burn for _msgSender() only; an arbitrary caller cannot burn another holder or reach mintAndDistribute."
+    },
+    "hint:U01/F1/past:source-liquidinfrastructureerc20:0x6f55d0ee#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L80",
+      "quote": "bool public LockedForDistribution;",
+      "why": "LockedForDistribution is only a boolean lock toggled by distribution internals, not a reward amount that a zero argument can strand."
+    },
+    "hint:U01/F1/past:source-liquidinfrastructureerc20:0x95c94287#3": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394-L400",
+      "quote": "function addManagedNFT(address nftContract) public onlyOwner {\n    LiquidInfrastructureNFT nft = LiquidInfrastructureNFT(nftContract);\n    address nftOwner = nft.ownerOf(nft.AccountId());\n    require(\n        nftOwner == address(this),\n        \"this contract does not own the new ManagedNFT\"\n    );",
+      "why": "Cross-chain message forgery is inapplicable: addManagedNFT is onlyOwner and requires the existing AccountId owner to be this contract."
+    },
+    "hint:U01/F2/lint:source-liquidinfrastructureerc20:guard:distributeToAllHolders|mintAndDistribute": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L184-L188",
+      "quote": "function distributeToAllHolders() public {\n    uint256 num = holders.length;\n    if (num > 0) {\n        distribute(holders.length);\n    }",
+      "why": "distributeToAllHolders exposes only distribute over holders; no branch can mint tokens, and distribute enforces its own minimum-period guard."
+    },
+    "hint:U01/F2/lint:source-liquidinfrastructureerc20:guard:distribute|mintAndDistribute": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198-L205",
+      "quote": "function distribute(uint256 numDistributions) public nonReentrant {\n    require(numDistributions > 0, \"must process at least 1 distribution\");\n    if (!LockedForDistribution) {\n        require(\n            _isPastMinDistributionPeriod(),\n            \"MinDistributionPeriod not met\"\n        );",
+      "why": "Anyone may advance numDistributions because the body only pays the existing holder set; mint remains behind mintAndDistribute's separate owner gate."
+    },
+    "hint:U01/F2/past:source-liquidinfrastructureerc20:0x95c94287#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L396-L400",
+      "quote": "address nftOwner = nft.ownerOf(nft.AccountId());\nrequire(\n    nftOwner == address(this),\n    \"this contract does not own the new ManagedNFT\"\n);",
+      "why": "A caller cannot substitute a different market or account: ownerOf(AccountId) must already return this contract before registration proceeds."
+    },
+    "hint:U01/F2/past:source-liquidinfrastructureerc20:0x95c94287#2": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394-L399",
+      "quote": "function addManagedNFT(address nftContract) public onlyOwner {\n    LiquidInfrastructureNFT nft = LiquidInfrastructureNFT(nftContract);\n    address nftOwner = nft.ownerOf(nft.AccountId());\n    require(\n        nftOwner == address(this),",
+      "why": "This registration path has two independent constraints, onlyOwner and current NFT custody; neither trusts a modified library or a caller-supplied owner."
+    },
+    "hint:U01/F3/past:source-liquidinfrastructureerc20:0x95c94287#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L397-L401",
+      "quote": "require(\n    nftOwner == address(this),\n    \"this contract does not own the new ManagedNFT\"\n);\nManagedNFTs.push(nftContract);",
+      "why": "ManagedNFTs grows only after the custody require succeeds, so there is no approval-free insertion of an attacker-controlled NFT account."
+    },
+    "hint:U01/F4/past:source-liquidinfrastructureerc20:0xbb62860d#3": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L54",
+      "quote": "uint256 public constant Version = 1;",
+      "why": "Version is fixed at compile time as a constant and has no forked library, optimizer-sensitive math, or external implementation to miscompile."
+    },
+    "hint:U02/F1/past:source-liquidinfrastructureerc20:0x06fdde03#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L61-L63",
+      "quote": "function name() public view virtual override returns (string memory) {\n    return _name;\n}",
+      "why": "This is the unmodified ERC20 metadata getter: name reads _name and contains no token-selection branch, external call, or modified transfer logic."
+    },
+    "hint:U02/F1/past:source-liquidinfrastructureerc20:0x095ea7b3#2": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L131-L134",
+      "quote": "function approve(address spender, uint256 amount) public virtual override returns (bool) {\n    _approve(_msgSender(), spender, amount);\n    return true;\n}",
+      "why": "Allowance approval is bound to _msgSender() and writes the supplied spender and amount through OpenZeppelin's ordinary _approve path."
+    },
+    "hint:U02/F2/past:source-liquidinfrastructureerc20:0x39509351#3": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L177-L179",
+      "quote": "function increaseAllowance(address spender, uint256 addedValue) public virtual returns (bool) {\n    _approve(_msgSender(), spender, _allowances[_msgSender()][spender] + addedValue);",
+      "why": "increaseAllowance uses Solidity 0.8 checked addition over the caller's existing mapping value; no instantaneous market price enters this calculation."
+    },
+    "hint:U02/F2/past:source-liquidinfrastructureerc20:0xa457c2d7#3": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L196-L201",
+      "quote": "function decreaseAllowance(address spender, uint256 subtractedValue) public virtual returns (bool) {\n    uint256 currentAllowance = _allowances[_msgSender()][spender];\n    require(currentAllowance >= subtractedValue, \"ERC20: decreased allowance below zero\");\n    unchecked {\n        _approve(_msgSender(), spender, currentAllowance - subtractedValue);",
+      "why": "Underflow is prevented by comparing currentAllowance with subtractedValue before the unchecked subtraction, and no external pricing input is read."
+    },
+    "hint:U02/F3/past:source-liquidinfrastructureerc20:0x150b7a02#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol#L19-L25",
+      "quote": "function onERC721Received(\n    address,\n    address,\n    uint256,\n    bytes memory\n) public virtual override returns (bytes4) {\n    return this.onERC721Received.selector;",
+      "why": "onERC721Received ignores all four arguments and returns a constant selector; it has no balance credit, oracle read, or callback-selected financial branch."
+    },
+    "hint:U02/F4/past:source-liquidinfrastructureerc20:0x95d89b41#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L69-L71",
+      "quote": "function symbol() public view virtual override returns (string memory) {\n    return _symbol;\n}",
+      "why": "symbol is only a view over constructor-initialized metadata, so a fake token implementation cannot alter accounting through this getter."
+    },
+    "hint:U02/F4/past:source-liquidinfrastructureerc20:0xdd62ed3e#3": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L120-L122",
+      "quote": "function allowance(address owner, address spender) public view virtual override returns (uint256) {\n    return _allowances[owner][spender];\n}",
+      "why": "The view returns the exact owner/spender mapping entry and performs no external call, arithmetic, or state transition that could hide a nonstandard token path."
+    },
+    "hint:U03/F1/past:source-liquidinfrastructurenft:0x06fdde03#3": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L78-L80",
+      "quote": "function name() public view virtual override returns (string memory) {\n    return _name;\n}",
+      "why": "LiquidInfrastructureNFT inherits this metadata-only ERC721 getter; name returns _name and has no unused named return or value-sensitive behavior."
+    },
+    "hint:U03/F1/past:source-liquidinfrastructurenft:0xbfe9d757#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L203-L205",
+      "quote": "function recoverAccount() public virtual onlyOwner(AccountId) {\n    emit TryRecover();\n}",
+      "why": "Recovery is restricted to onlyOwner(AccountId) and merely emits TryRecover; it consumes no oracle price, timestamp, or freshness-sensitive round."
+    }
+  },
+  "findings": {}
+}

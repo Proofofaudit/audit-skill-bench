@@ -1,0 +1,40 @@
+{
+ "seed": 120680951,
+ "canaries": {
+  "C01": {
+   "functionId": "source-liquidinfrastructurenft:0x23b872dd",
+   "path": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "line": 158,
+   "op": "drop-check",
+   "original": "4b124ccb03ce4cadb38f2026c34782042637327f0ba981466a8244cb4639b4e5"
+  },
+  "C02": {
+   "functionId": "source-liquidinfrastructureerc20:0x36fb6062",
+   "path": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "line": 431,
+   "op": "drop-check",
+   "original": "087f1885e58652c4bfa0954488ab68096ec0cdd994756772be488689a40695de"
+  },
+  "C03": {
+   "functionId": "source-liquidinfrastructureerc20:0x79cc6790",
+   "path": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol",
+   "line": 36,
+   "op": "drop-check",
+   "original": "f40161c8c642779b95931826cdaf2b810286bc7a9774d72411ba62875af8e148"
+  },
+  "C04": {
+   "functionId": "source-liquidinfrastructureerc20:0x39509351",
+   "path": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "line": 178,
+   "op": "flip-arith",
+   "original": "2c766dd625daea19a71d6f91761b0bb24c72c4cefefc3f4d38fa89b2c84889f9"
+  },
+  "C05": {
+   "functionId": "source-liquidinfrastructureerc20:0xf2fde38b",
+   "path": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+   "line": 62,
+   "op": "drop-check",
+   "original": "18429eb5dc1ede79ede91595ab37c3681f49a735865568b61ecef09d72cf4376"
+  }
+ }
+}

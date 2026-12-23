@@ -1,0 +1,48 @@
+Compiling 47 files with Solc 0.8.12
+Solc 0.8.12 finished in 516.94ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> /projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> /projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> /projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 3 tests for test/H2AsymmetryL02.t.sol:H2AsymmetryL02Test
+[PASS] test_H2AsymmetryL02_Control_ThresholdCoversDistributableTokens() (gas: 12179792)
+[PASS] test_H2AsymmetryL02_OmittedRevenueNeverReachesDistribution() (gas: 12178473)
+[PASS] test_H2AsymmetryL02_Recovery_ReleaseMovesCustodyAndBalance() (gas: 11958872)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 2.18ms (2.92ms CPU time)
+
+Ran 1 test suite in 3.96ms (2.18ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

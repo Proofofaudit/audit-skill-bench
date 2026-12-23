@@ -1,0 +1,30 @@
+Compiling 1 files with Solc 0.8.12
+Solc 0.8.12 finished in 369.15ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 3 tests for test/H1FlowL01.t.sol:H1FlowL01Test
+[PASS] test_H1FlowL01_Control_ZeroCursorSurvivesTheSameReleases() (gas: 1365694)
+[PASS] test_H1FlowL01_CursorAboveShortenedArrayHaltsCollectionAndEpoch() (gas: 1328484)
+[PASS] test_H1FlowL01_Recovery_AddingOneNFTRestoresCollection() (gas: 4595345)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 2.80ms (2.92ms CPU time)
+
+Ran 1 test suite in 3.19ms (2.80ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

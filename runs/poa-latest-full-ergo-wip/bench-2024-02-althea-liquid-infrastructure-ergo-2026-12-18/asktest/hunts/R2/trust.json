@@ -1,0 +1,36 @@
+{
+  "by": "amazon-ergo",
+  "lens": "trust",
+  "round": 2,
+  "surfaces": [
+    {
+      "what": "Attack the allowance role through burnFromAndDistribute: let a spender that also remains a holder force a victim exit before managed-NFT revenue is collected, and repeat around due, active and already-completed epochs. Separate the third-party caller from the self-exit case already covered for both exit wrappers by R1.economic.L-02.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L344"
+    },
+    {
+      "what": "Race holder allowlist transitions against keeper-selected distribution batches. Check whether a disapproved holder can preserve an entitlement, a newly approved address can capture another holder's payout, or a holder can time transfers around approval changes to obtain value without bearing the matching supply.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L216"
+    },
+    {
+      "what": "Treat the permissionless keeper as an untrusted profit-seeking actor across collection and distribution. Choose batch sizes and ordering to try to redirect NFT balances, alter the snapshot basis, skip a competing holder, or leave a cursor in a state that pays the keeper more than its pro-rata share.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L359"
+    },
+    {
+      "what": "Follow ERC721 delegation through token-specific approval, operator approval, revocation and account-token transfer. Include an operator creating another approval before revocation, then test whether any treasury or threshold authority survives beyond the already-raised broad operator-withdrawal path.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L153"
+    },
+    {
+      "what": "Attack the managed-release trust boundary with contract recipients, unmanaged NFTs owned by the ERC20, and a nonzero withdrawal cursor. Determine whether anyone other than the ERC20 owner can trigger the transfer, redirect the NFT's accrued revenue, or retain authority after the release.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L413"
+    },
+    {
+      "what": "Use a callback-capable configured revenue token during managed collection to reenter distribution, managed withdrawal and allowance exits. Look for value created by starting an epoch while the NFT withdrawal loop is still moving balances, beyond the already-raised same-function withdrawal reentrancy.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L177"
+    },
+    {
+      "what": "Map the privileged mint and ownership-transition powers against unprivileged holder outcomes. Test whether a holder or spender can invoke or force these paths, or exploit a permitted mint amount around collection and distribution, rather than merely relying on trusted owner behavior.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L318"
+    }
+  ],
+  "leads": {}
+}

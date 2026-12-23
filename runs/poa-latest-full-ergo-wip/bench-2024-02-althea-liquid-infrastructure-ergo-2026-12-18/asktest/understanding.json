@@ -1,0 +1,1072 @@
+{
+  "by": "amazon-ergo",
+  "model": "amazon-ergo",
+  "deviation": "single model: user required Amazon Ergo only",
+  "protocolTypes": ["token-behaviour"],
+  "notTypes": {
+    "nft-rental-marketplace": "The ERC721 tokenId and onERC721Received names trip the marketplace signal, but this code has no orders, listings, rentals, prices, royalties, rental periods or marketplace settlement. It is an account-control NFT with ordinary ERC721 ownership and approval transfers, so marketplace and rental mechanics are excluded."
+  },
+  "typeNotes": {
+    "token-behaviour": "Every ERC20 transfer, mint and burn passes through the allowlist, holder-registry and distribution-lock hooks, while NFT transfers pass standard ERC721 ownership and approval checks. Revenue ERC20s are external dependencies: the code assumes ordinary balance and transfer semantics, true return values, no fee-on-transfer or rebasing drift, no blocklist or pause surprises, and raw amounts denominated in each token's own decimals."
+  },
+  "subsystems": [
+    {
+      "name": "Holder revenue distribution",
+      "purpose": "An allowlisted ERC20 share token that locks holder balances during periodic epochs, fixes a per-share revenue entitlement, and pushes every configured revenue token to the holder registry.",
+      "contracts": ["LiquidInfrastructureERC20"],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198"
+    },
+    {
+      "name": "Managed NFT revenue custody",
+      "purpose": "The same ERC20 acts as owner and custodian of one or more account NFTs, pulling their listed token balances in batches and releasing an NFT from management when the owner chooses.",
+      "contracts": ["LiquidInfrastructureERC20"],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L359"
+    },
+    {
+      "name": "Account NFT custody and administration",
+      "purpose": "A single-token ERC721 represents control of one Liquid Infrastructure account, holds its ERC20 revenue, and lets the token owner or an approved operator manage thresholds and withdraw balances.",
+      "contracts": ["LiquidInfrastructureNFT"],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L35"
+    },
+    {
+      "name": "Ownership and approval access control",
+      "purpose": "An abstract helper derives protocol administrative rights from the current ERC721 owner, a token-specific approval, or an operator approval, with an owner-only path and an owner-or-approved path.",
+      "contracts": ["OwnableApprovableERC721"],
+      "source": "liquid-infrastructure/contracts/OwnableApprovableERC721.sol#L24"
+    }
+  ],
+  "permissions": [
+    {
+      "function": "LiquidInfrastructureERC20.addManagedNFT",
+      "intendedCaller": "owner:LiquidInfrastructureERC20 owner",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394",
+      "why": "The ERC20 owner administers managed NFT membership after arranging for this contract to own the account token."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.approve",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L131",
+      "why": "Any holder should be able to authorize a spender for its own ERC20 balance under normal ERC20 allowance rules."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.approveHolder",
+      "intendedCaller": "owner:LiquidInfrastructureERC20 owner",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L106",
+      "why": "The owner performs the documented KYC approval before an address may receive or hold the revenue-share token."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.burn",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L19",
+      "why": "A holder should be able to destroy its own tokens, subject to the protocol's distribution timing rule."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.burnAndDistribute",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L331",
+      "why": "A holder should be able to settle a due distribution and then burn its own tokens in one transaction."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.burnFrom",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L34",
+      "why": "An approved spender should be able to burn tokens from an account up to its ERC20 allowance."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.burnFromAndDistribute",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L344",
+      "why": "An approved spender should be able to settle a due distribution and burn the approved account's tokens in one transaction."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.decreaseAllowance",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L196",
+      "why": "A token owner should be able to reduce a spender's allowance for its own balance."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.disapproveHolder",
+      "intendedCaller": "owner:LiquidInfrastructureERC20 owner",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L116",
+      "why": "The owner administers KYC removal and thereby prevents further receipts by that address."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.distribute",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198",
+      "why": "Distribution is an intentionally permissionless keeper action; any caller may advance a due epoch in a chosen batch size."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.distributeToAllHolders",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L184",
+      "why": "Any keeper should be able to request a complete epoch payout without special rights."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.increaseAllowance",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L177",
+      "why": "A token owner should be able to increase a spender's allowance for its own balance."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.mint",
+      "intendedCaller": "owner:LiquidInfrastructureERC20 owner",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L318",
+      "why": "Only the protocol owner issues new revenue-share tokens, and only to KYC-approved receivers."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.mintAndDistribute",
+      "intendedCaller": "owner:LiquidInfrastructureERC20 owner",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L303",
+      "why": "The owner should be able to finish a due epoch and issue new shares to an approved receiver in one transaction."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.onERC721Received",
+      "intendedCaller": "contract:ERC721",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol#L19",
+      "why": "An ERC721 contract invokes this receiver hook when safely transferring an account NFT into the ERC20's custody."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.releaseManagedNFT",
+      "intendedCaller": "owner:LiquidInfrastructureERC20 owner",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L413",
+      "why": "Only the ERC20 owner should transfer a managed account NFT out and remove it from the managed collection."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.renounceOwnership",
+      "intendedCaller": "owner:LiquidInfrastructureERC20 owner",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L53",
+      "why": "The current ERC20 owner may permanently give up owner administration, disabling all onlyOwner operations."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.setDistributableERC20s",
+      "intendedCaller": "owner:LiquidInfrastructureERC20 owner",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441",
+      "why": "The owner selects and vets the revenue tokens that future distributions will pay."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.transfer",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L112",
+      "why": "An approved holder should be able to transfer its own shares to another approved holder while no epoch is active."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.transferFrom",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L149",
+      "why": "An approved spender should be able to move shares within its allowance to an approved recipient."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.transferOwnership",
+      "intendedCaller": "owner:LiquidInfrastructureERC20 owner",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L61",
+      "why": "The current ERC20 owner should be able to hand owner administration to a new nonzero address."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.withdrawFromAllManagedNFTs",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L351",
+      "why": "Any keeper should be able to collect revenue from all managed NFTs so it can later be distributed."
+    },
+    {
+      "function": "LiquidInfrastructureERC20.withdrawFromManagedNFTs",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L359",
+      "why": "Any keeper should be able to advance revenue collection in a chosen number of NFT batches outside an active epoch."
+    },
+    {
+      "function": "LiquidInfrastructureNFT.approve",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L111",
+      "why": "The account-token owner or an operator should be able to approve another address to manage token ID 1."
+    },
+    {
+      "function": "LiquidInfrastructureNFT.recoverAccount",
+      "intendedCaller": "owner:account token owner",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L203",
+      "why": "Only the token owner, not an approved operator, should start the account recovery process for the controlled x/bank account."
+    },
+    {
+      "function": "LiquidInfrastructureNFT.safeTransferFrom",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L177",
+      "why": "The owner or an approved operator should be able to transfer the account token with the ERC721 receiver safety check."
+    },
+    {
+      "function": "LiquidInfrastructureNFT.setApprovalForAll",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L135",
+      "why": "Any account should be able to grant or revoke an operator for its own NFT holdings under ERC721 rules."
+    },
+    {
+      "function": "LiquidInfrastructureNFT.setThresholds",
+      "intendedCaller": "owner:account token owner or approved operator",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L108",
+      "why": "The owner or an address approved for the account token should be able to maintain the token operating thresholds used by x/microtx."
+    },
+    {
+      "function": "LiquidInfrastructureNFT.transferFrom",
+      "intendedCaller": "anyone",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L152",
+      "why": "The owner or an approved operator should be able to transfer the account token under standard ERC721 authorization."
+    },
+    {
+      "function": "LiquidInfrastructureNFT.withdrawBalances",
+      "intendedCaller": "owner:account token owner or approved operator",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L135",
+      "why": "The owner or an approved operator should be able to send the NFT's ERC20 balances to the current account-token owner."
+    },
+    {
+      "function": "LiquidInfrastructureNFT.withdrawBalancesTo",
+      "intendedCaller": "owner:account token owner or approved operator",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L153",
+      "why": "The owner or an approved operator should be able to withdraw the NFT's ERC20 balances to a chosen destination."
+    }
+  ],
+  "stateMachines": [
+    {
+      "name": "Distribution lock",
+      "states": ["accepting-transfers", "distribution-in-progress"],
+      "transitions": [
+        {
+          "from": "accepting-transfers",
+          "to": "distribution-in-progress",
+          "by": "LiquidInfrastructureERC20.distribute"
+        },
+        {
+          "from": "distribution-in-progress",
+          "to": "distribution-in-progress",
+          "by": "LiquidInfrastructureERC20.distribute"
+        },
+        {
+          "from": "distribution-in-progress",
+          "to": "accepting-transfers",
+          "by": "LiquidInfrastructureERC20.distribute"
+        }
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L257"
+    },
+    {
+      "name": "Managed NFT custody",
+      "states": ["externally-held", "erc20-held", "managed", "released"],
+      "transitions": [
+        {
+          "from": "externally-held",
+          "to": "erc20-held",
+          "by": "LiquidInfrastructureNFT.transferFrom"
+        },
+        {
+          "from": "erc20-held",
+          "to": "managed",
+          "by": "LiquidInfrastructureERC20.addManagedNFT"
+        },
+        {
+          "from": "managed",
+          "to": "managed",
+          "by": "LiquidInfrastructureERC20.withdrawFromManagedNFTs"
+        },
+        {
+          "from": "managed",
+          "to": "released",
+          "by": "LiquidInfrastructureERC20.releaseManagedNFT"
+        },
+        {
+          "from": "released",
+          "to": "erc20-held",
+          "by": "LiquidInfrastructureNFT.transferFrom"
+        }
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394"
+    }
+  ],
+  "accounting": [
+    {
+      "identity": "The holders registry must contain each address with a nonzero ERC20 balance exactly once and must contain no address with a zero balance; transfer hooks add a recipient on a zero-to-nonzero transition and remove a sender on a nonzero-to-zero transition.",
+      "functions": [
+        "LiquidInfrastructureERC20.transfer",
+        "LiquidInfrastructureERC20.transferFrom",
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.burn",
+        "LiquidInfrastructureERC20.burnFrom"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L127"
+    },
+    {
+      "identity": "For the ERC20 share token, the sum of all holder balances equals totalSupply after every mint, burn and transfer; only mint and burn change supply and they change balances by the same amount.",
+      "functions": [
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.burn",
+        "LiquidInfrastructureERC20.burnFrom",
+        "LiquidInfrastructureERC20.transfer",
+        "LiquidInfrastructureERC20.transferFrom"
+      ],
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L231"
+    },
+    {
+      "identity": "At epoch start, each revenue token's per-unit entitlement is floor(contract balance at start divided by totalSupply at start); the sum of entitlement times every paid holder balance can never exceed the balance used to compute it, and unpaid rounding dust remains in the contract.",
+      "functions": [
+        "LiquidInfrastructureERC20.distribute",
+        "LiquidInfrastructureERC20.distributeToAllHolders"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L270"
+    },
+    {
+      "identity": "During an active epoch the ERC20 supply and every holder's share balance are frozen, so each recipient's payout uses the same balance basis throughout all batches; the lock clears only when the cursor reaches holders.length.",
+      "functions": [
+        "LiquidInfrastructureERC20.distribute",
+        "LiquidInfrastructureERC20.transfer",
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.burn"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L127"
+    },
+    {
+      "identity": "A successful NFT withdrawal transfers the NFT contract's full pre-call balance of every requested token, records those balances in SuccessfulWithdrawal, and leaves zero for a token whose transfer succeeded and delivered the full amount.",
+      "functions": [
+        "LiquidInfrastructureNFT.withdrawBalances",
+        "LiquidInfrastructureNFT.withdrawBalancesTo"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L174"
+    },
+    {
+      "identity": "Every address in ManagedNFTs is intended to be an account NFT whose AccountId token is owned by this ERC20 for as long as it remains managed; adding requires that ownership and releasing transfers the token away before removal.",
+      "functions": [
+        "LiquidInfrastructureERC20.addManagedNFT",
+        "LiquidInfrastructureERC20.releaseManagedNFT",
+        "LiquidInfrastructureERC20.withdrawFromManagedNFTs"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394"
+    }
+  ],
+  "units": [
+    {
+      "quantity": "LastDistribution and MinDistributionPeriod",
+      "unit": "EVM block numbers and a block-count duration, not Unix timestamps or seconds",
+      "functions": [
+        "LiquidInfrastructureERC20.distribute",
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.burn",
+        "LiquidInfrastructureERC20.mintAndDistribute",
+        "LiquidInfrastructureERC20.burnAndDistribute",
+        "LiquidInfrastructureERC20.burnFromAndDistribute"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L243"
+    },
+    {
+      "quantity": "erc20EntitlementPerUnit entries",
+      "unit": "revenue-token base units per LiquidInfrastructureERC20 base unit, computed from raw balances and supply without normalizing decimals",
+      "functions": [
+        "LiquidInfrastructureERC20.distribute",
+        "LiquidInfrastructureERC20.distributeToAllHolders"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L270"
+    },
+    {
+      "quantity": "ERC20 balances, allowances, mint amounts, burn amounts and distribution receipts",
+      "unit": "raw base units of the token being moved; the share ERC20 reports 18 decimals while each configured revenue token may use different decimals",
+      "functions": [
+        "LiquidInfrastructureERC20.transfer",
+        "LiquidInfrastructureERC20.transferFrom",
+        "LiquidInfrastructureERC20.mint",
+        "LiquidInfrastructureERC20.burn",
+        "LiquidInfrastructureERC20.distribute"
+      ],
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L86"
+    },
+    {
+      "quantity": "thresholdAmounts entries",
+      "unit": "raw base units of the ERC20 at the same index in thresholdErc20s, interpreted by x/microtx as the operating balance to leave in the x/bank account, not basis points",
+      "functions": [
+        "LiquidInfrastructureNFT.setThresholds",
+        "LiquidInfrastructureNFT.withdrawBalances"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L84"
+    },
+    {
+      "quantity": "nextDistributionRecipient and nextWithdrawal",
+      "unit": "zero-based array indices into holders and ManagedNFTs respectively, not token amounts or timestamps",
+      "functions": [
+        "LiquidInfrastructureERC20.distribute",
+        "LiquidInfrastructureERC20.withdrawFromManagedNFTs"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L85"
+    },
+    {
+      "quantity": "AccountId and ERC721 token identifiers",
+      "unit": "numeric ERC721 token IDs; this contract uses only token ID 1 for the sole account token",
+      "functions": [
+        "LiquidInfrastructureNFT.approve",
+        "LiquidInfrastructureNFT.transferFrom",
+        "LiquidInfrastructureNFT.safeTransferFrom",
+        "LiquidInfrastructureNFT.withdrawBalances",
+        "LiquidInfrastructureNFT.withdrawBalancesTo"
+      ],
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L53"
+    }
+  ],
+  "standards": [
+    {
+      "contract": "LiquidInfrastructureERC20",
+      "standard": "ERC-20",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L21"
+    },
+    {
+      "contract": "LiquidInfrastructureERC20",
+      "standard": "ERC-721",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L24"
+    },
+    {
+      "contract": "LiquidInfrastructureNFT",
+      "standard": "ERC-20",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L194"
+    },
+    {
+      "contract": "LiquidInfrastructureNFT",
+      "standard": "ERC-721",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L35"
+    }
+  ],
+  "config": [
+    {
+      "setter": "LiquidInfrastructureERC20.setDistributableERC20s",
+      "intent": "Replace the complete revenue-token list used by later epoch-start snapshots; this list is independent of any NFT threshold list and lets the owner add, remove or clear tokens as the protocol's vetted revenue assets change.",
+      "validValues": "Any address array accepted by the ABI, including an empty array to stop token payouts and any length of ERC20 token addresses; the documented valid contents are vetted stablecoin-style ERC20s such as USDC, Dai or USDT rather than rebasing or non-standard tokens. No on-chain nonzero-length or uniqueness restriction is documented.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441"
+    },
+    {
+      "setter": "LiquidInfrastructureNFT.setApprovalForAll",
+      "intent": "Provide the standard ERC721 operator delegation so a token owner can authorize another account to manage transfers and, through this protocol's checks, threshold and withdrawal operations.",
+      "validValues": "Any operator address other than the calling owner together with either true to grant delegation or false to revoke it; both boolean values are required and repeated settings must remain possible.",
+      "source": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L135"
+    },
+    {
+      "setter": "LiquidInfrastructureNFT.setThresholds",
+      "intent": "Replace the token addresses and operating-balance thresholds that x/microtx uses to decide which ERC20s and how much excess revenue to deliver, and which the managing ERC20 uses as its withdrawal work list.",
+      "validValues": "Two calldata arrays of equal length, including both arrays empty; each entry may be any ERC20 address relevant to the deployment and any uint256 raw token amount. Unequal lengths must be rejected and the two stored arrays must stay index-aligned.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L108"
+    }
+  ],
+  "functions": [
+    {
+      "function": "Address.functionCall",
+      "purpose": "Perform a low-level contract call and revert with a standard message when the target fails.",
+      "assumptions": [
+        {
+          "assumes": "The target is a deployed contract and either succeeds or returns failure data that should be bubbled.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L79"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "Address.functionCallWithValue and Address.verifyCallResult",
+          "needs": "Zero-value forwarding, contract existence checking, and propagation of the target's success or revert data."
+        }
+      ]
+    },
+    {
+      "function": "Address.functionCallWithValue",
+      "purpose": "Send ETH with a low-level contract call and surface a failed target call with the supplied message.",
+      "assumptions": [
+        {
+          "assumes": "This contract holds at least value and the target has code before the call is attempted.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L108"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "Address.verifyCallResult",
+          "needs": "A boolean success and raw returndata from the value-bearing call."
+        }
+      ]
+    },
+    {
+      "function": "Address.functionDelegateCall",
+      "purpose": "Delegate-call target code in this contract's storage and balance context and bubble failure.",
+      "assumptions": [
+        {
+          "assumes": "The target is a trusted contract whose storage layout and logic are safe to execute in the caller's context.",
+          "establishedBy": "nothing found"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "Address.verifyCallResult",
+          "needs": "Success and returndata from a call that executes with this contract's storage and address."
+        }
+      ]
+    },
+    {
+      "function": "Address.functionStaticCall",
+      "purpose": "Static-call a contract and return its returndata while forbidding target state changes.",
+      "assumptions": [
+        {
+          "assumes": "The target has code and cannot modify state while executing under staticcall.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L141"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "Address.verifyCallResult",
+          "needs": "The static call's success flag and returned bytes."
+        }
+      ]
+    },
+    {
+      "function": "Address.isContract",
+      "purpose": "Report whether an address currently has code according to the EVM extcodesize result.",
+      "assumptions": [
+        {
+          "assumes": "Having nonzero code size is a useful proxy for an address being a callable deployed contract.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L26"
+        }
+      ]
+    },
+    {
+      "function": "Address.sendValue",
+      "purpose": "Transfer ETH to a payable recipient and revert if the contract lacks balance or the recipient rejects it.",
+      "assumptions": [
+        {
+          "assumes": "The recipient can accept the value or its receive fallback can complete successfully.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L54"
+        }
+      ]
+    },
+    {
+      "function": "Address.verifyCallResult",
+      "purpose": "Turn a low-level call result into returned bytes or a revert that preserves the target's failure data.",
+      "assumptions": [
+        {
+          "assumes": "When the target supplied revert data, re-executing a revert with those bytes preserves the intended failure reason.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L195"
+        }
+      ]
+    },
+    {
+      "function": "ERC721._exists",
+      "purpose": "Report whether a token ID is currently minted by checking for a nonzero owner address.",
+      "assumptions": [
+        {
+          "assumes": "A burned or never-minted token has the zero address in the ownership mapping.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L223"
+        }
+      ]
+    },
+    {
+      "function": "ERC721._isApprovedOrOwner",
+      "purpose": "Decide whether a spender is the token owner, a token-approved address, or an approved operator.",
+      "assumptions": [
+        {
+          "assumes": "The queried token must exist and current ownership and approval mappings accurately describe its control.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L234"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "ERC721.ownerOf, ERC721.getApproved and ERC721.isApprovedForAll",
+          "needs": "Existence-checked ownership, per-token approval and operator approval state."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20._isPastMinDistributionPeriod",
+      "purpose": "Decide whether a due epoch may start and whether minting and burning must remain blocked until one completes.",
+      "assumptions": [
+        {
+          "assumes": "block.number is at least LastDistribution and both totalSupply and the holder registry are nonempty before a distribution can be due.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L243"
+        }
+      ],
+      "openQuestions": [
+        "How should the mint/burn gate behave while a started epoch is still in progress and LastDistribution is from the previous epoch?"
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.addManagedNFT",
+      "purpose": "Register an account NFT as managed only after confirming this ERC20 owns its AccountId token.",
+      "assumptions": [
+        {
+          "assumes": "The supplied address is a LiquidInfrastructureNFT-compatible contract whose AccountId exists and whose ownerOf result is meaningful.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394"
+        },
+        {
+          "assumes": "The ERC20 owner intends to add the NFT exactly once and no equivalent duplicate entry already represents the same account.",
+          "establishedBy": "nothing found"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureNFT.AccountId and ERC721.ownerOf",
+          "needs": "The sole token ID and its current owner so custody can be verified before registration."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.approve",
+      "purpose": "Set a spender's ERC20 allowance for the caller's share balance and emit the standard approval event.",
+      "assumptions": [
+        {
+          "assumes": "The caller intends to replace any previous allowance and a nonzero spender is supplied.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L131"
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.burn",
+      "purpose": "Burn the caller's shares after the protocol distribution timing hook permits a supply decrease.",
+      "assumptions": [
+        {
+          "assumes": "The caller has enough balance and no epoch is active, and the minimum block period has not elapsed since the last epoch.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L19"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureERC20._beforeMintOrBurn",
+          "needs": "A distribution-timing decision that rejects a burn when a new epoch is due."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.burnAndDistribute",
+      "purpose": "Conveniently finish a due epoch in one call and then burn the caller's share balance.",
+      "assumptions": [
+        {
+          "assumes": "The all-holder distribution can finish within this transaction's gas, and the caller has enough shares to burn.",
+          "establishedBy": "nothing found"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureERC20.distributeToAllHolders and ERC20Burnable.burn",
+          "needs": "Completion of the due epoch followed by a burn from the same caller."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.burnFrom",
+      "purpose": "Burn shares from an account after consuming the caller's ERC20 allowance for that account.",
+      "assumptions": [
+        {
+          "assumes": "The allowance covers the burn and the account has enough balance, while the distribution timing hook permits the burn.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L34"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "ERC20.allowance and LiquidInfrastructureERC20._beforeMintOrBurn",
+          "needs": "The current allowance and permission to reduce supply at the current block."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.burnFromAndDistribute",
+      "purpose": "Conveniently finish a due epoch and then burn an approved account's shares using the caller's allowance.",
+      "assumptions": [
+        {
+          "assumes": "The all-holder distribution can finish in this transaction, the allowance covers the amount, and the account has enough shares.",
+          "establishedBy": "nothing found"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureERC20.distributeToAllHolders and ERC20Burnable.burnFrom",
+          "needs": "A completed due epoch followed by allowance-consuming destruction of the account's shares."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.decreaseAllowance",
+      "purpose": "Reduce a spender's ERC20 allowance for the caller's balance with an underflow guard.",
+      "assumptions": [
+        {
+          "assumes": "The caller intentionally subtracts from its own current allowance and the current value is at least the subtraction.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L196"
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.distribute",
+      "purpose": "Start a due epoch if needed and push a caller-selected number of holder payouts from the fixed entitlement snapshot.",
+      "assumptions": [
+        {
+          "assumes": "The distribution lock prevents all share balance and supply changes from epoch start until the final batch, so every payout uses the same balance basis.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L127"
+        },
+        {
+          "assumes": "Each configured revenue ERC20 reports an accurate balance, accepts a standard transfer call, moves exactly the requested amount, and returns true on success.",
+          "establishedBy": "nothing found"
+        },
+        {
+          "assumes": "The holder registry accurately represents the entitled recipients without duplicates or stale zero-balance entries.",
+          "establishedBy": "nothing found"
+        },
+        {
+          "assumes": "Caller-selected batch sizes keep each iteration within block gas limits until the cursor reaches the holder array length.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L207"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureERC20._beginDistribution and _endDistribution",
+          "needs": "A one-time entitlement snapshot at start and lock/cursor cleanup only when all entries have been visited."
+        },
+        {
+          "callee": "IERC20.balanceOf and IERC20.transfer",
+          "needs": "Revenue balances at epoch start and per-holder token delivery whose boolean result identifies successful payment."
+        },
+        {
+          "callee": "LiquidInfrastructureERC20.balanceOf",
+          "needs": "The recipient's frozen share balance used to scale its entitlement."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.distributeToAllHolders",
+      "purpose": "Request payout to the entire holder registry in a single transaction when at least one holder exists.",
+      "assumptions": [
+        {
+          "assumes": "Every holder and configured token transfer fits in one block's gas; otherwise the caller must use partial distribute calls first.",
+          "establishedBy": "nothing found"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureERC20.distribute",
+          "needs": "A batch size equal to the current holder count so the whole registry is processed."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.increaseAllowance",
+      "purpose": "Increase a spender's ERC20 allowance for the caller's balance without first resetting it.",
+      "assumptions": [
+        {
+          "assumes": "The caller intends additive allowance semantics and the spender is nonzero.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L177"
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.mint",
+      "purpose": "Issue new share tokens to an approved receiver when the owner decides to expand the holder base.",
+      "assumptions": [
+        {
+          "assumes": "The receiver is allowlisted, no epoch is active, and the minimum distribution period has not elapsed without a completed epoch.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L318"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "ERC20._mint and LiquidInfrastructureERC20._beforeTokenTransfer",
+          "needs": "Supply and balance updates plus receiver allowlist and distribution-timing enforcement."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.mintAndDistribute",
+      "purpose": "Let the owner settle a due epoch and mint new shares to an approved receiver in one transaction.",
+      "assumptions": [
+        {
+          "assumes": "When a distribution is due, the all-holder convenience call must finish it; otherwise mint's timing hook still rejects the mint.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L303"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureERC20.distributeToAllHolders and LiquidInfrastructureERC20.mint",
+          "needs": "A completed due epoch before supply is increased."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.onERC721Received",
+      "purpose": "Accept any ERC721 token safely transferred to the ERC20 so it can receive account NFTs into custody.",
+      "assumptions": [
+        {
+          "assumes": "Accepting every token is safe because only the ERC20 owner can later add it to the managed collection or release it.",
+          "establishedBy": "nothing found"
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.releaseManagedNFT",
+      "purpose": "Transfer a managed account NFT to a recipient and remove its address from the managed collection.",
+      "assumptions": [
+        {
+          "assumes": "This ERC20 still owns the NFT's AccountId token, the recipient is valid, and the transfer succeeds before the entry is removed.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L413"
+        },
+        {
+          "assumes": "The supplied NFT address is present in ManagedNFTs so the loop removes the intended entry.",
+          "establishedBy": "nothing found"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureNFT.AccountId and ERC721.transferFrom",
+          "needs": "The account token ID and a successful transfer from this contract to the selected recipient."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.transfer",
+      "purpose": "Transfer the caller's shares to an approved recipient while the distribution lock permits holder movement.",
+      "assumptions": [
+        {
+          "assumes": "The caller has sufficient balance, the recipient is allowlisted, and no epoch is in progress.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L112"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureERC20._beforeTokenTransfer and _afterTokenTransfer",
+          "needs": "Allowlist and lock checks plus holder-registry updates on zero/nonzero balance transitions."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.transferFrom",
+      "purpose": "Transfer shares from an approved account to an approved recipient using the caller's allowance.",
+      "assumptions": [
+        {
+          "assumes": "The sender has enough balance and allowance, both transfer addresses are nonzero, the recipient is allowlisted, and no epoch is active.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L149"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "ERC20._transfer and LiquidInfrastructureERC20._beforeTokenTransfer",
+          "needs": "Allowance accounting, balance movement, holder-registry maintenance and protocol transfer restrictions."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.transferOwnership",
+      "purpose": "Transfer ERC20 owner administration to a new nonzero owner address.",
+      "assumptions": [
+        {
+          "assumes": "Only the current owner acts and the new owner is deliberately nonzero so administration is not accidentally lost.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L61"
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.withdrawFromAllManagedNFTs",
+      "purpose": "Request revenue collection from every current managed NFT in a single call.",
+      "assumptions": [
+        {
+          "assumes": "The managed NFT count and each threshold token list fit within one transaction's gas and every withdrawal succeeds.",
+          "establishedBy": "nothing found"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureERC20.withdrawFromManagedNFTs",
+          "needs": "A batch size equal to the current managed NFT count."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureERC20.withdrawFromManagedNFTs",
+      "purpose": "Pull full balances of threshold-listed tokens from a caller-selected number of managed NFTs into this contract.",
+      "assumptions": [
+        {
+          "assumes": "Each managed NFT still has this ERC20 as owner of its account token, so the owner-level withdrawal call is authorized.",
+          "establishedBy": "nothing found"
+        },
+        {
+          "assumes": "Each threshold token is a standard ERC20 whose full-balance transfer returns true, and the NFT's threshold list is the intended complete withdrawal list.",
+          "establishedBy": "nothing found"
+        },
+        {
+          "assumes": "The resumable cursor resets only after the final managed NFT and no distribution is active during collection.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L359"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureNFT.getThresholds and withdrawBalancesTo",
+          "needs": "The token work list and an owner-authorized full-balance withdrawal into the ERC20's custody."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureNFT.approve",
+      "purpose": "Approve one address to manage the account NFT under standard ERC721 approval rules.",
+      "assumptions": [
+        {
+          "assumes": "Token ID 1 exists, the caller is its owner or an operator, and the approved address is not the current owner.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L111"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "ERC721._approve",
+          "needs": "Storage of the per-token approval and the associated approval event."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureNFT.safeTransferFrom",
+      "purpose": "Transfer the account token after authorization and require a contract recipient to acknowledge ERC721 receipt.",
+      "assumptions": [
+        {
+          "assumes": "The caller is authorized for token ID 1, the from address owns it, the destination is nonzero, and a contract recipient implements the receiver hook.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L177"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "ERC721._safeTransfer and IERC721Receiver.onERC721Received",
+          "needs": "An authorized ownership transfer and a valid receiver callback for contract destinations."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureNFT.setApprovalForAll",
+      "purpose": "Grant or revoke an operator's authority over the caller's ERC721 tokens.",
+      "assumptions": [
+        {
+          "assumes": "The operator is not the caller and both granting and later revoking are normal owner actions.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L135"
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureNFT.transferFrom",
+      "purpose": "Transfer the account token using the caller's owner, token-approval or operator authorization.",
+      "assumptions": [
+        {
+          "assumes": "Token ID 1 exists, the caller is approved or owner, and the from argument is its current owner.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L152"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "ERC721._transfer",
+          "needs": "Ownership and approval checks, ownership updates, approval clearing and transfer events."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureNFT.withdrawBalances",
+      "purpose": "Withdraw the NFT's listed ERC20 balances to the current account-token owner.",
+      "assumptions": [
+        {
+          "assumes": "The caller is the token owner or an approved operator and the current owner is a valid destination for every token.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L135"
+        },
+        {
+          "assumes": "Each requested token transfer returns true and transfers exactly the full balance reported for the NFT.",
+          "establishedBy": "nothing found"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "ERC721.ownerOf and LiquidInfrastructureNFT._withdrawBalancesTo",
+          "needs": "The current account owner and full-balance withdrawal logic for each requested token."
+        }
+      ]
+    },
+    {
+      "function": "LiquidInfrastructureNFT.withdrawBalancesTo",
+      "purpose": "Withdraw the NFT's listed ERC20 balances to a caller-selected destination with owner-or-approved authorization.",
+      "assumptions": [
+        {
+          "assumes": "The caller is authorized and is entitled to choose any destination, including one unrelated to the token owner.",
+          "establishedBy": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L153"
+        },
+        {
+          "assumes": "Each requested token uses standard transfer semantics and returns true while moving the full reported balance.",
+          "establishedBy": "nothing found"
+        }
+      ],
+      "calls": [
+        {
+          "callee": "LiquidInfrastructureNFT._withdrawBalancesTo",
+          "needs": "Balance reads, transfers to the chosen destination, success checks and event amounts."
+        }
+      ]
+    },
+    {
+      "function": "Math.average",
+      "purpose": "Compute the floor average of two unsigned integers without overflowing on their sum.",
+      "assumptions": [
+        {
+          "assumes": "The bitwise expression equals floor((a+b)/2) for all uint256 inputs, including the maximum values.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L27"
+        }
+      ]
+    },
+    {
+      "function": "Math.ceilDiv",
+      "purpose": "Compute ceiling division of two unsigned integers without overflowing on an incremented numerator.",
+      "assumptions": [
+        {
+          "assumes": "The divisor is nonzero and the quotient-plus-remainder expression equals mathematical ceiling division.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L38"
+        }
+      ]
+    },
+    {
+      "function": "Math.max",
+      "purpose": "Return the larger of two unsigned integer operands.",
+      "assumptions": [
+        {
+          "assumes": "The comparison returns exactly the greater operand and either operand when they are equal.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L12"
+        }
+      ]
+    },
+    {
+      "function": "Math.min",
+      "purpose": "Return the smaller of two unsigned integer operands.",
+      "assumptions": [
+        {
+          "assumes": "The comparison returns exactly the lesser operand and either operand when they are equal.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/math/Math.sol#L19"
+        }
+      ]
+    },
+    {
+      "function": "Strings.toHexString",
+      "purpose": "Convert an unsigned integer to hexadecimal text, optionally at a fixed byte length.",
+      "assumptions": [
+        {
+          "assumes": "The supplied fixed length is large enough for the value; otherwise the conversion must revert rather than truncate.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol#L55"
+        }
+      ]
+    },
+    {
+      "function": "Strings.toString",
+      "purpose": "Convert an unsigned integer to its decimal ASCII string representation.",
+      "assumptions": [
+        {
+          "assumes": "Zero is handled separately and the repeated division loop produces exactly the decimal digits for every uint256.",
+          "establishedBy": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol#L14"
+        }
+      ]
+    }
+  ],
+  "design": [
+    {
+      "subsystem": "Holder revenue distribution",
+      "mechanism": "Permissionless epoch snapshots fix floor(balance/supply) entitlements and push payouts to a frozen holder registry, with an all-holder convenience path and caller-selected batches.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L257",
+      "attack": "A buyer can follow every rule yet acquire shares immediately before an epoch starts, be included in the frozen holder registry, collect the epoch's revenue, and sell or burn after the lock clears. Whether that extracts value from existing holders depends on the share price, the expected revenue, and who can mint or transfer before the snapshot."
+    },
+    {
+      "subsystem": "Managed NFT revenue custody",
+      "mechanism": "Anyone can pull the full balance of each threshold-listed token from managed NFTs, and the threshold address list doubles as the withdrawal work list while the cursor supports multi-call collection.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L359",
+      "attack": "A searcher can follow the rules by waiting for revenue to reach a managed NFT, pulling it, and immediately starting the epoch before other holders can react. Because pull and distribution timing is caller-chosen, a large holder can arrange the sequence so its current balance captures newly arrived revenue without violating any access control."
+    },
+    {
+      "subsystem": "Account NFT custody and administration",
+      "mechanism": "ERC721 owner, token approval and operator approval all confer threshold and full-balance withdrawal power, and withdrawBalancesTo lets that authorized caller choose any destination.",
+      "source": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L153",
+      "attack": "A token owner can follow the standard ERC721 rules and grant an operator for a limited administrative purpose. That operator may then legally point every current and future ERC20 balance at its own address, so the delegated power is the whole account value rather than only the intended service."
+    }
+  ]
+}

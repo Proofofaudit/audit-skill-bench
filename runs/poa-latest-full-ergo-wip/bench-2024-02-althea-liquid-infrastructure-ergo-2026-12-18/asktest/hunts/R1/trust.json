@@ -1,0 +1,47 @@
+{
+  "by": "amazon-ergo",
+  "lens": "trust",
+  "round": 1,
+  "surfaces": [
+    {
+      "what": "ERC721 delegation versus account-treasury authority: approvals accepted by setThresholds and withdrawBalancesTo also let a non-owner choose the withdrawal destination, while recoverAccount uses a different owner-only boundary.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L108"
+    },
+    {
+      "what": "Managed-custody role transition: addManagedNFT makes the ERC20 the AccountId owner, so enumerate which NFT administration functions remain reachable after ownership changes and which approvals cease to apply.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394"
+    },
+    {
+      "what": "Permissionless keeper choices over the managed-withdrawal cursor: caller-selected batch sizes interact with threshold-sourced token lists and owner mutations of ManagedNFTs.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L359"
+    },
+    {
+      "what": "Holder and spender powers across the distribution lock: receiver allowlist checks, registry hooks, and allowance-funded transfers can change who is paid without changing the configured entitlement formula.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L127"
+    }
+  ],
+  "leads": {
+    "L-01": {
+      "title": "An NFT operator approval is sufficient to drain all account-held ERC20 revenue to an arbitrary address",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L158",
+      "path": [
+        "The account-token owner approves an operator with ERC721.approve(operator, AccountId) or setApprovalForAll(operator, true), for example to delegate transfer of the account NFT.",
+        "The operator calls withdrawBalancesTo(tokens, operator), passing every valuable ERC20 held by the NFT and its own address as destination.",
+        "The _isApprovedOrOwner(_msgSender(), AccountId) check passes even though the operator does not own the account token, and _withdrawBalancesTo transfers each full NFT balance to that operator-chosen destination.",
+        "The same approval also passes setThresholds, letting the operator alter the token list used by later managed withdrawals and x/microtx threshold processing before the owner revokes it."
+      ],
+      "why": "Delegation to move the account NFT also delegates unconditional withdrawal of its underlying treasury to any destination. A delegated operator can extract value without acquiring ownership or triggering the transfer for which approval may have been granted."
+    },
+    "L-02": {
+      "title": "Managed custody strands threshold administration and emergency recovery behind the ERC20 contract",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394",
+      "path": [
+        "Transfer AccountId to LiquidInfrastructureERC20 and register the NFT with addManagedNFT; the registration check requires ownerOf(AccountId) to be the ERC20 contract.",
+        "While managed, call setThresholds or recoverAccount on the NFT. Both require the current account-token owner or an approved account, but the current owner is the ERC20 contract.",
+        "LiquidInfrastructureERC20 exposes no call path to either function and no ERC721 approve or setApprovalForAll path that could delegate them. Prior token approvals are cleared by the custody transfer and prior operator approvals are keyed to the old owner.",
+        "The ERC20 owner must release the NFT out of ManagedNFTs before thresholds can be changed or recovery can be initiated, then transfer it back and register it again; holders cannot perform this remediation themselves."
+      ],
+      "why": "The custody transition makes operational threshold changes and the documented lost-device recovery path unreachable through the custodian. A stale or harmful threshold list therefore cannot be corrected during management, and emergency recovery depends on an owner-controlled custody break rather than the managed account's own administration path."
+    }
+  }
+}

@@ -1,0 +1,105 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 396.59ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:131:9:
+    |
+131 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:168:9:
+    |
+168 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/H1FirstPrinciplesL01.t.sol:H1FirstPrinciplesL01Test
+[PASS] test_H1FirstPrinciplesL01_Control_ApprovalContinuityPaysBothHolders() (gas: 6859261)
+[FAIL: distribution in progress] test_H1FirstPrinciplesL01_KycRevocationMidEpochErasesSnapshot() (gas: 6803119)
+Traces:
+  [6803119] H1FirstPrinciplesL01Test::test_H1FirstPrinciplesL01_KycRevocationMidEpochErasesSnapshot()
+    ├─ [1564975] VM::deployCode("contracts/TestERC20A.sol:TestERC20A")
+    │   ├─ [1532975] → new TestERC20A@0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266, amount: 100000000000000000000000000 [1e26])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xc783df8a850f42e7F7e57013759C285caa701eB6, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xeAD9C93b79Ae7C1591b1FB5323BD777E86e150d4, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xE5904695748fe4A84b40b3fc79De2277660BD1D3, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x92561F28Ec438Ee9831D00D1D59fbDC981b762b2, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x2fFd013AaA7B5a7DA93336C2251075202b33FB2B, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: H1FirstPrinciplesL01Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 100000000000000000000000000 [1e26])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xBf660843528035a5A4921534E156a27e64B231fE, amount: 100000000000000000000000000 [1e26])
+    │   │   └─ ← [Return] 5547 bytes of code
+    │   └─ ← [Return] TestERC20A: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    ├─ [4686620] VM::deployCode("contracts/LiquidInfrastructureERC20.sol:LiquidInfrastructureERC20", 0x00000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001400000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000001c000000000000000000000000000000000000000000000000000000000000000154c697175696420496e667261737472756374757265000000000000000000000000000000000000000000000000000000000000000000000000000000000000034c4951000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002000000000000000000000000328809bc894f92807417d2dad6b7c998c1afdac60000000000000000000000001d96f2f6bef1202e4ce1ff6dad0c2cb002861d3e00000000000000000000000000000000000000000000000000000000000000010000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f)
+    │   ├─ [4654620] → new LiquidInfrastructureERC20@0x2e234DAe75C793f67A35089C9d99245E1C58470b
+    │   │   ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: H1FirstPrinciplesL01Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496])
+    │   │   ├─ emit Deployed()
+    │   │   └─ ← [Return] 20162 bytes of code
+    │   └─ ← [Return] LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    ├─ [131835] LiquidInfrastructureERC20::mint(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], 50)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], amount: 50)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Stop]
+    ├─ [104781] LiquidInfrastructureERC20::mint(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 50)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 50)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Stop]
+    ├─ [52332] TestERC20A::transfer(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 10000 [1e4])
+    │   ├─ emit Transfer(from: H1FirstPrinciplesL01Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 10000 [1e4])
+    │   └─ ← [Return] true
+    ├─ [2540] LiquidInfrastructureERC20::LastDistribution() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::roll(6)
+    │   └─ ← [Return]
+    ├─ [182461] LiquidInfrastructureERC20::distribute(1)
+    │   ├─ [483] LiquidInfrastructureERC20::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 100
+    │   ├─ [2863] TestERC20A::balanceOf(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   │   └─ ← [Return] 10000 [1e4]
+    │   ├─ emit DistributionStarted()
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 50
+    │   ├─ [28748] TestERC20A::transfer(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], 5000)
+    │   │   ├─ emit Transfer(from: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], amount: 5000)
+    │   │   └─ ← [Return] true
+    │   ├─ emit Distribution(recipient: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], tokens: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amounts: [5000])
+    │   └─ ← [Stop]
+    ├─ [2863] TestERC20A::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   └─ ← [Return] 5000
+    ├─ [2863] TestERC20A::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2539] LiquidInfrastructureERC20::LockedForDistribution() [staticcall]
+    │   └─ ← [Return] true
+    ├─ [26661] LiquidInfrastructureERC20::disapproveHolder(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e])
+    │   └─ ← [Revert] distribution in progress
+    └─ ← [Revert] distribution in progress
+
+Backtrace:
+  at LiquidInfrastructureERC20.disapproveHolder
+  at H1FirstPrinciplesL01Test.test_H1FirstPrinciplesL01_KycRevocationMidEpochErasesSnapshot
+
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 1.54ms (1.82ms CPU time)
+
+Ran 1 test suite in 4.87ms (1.54ms CPU time): 1 tests passed, 1 failed, 0 skipped (2 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/H1FirstPrinciplesL01.t.sol:H1FirstPrinciplesL01Test
+[FAIL: distribution in progress] test_H1FirstPrinciplesL01_KycRevocationMidEpochErasesSnapshot() (gas: 6803119)
+
+Encountered a total of 1 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

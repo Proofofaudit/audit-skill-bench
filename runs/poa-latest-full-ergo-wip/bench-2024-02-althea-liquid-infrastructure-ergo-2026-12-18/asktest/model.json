@@ -1,0 +1,613 @@
+{
+  "by": "amazon-ergo",
+  "model": "amazon-ergo",
+  "deviation": "single model: user required Amazon Ergo only",
+  "actors": [
+    {
+      "id": "erc20-owner",
+      "trusted": true,
+      "powers": "Administers HolderAllowlist and share supply, sets managed NFTs and distributable revenue tokens, and releases managed NFTs.",
+      "citation": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L41"
+    },
+    {
+      "id": "holder",
+      "trusted": false,
+      "powers": "Any allowlisted EOA or contract can hold, transfer and burn shares, approve spenders, and call permissionless settlement functions.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L127"
+    },
+    {
+      "id": "spender",
+      "trusted": false,
+      "powers": "Any EOA or contract with an ERC20 allowance can transfer or burn the holder's shares up to that allowance.",
+      "citation": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L34"
+    },
+    {
+      "id": "keeper",
+      "trusted": false,
+      "powers": "Anyone can choose distribution and managed-NFT withdrawal batch sizes and advance their cursors when the contracts permit it.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198"
+    },
+    {
+      "id": "nft-owner",
+      "trusted": false,
+      "powers": "The current owner of account token ID 1 can transfer control, change thresholds, withdraw NFT-held revenue, and start account recovery.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L135"
+    },
+    {
+      "id": "nft-approved-operator",
+      "trusted": false,
+      "powers": "An ERC721 token-approved address or approved operator can change thresholds and withdraw NFT-held revenue, but cannot call owner-only recovery.",
+      "citation": "liquid-infrastructure/contracts/OwnableApprovableERC721.sol#L35"
+    },
+    {
+      "id": "revenue-sender",
+      "trusted": false,
+      "powers": "Anyone can transfer ERC20 revenue to an NFT; on non-Althea deployments the documented maintainer performs this role off-chain.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L170"
+    },
+    {
+      "id": "revenue-token",
+      "trusted": false,
+      "powers": "A configured ERC20 controls balanceOf and transfer behavior, including return values, fees, blocklists, pauses and callbacks observed by both protocol contracts.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L221"
+    },
+    {
+      "id": "nft-receiver",
+      "trusted": false,
+      "powers": "Any contract receiving account token ID 1 through safeTransferFrom executes the ERC721 receiver callback and can reenter public protocol functions.",
+      "citation": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L369"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-1",
+      "text": "The holders array contains every address with a nonzero LiquidInfrastructureERC20 balance exactly once and no address with a zero balance after every mint, burn and transfer.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L127"
+    },
+    {
+      "id": "INV-2",
+      "text": "The sum of LiquidInfrastructureERC20 holder balances equals totalSupply; transfers conserve supply and only mint and burn change balances and supply by the same amount.",
+      "citation": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L220"
+    },
+    {
+      "id": "INV-3",
+      "text": "A distribution snapshots each configured token balance and total supply, fixes a floor per-unit entitlement, pays each eligible holder against that fixed basis, and cannot successfully pay out more than the token balance available to the contract.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L257"
+    },
+    {
+      "id": "INV-4",
+      "text": "While LockedForDistribution is true no share balance or supply can change; the recipient cursor advances monotonically and the lock clears only after the cursor reaches holders.length, after which distributions can always make progress to completion.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L127"
+    },
+    {
+      "id": "INV-5",
+      "text": "Every LiquidInfrastructureNFT entry used as a managed NFT has its AccountId token owned by LiquidInfrastructureERC20 for as long as it remains managed, and releasing it transfers the token before removing the entry.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394"
+    },
+    {
+      "id": "INV-6",
+      "text": "Only the account-token owner or an approved operator can withdraw NFT-held ERC20 revenue; a successful withdrawal sends the full pre-call balance of every requested token to the authorized destination and records those amounts.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L135"
+    },
+    {
+      "id": "INV-7",
+      "text": "Only the account-token owner or an approved operator can replace thresholds, and thresholdErc20s and thresholdAmounts remain equal-length and index-aligned after every accepted update.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L108"
+    },
+    {
+      "id": "INV-8",
+      "text": "Each LiquidInfrastructureNFT has only account token ID 1, ownership of that token determines all account administration, and recoverAccount is callable only by its current owner rather than an approved operator.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L53"
+    },
+    {
+      "id": "INV-9",
+      "text": "No nonzero LiquidInfrastructureERC20 recipient can receive shares by transfer, transferFrom or mint unless HolderAllowlist marks that recipient approved; the zero address is used only for mint and burn accounting.",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L132"
+    }
+  ],
+  "externals": [
+    {
+      "name": "IERC20",
+      "scope": "out-of-scope",
+      "assumption": "Each owner-configured revenue token is expected to report balances consistently and transfer the requested amount with a true return, without fees, rebasing, blocklists, pauses or unexpected callbacks. Production token addresses are not pinned; the repository supplies the concrete standard TestERC20A implementation and adversarial FalseReturnERC20, BlacklistERC20 and NoReturnERC20 implementations for behavior tests.",
+      "source": "real:/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/contracts/TestERC20A.sol",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L221"
+    },
+    {
+      "name": "LiquidInfrastructureNFT",
+      "scope": "in-scope",
+      "assumption": "A managed entry is the genuine single-account NFT: AccountId is 1, ownerOf identifies this ERC20 as custodian, getThresholds returns the token work list, and withdrawBalancesTo honors the ERC20 contract's owner authority.",
+      "source": "in-scope",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L394"
+    },
+    {
+      "name": "IERC721Receiver",
+      "scope": "out-of-scope",
+      "assumption": "A safe-transfer recipient either returns the IERC721Receiver magic value after accepting account token ID 1 or causes the transfer to revert; its callback must not be able to violate custody or reenter protocol state transitions. Arbitrary receiver implementations are selected at runtime, while the repository contains the standard ERC721Holder implementation.",
+      "source": "real:/projects/sandbox/evmbench-all-solo-2026-12-17/prepared/2024-02-althea-liquid-infrastructure/source/liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol",
+      "citation": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L369"
+    },
+    {
+      "name": "AltheaXMicrotx",
+      "scope": "out-of-scope",
+      "assumption": "On Althea-L1 the off-chain x/microtx and x/bank modules interpret thresholds and recovery events, deliver converted ERC20 revenue asynchronously, and never make recoverAccount and its resulting EVM withdrawal atomic in one transaction. The EVM source cannot establish these behaviors.",
+      "source": "unavailable:Althea Cosmos module source is not present in the prepared repository and module interactions are excluded by the audit scope",
+      "citation": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L203"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "H-SEQ-01",
+      "source": "sequence",
+      "breaks": "INV-1",
+      "title": "Burning a holder's entire balance may leave zero-address or stale entries in the distribution registry",
+      "steps": [
+        {
+          "actor": "holder",
+          "call": "LiquidInfrastructureERC20.burn",
+          "why": "The burn hooks process a zero-address recipient and then remove the sender."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after MinDistributionPeriod",
+          "why": "The next epoch iterates the registry that the burn may have changed."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-02",
+      "source": "sequence",
+      "breaks": "INV-1",
+      "title": "A first-time receiver followed by a full exit may corrupt holder positions through swap-and-pop removal",
+      "steps": [
+        {
+          "actor": "holder",
+          "call": "LiquidInfrastructureERC20.transfer",
+          "why": "A zero-to-nonzero recipient transition appends the receiver."
+        },
+        {
+          "actor": "spender",
+          "call": "LiquidInfrastructureERC20.transferFrom",
+          "why": "An approved spender moves the receiver's entire balance and triggers sender removal."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after the transfer and minimum period",
+          "why": "Distribution must visit each remaining nonzero holder once."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-03",
+      "source": "sequence",
+      "breaks": "INV-2",
+      "title": "Interleaved allowance transfers, owner mints and holder burns may break supply conservation or allowance accounting",
+      "steps": [
+        {
+          "actor": "erc20-owner",
+          "call": "LiquidInfrastructureERC20.mint",
+          "why": "Create supply for an approved holder before the transfers."
+        },
+        {
+          "actor": "spender",
+          "call": "LiquidInfrastructureERC20.burnFrom",
+          "why": "Consume allowance and reduce supply through a different entry point."
+        },
+        {
+          "actor": "holder",
+          "call": "LiquidInfrastructureERC20.transfer",
+          "timing": "after the burn and before the next epoch",
+          "why": "Move the remaining balance and compare aggregate balances with supply."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-04",
+      "source": "sequence",
+      "breaks": "INV-3",
+      "title": "A revenue token that reports success without delivering can create receipts unsupported by token balances",
+      "steps": [
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "why": "Begin an epoch and snapshot the token balance before the malicious transfer behavior."
+        },
+        {
+          "actor": "revenue-token",
+          "call": "IERC20.transfer",
+          "timing": "during the same distribution batch",
+          "why": "Return true without moving the entitled amount and inspect the emitted receipt and balances."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after the first batch",
+          "why": "Finish the epoch and verify that the lock cannot hide an unpaid claim."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-05",
+      "source": "sequence",
+      "breaks": "INV-9",
+      "title": "A holder and spender may attempt to route shares to a receiver whose allowlist status was revoked",
+      "steps": [
+        {
+          "actor": "erc20-owner",
+          "call": "LiquidInfrastructureERC20.disapproveHolder",
+          "why": "Remove the destination's permission to receive shares."
+        },
+        {
+          "actor": "spender",
+          "call": "LiquidInfrastructureERC20.transferFrom",
+          "why": "Attempt an allowance-funded transfer to the revoked receiver."
+        },
+        {
+          "actor": "holder",
+          "call": "LiquidInfrastructureERC20.transfer",
+          "timing": "in the same block before any distribution",
+          "why": "Try the direct path as well and check that neither route changes the receiver's shares."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-06",
+      "source": "sequence",
+      "breaks": "INV-4",
+      "title": "Changing the revenue-token list after a partial epoch may strand the cursor or make completion revert",
+      "steps": [
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "why": "Start an epoch and process only part of the holder array."
+        },
+        {
+          "actor": "erc20-owner",
+          "call": "LiquidInfrastructureERC20.setDistributableERC20s",
+          "timing": "while LockedForDistribution is true",
+          "why": "Replace the list used by later batches after entitlements were sized for the old list."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after the configuration change",
+          "why": "Resume from the saved cursor and check payout consistency and lock completion."
+        },
+        {
+          "actor": "holder",
+          "call": "LiquidInfrastructureERC20.transfer",
+          "timing": "after the resumed batch",
+          "why": "Check whether share transfers remain available if the epoch cannot finish."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-07",
+      "source": "sequence",
+      "breaks": "INV-4",
+      "title": "A token that reverts on one recipient may prevent the cursor from ever reaching the end",
+      "steps": [
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "why": "Begin an epoch and reach a holder whose token transfer reverts."
+        },
+        {
+          "actor": "revenue-token",
+          "call": "IERC20.transfer",
+          "timing": "during the first holder's payout",
+          "why": "Exercise blocklist, pause or revert behavior instead of returning false."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after the reverting recipient is still registered",
+          "why": "Retry with different batch sizes and determine whether the epoch can complete."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-08",
+      "source": "sequence",
+      "breaks": "INV-3",
+      "title": "Duplicate or mixed-decimal revenue-token entries may overcommit one balance and starve later holders",
+      "steps": [
+        {
+          "actor": "erc20-owner",
+          "call": "LiquidInfrastructureERC20.setDistributableERC20s",
+          "why": "Configure duplicate token addresses or tokens whose raw units are not comparable."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "why": "Snapshot and pay every entry against the same underlying token balance."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after a batch containing only some holders",
+          "why": "Compare early and late holder receipts with the actual balance available."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-09",
+      "source": "sequence",
+      "breaks": "INV-5",
+      "title": "Releasing a managed NFT between partial withdrawals may skip or reprocess another managed entry",
+      "steps": [
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.withdrawFromManagedNFTs",
+          "why": "Advance nextWithdrawal through only part of ManagedNFTs."
+        },
+        {
+          "actor": "erc20-owner",
+          "call": "LiquidInfrastructureERC20.releaseManagedNFT",
+          "timing": "while nextWithdrawal is nonzero",
+          "why": "Transfer the account token and swap-and-pop an entry behind or ahead of the cursor."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.withdrawFromManagedNFTs",
+          "timing": "after the release",
+          "why": "Resume the old index against the mutated array and check every remaining NFT's custody and withdrawals."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-10",
+      "source": "sequence",
+      "breaks": "INV-5",
+      "title": "Adding duplicate managed-NFT entries may multiply withdrawals and distort the cursor's completion condition",
+      "steps": [
+        {
+          "actor": "erc20-owner",
+          "call": "LiquidInfrastructureERC20.addManagedNFT",
+          "why": "Register an NFT already present in ManagedNFTs."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.withdrawFromManagedNFTs",
+          "why": "Process a batch spanning both copies of the same NFT."
+        },
+        {
+          "actor": "erc20-owner",
+          "call": "LiquidInfrastructureERC20.releaseManagedNFT",
+          "timing": "after the duplicate withdrawal",
+          "why": "Release one entry and check whether a managed entry remains without the expected custody."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-11",
+      "source": "sequence",
+      "breaks": "INV-6",
+      "title": "An approved operator and a new NFT owner may race a withdrawal against revocation or transfer",
+      "steps": [
+        {
+          "actor": "nft-approved-operator",
+          "call": "LiquidInfrastructureNFT.withdrawBalancesTo",
+          "why": "Use delegated authority to choose a revenue destination."
+        },
+        {
+          "actor": "nft-owner",
+          "call": "LiquidInfrastructureNFT.transferFrom",
+          "timing": "same block, before or after the withdrawal",
+          "why": "Transfer the account token and determine whether approvals and withdrawal rights move atomically."
+        },
+        {
+          "actor": "nft-owner",
+          "call": "LiquidInfrastructureNFT.withdrawBalances",
+          "timing": "after the ownership transfer",
+          "why": "Compare the old and new owner's ability to recover remaining revenue."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-12",
+      "source": "sequence",
+      "breaks": "INV-7",
+      "title": "An approved operator may change thresholds while a manager is using the old token list for collection",
+      "steps": [
+        {
+          "actor": "nft-approved-operator",
+          "call": "LiquidInfrastructureNFT.setThresholds",
+          "why": "Replace token addresses and amounts under delegated authority."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.withdrawFromManagedNFTs",
+          "timing": "after the threshold update",
+          "why": "Use the new address array as the managed NFT's withdrawal work list."
+        },
+        {
+          "actor": "nft-approved-operator",
+          "call": "LiquidInfrastructureNFT.setThresholds",
+          "timing": "between partial managed withdrawals",
+          "why": "Check array alignment and whether remaining collection calls use a consistent configuration."
+        }
+      ]
+    },
+    {
+      "id": "H-SEQ-13",
+      "source": "sequence",
+      "breaks": "INV-8",
+      "title": "An ERC721 operator may attempt owner-only recovery or move the sole account token during recovery",
+      "steps": [
+        {
+          "actor": "nft-approved-operator",
+          "call": "LiquidInfrastructureNFT.recoverAccount",
+          "why": "Verify that delegation for thresholds and withdrawals does not authorize recovery."
+        },
+        {
+          "actor": "nft-owner",
+          "call": "LiquidInfrastructureNFT.safeTransferFrom",
+          "timing": "after the rejected recovery attempt",
+          "why": "Transfer the only account token and confirm that no second token can remain with recovery rights."
+        },
+        {
+          "actor": "nft-owner",
+          "call": "LiquidInfrastructureNFT.recoverAccount",
+          "timing": "after the safe transfer",
+          "why": "Check that recovery authority follows current ownership only."
+        }
+      ]
+    },
+    {
+      "id": "H-FREE-01",
+      "source": "free",
+      "breaks": "INV-1",
+      "title": "Free attack on holder-registry growth through zero balances, repeated full exits and zero-value operations",
+      "steps": [
+        {
+          "actor": "holder",
+          "call": "LiquidInfrastructureERC20.transfer",
+          "why": "Try zero-value first receipts and repeated zero-to-nonzero transitions without assuming a checklist."
+        },
+        {
+          "actor": "holder",
+          "call": "LiquidInfrastructureERC20.burn",
+          "why": "Repeatedly enter and leave the registry and measure whether its length and distribution gas grow."
+        },
+        {
+          "actor": "spender",
+          "call": "LiquidInfrastructureERC20.burnFrom",
+          "timing": "after another holder enters",
+          "why": "Use a zero allowance and zero amount path to look for registry side effects not tied to economic value."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after many registry mutations",
+          "why": "Determine whether accumulated entries can make epochs too expensive to finish."
+        }
+      ]
+    },
+    {
+      "id": "H-FREE-02",
+      "source": "free",
+      "breaks": "INV-3",
+      "title": "Free economic attack on entering immediately before a snapshot and exiting after payout",
+      "steps": [
+        {
+          "actor": "revenue-sender",
+          "call": "IERC20.transfer",
+          "why": "Fund the NFT or ERC20 with revenue before a new holder acquires shares."
+        },
+        {
+          "actor": "holder",
+          "call": "LiquidInfrastructureERC20.transfer",
+          "timing": "immediately before distribution starts",
+          "why": "Acquire a large share of supply just before the entitlement snapshot."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after the acquisition",
+          "why": "Collect the entrant's full pro-rata share of previously accrued revenue."
+        },
+        {
+          "actor": "holder",
+          "call": "LiquidInfrastructureERC20.transfer",
+          "timing": "after the epoch completes",
+          "why": "Exit immediately and compare entrant profit with existing holders' dilution."
+        }
+      ]
+    },
+    {
+      "id": "H-MATH-01",
+      "source": "math",
+      "breaks": "INV-3",
+      "title": "Fuzz floor entitlement and per-holder multiplication against an exact rational reference",
+      "steps": [
+        {
+          "actor": "erc20-owner",
+          "call": "LiquidInfrastructureERC20.mint",
+          "why": "Create varied holder balances and total supply before the snapshot."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "why": "Compare integer-floor entitlement times balances with floor(balance times supply share) over many inputs."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after all holders are paid",
+          "why": "Measure unpaid dust, any overpayment, and whether rounding can strand material value."
+        }
+      ]
+    },
+    {
+      "id": "H-DEP-01",
+      "source": "dependency",
+      "breaks": "IERC20",
+      "title": "False, absent, fee-taking or reverting ERC20 return behavior may break collection and distribution",
+      "steps": [
+        {
+          "actor": "revenue-sender",
+          "call": "IERC20.transfer",
+          "why": "Fund an NFT with a token whose transfer or balance semantics differ from a standard ERC20."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.withdrawFromManagedNFTs",
+          "why": "Exercise balanceOf and transfer through the real managed-NFT collection path."
+        },
+        {
+          "actor": "keeper",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "after collection",
+          "why": "Check distribution under the same token behavior and record whether the epoch remains live."
+        }
+      ]
+    },
+    {
+      "id": "H-DEP-02",
+      "source": "dependency",
+      "breaks": "IERC721Receiver",
+      "title": "A receiver callback may reject valid custody or reenter public state transitions during safe transfer",
+      "steps": [
+        {
+          "actor": "nft-owner",
+          "call": "LiquidInfrastructureNFT.safeTransferFrom",
+          "why": "Transfer account token ID 1 into the ERC20 or a receiver contract and exercise the callback."
+        },
+        {
+          "actor": "nft-receiver",
+          "call": "LiquidInfrastructureERC20.distribute",
+          "timing": "inside onERC721Received",
+          "why": "Attempt reentrant settlement while the receiver controls execution and inspect custody and cursor state."
+        },
+        {
+          "actor": "erc20-owner",
+          "call": "LiquidInfrastructureERC20.addManagedNFT",
+          "timing": "after the safe transfer returns",
+          "why": "Confirm that only a completed custody transfer can support managed registration."
+        }
+      ]
+    },
+    {
+      "id": "H-DEP-03",
+      "source": "dependency",
+      "breaks": "AltheaXMicrotx",
+      "title": "Asynchronous x/microtx recovery cannot be assumed to deliver balances atomically to the EVM withdrawal path",
+      "steps": [
+        {
+          "actor": "nft-owner",
+          "call": "LiquidInfrastructureNFT.recoverAccount",
+          "why": "Emit the recovery request observed by the unavailable off-chain module."
+        },
+        {
+          "actor": "nft-owner",
+          "call": "LiquidInfrastructureNFT.withdrawBalances",
+          "timing": "same transaction or before asynchronous delivery",
+          "why": "Verify that EVM execution cannot withdraw module balances that have not arrived; the unavailable module side remains unproven."
+        }
+      ]
+    }
+  ]
+}

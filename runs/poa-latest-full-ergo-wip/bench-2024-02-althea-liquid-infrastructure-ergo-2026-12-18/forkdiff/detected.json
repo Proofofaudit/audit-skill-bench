@@ -1,0 +1,69 @@
+{
+ "schemaVersion": "poa-gap-forkdiff-detect-v1",
+ "createdAt": "2026-12-18T13:34:10+00:00",
+ "scanned": 7,
+ "files": [
+  {
+   "contractId": "source-liquidinfrastructureerc20",
+   "file": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "base": "openzeppelin",
+   "score": 8,
+   "why": [
+    "file name ERC20.sol",
+    "declares ERC20",
+    "pragma ^0.8.0",
+    "words _msgSender, _beforeTokenTransfer"
+   ],
+   "alternatives": [
+    {
+     "base": "solmate",
+     "score": 5
+    },
+    {
+     "base": "openzeppelin-upgradeable",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "contractId": "source-liquidinfrastructureerc20",
+   "file": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+   "base": "openzeppelin",
+   "score": 7,
+   "why": [
+    "file name Ownable.sol",
+    "declares Ownable",
+    "pragma ^0.8.0",
+    "words _msgSender"
+   ],
+   "alternatives": [
+    {
+     "base": "openzeppelin-upgradeable",
+     "score": 1
+    }
+   ]
+  },
+  {
+   "contractId": "source-liquidinfrastructurenft",
+   "file": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "base": "openzeppelin",
+   "score": 8,
+   "why": [
+    "file name ERC721.sol",
+    "declares ERC721",
+    "pragma ^0.8.0",
+    "words _msgSender, _beforeTokenTransfer"
+   ],
+   "alternatives": [
+    {
+     "base": "solmate",
+     "score": 6
+    },
+    {
+     "base": "openzeppelin-upgradeable",
+     "score": 1
+    }
+   ]
+  }
+ ]
+}

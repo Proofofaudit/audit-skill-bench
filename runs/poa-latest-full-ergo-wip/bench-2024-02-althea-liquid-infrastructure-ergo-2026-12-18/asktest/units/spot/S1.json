@@ -1,0 +1,48 @@
+{
+  "by": "ergo-spot-S1-q0033",
+  "model": "amazon-ergo",
+  "modelDeviation": "single model: user required Amazon Ergo only",
+  "functions": {
+    "source-liquidinfrastructureerc20:0x095ea7b3": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L131-L134",
+      "note": "approve delegates to _approve with _msgSender() as owner, then returns true; _approve checks both addresses, stores the allowance, and emits Approval."
+    },
+    "source-liquidinfrastructureerc20:0x39509351": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L177-L180",
+      "note": "increaseAllowance reads _allowances[_msgSender()][spender], adds addedValue with checked arithmetic, calls _approve, and returns true."
+    },
+    "source-liquidinfrastructurenft:0xbb62860d": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L46-L46",
+      "note": "Version is a public constant initialized to one; its generated getter returns that fixed value without an external call or mutable-storage read."
+    },
+    "source-liquidinfrastructurenft:0x081812fc": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L126-L130",
+      "note": "getApproved calls _exists(tokenId) and reverts for a nonexistent token before returning the stored _tokenApprovals[tokenId] address."
+    },
+    "source-liquidinfrastructurenft:0x9c3977b5": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L84-L91",
+      "note": "getThresholds returns stored thresholdErc20s and thresholdAmounts arrays together, preserving the parallel ordering established when thresholds were last written."
+    },
+    "source-liquidinfrastructureerc20:0x60872e37": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L70-L70",
+      "note": "LastDistribution is the public block marker; its generated getter returns the value written when a distribution epoch begins, without mutating state."
+    },
+    "source-liquidinfrastructureerc20:0x313ce567": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L86-L88",
+      "note": "decimals unconditionally returns the literal 18, matching base ERC20 display precision and performing no state access or arithmetic."
+    },
+    "source-liquidinfrastructureerc20:0x18160ddd": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L93-L95",
+      "note": "totalSupply returns the contract's _totalSupply value directly; minting and burning maintain that aggregate through their standard internal paths."
+    },
+    "source-liquidinfrastructureerc20:0x3e334bfe": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L75-L75",
+      "note": "MinDistributionPeriod is a public state variable whose generated getter returns the owner-configured block interval used by distribution and mint-burn timing checks."
+    },
+    "source-liquidinfrastructurenft:0x70a08231": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L61-L64",
+      "note": "balanceOf rejects the zero address through require, then returns the _balances[owner] entry for the supplied owner without changing state."
+    }
+  },
+  "findings": {}
+}

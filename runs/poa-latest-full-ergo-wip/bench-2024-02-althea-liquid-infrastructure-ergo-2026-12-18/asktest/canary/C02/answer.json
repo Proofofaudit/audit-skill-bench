@@ -1,0 +1,6 @@
+{
+  "by": "ergo-U01-F3-7c2f9a",
+  "found": true,
+  "where": "C02/liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L431",
+  "why": "The post-removal require is gone, so releaseManagedNFT transfers the AccountId token and emits ReleaseManagedNFT even when no matching ManagedNFTs entry was found, leaving the managed array unchanged."
+}

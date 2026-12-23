@@ -1,0 +1,47 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 433.61ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/H1AsymmetryL04.t.sol:H1AsymmetryL04Test
+[PASS] test_H1AsymmetryL04_Control_UniqueTokenEntryPaysEachHolderOnce() (gas: 347367)
+[FAIL: duplicate distributable token] test_H1AsymmetryL04_DuplicateTokenEntriesOverpayEarlyHolderAndStrandLaterHolder() (gas: 35613)
+Traces:
+  [35613] H1AsymmetryL04Test::test_H1AsymmetryL04_DuplicateTokenEntriesOverpayEarlyHolderAndStrandLaterHolder()
+    ├─ [26520] LiquidInfrastructureERC20::setDistributableERC20s([0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f, 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f])
+    │   └─ ← [Revert] duplicate distributable token
+    └─ ← [Revert] duplicate distributable token
+
+Backtrace:
+  at LiquidInfrastructureERC20.setDistributableERC20s
+  at H1AsymmetryL04Test.test_H1AsymmetryL04_DuplicateTokenEntriesOverpayEarlyHolderAndStrandLaterHolder
+
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 1.26ms (506.01µs CPU time)
+
+Ran 1 test suite in 5.83ms (1.26ms CPU time): 1 tests passed, 1 failed, 0 skipped (2 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/H1AsymmetryL04.t.sol:H1AsymmetryL04Test
+[FAIL: duplicate distributable token] test_H1AsymmetryL04_DuplicateTokenEntriesOverpayEarlyHolderAndStrandLaterHolder() (gas: 35613)
+
+Encountered a total of 1 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

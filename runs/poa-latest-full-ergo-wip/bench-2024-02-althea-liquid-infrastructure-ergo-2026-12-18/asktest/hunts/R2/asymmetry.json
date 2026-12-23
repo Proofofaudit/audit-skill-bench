@@ -1,0 +1,74 @@
+{
+  "by": "amazon-ergo",
+  "lens": "asymmetry",
+  "round": 2,
+  "surfaces": [
+    {
+      "what": "Contrast the two payout loops' zero-value guards: LiquidInfrastructureNFT._withdrawBalancesTo skips a token when balance == 0, while LiquidInfrastructureERC20.distribute computes and transfers an entitlement for every registered entry even when the recipient balance and entitlement are zero.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L222"
+    },
+    {
+      "what": "Compare the NFT's arbitrary-list withdrawal API (withdrawBalances/withdrawBalancesTo) with the ERC20 managed path, which passes only getThresholds() to that same API and has no forwarding path for any other token list.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L376"
+    },
+    {
+      "what": "Check the values setDistributableERC20s accepts against the payout call it feeds: a self-referential entry makes distribute call the share token's transfer while LockedForDistribution is true.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441"
+    },
+    {
+      "what": "Re-run the zero-balance first-time/later registration branch against the distribution recipient branch for arbitrary approved addresses, using zero-value transferFrom with no allowance and a zero-balance sender.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L142"
+    },
+    {
+      "what": "Diff addManagedNFT's custody validation against releaseManagedNFT's transfer-first removal and its require(true) membership assumption, including an owned NFT that was never registered.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L418"
+    },
+    {
+      "what": "Re-check the mint/burn zero-address mirror and the transfer versus mint/burn period-gate split for any new cross-contract effect beyond the round-1 holder-registry leads.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L139"
+    },
+    {
+      "what": "Carry nextWithdrawal through permissionless batches and owner releases, and compare the equality-based reset with the distribution cursor's lock-protected lifecycle; no new cursor state beyond the raised release cases.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L380"
+    },
+    {
+      "what": "Compare the epoch's frozen holder balances with its live allowlist and token-list reads, and confirm the previously raised snapshot/liveness paths remain the only divergences.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L216"
+    }
+  ],
+  "leads": {
+    "L-01": {
+      "title": "Zero-balance holder entries make distribution execute zero-value token transfers that can revert and freeze the epoch",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224",
+      "path": [
+        "The attacker needs no shares and no allowance. Pick an approved address V with zero share balance and call transferFrom(X, V, 0) for any nonzero X. _transfer executes before the allowance check, the zero amount passes, and _beforeTokenTransfer appends V because balanceOf(V) == 0. Repeat for other approved zero-balance addresses.",
+        "A keeper starts a distribution. V is allowlisted, so distribute computes entitlement e * balanceOf(V) == 0 but still calls IERC20(token).transfer(V, 0) at L224. Unlike LiquidInfrastructureNFT._withdrawBalancesTo (LiquidInfrastructureNFT.sol#L177-L179), the payout loop has no zero-balance or zero-amount guard.",
+        "If the configured revenue token reverts on a zero-amount transfer, or reverts for V (for example a blocklisted/frozen recipient), the whole distribute call reverts after the lock was set. The cursor does not advance, LockedForDistribution remains true, and retries reach V again, freezing all share transfers, mints and burns.",
+        "The owner can disapprove V so the epoch skips it, but the attacker can register any other approved zero-balance address with the same token behavior. The permissionless registration path is unchanged."
+      ],
+      "why": "The registration branch treats a zero-value receipt as a first-time holder, while the payout branch treats every registry entry as payable and makes an external transfer even for zero. That asymmetry lets a non-holder convert token-specific zero-amount or recipient behavior into a protocol-wide liveness failure without holding shares or controlling the rejected recipient."
+    },
+    "L-02": {
+      "title": "Managed collection only pulls threshold-listed tokens, so other NFT balances never reach distributions",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L376",
+      "path": [
+        "A managed LiquidInfrastructureNFT holds a revenue token T that is in distributableERC20s but not in thresholdErc20s. The two lists are independent and are never cross-validated; T can arrive through a maintainer payment on a non-Althea deployment, an airdrop, or recovery residue.",
+        "A keeper calls withdrawFromManagedNFTs. The ERC20 reads getThresholds() and passes only thresholdErc20s to withdrawBalancesTo, so T is never requested and stays in the NFT while the listed tokens move into ERC20 custody.",
+        "distribute snapshots only the ERC20's own token balances. T's NFT balance is therefore excluded from every entitlement and holders receive none of it.",
+        "The ERC20 is the AccountId owner and thus the only caller that can use the NFT's arbitrary-list withdrawBalances/withdrawBalancesTo, but it exposes no forwarding function accepting a caller-supplied token list. Recovering T requires the owner to release the NFT, which transfers custody and all NFT-held balances to the release recipient and interrupts managed collection."
+      ],
+      "why": "The NFT's withdrawal API can move any requested ERC20, but the managed path mirrors only the threshold view. A token outside that view is invisible to distribution even when it is a configured revenue token, and holders cannot pull it without an owner custody break. This is distinct from the threshold-administration lockout: even a threshold list that was correct at custody time does not cover balances arriving in other tokens later."
+    },
+    "L-03": {
+      "title": "Configuring the share token itself as distributable makes every payout call re-enter the locked transfer hook",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441",
+      "path": [
+        "The owner calls setDistributableERC20s([address(this)]), or includes the share token in a longer list. The setter performs no token-address validation and accepts the contract's own address.",
+        "After MinDistributionPeriod, a keeper calls distribute. _beginDistribution sets LockedForDistribution = true and snapshots IERC20(address(this)).balanceOf(address(this)) and totalSupply.",
+        "For the first approved holder, distribute calls IERC20(address(this)).transfer(recipient, entitlement). That is this contract's ERC20 transfer, whose _beforeTokenTransfer requires !LockedForDistribution and reverts with 'distribution in progress'. The batch rolls back; on the first call the epoch start also rolls back, and no distribution can complete while the self token remains in the list.",
+        "Post-period mint and burn require a completed distribution, so supply changes stay blocked until the owner replaces the list. If the self token is installed during an already-active epoch, LockedForDistribution stays true and the replacement also inherits the mid-epoch list-length/entitlement mismatch."
+      ],
+      "why": "The distribution payout path is not exempt from the share token's own transfer lock. A self-referential entry is an allowed configuration that turns the lock against distribution itself, and the failure mechanism is distinct from duplicate-entry overcommit: even a zero entitlement cannot be transferred because the share-token hook reverts before checking amount."
+    }
+  }
+}

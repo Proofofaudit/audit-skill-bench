@@ -1,0 +1,93 @@
+{
+ "protocolId": "source",
+ "buildId": "459541fbbb54d7f68874d68bb08014df0f68aefb4fdb712732e63bc006b23a40",
+ "contracts": [
+  {
+   "contractId": "source-liquidinfrastructureerc20",
+   "name": "LiquidInfrastructureERC20",
+   "address": null,
+   "folder": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/work/source-liquidinfrastructureerc20",
+   "language": "Solidity",
+   "compiler": "0.8.12",
+   "entry": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol",
+   "remappings": [
+    "@openzeppelin/=liquid-infrastructure/node_modules/@openzeppelin/"
+   ],
+   "routing": null,
+   "gapFunctions": [
+    "HolderAllowlist(address)",
+    "LastDistribution()",
+    "LockedForDistribution()",
+    "ManagedNFTs(uint256)",
+    "MinDistributionPeriod()",
+    "Version()",
+    "addManagedNFT(address)",
+    "allowance(address,address)",
+    "approve(address,uint256)",
+    "approveHolder(address)",
+    "balanceOf(address)",
+    "burn(uint256)",
+    "burnAndDistribute(uint256)",
+    "burnFrom(address,uint256)",
+    "burnFromAndDistribute(address,uint256)",
+    "decimals()",
+    "decreaseAllowance(address,uint256)",
+    "disapproveHolder(address)",
+    "distribute(uint256)",
+    "distributeToAllHolders()",
+    "increaseAllowance(address,uint256)",
+    "isApprovedHolder(address)",
+    "mint(address,uint256)",
+    "mintAndDistribute(address,uint256)",
+    "name()",
+    "onERC721Received(address,address,uint256,bytes)",
+    "owner()",
+    "releaseManagedNFT(address,address)",
+    "renounceOwnership()",
+    "setDistributableERC20s(address[])",
+    "symbol()",
+    "totalSupply()",
+    "transfer(address,uint256)",
+    "transferFrom(address,address,uint256)",
+    "transferOwnership(address)",
+    "withdrawFromAllManagedNFTs()",
+    "withdrawFromManagedNFTs(uint256)"
+   ]
+  },
+  {
+   "contractId": "source-liquidinfrastructurenft",
+   "name": "LiquidInfrastructureNFT",
+   "address": null,
+   "folder": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/work/source-liquidinfrastructurenft",
+   "language": "Solidity",
+   "compiler": "0.8.12",
+   "entry": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol",
+   "remappings": [
+    "@openzeppelin/=liquid-infrastructure/node_modules/@openzeppelin/"
+   ],
+   "routing": null,
+   "gapFunctions": [
+    "AccountId()",
+    "Version()",
+    "approve(address,uint256)",
+    "balanceOf(address)",
+    "getApproved(uint256)",
+    "getThresholds()",
+    "isApprovedForAll(address,address)",
+    "name()",
+    "ownerOf(uint256)",
+    "recoverAccount()",
+    "safeTransferFrom(address,address,uint256)",
+    "safeTransferFrom(address,address,uint256,bytes)",
+    "setApprovalForAll(address,bool)",
+    "setThresholds(address[],uint256[])",
+    "supportsInterface(bytes4)",
+    "symbol()",
+    "tokenURI(uint256)",
+    "transferFrom(address,address,uint256)",
+    "withdrawBalances(address[])",
+    "withdrawBalancesTo(address[],address)"
+   ]
+  }
+ ]
+}

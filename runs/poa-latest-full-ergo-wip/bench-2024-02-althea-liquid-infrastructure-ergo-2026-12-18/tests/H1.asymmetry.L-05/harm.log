@@ -1,0 +1,28 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 348.98ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/H1AsymmetryL05.t.sol:H1AsymmetryL05Test
+[PASS] test_H1AsymmetryL05_Control_SingleManagedNFTCollectsAndDistributes() (gas: 361276)
+[PASS] test_H1AsymmetryL05_DuplicateManagedNFTStrandsRevenueAfterRelease() (gas: 512763)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 2.29ms (921.98µs CPU time)
+
+Ran 1 test suite in 7.07ms (2.29ms CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

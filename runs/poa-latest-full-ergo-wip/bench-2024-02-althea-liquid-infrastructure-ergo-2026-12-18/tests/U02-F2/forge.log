@@ -1,0 +1,35 @@
+Compiling 1 files with Solc 0.8.12
+Solc 0.8.12 finished in 360.42ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 8 tests for test/U02F2.t.sol:U02F2Test
+[PASS] test_BurnAppendsZeroAddressAndCanBlockDistribution() (gas: 5304587)
+[PASS] test_CleanupSkipsSwappedDuplicateAndOverpaysOnReentry() (gas: 5591391)
+[PASS] test_DuplicateAndSelfTokenEntriesBreakDistribution() (gas: 10236005)
+[PASS] test_LongerTokenListDuringEpochRevertsPayout() (gas: 5408768)
+[PASS] test_NonContractTokenEntryBlocksDistributionStart() (gas: 4868369)
+[PASS] test_PermissionlessZeroAmountTransferFromDuplicatesHolder() (gas: 5590321)
+[PASS] test_TokenListChangeDuringEpochUsesStaleEntitlements() (gas: 5506462)
+[PASS] test_ZeroMinDistributionPeriodBlocksAllBurnPaths() (gas: 4901342)
+Suite result: ok. 8 passed; 0 failed; 0 skipped; finished in 1.91ms (6.46ms CPU time)
+
+Ran 1 test suite in 3.41ms (1.91ms CPU time): 8 tests passed, 0 failed, 0 skipped (8 total tests)

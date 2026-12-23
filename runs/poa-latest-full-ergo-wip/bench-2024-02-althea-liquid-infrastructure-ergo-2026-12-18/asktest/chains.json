@@ -1,0 +1,222 @@
+{
+  "by": "POA-WORKER 2024-02-althea-liquid-infrastructure Q0150",
+  "considered": [
+    "H1.asymmetry.L-01",
+    "H1.asymmetry.L-03",
+    "H1.asymmetry.L-04",
+    "H1.asymmetry.L-05",
+    "H1.asymmetry.L-06",
+    "H1.asymmetry.L-07",
+    "H1.asymmetry.L-08",
+    "H1.asymmetry.L-10",
+    "H1.boundary.L-01",
+    "H1.boundary.L-02",
+    "H1.boundary.L-03",
+    "H1.boundary.L-04",
+    "H1.boundary.L-05",
+    "H1.economic.L-01",
+    "H1.economic.L-02",
+    "H1.economic.L-03",
+    "H1.first-principles.L-01",
+    "H1.first-principles.L-02",
+    "H1.first-principles.L-03",
+    "H1.flow.L-01",
+    "H1.flow.L-02",
+    "H2.asymmetry.L-02",
+    "H2.asymmetry.L-03",
+    "H2.boundary.L-01",
+    "H2.boundary.L-02",
+    "H2.boundary.L-03",
+    "U01.F1.f-05",
+    "U01.F1.f-08",
+    "U01.F1.f-09",
+    "U01.F1.f-10",
+    "U01.F2.f-17",
+    "U01.F3.f-06",
+    "U01.F3.f-07",
+    "U01.F4.f-01",
+    "U02.F1.f-09",
+    "U02.F1.f-10",
+    "U02.F2.f-09",
+    "U03.F1.f-02",
+    "U03.F1.f-03",
+    "U03.F2.f-02",
+    "U03.F2.f-03",
+    "U03.F2.f-04",
+    "U03.F2.f-05",
+    "U03.F2.f-09",
+    "U03.F3.f-02",
+    "U03.F4.f-01"
+  ],
+  "chains": [
+    {
+      "id": "C-01",
+      "leads": [
+        "H1.asymmetry.L-01",
+        "H1.asymmetry.L-10",
+        "H1.first-principles.L-03"
+      ],
+      "path": [
+        "Zero-value transfers append duplicate entries for an approved zero-balance account; a full exit through the swap-and-pop cleanup can leave a zero-balance duplicate that re-entry appends to again.",
+        "Repeated duplication grows the holder registry without a matching number of distinct holders, until every full exit scans enough storage to exceed the block gas limit."
+      ],
+      "impact": "The same permanent exit lock as H1.first-principles.L-03 becomes reachable with one or a few approved accounts instead of 20,000 distinct approved holders.",
+      "lead": "C-01.L",
+      "why": "The permissionless registry-inflation path is a new composite attack path, settled as a duplicate of H1.first-principles.L-03: bounded or indexed holder cleanup closes both. The duplicate-entry sources remain independently recorded by L-01 and L-10."
+    },
+    {
+      "id": "C-02",
+      "leads": [
+        "H1.asymmetry.L-08",
+        "H1.flow.L-02"
+      ],
+      "path": [
+        "A managed NFT's threshold list becomes stale or invalid, and the ERC20 has no forwarding path to repair it while it owns AccountId.",
+        "The only remediation is releaseManagedNFT, which transfers AccountId and its undistributed revenue to the release recipient before the ERC20 snapshots that revenue."
+      ],
+      "impact": "The owner must choose between continued collection lockout and diverting accrued holder revenue to the release recipient.",
+      "lead": null,
+      "why": "L-08 already records the custody lockout and H1.flow.L-02 the revenue diversion on release. The chain identifies the maintenance trade-off, but each resulting state is already settled and has its own root-cause fix."
+    },
+    {
+      "id": "C-03",
+      "leads": [
+        "U01.F3.f-06",
+        "H1.flow.L-02"
+      ],
+      "path": [
+        "releaseManagedNFT uses plain transferFrom to send AccountId to a recipient contract with no ERC721 transfer or withdrawal capability.",
+        "Because the release does not first collect NFT balances, the recipient owns an Account NFT whose accrued revenue cannot be withdrawn by anyone."
+      ],
+      "impact": "The released NFT and its accrued revenue become permanently locked instead of the revenue being withdrawable by a capable recipient.",
+      "lead": "C-03.L",
+      "why": "The inert-recipient outcome is recorded as a duplicate of H1.flow.L-02: collecting NFT revenue before release closes the accrued-revenue loss. U01.F3.f-06 separately retains the Account NFT lock."
+    },
+    {
+      "id": "C-04",
+      "leads": [
+        "U03.F1.f-02",
+        "H1.economic.L-02"
+      ],
+      "path": [
+        "A reverting threshold token makes withdrawFromManagedNFTs revert, so managed revenue cannot be collected before an exit.",
+        "The holder calls burnAndDistribute, which distributes only on-hand ERC20 balances before burning; remaining holders later collect the managed revenue."
+      ],
+      "impact": "The exiting holder permanently loses the managed-revenue share, and the collection failure removes the manual collect-before-exit workaround.",
+      "lead": null,
+      "why": "H1.economic.L-02 already proves that loss whenever managed revenue is uncollected; U03.F1.f-02 only removes one workaround and does not change the loss mechanism or beneficiary. The same analysis applies to the other managed-collection blockers in H1.flow.L-01, H1.boundary.L-05, U03.F1.f-03 and U03.F2.f-09."
+    },
+    {
+      "id": "C-05",
+      "leads": [
+        "H1.economic.L-02",
+        "H1.economic.L-03"
+      ],
+      "path": [
+        "An old holder exits through burnAndDistribute while managed revenue remains in the NFTs, receiving only the on-hand distribution.",
+        "Before that managed revenue is collected, a new investor enters through mintAndDistribute and receives a pro-rata share of it in the next epoch."
+      ],
+      "impact": "Part of the exiting holder's accrued managed revenue is redirected to the new investor rather than only to continuing holders.",
+      "lead": null,
+      "why": "Both supply-change functions already omit managed-revenue collection in their respective proven leads. This ordering changes who receives the transferred share, not the loss mechanism; collecting before the burn closes this burn-then-mint path."
+    },
+    {
+      "id": "C-06",
+      "leads": [
+        "H1.asymmetry.L-03",
+        "H1.asymmetry.L-04"
+      ],
+      "path": [
+        "An epoch starts and snapshots per-unit entitlements for the original distributable-token list.",
+        "The owner replaces the live list mid-epoch with reordered or duplicate entries, so old entitlement amounts are applied to different positions and the same token balance is claimed more than once."
+      ],
+      "impact": "Cross-token mispayment and same-token overcommit can occur in the same epoch.",
+      "lead": null,
+      "why": "Both effects follow from the unrestricted live-list setter already covered by L-03 and L-04. L-03 needs an epoch snapshot of the token list and L-04 needs uniqueness validation; those independent existing fixes also cover the combination."
+    },
+    {
+      "id": "C-07",
+      "leads": [
+        "H1.asymmetry.L-04",
+        "H1.boundary.L-01"
+      ],
+      "path": [
+        "Two entries for one revenue token each receive an entitlement backed by the same contract balance.",
+        "After the first entry spends the balance, the second transfer returns false; distribute records zero and advances, then _endDistribution deletes the unpaid claim."
+      ],
+      "impact": "The overcommitted second entitlement is silently erased instead of being paid or reverting.",
+      "lead": null,
+      "why": "L-04 already proves the overcommit and L-01 already proves false-return claim erasure. The sequence is the direct composition of those two settled defects, with no additional victim, value flow or fix."
+    },
+    {
+      "id": "C-08",
+      "leads": [
+        "H1.boundary.L-03",
+        "H1.first-principles.L-01"
+      ],
+      "path": [
+        "A recipient-specific token revert halts the epoch at that holder.",
+        "The owner calls disapproveHolder to skip the reverting recipient; the live allowlist check excludes the already-snapshotted claim and _endDistribution deletes it."
+      ],
+      "impact": "Distribution liveness is restored by permanently removing the holder's epoch revenue.",
+      "lead": null,
+      "why": "H1.boundary.L-03 already includes this owner workaround and its forfeited payout, while H1.first-principles.L-01 is the same live-allowlist root cause. No additional state or harm is created."
+    },
+    {
+      "id": "C-09",
+      "leads": [
+        "U01.F4.f-01",
+        "H1.economic.L-01"
+      ],
+      "path": [
+        "The owner uses the uncapped mint to inflate totalSupply after deployment.",
+        "The next _beginDistribution computes balance / supply as zero for a revenue token, and the epoch finalizes without paying that balance."
+      ],
+      "impact": "Uncapped minting can force the zero-entitlement rounding condition even when the initial supply would have allowed nonzero payouts.",
+      "lead": null,
+      "why": "H1.economic.L-01 already covers every zero-quotient case, and its rounding-safe entitlement fix closes this route. U01.F4.f-01 independently records the uncapped mint; no new harm is added."
+    },
+    {
+      "id": "C-10",
+      "leads": [
+        "U01.F4.f-01",
+        "H1.economic.L-03"
+      ],
+      "path": [
+        "The owner mints an arbitrarily large amount to a new investor through mintAndDistribute while managed revenue remains uncollected.",
+        "The enlarged supply receives a pro-rata share of that pre-mint managed revenue in the following epoch."
+      ],
+      "impact": "The new investor's capture of old holders' accrued managed revenue can approach 100%.",
+      "lead": null,
+      "why": "H1.economic.L-03 already permits any owner-chosen mint amount because the mint has no cap, so U01.F4.f-01 only maximizes the same dilution. Collecting managed revenue before minting closes this path; no separate harm is added."
+    },
+    {
+      "id": "C-11",
+      "leads": [
+        "U03.F2.f-02",
+        "H2.boundary.L-02"
+      ],
+      "path": [
+        "A fee-on-transfer revenue token is withdrawn from the NFT, which emits the pre-fee amount although the ERC20 receives less.",
+        "The ERC20 later treats a true transfer as full delivery and deletes the recipient's claim although the recipient receives less than the entitlement."
+      ],
+      "impact": "Both accounting layers overstate delivery and the holder bears the token's transfer fees.",
+      "lead": null,
+      "why": "U03.F2.f-02 already records the NFT event overstatement and H2.boundary.L-02 the ERC20 claim erasure. The chain adds only the token's ordinary second fee, with no new value-extraction path."
+    },
+    {
+      "id": "C-12",
+      "leads": [
+        "H2.boundary.L-03",
+        "H1.boundary.L-03"
+      ],
+      "path": [
+        "A negative rebase leaves later entitlements above the remaining token balance, so a later recipient's transfer reverts.",
+        "The owner restores liveness by disapproving the later holders, which deletes their snapshotted claims at epoch end."
+      ],
+      "impact": "Later holders absorb the rebase loss through the liveness workaround.",
+      "lead": null,
+      "why": "H2.boundary.L-03 already describes both the reverting-token freeze and the disapproval workaround that deletes claims; H1.boundary.L-03 supplies the same recipient-revert mechanism. No additional harm is added."
+    }
+  ]
+}

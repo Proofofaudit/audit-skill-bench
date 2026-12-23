@@ -1,0 +1,28 @@
+{
+  "by": "amazon-ergo",
+  "lens": "invariant",
+  "round": 2,
+  "surfaces": [
+    {
+      "what": "Re-derive the epoch backing inequality from the snapshotted token balances, live totalSupply and holder balances, then use multi-actor zero-supply mint, self-transfer and post-epoch re-entry sequences to look for any term that changes while LockedForDistribution is true without relying on the already-raised duplicate-registry or token-list-mutation paths.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L257"
+    },
+    {
+      "what": "Follow the asymmetric zero-address hooks across burns and mints: a burn appends to == address(0) in _beforeTokenTransfer, while a mint enters _afterTokenTransfer with from == address(0) and runs the same swap-and-pop removal. Interleave mints, burns and transfers to test whether a legitimate nonzero holder can be removed or a zero-address entry can acquire a nonzero entitlement.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L158"
+    },
+    {
+      "what": "Track totalSupply, individual balances and allowances through zero-amount transferFrom and burnFrom calls by spenders with no allowance, including burnFromAndDistribute around a due epoch, to determine whether any caller can change supply or another holder's balance beyond the already-raised holder-registry pollution.",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L34"
+    },
+    {
+      "what": "Carry ManagedNFTs and nextWithdrawal through partial permissionless collection, owner release, re-addition and a threshold-token callback, testing whether the cursor can name an unprocessed NFT and whether custody can diverge from the registered entries beyond the already-raised release, stale-entry and reentrancy paths.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L360"
+    },
+    {
+      "what": "Follow AccountId ownership, token approval and operator approval through managed custody, release, a safe-transfer receiver callback and owner-only recovery, checking whether any unprivileged actor can obtain threshold, withdrawal or recovery authority without becoming the current owner or receiving a valid approval.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L157"
+    }
+  ],
+  "leads": {}
+}

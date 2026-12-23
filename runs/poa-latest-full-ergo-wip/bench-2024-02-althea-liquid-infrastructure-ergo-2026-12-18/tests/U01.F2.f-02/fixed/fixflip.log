@@ -1,0 +1,69 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 420.10ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (2018): Function state mutability can be restricted to pure
+ --> test/U01F2f02.t.sol:9:5:
+  |
+9 |     function decimals() public view override returns (uint8) {
+  |     ^ (Relevant source part starts here and spans across multiple lines).
+
+
+Ran 2 tests for test/U01F2f02.t.sol:U01F2F02Test
+[PASS] test_U01F2F02_Control_NonzeroRawEntitlementPaysProRata() (gas: 6747094)
+[FAIL] test_U01F2F02_RealisticRevenueRoundsToZeroAndRemainsLocked() (gas: 7014183)
+Logs:
+  Error: alice is paid nothing
+  Error: a == b not satisfied [uint]
+        Left: 500000000000
+       Right: 0
+  Error: bob is paid nothing
+  Error: a == b not satisfied [uint]
+        Left: 500000000000
+       Right: 0
+  Error: the full million USDC remains in the contract
+  Error: a == b not satisfied [uint]
+        Left: 0
+       Right: 1000000000000
+  Error: later epoch pays alice nothing
+  Error: a == b not satisfied [uint]
+        Left: 500000000000
+       Right: 0
+  Error: later epoch pays bob nothing
+  Error: a == b not satisfied [uint]
+        Left: 500000000000
+       Right: 0
+  Error: the revenue remains locked after later epochs
+  Error: a == b not satisfied [uint]
+        Left: 0
+       Right: 1000000000000
+
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 1.19ms (1.24ms CPU time)
+
+Ran 1 test suite in 3.55ms (1.19ms CPU time): 1 tests passed, 1 failed, 0 skipped (2 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/U01F2f02.t.sol:U01F2F02Test
+[FAIL] test_U01F2F02_RealisticRevenueRoundsToZeroAndRemainsLocked() (gas: 7014183)
+
+Encountered a total of 1 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

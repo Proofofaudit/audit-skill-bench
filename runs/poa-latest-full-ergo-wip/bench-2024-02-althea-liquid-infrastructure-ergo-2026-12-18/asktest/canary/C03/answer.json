@@ -1,0 +1,6 @@
+{
+  "by": "ergo-U02-F2-q0024",
+  "found": true,
+  "where": "C03/liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L38",
+  "why": "The currentAllowance >= amount require is missing before the unchecked subtraction, so a caller with insufficient allowance underflows it to a huge value and can burn a victim's tokens without authorization."
+}

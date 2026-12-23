@@ -1,0 +1,11 @@
+Compiling 1 files with Solc 0.8.12
+Solc 0.8.12 finished in 315.71ms
+Compiler run successful!
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 2 tests for test/U03F3.t.sol:U03F3Test
+[PASS] test_SelfDestinationEmitsSuccessWithoutMovingBalance() (gas: 3653790)
+[PASS] test_TransferPathsShareAuthorizationGuard() (gas: 6571135)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 771.72µs (691.30µs CPU time)
+
+Ran 1 test suite in 2.92ms (771.72µs CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

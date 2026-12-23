@@ -1,0 +1,32 @@
+{
+  "by": "amazon-ergo",
+  "lens": "first-principles",
+  "round": 2,
+  "surfaces": [
+    {
+      "what": "Invert the holder registry's purpose: try to reach nonzero share supply with a nonzero holder omitted from payouts using only ordinary full transfers, mints and burns. Trace whether an omitted holder stays in the entitlement denominator, separating any such path from the already-raised zero-value and duplicate-entry corruption.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L158"
+    },
+    {
+      "what": "Invert permissionless settlement ordering: collect managed-NFT revenue, start and partially advance an epoch, finish it, then move shares or supply. Look for an ordering that transfers an existing holder's already-accrued revenue to another holder without assuming secondary-market mispricing, borrowed-share economics or non-standard token behavior.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198"
+    },
+    {
+      "what": "Invert managed custody: follow a token that is validly in an NFT threshold list but absent from distributableERC20s, and the reverse mismatch, through withdrawFromManagedNFTs and _beginDistribution. Determine whether either mismatch has a holder-reachable exit or a permanent loss distinct from the already-raised non-threshold-token path and owner-release workaround.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L376"
+    },
+    {
+      "what": "Follow one managed NFT's withdrawal failure through the shared cursor into every later managed NFT. Check whether a failure at index k can be skipped with any batch size, and separate a later-NFT availability loss from the already-raised atomic all-token failure within one NFT.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L380"
+    },
+    {
+      "what": "Invert account control after recovery: trace recoverAccount and the later asynchronous token delivery as token ID 1 moves from an EOA into ERC20 managed custody, through release, and to a new owner. Check whether any unprivileged caller can initiate recovery or redirect the recovered ERC20 balances rather than merely inherit control through an authorized transfer.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L223"
+    },
+    {
+      "what": "Attack the ownership/approval boundary against balances already held by the NFT: transfer token ID 1, grant and revoke a token approval or operator, and withdraw before and after each transition. Look for an unprivileged redirection of accrued revenue beyond the already-raised delegated-withdrawal and managed-release paths.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L157"
+    }
+  ],
+  "leads": {}
+}

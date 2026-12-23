@@ -1,0 +1,44 @@
+Compiling 1 files with Solc 0.8.12
+Solc 0.8.12 finished in 391.70ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 17 tests for test/U01F3.t.sol:U01F3Test
+[PASS] test_BlocklistedRecipientStopsEpochUntilDisapproved() (gas: 6926608)
+[PASS] test_BurnAndDistributePermissionlessButMintAndDistributeOnlyOwner() (gas: 228460)
+[PASS] test_BurnFromAndDistributePermissionlessWithAllowanceButMintAndDistributeOnlyOwner() (gas: 280773)
+[PASS] test_DirectDistributePermissionlessWhileMintAndDistributeOnlyOwner() (gas: 293625)
+[PASS] test_DistributeAllPermissionlessWhileMintAndDistributeOnlyOwner() (gas: 293214)
+[PASS] test_DistributeToAllHoldersCannotBypassDueCheckWithHolders() (gas: 192447)
+[PASS] test_GuardBurnAndDistributeCompletesEpochBeforeBurn() (gas: 395337)
+[PASS] test_GuardBurnFromAndDistributeCompletesEpochAndUsesAllowance() (gas: 470410)
+[PASS] test_ManagedThresholdListCannotBeUpdatedAndNonThresholdRevenueIsStuck() (gas: 175825)
+[PASS] test_NoReturnRevenueTokenBlocksDistribution() (gas: 6106703)
+[PASS] test_ReleaseNFTOnlyOwnerWhileOrdinaryTransferPermissionless() (gas: 272827)
+[PASS] test_ReleaseNFTOnlyOwnerWhilePartialWithdrawPermissionless() (gas: 96898)
+[PASS] test_ReleaseNFTOnlyOwnerWhileTransferFromUsesAllowance() (gas: 325151)
+[PASS] test_ReleaseNFTOnlyOwnerWhileWithdrawAllPermissionless() (gas: 96444)
+[PASS] test_ReleaseToContractWithoutReceiverKeepsNFT() (gas: 197107)
+[PASS] test_ReleaseTransfersAccruedRevenueToNewOwner() (gas: 483872)
+[PASS] test_ZeroAmountBurnsAppendUnremovableZeroHoldersWithoutAllowance() (gas: 388447)
+Suite result: ok. 17 passed; 0 failed; 0 skipped; finished in 2.13ms (5.71ms CPU time)
+
+Ran 1 test suite in 3.56ms (2.13ms CPU time): 17 tests passed, 0 failed, 0 skipped (17 total tests)

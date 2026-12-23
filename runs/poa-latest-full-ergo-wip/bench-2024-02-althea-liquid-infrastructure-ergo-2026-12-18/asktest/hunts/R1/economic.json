@@ -1,0 +1,58 @@
+{
+  "by": "amazon-ergo",
+  "lens": "economic",
+  "round": 1,
+  "surfaces": [
+    {
+      "what": "Check the entitlement formula against raw units and realistic decimals: balance / supply is computed first, then multiplied by each holder's raw share balance. Test a 6-decimal stablecoin against an 18-decimal share supply, and measure the residual after a full epoch.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275"
+    },
+    {
+      "what": "Attack the exit wrappers as a remaining holder: compare burnAndDistribute and burnFromAndDistribute with the permissionless managed-NFT collection step, and determine whether revenue already earned in NFT custody can be left for the post-exit supply.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L331"
+    },
+    {
+      "what": "Attack the entry wrapper as a new minter: compare mintAndDistribute with withdrawing managed-NFT revenue first, and measure how much pre-mint revenue the enlarged supply receives at the next snapshot.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L303"
+    },
+    {
+      "what": "Attack just-in-time and first/last-depositor paths: acquire shares immediately before collection/distribution and exit after payout, including the zero-supply branch that bypasses the minimum-period mint block, and check for a flash-loan or free-entry source of profit.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198"
+    }
+  ],
+  "leads": {
+    "L-01": {
+      "title": "Floor-per-unit entitlement rounds USDC/USDT distributions to zero and strands every epoch's remainder",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275",
+      "path": [
+        "The protocol has 1,000,000 shares outstanding (1e24 raw units) and a managed NFT has earned 1,000,000 USDC (1e12 raw units). A keeper collects the USDC and calls distribute.",
+        "_beginDistribution computes entitlement = 1e12 / 1e24 = 0. Every holder payout is 0 * balanceOf(holder) = 0, the epoch completes, and _endDistribution deletes the entitlement array while the 1,000,000 USDC remains in the contract.",
+        "One raw USDC unit of entitlement per share-base-unit would require a balance of 1e24 raw USDC, i.e. 1e18 USDC, so no realistic USDC/USDT balance can escape the zero branch. Repeated epochs pay zero.",
+        "The same formula strands dust even when it is nonzero: for balance B and supply S an epoch pays floor(B/S) * S and leaves B mod S. Once that leftover is below S, the next epoch computes entitlement zero and never distributes it."
+      ],
+      "why": "The formula mixes raw token units without decimal normalization and floors before multiplying by holder balances. For the USDC/USDT revenue the protocol explicitly expects, a normal 18-decimal share supply makes the per-unit entitlement zero and holders lose 100% of the revenue; any caller can finalize the epoch for gas only. For 18-decimal tokens, up to S-1 raw units per epoch remain permanently undistributed because the next snapshot sees a balance below supply."
+    },
+    "L-02": {
+      "title": "burnAndDistribute exits a holder before accrued managed-NFT revenue is collected, transferring that revenue to remaining holders",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L331",
+      "path": [
+        "Alice and Bob each hold 500 shares of a 1,000-share supply. Managed NFTs have earned 1,000,000 USDC, but the USDC is still in NFT custody and the ERC20's own balance is zero.",
+        "After MinDistributionPeriod, Bob calls burnAndDistribute(500e18). The wrapper calls distributeToAllHolders, which snapshots only the ERC20's zero on-hand balance, completes an epoch paying nothing, and then burns Bob's 500 shares.",
+        "Alice, now the sole holder, calls withdrawFromAllManagedNFTs to collect the 1,000,000 USDC and later calls distribute. With Bob gone and Alice owning 100% of supply, Alice receives all 1,000,000 USDC.",
+        "If the wrapper had collected managed revenue before settling Bob, Bob would have received 500,000 USDC and Alice 500,000. Alice's extra gain is 500,000 USDC for two transactions of gas; Bob loses 500,000 USDC plus the burned shares."
+      ],
+      "why": "The convenience exit only settles balances already sitting in LiquidInfrastructureERC20; it never calls withdrawFromManagedNFTs or otherwise checkpoints revenue accrued in managed NFTs. A remaining holder can therefore capture the exiting holder's earned share. burnFromAndDistribute has the same ordering for an allowance-based exit."
+    },
+    "L-03": {
+      "title": "mintAndDistribute gives new supply a pro-rata claim on revenue accrued before the mint",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L303",
+      "path": [
+        "Existing holders own 1,000,000 shares. Managed NFTs have already earned 1,000,000 USDC that has not yet been collected; the ERC20's on-hand USDC balance is zero.",
+        "The owner calls mintAndDistribute(newInvestor, 500,000e18). The wrapper distributes only the zero on-hand balance to existing holders and then mints 500,000 shares, making the new investor one third of the 1,500,000-share supply.",
+        "A keeper calls withdrawFromAllManagedNFTs and then distribute. The new investor receives 333,333 USDC of the pre-mint revenue, while existing holders receive 666,667 USDC instead of the 1,000,000 USDC they would have received if collection had happened before the mint.",
+        "The entrant's on-chain gain is 333,333 USDC of previously accrued revenue for the mint price plus gas; existing holders lose the same 333,333 USDC."
+      ],
+      "why": "mintAndDistribute sequences only distributeToAllHolders and mint. It does not gather managed-NFT revenue or otherwise exclude revenue accrued before the new supply from the next entitlement snapshot. The new supply is therefore rewarded from value earned by the old supply, diluting existing holders; the same missing collection step affects the exit side in L-02."
+    }
+  }
+}

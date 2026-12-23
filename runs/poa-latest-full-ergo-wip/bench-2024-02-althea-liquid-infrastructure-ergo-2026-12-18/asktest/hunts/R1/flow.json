@@ -1,0 +1,51 @@
+{
+  "by": "amazon-ergo",
+  "lens": "flow",
+  "round": 1,
+  "surfaces": [
+    {
+      "what": "Trace share acquisition, distribution and exit as one sequence. The epoch fixes revenue and supply at entry, but pays the recipient's live share balance at batch execution; check whether the transfer lock can be entered and exited around an atomic acquisition without a holding-period check.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L222"
+    },
+    {
+      "what": "Follow a partially advanced nextWithdrawal through managed-NFT removals. The cursor is written only after external calls and releaseManagedNFT mutates the same array, so test every ordering of partial withdrawal, one or more releases, and the equality-based reset.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L380"
+    },
+    {
+      "what": "Follow AccountId and its ERC20 balances through releaseManagedNFT into the new owner's NFT withdrawal calls. Determine whether custody of accrued revenue moves before the ERC20 has collected or checkpointed it for holders.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L413"
+    },
+    {
+      "what": "Exercise the managed-collection to distribution interlock: collection is blocked only by LockedForDistribution, while distribution can start after a partial collection. Check whether a keeper can choose which NFT balances enter an epoch and strand the remainder for a different holder set.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L360"
+    },
+    {
+      "what": "Trace the threshold token array returned by a managed NFT into the ERC20 collection call and then into the independent distributable-token list, including balances that arrive under a token not present in either list.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L376"
+    }
+  ],
+  "leads": {
+    "L-01": {
+      "title": "Multiple managed-NFT releases can strand nextWithdrawal above the array length and stop collection",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L380",
+      "path": [
+        "ManagedNFTs has five entries. A permissionless keeper calls withdrawFromManagedNFTs(4), which processes four entries and leaves nextWithdrawal == 4.",
+        "Before any further withdrawal call, the owner releases two managed NFTs. Each release transfers AccountId and swap-and-pop removes an array entry, so ManagedNFTs.length becomes 3 while nextWithdrawal remains 4.",
+        "Every later withdrawal computes limit = min(numWithdrawals + 4, 3) = 3. The loop initializes i = 4, its i < 3 condition is false, and nextWithdrawal is assigned the unchanged i value 4.",
+        "The reset check nextWithdrawal == ManagedNFTs.length is 4 == 3, so it never fires. Collection remains stuck until the owner can add enough NFTs to make the array length at least 4; if the released NFTs went to third parties and no replacement NFTs are available, collection stays halted and their revenue cannot reach holder distributions."
+      ],
+      "why": "releaseManagedNFT mutates the collection array without maintaining the withdrawal cursor, and the withdrawal path resets only on equality. A cursor strictly greater than the array length is an absorbing state: no loop iteration advances it and the reset branch cannot execute. This is stronger than the one-release case where the cursor equals the shortened length and the next call resets after skipping a cycle."
+    },
+    "L-02": {
+      "title": "Releasing a managed NFT transfers its undistributed revenue to the new owner",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L413",
+      "path": [
+        "A managed LiquidInfrastructureNFT holds revenue tokens that withdrawFromManagedNFTs has not yet pulled into the ERC20.",
+        "The ERC20 owner, including a stolen owner key, calls releaseManagedNFT(nft, attacker). The ERC20 transfers AccountId to attacker and removes the NFT without first collecting or checkpointing the NFT's ERC20 balances.",
+        "Attacker is now ownerOf(AccountId). It calls LiquidInfrastructureNFT.withdrawBalances(tokens), or withdrawBalancesTo(tokens, attacker), passes the owner-or-approved check, and receives the NFT's full balances of the selected tokens.",
+        "The NFT is no longer in ManagedNFTs, so the ERC20 cannot collect that revenue later. Value that would have funded holder distributions goes to the release recipient instead."
+      ],
+      "why": "The release flow transfers account custody together with every ERC20 balance still held by that account, and no on-chain step requires the NFT to be empty or settles its accrued revenue to the ERC20 first. This is a trusted-role/K1 path rather than an unprivileged attack, but the ERC20 owner's release power can move all accrued holder revenue in one call."
+    }
+  }
+}

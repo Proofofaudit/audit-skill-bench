@@ -1,0 +1,49 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 463.64ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> fixed/contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> fixed/contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> fixed/contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 3 tests for test/H2BoundaryL03.t.sol:H2BoundaryL03Test
+[PASS] test_H2BoundaryL03_Control_NoRebasePaysEveryHolderInFull() (gas: 7037309)
+[FAIL: next call did not revert as expected] test_H2BoundaryL03_NegativeRebaseAfterEarlyBatchLocksLaterHolders() (gas: 7335068)
+[FAIL] test_H2BoundaryL03_PartialDeliveryAfterRebaseAllocatesLossByOrder() (gas: 7596727)
+Logs:
+  Error: middle holder gets only leftovers
+  Error: a == b not satisfied [uint]
+        Left: 25
+       Right: 50
+  Error: last holder bears the rest
+  Error: a == b not satisfied [uint]
+        Left: 25
+       Right: 0
+
+Suite result: FAILED. 1 passed; 2 failed; 0 skipped; finished in 1.49ms (2.11ms CPU time)
+
+Ran 1 test suite in 3.20ms (1.49ms CPU time): 1 tests passed, 2 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/H2BoundaryL03.t.sol:H2BoundaryL03Test
+[FAIL: next call did not revert as expected] test_H2BoundaryL03_NegativeRebaseAfterEarlyBatchLocksLaterHolders() (gas: 7335068)
+[FAIL] test_H2BoundaryL03_PartialDeliveryAfterRebaseAllocatesLossByOrder() (gas: 7596727)
+
+Encountered a total of 2 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

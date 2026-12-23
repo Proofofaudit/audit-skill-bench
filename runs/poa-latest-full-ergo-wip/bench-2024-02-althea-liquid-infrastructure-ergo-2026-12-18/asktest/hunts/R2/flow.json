@@ -1,0 +1,36 @@
+{
+  "by": "amazon-ergo",
+  "lens": "flow",
+  "round": 2,
+  "surfaces": [
+    {
+      "what": "Trace the three supply wrappers across the due/not-due and already-active epoch states, including a revenue-token callback during the inner distribute call and the mint or burn that follows it. Check whether the wrapper's outer frame can observe a different lock, cursor, or accrued-revenue state after distribute returns. The missing managed-revenue settlement is already raised in R1.economic.L-02/L-03; the callback surface is R1.asymmetry.L-09.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L303"
+    },
+    {
+      "what": "Follow a managed NFT's threshold read, balance reads, token transfers, cursor write, and subsequent distribution snapshot as one cross-contract sequence. Exercise partial collection followed by distribution, and a token callback that starts or reenters settlement before the outer withdrawal writes nextWithdrawal. The reentrant cursor/epoch interleavings are R1.asymmetry.L-09, while threshold/distribution-list mismatch is R2.asymmetry.L-02.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L360"
+    },
+    {
+      "what": "Interleave owner add/release operations with permissionless partial withdrawals and with an active distribution. Track AccountId custody, the swap-and-pop array mutation, and nextWithdrawal across each ordering, including release during LockedForDistribution and re-adding an NFT after its custody changes. These orderings are covered by R1.asymmetry.L-05 through L-08, R1.flow.L-01/L-02, and the R2 economic release-race surface.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L408"
+    },
+    {
+      "what": "Follow AccountId and its approvals through transfer into ERC20 custody, managed collection, release, and a later withdrawal or recovery by the new owner. Check whether an old token approval or operator approval survives the ownership transition, and whether threshold/recovery authority can be exercised by anyone other than the current owner while managed. Approval drainage is R1.trust.L-01 and the missing managed forwarding path is R1.asymmetry.L-08.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L157"
+    },
+    {
+      "what": "Trace zero-value transferFrom and burn calls through the holder-registry hooks into a later distribution, then follow full exit and re-entry through the swap-and-pop removal. Test whether any sequence creates a zero-balance or duplicate recipient whose payout transfer can change the cursor or epoch state beyond the registry corruption already raised. Zero-value registration, zero-address entries, duplicate payouts, and stale-entry cleanup are R1.asymmetry.L-01/L-02/L-10 and R2.asymmetry.L-01.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L142"
+    },
+    {
+      "what": "Attack the live reads made by an in-flight epoch: process one batch, change holder allowlist status or the distributable-token array, then resume and finish. Include a keeper choosing the batch boundary around each owner update and a token whose balanceOf or transfer behavior changes between the snapshot and later batches. Live-list/allowlist effects are R1.asymmetry.L-03/L-04 and R1.first-principles.L-01; changed transfer delivery is R2.boundary.L-02/L-03.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L216"
+    },
+    {
+      "what": "Follow a revenue token that is also the ERC20 share token through managed collection and into the payout loop, and compare it with a distributable entry that is a managed NFT or another non-ERC20 address. Check whether the share-token transfer lock or holder hooks can be entered from the payout itself and whether an invalid balanceOf call has a distinct recovery path. The self-token payout deadlock is R2.asymmetry.L-03; invalid threshold tokens are R1.boundary.L-05.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L271"
+    }
+  ],
+  "leads": {}
+}

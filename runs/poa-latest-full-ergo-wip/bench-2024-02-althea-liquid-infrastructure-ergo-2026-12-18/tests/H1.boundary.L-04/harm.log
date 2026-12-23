@@ -1,0 +1,12 @@
+Compiling 1 files with Solc 0.8.12
+Solc 0.8.12 finished in 342.69ms
+Compiler run successful!
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 3 tests for test/H1BoundaryL04.t.sol:H1BoundaryL04Test
+[PASS] test_H1BoundaryL04_Control_StandardTokenWithdrawal() (gas: 86450)
+[PASS] test_H1BoundaryL04_NoReturnTokenBalancePermanentlyLocked() (gas: 352109)
+[PASS] test_H1BoundaryL04_NoReturnTransferSucceedsWithEmptyReturndata() (gas: 64660)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.12ms (668.64µs CPU time)
+
+Ran 1 test suite in 3.26ms (1.12ms CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)

@@ -1,0 +1,36 @@
+{
+  "by": "amazon-ergo",
+  "lens": "numerical",
+  "round": 2,
+  "surfaces": [
+    {
+      "what": "_beginDistribution snapshots a token balance B and supply S, stores q = B / S, and distribute later pays q * holderBalance. Check the exact upper bound q * H <= B when H <= S: with B = 3 and S = 3, H = 3 pays 3; with B = type(uint256).max and S = 3, H = 3 pays B exactly because 2^256 - 1 is divisible by 3; with S = 2, H = 2 pays 2^256 - 2. No product overflow appears for a unique registry; duplicate entries and the floor-before-multiply loss are already-raised paths.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275"
+    },
+    {
+      "what": "The entitlement formula reuses a remainder below S on later epochs. Track B = 1,000, S = 3, H1 = 1, H2 = 2: q = 333, the epoch pays 333 + 666 = 999, leaves 1, and the next unchanged epoch computes q = 0 and pays 0. This is the already-raised raw-unit floor lead, so no separate lead is recorded; the multiplication itself does not create a second scaling error.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275"
+    },
+    {
+      "what": "Both batch loops add a caller value to a saved cursor before Math.min. For distribute at nextDistributionRecipient = 1, numDistributions = 0 and type(uint256).max respectively give a rejected zero call and a checked-addition revert; a smaller value resumes at index 1. For withdrawal, nextWithdrawal = 1, numWithdrawals = type(uint256).max reverts only that call, while 1 processes index 1. The revert does not alter the cursor or another caller's batch, so this is not a lead; equality reset and stale cursor paths are already raised.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L208"
+    },
+    {
+      "what": "_afterTokenTransfer removes a zero-balance sender by swapping in holders[length - 1], popping, and incrementing i. Test length 1 with [from], length 2 with [from, other], and length 3 with [from, other, from]. The single entry is removed safely; the third case moves the duplicate from index 2 to index 0, skips it, and leaves it behind. That duplicate/exited-entry cleanup failure and its payout multiplication are already raised, and no new index arithmetic effect appears.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L171"
+    },
+    {
+      "what": "_isPastMinDistributionPeriod returns false at totalSupply = 0 or holders.length = 0, and otherwise compares elapsed blocks with MinDistributionPeriod. At the exact boundary elapsed = period it is true. Values 0 and type(uint256).max are already raised as permanent mint/burn or distribution failures; period = 1 with distribution and mint/burn in the same block gives elapsed 0 and permits the wrapper's supply change. No additional block-count rounding or underflow path was found.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L243"
+    },
+    {
+      "what": "LiquidInfrastructureNFT._withdrawBalancesTo writes amounts[i] from the pre-transfer balance and skips balance = 0. For threshold list [T, T] with NFT balance 100, the first entry transfers 100 and records 100, the second reads 0 and records 0; there is no double withdrawal. For threshold list [T, U], either full balance is transferred independently unless T's return behavior reverts, which is already raised. True-returning short delivery is the already-raised boundary lead, and no separate amount/index mismatch appears.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L174"
+    },
+    {
+      "what": "setThresholds replaces two parallel arrays after requiring equal lengths. Lengths 0, 1, and 2 preserve index alignment; unequal lengths revert before deleting or pushing; a duplicate token at indices 0 and 1 produces two independent threshold records but does not itself move EVM balances. The managed collector's use of these threshold indices and missing-token paths are already raised, and no new arithmetic defect follows from the accepted uint256 threshold amounts 0, 1, or type(uint256).max.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L108"
+    }
+  ],
+  "leads": {}
+}

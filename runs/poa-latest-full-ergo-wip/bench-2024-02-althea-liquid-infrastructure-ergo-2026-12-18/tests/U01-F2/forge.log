@@ -1,0 +1,51 @@
+Compiling 1 files with Solc 0.8.12
+Solc 0.8.12 finished in 394.74ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 24 tests for test/U01F2.t.sol:U01F2Test
+[PASS] test_AfterTransferRemovalLeavesStaleEntryThatDuplicatesReentry() (gas: 486873)
+[PASS] test_BurnAndDistributePermissionlessButMintAndDistributeOnlyOwner() (gas: 228394)
+[PASS] test_BurnFromAndDistributePermissionlessWithAllowanceButMintAndDistributeOnlyOwner() (gas: 280795)
+[PASS] test_ConstructorKeepsUnownedManagedNFTWithoutRemovalPath() (gas: 8039852)
+[PASS] test_DirectDistributePermissionlessWhileMintAndDistributeOnlyOwner() (gas: 293625)
+[PASS] test_DistributableListCanChangeDuringActiveEpoch() (gas: 1333127)
+[PASS] test_DistributeAllPermissionlessWhileMintAndDistributeOnlyOwner() (gas: 293214)
+[PASS] test_DistributeToAllHoldersCannotBypassDueCheckWithHolders() (gas: 192402)
+[PASS] test_DuplicateManagedNFTLeavesUnremovableBrokenEntry() (gas: 279146)
+[PASS] test_DuplicateRevenueTokenEntryOvercommitsEpoch() (gas: 456539)
+[PASS] test_FalseReturnTokenPayoutIsSkippedAndEpochCloses() (gas: 5586654)
+[PASS] test_GuardBurnAndDistributeCompletesEpochBeforeBurn() (gas: 395359)
+[PASS] test_GuardBurnFromAndDistributeCompletesEpochAndUsesAllowance() (gas: 470410)
+[PASS] test_OneRevertingRevenueTokenBlocksWholeBatch() (gas: 1187006)
+[PASS] test_RawUnitEntitlementCanZeroOutRealisticRevenue() (gas: 342971)
+[PASS] test_ReleaseNFTOnlyOwnerWhileOrdinaryTransferPermissionless() (gas: 272849)
+[PASS] test_ReleaseNFTOnlyOwnerWhilePartialWithdrawPermissionless() (gas: 96942)
+[PASS] test_ReleaseNFTOnlyOwnerWhileTransferFromUsesAllowance() (gas: 325151)
+[PASS] test_ReleaseNFTOnlyOwnerWhileWithdrawAllPermissionless() (gas: 96488)
+[PASS] test_ReleaseUnmanagedNFTSucceedsWithoutRemovingEntry() (gas: 3377619)
+[PASS] test_ZeroBurnAddsZeroAddressHolderAndApprovalMakesDistributionRevert() (gas: 484437)
+[PASS] test_ZeroBurnAppendsZeroAddressToHolderRegistry() (gas: 196682)
+[PASS] test_ZeroMinimumPeriodPermanentlyBlocksMintAndBurnAfterFirstDistribution() (gas: 5019920)
+[PASS] test_ZeroTransferCreatesDuplicateRewardEntries() (gas: 649018)
+Suite result: ok. 24 passed; 0 failed; 0 skipped; finished in 2.36ms (7.33ms CPU time)
+
+Ran 1 test suite in 3.52ms (2.36ms CPU time): 24 tests passed, 0 failed, 0 skipped (24 total tests)

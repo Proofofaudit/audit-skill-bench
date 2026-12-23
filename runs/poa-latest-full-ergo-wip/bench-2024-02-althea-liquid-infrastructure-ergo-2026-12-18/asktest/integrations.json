@@ -1,0 +1,256 @@
+{
+ "schemaVersion": "poa-ask-integrations-v1",
+ "status": "checked",
+ "integrations": [
+  {
+   "id": "erc20",
+   "name": "ERC20 and ERC20-like chain-native tokens",
+   "checks": [
+    {
+     "id": "fee-on-transfer",
+     "class": "token_integration",
+     "question": "Is the amount credited the amount received (balance after minus balance before), not the amount requested? Not-applicable (cite the doc) when protocol.json trustModel.acceptedTokens excludes fee-on-transfer tokens."
+    },
+    {
+     "id": "rebasing",
+     "class": "token_integration",
+     "question": "Can the token balance change without a transfer (rebase up or down), so stored amounts drift from the real balance? Not-applicable (cite the doc) when protocol.json trustModel.acceptedTokens excludes rebasing tokens."
+    },
+    {
+     "id": "return-value",
+     "class": "token_integration",
+     "question": "Is the return value of transfer/transferFrom/approve handled (SafeERC20 or an explicit check), including tokens that return nothing or false? Not-applicable (cite the doc) when protocol.json trustModel.acceptedTokens excludes such tokens."
+    },
+    {
+     "id": "approve-nonzero",
+     "class": "token_integration",
+     "question": "Does approve go from a non-zero allowance to another non-zero one? Some tokens revert on that; reset to 0 or use forceApprove. Not-applicable (cite the doc) when protocol.json trustModel.acceptedTokens excludes such tokens."
+    },
+    {
+     "id": "blocklist-pause",
+     "class": "dos_gas",
+     "question": "Can a token blocklist or pause on one address (a user, a receiver, this contract) make a shared step revert and stop other users' exits? Not-applicable (cite the doc) when protocol.json trustModel.acceptedTokens excludes tokens with blocklists or pauses."
+    },
+    {
+     "id": "balance-accounting",
+     "class": "donation_attack",
+     "question": "Is balanceOf(address(this)) used as accounting (shares, prices, totals)? A direct transfer moves it without the protocol's own call."
+    },
+    {
+     "id": "native-token-rules",
+     "class": "token_integration",
+     "question": "For chain-native tokens with their own transfer rules (transfer policies, authorisation lists), is every path that moves the token, including refunds, liquidations and emergency exits, allowed by those rules? Not-applicable (cite the doc) when protocol.json trustModel.acceptedTokens excludes such tokens."
+    }
+   ],
+   "sites": [
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "burnAndDistribute(uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0x1b7333c1",
+     "callee": "IERC20.balanceOf",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "burnAndDistribute(uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0x1b7333c1",
+     "callee": "IERC20.transfer",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "burnFromAndDistribute(address,uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0x683963cc",
+     "callee": "IERC20.balanceOf",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "burnFromAndDistribute(address,uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0x683963cc",
+     "callee": "IERC20.transfer",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "distribute(uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0x91c05b0b",
+     "callee": "IERC20.balanceOf",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "distribute(uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0x91c05b0b",
+     "callee": "IERC20.transfer",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "distributeToAllHolders()",
+     "functionId": "source-liquidinfrastructureerc20:0x885138df",
+     "callee": "IERC20.balanceOf",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "distributeToAllHolders()",
+     "functionId": "source-liquidinfrastructureerc20:0x885138df",
+     "callee": "IERC20.transfer",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "mintAndDistribute(address,uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0x61e390cb",
+     "callee": "IERC20.balanceOf",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "mintAndDistribute(address,uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0x61e390cb",
+     "callee": "IERC20.transfer",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "withdrawFromAllManagedNFTs()",
+     "functionId": "source-liquidinfrastructureerc20:0x60676ff3",
+     "callee": "IERC20.balanceOf",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "withdrawFromAllManagedNFTs()",
+     "functionId": "source-liquidinfrastructureerc20:0x60676ff3",
+     "callee": "IERC20.transfer",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "withdrawFromManagedNFTs(uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0xa34ae588",
+     "callee": "IERC20.balanceOf",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": "withdrawFromManagedNFTs(uint256)",
+     "functionId": "source-liquidinfrastructureerc20:0xa34ae588",
+     "callee": "IERC20.transfer",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": null,
+     "functionId": null,
+     "callee": "import:IERC20",
+     "detectedBy": "import"
+    },
+    {
+     "contractId": "source-liquidinfrastructurenft",
+     "contract": "LiquidInfrastructureNFT",
+     "function": "withdrawBalances(address[])",
+     "functionId": "source-liquidinfrastructurenft:0x8b702802",
+     "callee": "IERC20.balanceOf",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructurenft",
+     "contract": "LiquidInfrastructureNFT",
+     "function": "withdrawBalances(address[])",
+     "functionId": "source-liquidinfrastructurenft:0x8b702802",
+     "callee": "IERC20.transfer",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructurenft",
+     "contract": "LiquidInfrastructureNFT",
+     "function": "withdrawBalancesTo(address[],address)",
+     "functionId": "source-liquidinfrastructurenft:0xcb0e095c",
+     "callee": "IERC20.balanceOf",
+     "detectedBy": "outbound"
+    },
+    {
+     "contractId": "source-liquidinfrastructurenft",
+     "contract": "LiquidInfrastructureNFT",
+     "function": "withdrawBalancesTo(address[],address)",
+     "functionId": "source-liquidinfrastructurenft:0xcb0e095c",
+     "callee": "IERC20.transfer",
+     "detectedBy": "outbound"
+    }
+   ],
+   "detectedBy": [
+    "import",
+    "outbound"
+   ]
+  },
+  {
+   "id": "nft-callbacks",
+   "name": "Safe NFT transfers (receiver callbacks)",
+   "checks": [
+    {
+     "id": "callback-reentrancy",
+     "class": "reentrancy",
+     "question": "onERC721Received / onERC1155Received gives the receiver control mid-function: is all state updated before the transfer?"
+    },
+    {
+     "id": "callback-dos",
+     "class": "dos_gas",
+     "question": "A receiver that reverts blocks the transfer: does that lock a queue or other users' funds?"
+    }
+   ],
+   "sites": [
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "contract": "LiquidInfrastructureERC20",
+     "function": null,
+     "functionId": null,
+     "callee": "import:IERC721Receiver",
+     "detectedBy": "import"
+    },
+    {
+     "contractId": "source-liquidinfrastructurenft",
+     "contract": "LiquidInfrastructureNFT",
+     "function": null,
+     "functionId": null,
+     "callee": "import:IERC721",
+     "detectedBy": "import"
+    },
+    {
+     "contractId": "source-liquidinfrastructurenft",
+     "contract": "LiquidInfrastructureNFT",
+     "function": null,
+     "functionId": null,
+     "callee": "import:IERC721Receiver",
+     "detectedBy": "import"
+    }
+   ],
+   "notes": [
+    "safeTransferFrom and _safeMint call onERC721Received on contract receivers, handing them control before the caller's function finishes.",
+    "A receiver can return the wrong selector or revert to block a transfer, on purpose, at a time it chooses.",
+    "Plain transferFrom skips the callback, so NFTs sent that way to a contract that cannot move them are stuck."
+   ],
+   "detectedBy": [
+    "import"
+   ]
+  }
+ ],
+ "notExternal": []
+}

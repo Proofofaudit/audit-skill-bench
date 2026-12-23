@@ -1,0 +1,39 @@
+{
+ "schemaVersion": "poa-gap-forkdiff-lock-v1",
+ "createdAt": "2026-12-18T13:34:11+00:00",
+ "maxTags": 15,
+ "bases": {
+  "openzeppelin": {
+   "repo": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+   "source": "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/forkdiff/upstream/openzeppelin-tarball",
+   "dir": "forkdiff/upstream/openzeppelin-tarball",
+   "ref": "9b80e848115df61bacf33b5d7c3117dddb25781f",
+   "refKind": "commit",
+   "commit": "9b80e848115df61bacf33b5d7c3117dddb25781f",
+   "head": "HEAD",
+   "headCommit": "9b80e848115df61bacf33b5d7c3117dddb25781f",
+   "ratio": 0.4756,
+   "candidatesChecked": 1,
+   "files": [
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "file": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+     "upstreamPath": "contracts/token/ERC20/ERC20.sol",
+     "ratio": 0.4408
+    },
+    {
+     "contractId": "source-liquidinfrastructureerc20",
+     "file": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+     "upstreamPath": "contracts/access/Ownable.sol",
+     "ratio": 0.6316
+    },
+    {
+     "contractId": "source-liquidinfrastructurenft",
+     "file": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+     "upstreamPath": "contracts/token/ERC721/ERC721.sol",
+     "ratio": 0.3543
+    }
+   ]
+  }
+ }
+}

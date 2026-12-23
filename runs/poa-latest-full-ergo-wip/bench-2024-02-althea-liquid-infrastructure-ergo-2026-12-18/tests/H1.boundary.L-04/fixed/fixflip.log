@@ -1,0 +1,38 @@
+Compiling 44 files with Solc 0.8.12
+Solc 0.8.12 finished in 362.27ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 3 tests for test/H1BoundaryL04.t.sol:H1BoundaryL04Test
+[PASS] test_H1BoundaryL04_Control_StandardTokenWithdrawal() (gas: 87804)
+[FAIL: next call did not revert as expected] test_H1BoundaryL04_NoReturnTokenBalancePermanentlyLocked() (gas: 77583)
+[PASS] test_H1BoundaryL04_NoReturnTransferSucceedsWithEmptyReturndata() (gas: 64660)
+Suite result: FAILED. 2 passed; 1 failed; 0 skipped; finished in 1.03ms (546.76µs CPU time)
+
+Ran 1 test suite in 3.33ms (1.03ms CPU time): 2 tests passed, 1 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/H1BoundaryL04.t.sol:H1BoundaryL04Test
+[FAIL: next call did not revert as expected] test_H1BoundaryL04_NoReturnTokenBalancePermanentlyLocked() (gas: 77583)
+
+Encountered a total of 1 failing tests, 2 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

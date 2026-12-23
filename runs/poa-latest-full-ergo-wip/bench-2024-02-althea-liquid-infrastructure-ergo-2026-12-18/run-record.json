@@ -1,0 +1,15 @@
+{
+  "auditId": "2024-02-althea-liquid-infrastructure",
+  "veersecCommit": "ca10dfc31fc64188fec1760da58117cd754fd12e",
+  "skill": "poa-gap-audit",
+  "mode": "deep",
+  "route": "units",
+  "model": "amazon-ergo",
+  "deviations": [
+    "single model: user required Amazon Ergo only",
+    "no RPC: forks not-checked",
+    "own entry: 3d import-leads skipped"
+  ],
+  "blindNote": "session-blind, not unseen-by-the-team: these 4 keys were opened earlier by the solo-run scorers",
+  "startedAt": "2026-12-18T04:34:21Z"
+}

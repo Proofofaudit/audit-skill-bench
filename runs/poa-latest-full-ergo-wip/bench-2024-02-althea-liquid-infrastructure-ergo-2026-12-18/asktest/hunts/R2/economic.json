@@ -1,0 +1,32 @@
+{
+  "by": "amazon-ergo",
+  "lens": "economic",
+  "round": 2,
+  "surfaces": [
+    {
+      "what": "Price a just-in-time entry through an allowlisted share transfer or borrowed shares: acquire immediately before a collection/distribution snapshot, receive the epoch payout, and exit afterwards. Separate any on-chain gain from an assumed secondary-market mispricing or borrowing cost.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L198"
+    },
+    {
+      "what": "Attack the allowance-based exit as a remaining holder: sequence burnFromAndDistribute with permissionless NFT collection and distribution, and measure whether a spender can force a victim out before accrued NFT revenue is settled.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L340"
+    },
+    {
+      "what": "Race permissionless managed-NFT collection against an owner release, including a nonzero withdrawal cursor. Determine who receives balances already held by the NFT and whether a share holder can profit for gas by choosing the collection/release order.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L360"
+    },
+    {
+      "what": "Use keeper-selected distribution batches and the transfer lock to delay exits across revenue arrivals or a rebase, then check whether the ordering produces a transferable gain rather than only a temporary liveness cost.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L208"
+    },
+    {
+      "what": "Follow callback-capable revenue tokens through NFT withdrawal and holder payout, looking for a reentrant sequence that extracts value before cursors, ownership, or the distribution lock are updated.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L177"
+    },
+    {
+      "what": "Test zero-balance epoch starts as an economic clock manipulation: complete an epoch with no distributable balances, then mint, burn, collect, or trade around the reset LastDistribution and compare value across the actors.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L243"
+    }
+  ],
+  "leads": {}
+}

@@ -1,0 +1,791 @@
+{
+  "by": "ergo-U03-F2-q0026",
+  "model": "amazon-ergo",
+  "deviation": "single model: user required Amazon Ergo only",
+  "unit": "U03",
+  "finder": "F2",
+  "entryPoints": {
+    "source-liquidinfrastructurenft:0xbb62860d": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L46-L46",
+      "note": "Version is a constant uint256 set to 1; I checked that no state, caller or arithmetic exists for a look-alike token, whitelist, or configuration bug to alter."
+    },
+    "source-liquidinfrastructurenft:0x6cf324ef": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L53-L53",
+      "note": "AccountId is a constant uint256 fixed at 1; I checked that the ownership and approval helpers consume this identifier rather than an input-derived token id."
+    },
+    "source-liquidinfrastructurenft:0x9c3977b5": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L84-L91",
+      "note": "getThresholds returns thresholdErc20s and thresholdAmounts as memory arrays; I checked that setThresholds maintains their index alignment and callers cannot mutate storage through these copies."
+    },
+    "source-liquidinfrastructurenft:0x570fa5bc": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L108-L125",
+      "note": "onlyOwnerOrApproved gates setThresholds, which checks equal lengths before deleting and repopulating both arrays; I found that arbitrary token addresses and unbounded array lengths are accepted before ThresholdsChanged is emitted.",
+      "qa": {
+        "inputs": {
+          "v": "issue",
+          "finding": "f-09"
+        },
+        "zero": {
+          "v": "issue",
+          "finding": "f-08"
+        },
+        "events": {
+          "v": "ok",
+          "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L124",
+          "quote": "emit ThresholdsChanged(newErc20s, newAmounts);"
+        },
+        "rounding": {
+          "v": "none",
+          "why": "The setter performs no division, mulDiv, shift, or other rounding operation while copying the supplied arrays."
+        },
+        "returns": {
+          "v": "ok",
+          "where": "liquid-infrastructure/contracts/OwnableApprovableERC721.sol#L37",
+          "quote": "if (_isApprovedOrOwner(_msgSender(), tokenId)) {"
+        }
+      }
+    },
+    "source-liquidinfrastructurenft:0x8b702802": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L135-L142",
+      "note": "withdrawBalances checks _isApprovedOrOwner, fixes the destination with ownerOf(AccountId), and calls _withdrawBalancesTo; I followed each live balanceOf and transfer, where one reverting token aborts the whole batch.",
+      "qa": {
+        "inputs": {
+          "v": "ok",
+          "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L137",
+          "quote": "_isApprovedOrOwner(_msgSender(), AccountId),"
+        },
+        "zero": {
+          "v": "ok",
+          "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L178",
+          "quote": "if (balance > 0) {"
+        },
+        "events": {
+          "v": "issue",
+          "finding": "f-02"
+        },
+        "rounding": {
+          "v": "none",
+          "why": "This withdrawal path performs no division, multiplication, mulDiv, or shift on balances or amounts."
+        },
+        "returns": {
+          "v": "issue",
+          "finding": "f-01"
+        }
+      }
+    },
+    "source-liquidinfrastructurenft:0xcb0e095c": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L153-L162",
+      "note": "withdrawBalancesTo checks _isApprovedOrOwner but forwards the caller-selected destination without a zero check; _withdrawBalancesTo then reads live balances and requires the transfer boolean for each nonzero amount.",
+      "qa": {
+        "inputs": {
+          "v": "issue",
+          "finding": "f-07"
+        },
+        "zero": {
+          "v": "issue",
+          "finding": "f-07"
+        },
+        "events": {
+          "v": "issue",
+          "finding": "f-02"
+        },
+        "rounding": {
+          "v": "none",
+          "why": "The function and its helper only read balances and loop over tokens, with no division, mulDiv, or right shift."
+        },
+        "returns": {
+          "v": "issue",
+          "finding": "f-01"
+        }
+      }
+    },
+    "source-liquidinfrastructurenft:0xbfe9d757": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L203-L205",
+      "note": "recoverAccount is restricted by onlyOwner(AccountId) and only emits TryRecover; I checked that approved operators cannot call it and no balance or synchronous recovery state transition occurs.",
+      "qa": {
+        "inputs": {
+          "v": "none",
+          "why": "The function takes no parameters, so there is no calldata address, amount, or array requiring validation."
+        },
+        "zero": {
+          "v": "none",
+          "why": "No amount, index, address, or other caller-controlled value can be zero on this entry point."
+        },
+        "events": {
+          "v": "ok",
+          "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L204",
+          "quote": "emit TryRecover();"
+        },
+        "rounding": {
+          "v": "none",
+          "why": "The recovery signal performs no arithmetic, division, multiplication, or shifting."
+        },
+        "returns": {
+          "v": "none",
+          "why": "The function has no return value and calls no other contract; it only emits the recovery event."
+        }
+      }
+    },
+    "source-liquidinfrastructurenft:0x01ffc9a7": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L51-L56",
+      "note": "supportsInterface combines IERC721, IERC721Metadata, and ERC165's super result; I checked that the interfaceId comparisons are view-only and perform no storage write or external call."
+    },
+    "source-liquidinfrastructurenft:0x70a08231": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L61-L64",
+      "note": "balanceOf rejects the zero address and returns _balances[owner]; I checked that it exposes the ERC721 ownership count without transfers, external valuation, or state changes."
+    },
+    "source-liquidinfrastructurenft:0x6352211e": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L69-L73",
+      "note": "ownerOf loads _owners[tokenId] and reverts when the owner is the zero address; I checked that callers receive current ownership rather than a cached or external account."
+    },
+    "source-liquidinfrastructurenft:0x06fdde03": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L78-L80",
+      "note": "name returns the constructor-set _name string; I checked that this getter has no arithmetic, caller check, external call, or state change."
+    },
+    "source-liquidinfrastructurenft:0x95d89b41": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L85-L87"
+    },
+    "source-liquidinfrastructurenft:0xc87b56dd": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L92-L97",
+      "note": "tokenURI requires _exists(tokenId), then calls _baseURI and Strings.toString; because LiquidInfrastructureNFT never overrides _baseURI, the empty baseURI branch returns an empty string for token 1."
+    },
+    "source-liquidinfrastructurenft:0x095ea7b3": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L111-L121",
+      "note": "approve loads ownerOf(tokenId), rejects approval to the current owner, requires owner or operator authorization, and calls _approve; the zero address can clear an approval but unauthorized callers revert.",
+      "qa": {
+        "inputs": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L113",
+          "quote": "require(to != owner, \"ERC721: approval to current owner\");"
+        },
+        "zero": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L120",
+          "quote": "_approve(to, tokenId);"
+        },
+        "events": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L356",
+          "quote": "emit Approval(ERC721.ownerOf(tokenId), to, tokenId);"
+        },
+        "rounding": {
+          "v": "none",
+          "why": "Approval stores an address and emits an event, with no arithmetic or rounding path."
+        },
+        "returns": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L112",
+          "quote": "address owner = ERC721.ownerOf(tokenId);"
+        }
+      }
+    },
+    "source-liquidinfrastructurenft:0x081812fc": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L126-L130",
+      "note": "getApproved first requires _exists(tokenId), then returns _tokenApprovals[tokenId]; I checked that a nonexistent token cannot yield an approval that looks valid."
+    },
+    "source-liquidinfrastructurenft:0xa22cb465": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L135-L140",
+      "note": "setApprovalForAll rejects operator == _msgSender, writes _operatorApprovals for the caller, and emits ApprovalForAll; both true and false are accepted, while the zero operator cannot become a caller.",
+      "qa": {
+        "inputs": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L136",
+          "quote": "require(operator != _msgSender(), \"ERC721: approve to caller\");"
+        },
+        "zero": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L138",
+          "quote": "_operatorApprovals[_msgSender()][operator] = approved;"
+        },
+        "events": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L139",
+          "quote": "emit ApprovalForAll(_msgSender(), operator, approved);"
+        },
+        "rounding": {
+          "v": "none",
+          "why": "The setter stores a boolean and emits an event without arithmetic, division, or shifting."
+        },
+        "returns": {
+          "v": "none",
+          "why": "The function has no return value and makes no cross-contract call; it writes only the caller's operator mapping."
+        }
+      }
+    },
+    "source-liquidinfrastructurenft:0xe985e9c5": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L145-L147",
+      "note": "isApprovedForAll reads the nested _operatorApprovals mapping keyed by owner and operator; I checked that it performs no validation, mutation, or external call."
+    },
+    "source-liquidinfrastructurenft:0x23b872dd": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L152-L161",
+      "note": "transferFrom requires _isApprovedOrOwner for msg.sender and then calls _transfer, which checks from, nonzero to, and ownership before updating balances and clearing approval; no receiver callback is performed.",
+      "qa": {
+        "inputs": {
+          "v": "issue",
+          "finding": "f-04"
+        },
+        "zero": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L335",
+          "quote": "require(to != address(0), \"ERC721: transfer to the zero address\");"
+        },
+        "events": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L346",
+          "quote": "emit Transfer(from, to, tokenId);"
+        },
+        "rounding": {
+          "v": "none",
+          "why": "Ownership transfer only increments and decrements counts by one, with no division, mulDiv, or shift."
+        },
+        "returns": {
+          "v": "none",
+          "why": "The function calls only internal helpers and returns no value; no external contract return can be ignored."
+        }
+      }
+    },
+    "source-liquidinfrastructurenft:0x42842e0e": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L166-L172",
+      "note": "The three-argument safeTransferFrom delegates to the four-argument overload with empty bytes; authorization and _safeTransfer run there, so this wrapper adds no separate caller or receiver check.",
+      "qa": {
+        "inputs": {
+          "v": "issue",
+          "finding": "f-05"
+        },
+        "zero": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L335",
+          "quote": "require(to != address(0), \"ERC721: transfer to the zero address\");"
+        },
+        "events": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L346",
+          "quote": "emit Transfer(from, to, tokenId);"
+        },
+        "rounding": {
+          "v": "none",
+          "why": "The wrapper only delegates fixed arguments and performs no arithmetic, division, or rounding."
+        },
+        "returns": {
+          "v": "none",
+          "why": "This wrapper returns no value and directly delegates all execution to the four-argument overload."
+        }
+      }
+    },
+    "source-liquidinfrastructurenft:0xb88d4fde": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L177-L185",
+      "note": "The four-argument safeTransferFrom requires _isApprovedOrOwner, then _safeTransfer moves ownership before checking onERC721Received; the receiver gate depends on Address.isContract and caller-supplied _data.",
+      "qa": {
+        "inputs": {
+          "v": "issue",
+          "finding": "f-05"
+        },
+        "zero": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L335",
+          "quote": "require(to != address(0), \"ERC721: transfer to the zero address\");"
+        },
+        "events": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L346",
+          "quote": "emit Transfer(from, to, tokenId);"
+        },
+        "rounding": {
+          "v": "none",
+          "why": "The transfer path moves a single token id and has no division, mulDiv, shift, or amount rounding."
+        },
+        "returns": {
+          "v": "ok",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L376",
+          "quote": "try IERC721Receiver(to).onERC721Received(_msgSender(), from, tokenId, _data) returns (bytes4 retval) {"
+        }
+      }
+    }
+  },
+  "internals": {
+    "lib:Address.isContract(address)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L26-L36"
+    },
+    "lib:Address.sendValue(address,uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L54-L59"
+    },
+    "lib:Address.functionCall(address,bytes)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L79-L81"
+    },
+    "lib:Address.functionCall(address,bytes,string)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L89-L95"
+    },
+    "lib:Address.functionCallWithValue(address,bytes,uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L108-L114"
+    },
+    "lib:Address.functionCallWithValue(address,bytes,uint256,string)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L122-L133"
+    },
+    "lib:Address.functionStaticCall(address,bytes)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L141-L143"
+    },
+    "lib:Address.functionStaticCall(address,bytes,string)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L151-L160"
+    },
+    "lib:Address.functionDelegateCall(address,bytes)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L168-L170"
+    },
+    "lib:Address.functionDelegateCall(address,bytes,string)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L178-L187"
+    },
+    "lib:Address.verifyCallResult(bool,bytes,string)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Address.sol#L195-L215"
+    },
+    "lib:Strings.toString(uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol#L14-L34"
+    },
+    "lib:Strings.toHexString(uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol#L39-L50"
+    },
+    "lib:Strings.toHexString(uint256,uint256)": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/utils/Strings.sol#L55-L65"
+    }
+  },
+  "hints": {
+    "lint:source-liquidinfrastructurenft:guard:safeTransferFrom|transferFrom": {
+      "verdict": "issue",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L160",
+      "quote": "_transfer(from, to, tokenId);",
+      "why": "transferFrom reaches _transfer without _safeTransfer's receiver callback, so a non-receiver contract can be left holding an NFT it cannot move.",
+      "finding": "f-04"
+    },
+    "param:source-liquidinfrastructurenft:0xb88d4fde": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L184",
+      "quote": "_safeTransfer(from, to, tokenId, _data);",
+      "why": "The bytes are forwarded by _safeTransfer to the recipient's onERC721Received callback; _data is never decoded as a token, venue, mode, amount, or access-control selector."
+    },
+    "lint:source-liquidinfrastructurenft:eoa-check:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L375": {
+      "verdict": "issue",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L375",
+      "quote": "if (to.isContract()) {",
+      "why": "Address.isContract is false while a recipient constructor runs, so the safe receiver check is skipped for a contract that may lack ERC721 handling after deployment.",
+      "finding": "f-05"
+    },
+    "life:source-liquidinfrastructurenft": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L90",
+      "quote": "return (thresholdErc20s, thresholdAmounts);",
+      "why": "balanceOf exposes _balances for ownership queries, while getThresholds returns thresholdErc20s and thresholdAmounts for x/microtx and managed withdrawals, so all three written variables have live readers.",
+      "vars": [
+        {
+          "var": "_balances",
+          "why": "balanceOf reads the ownership count, and _transfer updates both sides of every move.",
+          "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L63"
+        },
+        {
+          "var": "thresholdAmounts",
+          "why": "getThresholds returns the complete array for off-chain threshold consumers and managed withdrawal configuration.",
+          "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L90"
+        },
+        {
+          "var": "thresholdErc20s",
+          "why": "getThresholds exposes the token list that x/microtx and withdrawFromManagedNFTs consume.",
+          "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L90"
+        }
+      ]
+    },
+    "past:source-liquidinfrastructurenft:0x6cf324ef#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L53",
+      "quote": "uint256 public constant AccountId = 1;",
+      "why": "AccountId is a compile-time constant with no token implementation, external call, balance, or transfer path for an impersonated ERC20 to affect."
+    },
+    "past:source-liquidinfrastructurenft:0x6cf324ef#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L53",
+      "quote": "uint256 public constant AccountId = 1;",
+      "why": "The constant contains no bins, liquidity shares, swap state, or arithmetic; it only fixes the token identifier consumed by access-control helpers."
+    },
+    "past:source-liquidinfrastructurenft:0x6cf324ef#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L53",
+      "quote": "uint256 public constant AccountId = 1;",
+      "why": "AccountId has no burn amount, negative delta, liquidity module, or burn operation in this getter, so the biswap accounting path cannot be reached."
+    },
+    "past:source-liquidinfrastructurenft:0xbb62860d#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L46",
+      "quote": "uint256 public constant Version = 1;",
+      "why": "This public constant only reports version 1 and never resolves, calls, or trusts an ERC20 implementation."
+    },
+    "past:source-liquidinfrastructurenft:0xbb62860d#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L46",
+      "quote": "uint256 public constant Version = 1;",
+      "why": "Version has no whitelist, default account, ownership check, or transaction-sender comparison that a hard-coded Hardhat key could bypass."
+    },
+    "past:source-liquidinfrastructurenft:0x095ea7b3#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L112",
+      "quote": "address owner = ERC721.ownerOf(tokenId);",
+      "why": "approve obtains the current owner from storage and has no oracle, price, swap, or pool input that could be manipulated."
+    },
+    "past:source-liquidinfrastructurenft:0x095ea7b3#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L113",
+      "quote": "require(to != owner, \"ERC721: approval to current owner\");",
+      "why": "The recipient restriction is only the current-owner inequality and owner/operator authorization; no cross-chain message or bridge claim is processed."
+    },
+    "past:source-liquidinfrastructurenft:0x095ea7b3#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L116",
+      "quote": "_msgSender() == owner || isApprovedForAll(owner, _msgSender()),",
+      "why": "Approval is decided entirely by owner and operator state, with no 1inch calldata, vault share conversion, or external adapter call."
+    },
+    "past:source-liquidinfrastructurenft:0x70a08231#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L62",
+      "quote": "require(owner != address(0), \"ERC721: balance query for the zero address\");",
+      "why": "The zero-address guard reverts before the ownership count is read; there is no wrapped asset, reward balance, or claim state."
+    },
+    "past:source-liquidinfrastructurenft:0x70a08231#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L63",
+      "quote": "return _balances[owner];",
+      "why": "The view returns the exact stored _balances ownership count and cannot mint, transfer, or alter a yield-bearing position."
+    },
+    "past:source-liquidinfrastructurenft:0x70a08231#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L63",
+      "quote": "return _balances[owner];",
+      "why": "_balances changes only through ERC721 mint and transfer accounting; this view never substitutes msg.value or an stETH amount for the owner's count."
+    },
+    "past:source-liquidinfrastructurenft:0x081812fc#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L127",
+      "quote": "require(_exists(tokenId), \"ERC721: approved query for nonexistent token\");",
+      "why": "The existence requirement reverts for an unminted token, so no approval can be queried for a nonexistent or liquidated position."
+    },
+    "past:source-liquidinfrastructurenft:0x081812fc#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L129",
+      "quote": "return _tokenApprovals[tokenId];",
+      "why": "The getter reads one stored _tokenApprovals address and has no price source, AMM state, or caller-chosen venue."
+    },
+    "past:source-liquidinfrastructurenft:0x081812fc#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L129",
+      "quote": "return _tokenApprovals[tokenId];",
+      "why": "_tokenApprovals holds one approval address per token; there is no reflection supply, burn calculation, or balance transfer in this read path."
+    },
+    "past:source-liquidinfrastructurenft:0x9c3977b5#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L90",
+      "quote": "return (thresholdErc20s, thresholdAmounts);",
+      "why": "The getter returns stored thresholdErc20s and thresholdAmounts arrays and contains no voting power, proposal threshold, or governance execution calculation."
+    },
+    "past:source-liquidinfrastructurenft:0x9c3977b5#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L90",
+      "quote": "return (thresholdErc20s, thresholdAmounts);",
+      "why": "The returned thresholdErc20s and thresholdAmounts arrays are storage snapshots rather than spot pool balances, and the view performs no rebalance or external market read."
+    },
+    "past:source-liquidinfrastructurenft:0x9c3977b5#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L84",
+      "quote": "function getThresholds()",
+      "why": "getThresholds has no user-controlled loop or iteration bound; it ABI-encodes the stored arrays and cannot block minting or transfers."
+    },
+    "past:source-liquidinfrastructurenft:0xe985e9c5#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L146",
+      "quote": "return _operatorApprovals[owner][operator];",
+      "why": "Operator delegation is read directly from _operatorApprovals, with no fractional vault, share ownership, or external custody state."
+    },
+    "past:source-liquidinfrastructurenft:0xe985e9c5#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L146",
+      "quote": "return _operatorApprovals[owner][operator];",
+      "why": "The mapping read cannot create a loan, assign debt, or authorize a borrower; it only reports the owner's prior operator setting."
+    },
+    "past:source-liquidinfrastructurenft:0xe985e9c5#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L146",
+      "quote": "return _operatorApprovals[owner][operator];",
+      "why": "The _operatorApprovals getter executes a single storage read and has no cross-chain gas budget, fallback reserve, or message execution accounting."
+    },
+    "past:source-liquidinfrastructurenft:0x06fdde03#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L79",
+      "quote": "return _name;",
+      "why": "The getter returns the stored _name string and has no named-return assignment, loop, or redundant local that could waste gas."
+    },
+    "past:source-liquidinfrastructurenft:0x06fdde03#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L79",
+      "quote": "return _name;",
+      "why": "There is no computation or conditional path here; the function is a direct read of the constructor-set _name value."
+    },
+    "past:source-liquidinfrastructurenft:0x06fdde03#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L79",
+      "quote": "return _name;",
+      "why": "The returned _name metadata string is not an options strike, price, or qToken parameter and cannot feed a valuation path."
+    },
+    "past:source-liquidinfrastructurenft:0x6352211e#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L70",
+      "quote": "address owner = _owners[tokenId];",
+      "why": "Ownership is loaded from the _owners mapping before any result is returned, with no yield position or claim accounting."
+    },
+    "past:source-liquidinfrastructurenft:0x6352211e#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L71",
+      "quote": "require(owner != address(0), \"ERC721: owner query for nonexistent token\");",
+      "why": "The nonzero-owner requirement reverts for unminted or burned identifiers, so the getter cannot return a stale zero-address owner."
+    },
+    "past:source-liquidinfrastructurenft:0x6352211e#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L72",
+      "quote": "return owner;",
+      "why": "The returned owner is the mapping value established by mint or transfer, not a wrapped stETH balance or msg.value-derived quantity."
+    },
+    "past:source-liquidinfrastructurenft:0xbfe9d757#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L203",
+      "quote": "function recoverAccount() public virtual onlyOwner(AccountId) {",
+      "why": "The onlyOwner gate uses current ERC721 ownership; no Chainlink feed, timestamp, or price freshness input exists."
+    },
+    "past:source-liquidinfrastructurenft:0xbfe9d757#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L204",
+      "quote": "emit TryRecover();",
+      "why": "The function emits TryRecover and has no hasClaimedExcess predicate, investor-position state, or transfer verification branch."
+    },
+    "past:source-liquidinfrastructurenft:0xbfe9d757#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L204",
+      "quote": "emit TryRecover();",
+      "why": "Recovery signals x/microtx through TryRecover and never calls or trusts an ERC20 token implementation."
+    },
+    "past:source-liquidinfrastructurenft:0x42842e0e#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L171",
+      "quote": "safeTransferFrom(from, to, tokenId, \"\");",
+      "why": "The wrapper delegates safeTransferFrom to the checked overload and contains no liquidity burn, bin delta, or negative accounting."
+    },
+    "past:source-liquidinfrastructurenft:0x42842e0e#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L171",
+      "quote": "safeTransferFrom(from, to, tokenId, \"\");",
+      "why": "The safeTransferFrom wrapper only supplies empty callback data; no bridge message, claim flag, or cross-chain transfer is parsed."
+    },
+    "past:source-liquidinfrastructurenft:0x42842e0e#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L171",
+      "quote": "safeTransferFrom(from, to, tokenId, \"\");",
+      "why": "The safeTransferFrom wrapper has no market, strike, maturity, or venue selection beyond forwarding the standard ERC721 arguments."
+    },
+    "past:source-liquidinfrastructurenft:0xb88d4fde#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L183",
+      "quote": "require(_isApprovedOrOwner(_msgSender(), tokenId), \"ERC721: transfer caller is not owner nor approved\");",
+      "why": "Authorization is checked against ERC721 owner and approval state before any receiver callback; no look-alike ERC20 is invoked."
+    },
+    "past:source-liquidinfrastructurenft:0xb88d4fde#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L184",
+      "quote": "_safeTransfer(from, to, tokenId, _data);",
+      "why": "The call has no oracle, pool, venue, or price argument; _data is only passed to the ERC721 receiver."
+    },
+    "past:source-liquidinfrastructurenft:0xb88d4fde#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L184",
+      "quote": "_safeTransfer(from, to, tokenId, _data);",
+      "why": "The transfer path uses tokenId ownership and approval state, not reflection balances, burn amounts, or r-space accounting."
+    },
+    "past:source-liquidinfrastructurenft:0xa22cb465#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L136",
+      "quote": "require(operator != _msgSender(), \"ERC721: approve to caller\");",
+      "why": "The operator check only prevents self-delegation and has no vault, swap-router, calldata, or borrowed-asset path."
+    }
+  },
+  "findings": {
+    "f-01": {
+      "title": "No-return ERC20 tokens are permanently locked in the NFT",
+      "severity": "high",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L179",
+      "rootCause": "_withdrawBalancesTo calls IERC20.transfer through an interface that requires a boolean return value. Tokens using the common no-return ABI, including USDT's canonical implementation, make Solidity's returndata decoder revert even when the token transfer itself would execute, and the NFT has no alternative ERC20 withdrawal path.",
+      "functions": [
+        "source-liquidinfrastructurenft:0x8b702802",
+        "source-liquidinfrastructurenft:0xcb0e095c"
+      ],
+      "path": [
+        "The NFT holds a balance of an ERC20 whose transfer function returns no data, such as USDT's canonical implementation.",
+        "The owner or approved operator calls withdrawBalances or withdrawBalancesTo with that token; a managed ERC20 reaches the same helper through withdrawFromManagedNFTs.",
+        "The high-level IERC20.transfer call at line 179 expects boolean returndata and reverts during ABI decoding, reverting the enclosing withdrawal loop.",
+        "Because no other NFT function transfers ERC20 balances, that token remains stranded in the NFT contract."
+      ],
+      "impact": "The full balance of a no-return token can be permanently locked. In a managed NFT threshold list, the entry also reverts the whole collection withdrawal until the NFT is released and its thresholds are changed."
+    },
+    "f-02": {
+      "title": "Withdrawal events overstate delivery for fee-on-transfer tokens",
+      "severity": "low",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L181",
+      "rootCause": "The withdrawal helper records the pre-transfer balanceOf result in amounts and only checks the transfer boolean. It never measures the recipient's balance delta, so a fee-on-transfer token can return true while delivering less than the emitted amount.",
+      "functions": [
+        "source-liquidinfrastructurenft:0x8b702802",
+        "source-liquidinfrastructurenft:0xcb0e095c"
+      ],
+      "path": [
+        "A fee-on-transfer token is included in a withdrawal from the NFT.",
+        "The helper reads the NFT's full token balance and calls transfer with that amount.",
+        "The token deducts its fee and returns true, after which line 181 stores the original balance and line 184 emits it as the withdrawn amount.",
+        "Off-chain accounting records the gross amount while the recipient receives only the net amount."
+      ],
+      "impact": "SuccessfulWithdrawal and downstream accounting overstate delivered revenue by the token fee, which can cause reconciliation errors and incorrect revenue records."
+    },
+    "f-03": {
+      "title": "tokenURI returns an empty string for the Account token",
+      "severity": "low",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L96",
+      "rootCause": "LiquidInfrastructureNFT never overrides _baseURI or otherwise supplies a token URI. The inherited tokenURI takes its empty-baseURI branch for every existing token, despite the NFT constructor documentation describing an althea:// account URI.",
+      "functions": [
+        "source-liquidinfrastructurenft:0xc87b56dd"
+      ],
+      "path": [
+        "Deploy LiquidInfrastructureNFT with an account name and mint Account token 1.",
+        "Call tokenURI(1); the existence check passes.",
+        "_baseURI returns the empty string and the ternary at line 96 returns empty rather than the documented account URI.",
+        "Wallets and indexers receive no metadata URI for the only token in the collection."
+      ],
+      "impact": "The standard metadata view is unusable for the Account token and does not implement the constructor's stated URI intent, although balances and access control are unaffected."
+    },
+    "f-04": {
+      "title": "transferFrom can permanently lock the Account NFT in a non-receiver contract",
+      "severity": "low",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L160",
+      "rootCause": "transferFrom calls _transfer directly and never invokes the onERC721Received check used by _safeTransfer. A recipient contract that cannot move ERC721 tokens can therefore receive the Account NFT through the standard unsafe entry point and be left with no way to return it.",
+      "functions": [
+        "source-liquidinfrastructurenft:0x23b872dd"
+      ],
+      "path": [
+        "The Account token owner or an approved operator calls transferFrom with a contract recipient that has no ERC721 management logic.",
+        "The authorization and _transfer checks pass because the recipient address is nonzero and the caller is authorized.",
+        "Ownership moves without querying the recipient's ERC721 support.",
+        "The recipient cannot call transferFrom or approve itself, so the Account NFT and its withdrawal rights remain locked."
+      ],
+      "impact": "An owner or operator using transferFrom instead of safeTransferFrom can permanently lock the Account NFT and all ERC20 balances controlled by it in an incompatible contract."
+    },
+    "f-05": {
+      "title": "Safe transfers skip receiver checks for contracts under construction",
+      "severity": "low",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L375",
+      "rootCause": "_checkOnERC721Received calls Address.isContract to decide whether to invoke the receiver callback. During a recipient's constructor, extcodesize is still zero, so isContract returns false and the safe-transfer path skips the callback that should establish ERC721 support.",
+      "functions": [
+        "source-liquidinfrastructurenft:0x42842e0e",
+        "source-liquidinfrastructurenft:0xb88d4fde"
+      ],
+      "path": [
+        "A factory coordinates a safeTransferFrom to a precomputed address while that address's contract constructor is executing and the address has been approved to receive the token.",
+        "The constructor calls safeTransferFrom for itself, passing authorization because it is the approved address.",
+        "_transfer completes, then to.isContract() returns false because the recipient's code is not yet deployed.",
+        "The receiver callback is skipped; the constructor finishes with a contract that has no ERC721 receiver or transfer path, leaving the Account NFT locked."
+      ],
+      "impact": "Even safeTransferFrom can deliver the Account NFT to a contract that cannot manage it, bypassing the protection the safe path is intended to provide."
+    },
+    "f-06": {
+      "title": "Constructor mint can lock the Account NFT in a deploying contract",
+      "severity": "low",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L73",
+      "rootCause": "The constructor uses _mint(msg.sender, AccountId) rather than _safeMint. A factory or smart-contract wallet that deploys the NFT but has no ERC721 receiver or management function becomes the owner with no code path to move the Account token.",
+      "functions": [],
+      "path": [
+        "A factory contract without NFT management logic deploys LiquidInfrastructureNFT.",
+        "The constructor mints token 1 to msg.sender, which is the factory.",
+        "No onERC721Received check or other deployment-time validation runs.",
+        "The factory cannot call transferFrom or approve for the token, so the Account NFT and its future revenue are controlled by an address that cannot exercise ownership."
+      ],
+      "impact": "A smart-contract deployment with no NFT recovery logic can permanently lock the Account token and every ERC20 balance it receives."
+    },
+    "f-07": {
+      "title": "withdrawBalancesTo accepts the zero address as destination",
+      "severity": "low",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L161",
+      "rootCause": "withdrawBalancesTo forwards its destination parameter to _withdrawBalancesTo without checking it against address(0). The result depends on each token's zero-address behavior: standard tokens generally revert, but a token that permits a zero-address transfer and returns true burns the withdrawn balance while the NFT emits success.",
+      "functions": [
+        "source-liquidinfrastructurenft:0xcb0e095c"
+      ],
+      "path": [
+        "The owner or an approved operator calls withdrawBalancesTo with destination set to address(0).",
+        "No zero-address guard rejects the call before the token transfer.",
+        "For a token that allows transfers to zero and returns true, balances move out of the NFT and the emitted SuccessfulWithdrawal records the zero destination.",
+        "The withdrawn tokens are burned and cannot be recovered."
+      ],
+      "impact": "An authorized caller can accidentally or deliberately burn the NFT's balance of a token that supports zero-address transfers; standard tokens usually revert instead."
+    },
+    "f-08": {
+      "title": "Invalid threshold token entries can block all managed NFT withdrawals",
+      "severity": "low",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L121",
+      "rootCause": "setThresholds checks only array lengths and stores every supplied token address without validating that it is a nonzero contract. withdrawFromManagedNFTs later passes the entire threshold list to withdrawBalancesTo, where a balanceOf call to an invalid address reverts during returndata decoding. The managed withdrawal cursor cannot advance past that NFT.",
+      "functions": [
+        "source-liquidinfrastructurenft:0x570fa5bc",
+        "source-liquidinfrastructurenft:0xcb0e095c"
+      ],
+      "path": [
+        "An NFT owner or approved operator stores address(0) or another non-contract address in thresholdErc20s.",
+        "The NFT is transferred to LiquidInfrastructureERC20 and registered as a managed NFT.",
+        "A keeper calls withdrawFromManagedNFTs; the NFT's withdrawBalancesTo calls IERC20(invalid).balanceOf and reverts while decoding the empty return data.",
+        "The whole batch reverts before the managed-withdrawal cursor advances, so later managed NFTs cannot be processed until the ERC20 owner releases and reconfigures the bad NFT."
+      ],
+      "impact": "One invalid threshold entry can stop revenue collection from every managed NFT behind it in the withdrawal order, delaying distributions to all share holders until the trusted owner intervenes."
+    },
+    "f-09": {
+      "title": "Unbounded threshold arrays can make managed withdrawals exceed block gas",
+      "severity": "low",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L120",
+      "rootCause": "setThresholds places no bound on newErc20s.length, and withdrawFromManagedNFTs cannot paginate within one NFT's threshold list because each call to withdrawBalancesTo iterates the entire array. A sufficiently large list therefore makes that NFT's withdrawal exceed the block gas limit and prevents the outer managed-withdrawal loop from advancing.",
+      "functions": [
+        "source-liquidinfrastructurenft:0x570fa5bc",
+        "source-liquidinfrastructurenft:0xcb0e095c"
+      ],
+      "path": [
+        "An owner or approved operator stores a very large threshold list before transferring the NFT into managed custody.",
+        "The NFT is added to LiquidInfrastructureERC20's ManagedNFTs collection.",
+        "A keeper calls withdrawFromManagedNFTs; the inner withdrawBalancesTo loop performs a balanceOf and possible transfer for every entry.",
+        "The transaction runs out of gas, the cursor does not advance, and withdrawals for this and all later managed NFTs revert until the ERC20 owner releases and replaces the oversized configuration."
+      ],
+      "impact": "A single oversized threshold configuration can deny revenue collection across the managed collection, delaying holder distributions and requiring trusted-owner recovery."
+    }
+  },
+  "dropped": [
+    {
+      "title": "A malicious ERC20 can reenter withdrawBalancesTo and redirect other NFT balances",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L158",
+      "quote": "_isApprovedOrOwner(_msgSender(), AccountId),",
+      "why": "During the token callback msg.sender is the ERC20 contract, not the Account token owner or an approved operator, so _isApprovedOrOwner reverts a reentrant withdrawal before another transfer begins."
+    },
+    {
+      "title": "A malicious ERC721 receiver sees half-updated ownership during the callback",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L211",
+      "quote": "_transfer(from, to, tokenId);",
+      "why": "_safeTransfer calls _transfer first, which updates ownership, balances, and approval clearing before onERC721Received runs, so the receiver callback never observes a partial ownership transition."
+    },
+    {
+      "title": "A false-returning ERC20 can drain the NFT while reporting a successful withdrawal",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L180",
+      "quote": "require(result, \"unsuccessful withdrawal\");",
+      "why": "A false return fails this require and reverts the complete transaction, restoring the NFT balance; only a true result reaches the event and later loop iterations."
+    },
+    {
+      "title": "Rebasing token balances drift from an amount cached by the NFT",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L177",
+      "quote": "uint256 balance = IERC20(erc20).balanceOf(address(this));",
+      "why": "The helper reads the live token balance immediately before each transfer and stores no per-token balance between calls, so no cached accounting value can drift from a rebase."
+    },
+    {
+      "title": "An approved operator can redirect a withdrawal to an arbitrary destination",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L158",
+      "quote": "_isApprovedOrOwner(_msgSender(), AccountId),",
+      "why": "The _isApprovedOrOwner check intentionally authorizes both the owner and approved operators, and the function's NatSpec explicitly grants that caller a chosen withdrawal destination; this is delegated control, not an access bypass."
+    }
+  ]
+}

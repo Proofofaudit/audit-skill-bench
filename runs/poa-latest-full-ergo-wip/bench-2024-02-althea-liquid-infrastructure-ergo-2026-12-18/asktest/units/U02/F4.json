@@ -1,0 +1,356 @@
+{
+  "by": "ergo-U02-F4-q0030",
+  "model": "amazon-ergo",
+  "unit": "U02",
+  "finder": "F4",
+  "entryPoints": {
+    "source-liquidinfrastructureerc20:0xde37b111": {
+      "read": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441-L445",
+      "note": "setDistributableERC20s is gated by onlyOwner and assigns _distributableERC20s to the private distributableERC20s. I checked that it has no LockedForDistribution guard, no duplicate, zero-address or contract validation and no event, while distribute later indexes the live list against the erc20EntitlementPerUnit snapshot."
+    },
+    "source-liquidinfrastructureerc20:0x8da5cb5b": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L34-L36",
+      "note": "owner returns the private _owner address directly. I checked that it performs no state transition, external call or role lookup, so its value can only be the address last written by the Ownable constructor or _setOwner."
+    },
+    "source-liquidinfrastructureerc20:0x715018a6": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L53-L55",
+      "note": "renounceOwnership is guarded by onlyOwner and calls _setOwner(address(0)). I checked that the zero destination is hard-coded, emits OwnershipTransferred through _setOwner, and permanently removes every onlyOwner administration path rather than transferring it to a caller-selected address."
+    },
+    "source-liquidinfrastructureerc20:0xf2fde38b": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L61-L64",
+      "note": "transferOwnership checks newOwner != address(0) with a require before calling _setOwner(newOwner). I checked that the zero guard is present and that _setOwner writes immediately, with no pending-owner or acceptance step, so a mistyped nonzero address takes control at once."
+    },
+    "source-liquidinfrastructureerc20:0x06fdde03": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L61-L63",
+      "note": "name returns the constructor-set _name string. I checked that it performs no storage write, external call or arithmetic, so the metadata cannot change after deployment and cannot influence balances or distribution math."
+    },
+    "source-liquidinfrastructureerc20:0x95d89b41": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L69-L71",
+      "note": "symbol returns the constructor-set _symbol string. I checked that the view has no branch, price source or state mutation, and the symbol is never used by the distribution or holder-registry logic."
+    },
+    "source-liquidinfrastructureerc20:0x313ce567": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L86-L88",
+      "note": "decimals returns the literal 18 as display metadata. I checked that no storage, oracle or scaling is involved and that the entitlement calculation uses raw token balances and raw supply rather than this decimals value."
+    },
+    "source-liquidinfrastructureerc20:0x18160ddd": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L93-L95",
+      "note": "totalSupply exposes _totalSupply, which _mint and _burn update. I checked that the view performs no arithmetic, snapshot or balance aggregation, so it is the same supply value used by _beginDistribution and the burn/mint hooks."
+    },
+    "source-liquidinfrastructureerc20:0x70a08231": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L100-L102",
+      "note": "balanceOf returns _balances[account] directly. I checked that no reflection, vesting or reward accounting is applied, so the value used by _beforeTokenTransfer and distribute is exactly the amount last written by _transfer, _mint or _burn."
+    },
+    "source-liquidinfrastructureerc20:0xa9059cbb": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L112-L115",
+      "note": "transfer routes _msgSender(), recipient and amount into _transfer and returns true. I checked the non-zero sender and recipient requires in _transfer, the allowlist and distribution lock in _beforeTokenTransfer, and the balance and holder updates in _afterTokenTransfer."
+    },
+    "source-liquidinfrastructureerc20:0xdd62ed3e": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L120-L122",
+      "note": "allowance returns _allowances[owner][spender] without iteration or side effects. I checked that it cannot mutate balances, delegation or reward state and is the exact value that approve, transferFrom, burnFrom, increaseAllowance and decreaseAllowance write."
+    },
+    "source-liquidinfrastructureerc20:0x095ea7b3": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L131-L134",
+      "note": "approve passes _msgSender(), spender and amount to _approve, which rejects a zero spender, writes _allowances and emits Approval before returning true. I checked that there is no external transfer, price read or distribution-state write on this path."
+    },
+    "source-liquidinfrastructureerc20:0x23b872dd": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L149-L163",
+      "note": "transferFrom calls _transfer before loading _allowances[sender][_msgSender()] and requiring currentAllowance >= amount. I checked that an insufficient allowance reverts and rolls back the earlier balance and holder-hook writes, while amount zero still reaches the holder registration path."
+    },
+    "source-liquidinfrastructureerc20:0x39509351": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L177-L180",
+      "note": "increaseAllowance adds addedValue to _allowances[_msgSender()][spender] with Solidity 0.8 checked arithmetic and passes the result to _approve. I checked that only the caller's own allowance changes, a zero spender reverts in _approve, and overflow reverts rather than wrapping."
+    },
+    "source-liquidinfrastructureerc20:0xa457c2d7": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L196-L204",
+      "note": "decreaseAllowance reads currentAllowance, requires currentAllowance >= subtractedValue, and only then performs the unchecked subtraction before _approve. I checked that the guard makes underflow unreachable and that the write is keyed by _msgSender(), so a caller cannot reduce a victim's allowance."
+    },
+    "source-liquidinfrastructureerc20:0x42966c68": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L19-L21",
+      "note": "burn forwards _msgSender() and amount to _burn, so a caller cannot name a victim account. I checked the _burn balance require, the totalSupply and _balances decreases, the Transfer event, and the LiquidInfrastructureERC20 mint/burn timing and holder hooks reached from _burn."
+    },
+    "source-liquidinfrastructureerc20:0x79cc6790": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L34-L41",
+      "note": "burnFrom loads currentAllowance = allowance(account, _msgSender()), requires currentAllowance >= amount, writes the reduced allowance with _approve and then calls _burn(account, amount). I checked that the allowance and balance guards both apply and that a later _burn revert rolls back the allowance write."
+    },
+    "source-liquidinfrastructureerc20:0x150b7a02": {
+      "read": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol#L19-L26",
+      "note": "onERC721Received ignores operator, from, tokenId and data and returns this.onERC721Received.selector. I checked that it writes no ManagedNFTs, balances or allowances, so receipt alone grants no management rights and the caller cannot choose state through the callback."
+    }
+  },
+  "internals": {},
+  "hints": {
+    "fork:source-liquidinfrastructureerc20:renounceOwnership": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L53-L55",
+      "quote": "function renounceOwnership() public virtual onlyOwner {\n        _setOwner(address(0));\n    }",
+      "why": "_setOwner(address(0)) performs the same permanent zeroing as the upstream _transferOwnership call, and onlyOwner still restricts the caller, so no upstream guard is removed."
+    },
+    "fork:source-liquidinfrastructureerc20:transferOwnership": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L61-L64",
+      "quote": "require(newOwner != address(0), \"Ownable: new owner is the zero address\");\n        _setOwner(newOwner);",
+      "why": "The require on newOwner retains the upstream zero-address rejection before _setOwner runs; replacing the custom error with a string does not weaken that check."
+    },
+    "past:source-liquidinfrastructureerc20:0xdd62ed3e#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L120-L122",
+      "quote": "return _allowances[owner][spender];",
+      "why": "This view only returns _allowances[owner][spender]; it performs no state transition, reward accounting or external call, so the past allowance issue has no path here."
+    },
+    "past:source-liquidinfrastructureerc20:0xdd62ed3e#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L120-L122",
+      "quote": "return _allowances[owner][spender];",
+      "why": "No pool or prize accounting exists in allowance; the direct mapping read of _allowances[owner][spender] cannot alter balances, delegation or reward entitlement."
+    },
+    "past:source-liquidinfrastructureerc20:0xdd62ed3e#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L120-L122",
+      "quote": "return _allowances[owner][spender];",
+      "why": "The allowance view is a pure lookup of _allowances with no write, iteration or caller-dependent branch, so the cited past root cause is absent."
+    },
+    "past:source-liquidinfrastructureerc20:0x095ea7b3#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L131-L134",
+      "quote": "_approve(_msgSender(), spender, amount);",
+      "why": "approve delegates to _approve(_msgSender(), spender, amount) and returns true; it contains no price, collateral or spot-value calculation like the past incident."
+    },
+    "past:source-liquidinfrastructureerc20:0x095ea7b3#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L131-L134",
+      "quote": "_approve(_msgSender(), spender, amount);",
+      "why": "The implementation calls the inherited _approve helper rather than a modified token body; _approve rejects a zero spender and emits Approval, matching the expected standard behavior."
+    },
+    "past:source-liquidinfrastructureerc20:0x095ea7b3#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L131-L134",
+      "quote": "_approve(_msgSender(), spender, amount);",
+      "why": "No swap leg, instant price or parity read is present; the only effect is _approve writing the caller's allowance before approve returns true."
+    },
+    "past:source-liquidinfrastructureerc20:0x70a08231#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L100-L102",
+      "quote": "return _balances[account];",
+      "why": "balanceOf returns _balances[account] in constant gas, with no array traversal or staking loop, so the past unbounded-size concern cannot arise."
+    },
+    "past:source-liquidinfrastructureerc20:0x70a08231#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L100-L102",
+      "quote": "return _balances[account];",
+      "why": "This view exposes only _balances[account]; reward accrual and transfers do not depend on a changing index here, so there is no loss-of-rewards path in this function."
+    },
+    "past:source-liquidinfrastructureerc20:0x70a08231#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L100-L102",
+      "quote": "return _balances[account];",
+      "why": "No basket rebalancing or external call is reachable from the direct _balances[account] read, making the cited past root cause inapplicable."
+    },
+    "past:source-liquidinfrastructureerc20:0x42966c68#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L19-L21",
+      "quote": "_burn(_msgSender(), amount);",
+      "why": "burn forwards _msgSender() and amount to _burn; it has no collateral valuation, oracle read or borrow path, so the past lending root cause is absent."
+    },
+    "past:source-liquidinfrastructureerc20:0x42966c68#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L19-L21",
+      "quote": "_burn(_msgSender(), amount);",
+      "why": "The body only calls _burn(_msgSender(), amount); there is no swap, parity check or price-dependent accounting to manipulate."
+    },
+    "past:source-liquidinfrastructureerc20:0x42966c68#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L19-L21",
+      "quote": "_burn(_msgSender(), amount);",
+      "why": "burn uses _msgSender() as the account, so a caller cannot name a victim; _burn enforces the balance require and supply decrease directly."
+    },
+    "past:source-liquidinfrastructureerc20:0x79cc6790#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L34-L41",
+      "quote": "uint256 currentAllowance = allowance(account, _msgSender());\n        require(currentAllowance >= amount, \"ERC20: burn amount exceeds allowance\");",
+      "why": "burnFrom first loads currentAllowance with allowance(account, _msgSender()) and requires it to cover amount; there is no price or swap path."
+    },
+    "past:source-liquidinfrastructureerc20:0x79cc6790#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L34-L41",
+      "quote": "uint256 currentAllowance = allowance(account, _msgSender());\n        require(currentAllowance >= amount, \"ERC20: burn amount exceeds allowance\");",
+      "why": "The allowance require and subsequent _burn call operate on explicit account and amount values, not on a reflected r-space balance, so that root cause does not apply."
+    },
+    "past:source-liquidinfrastructureerc20:0x79cc6790#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L34-L41",
+      "quote": "uint256 currentAllowance = allowance(account, _msgSender());\n        require(currentAllowance >= amount, \"ERC20: burn amount exceeds allowance\");",
+      "why": "This function's only authorization is currentAllowance >= amount before _approve and _burn; no spot price or collateral calculation exists."
+    },
+    "past:source-liquidinfrastructureerc20:0x313ce567#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L86-L88",
+      "quote": "function decimals() public view virtual override returns (uint8) {\n        return 18;\n    }",
+      "why": "decimals returns the literal 18 and is display metadata only; distribution math does not scale by this value, so a decimals mismatch cannot change payouts here."
+    },
+    "past:source-liquidinfrastructureerc20:0x313ce567#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L86-L88",
+      "quote": "function decimals() public view virtual override returns (uint8) {\n        return 18;\n    }",
+      "why": "decimals is a constant view returning uint8 18, with no storage read or imported replacement token, so it cannot conceal a different decimal implementation."
+    },
+    "past:source-liquidinfrastructureerc20:0xa457c2d7#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L196-L201",
+      "quote": "require(currentAllowance >= subtractedValue, \"ERC20: decreased allowance below zero\");",
+      "why": "The currentAllowance >= subtractedValue require precedes the unchecked subtraction, so no price or underflow path can reduce a victim's allowance."
+    },
+    "past:source-liquidinfrastructureerc20:0xa457c2d7#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L196-L201",
+      "quote": "require(currentAllowance >= subtractedValue, \"ERC20: decreased allowance below zero\");",
+      "why": "decreaseAllowance reads the caller's own mapping through _msgSender(), and _approve writes only that caller's allowance; the implementation is the standard inherited helper, not a substituted token."
+    },
+    "past:source-liquidinfrastructureerc20:0xa457c2d7#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L196-L201",
+      "quote": "require(currentAllowance >= subtractedValue, \"ERC20: decreased allowance below zero\");",
+      "why": "There is no swap or bid/ask logic; decreaseAllowance applies subtractedValue only after the require and keeps the _approve write local to the caller."
+    },
+    "past:source-liquidinfrastructureerc20:0x39509351#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L177-L180",
+      "quote": "_approve(_msgSender(), spender, _allowances[_msgSender()][spender] + addedValue);",
+      "why": "increaseAllowance uses checked addition in Solidity 0.8 for _allowances[_msgSender()][spender] + addedValue; overflow reverts rather than creating value."
+    },
+    "past:source-liquidinfrastructureerc20:0x39509351#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L177-L180",
+      "quote": "_approve(_msgSender(), spender, _allowances[_msgSender()][spender] + addedValue);",
+      "why": "It calls _approve with the caller's own allowance plus addedValue, and _approve retains the zero-spender check; no replacement token logic is present."
+    },
+    "past:source-liquidinfrastructureerc20:0x39509351#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L177-L180",
+      "quote": "_approve(_msgSender(), spender, _allowances[_msgSender()][spender] + addedValue);",
+      "why": "No price or swap calculation exists; increaseAllowance only performs the additive write through _approve using addedValue."
+    },
+    "past:source-liquidinfrastructureerc20:0x06fdde03#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L61-L63",
+      "quote": "return _name;",
+      "why": "name returns the constructor-set _name string; it does not import or delegate to another token implementation, so a fake ERC20 substitution is not present."
+    },
+    "past:source-liquidinfrastructureerc20:0x150b7a02#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol#L19-L26",
+      "quote": "return this.onERC721Received.selector;",
+      "why": "The callback ignores operator, from, tokenId and data and only returns this.onERC721Received.selector; it performs no valuation or lending action."
+    },
+    "past:source-liquidinfrastructureerc20:0x150b7a02#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol#L19-L26",
+      "quote": "return this.onERC721Received.selector;",
+      "why": "This onERC721Received implementation is the standard ERC721Holder receiver returning its own selector; it does not execute token-supplied logic or alter ERC20/NFT accounting."
+    },
+    "past:source-liquidinfrastructureerc20:0x150b7a02#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol#L19-L26",
+      "quote": "return this.onERC721Received.selector;",
+      "why": "No swap, price or external protocol call occurs; onERC721Received has the sole effect of returning its selector, so the past root cause is absent."
+    },
+    "past:source-liquidinfrastructureerc20:0x8da5cb5b#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L34-L36",
+      "quote": "return _owner;",
+      "why": "owner returns the _owner address directly; it has no role registry, loop or collateral lookup that could produce the past issue."
+    },
+    "past:source-liquidinfrastructureerc20:0x8da5cb5b#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L34-L36",
+      "quote": "return _owner;",
+      "why": "The owner view returns _owner without delegation or modified storage; ownership is the single word written by _setOwner."
+    },
+    "past:source-liquidinfrastructureerc20:0x8da5cb5b#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L34-L36",
+      "quote": "return _owner;",
+      "why": "No signature, guardian, nonce or replay logic exists in owner; it only returns _owner and cannot validate or consume an authorization."
+    },
+    "past:source-liquidinfrastructureerc20:0x715018a6#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L53-L55",
+      "quote": "function renounceOwnership() public virtual onlyOwner {\n        _setOwner(address(0));\n    }",
+      "why": "renounceOwnership is guarded by onlyOwner and calls _setOwner(address(0)); there is no borrow or collateral path."
+    },
+    "past:source-liquidinfrastructureerc20:0x715018a6#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L53-L55",
+      "quote": "function renounceOwnership() public virtual onlyOwner {\n        _setOwner(address(0));\n    }",
+      "why": "The function has no oracle or pricing logic; onlyOwner restricts the call, and _setOwner(address(0)) is the entire state change."
+    },
+    "past:source-liquidinfrastructureerc20:0x715018a6#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol#L53-L55",
+      "quote": "function renounceOwnership() public virtual onlyOwner {\n        _setOwner(address(0));\n    }",
+      "why": "The implementation uses the inherited _setOwner and onlyOwner directly, with no substituted contract behavior that could redirect ownership."
+    },
+    "past:source-liquidinfrastructureerc20:0xde37b111#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441-L445",
+      "quote": "distributableERC20s = _distributableERC20s;",
+      "why": "setDistributableERC20s only assigns _distributableERC20s to distributableERC20s under onlyOwner; it does not implement a fake ERC20 transfer or token logic."
+    },
+    "past:source-liquidinfrastructureerc20:0xde37b111#2": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441-L445",
+      "quote": "distributableERC20s = _distributableERC20s;",
+      "why": "setDistributableERC20s makes no standing approvals or external calls; the only effect is the storage assignment to distributableERC20s, so approvals cannot be redirected here."
+    },
+    "past:source-liquidinfrastructureerc20:0xde37b111#3": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441-L445",
+      "quote": "distributableERC20s = _distributableERC20s;",
+      "why": "setDistributableERC20s restricts the assignment with onlyOwner; there is no quorum, feeToSetter or registry-based voting path in this function."
+    },
+    "past:source-liquidinfrastructureerc20:0x95d89b41#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L69-L71",
+      "quote": "return _symbol;",
+      "why": "symbol returns the constructor-set _symbol string; there is no external token import or alternate implementation behind the view."
+    },
+    "past:source-liquidinfrastructureerc20:0x18160ddd#1": {
+      "verdict": "clean",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L93-L95",
+      "quote": "return _totalSupply;",
+      "why": "totalSupply returns _totalSupply directly and has no referral, commission or cycle accounting, so the past root cause is not present."
+    }
+  },
+  "findings": {},
+  "dropped": [
+    {
+      "title": "A zero-amount burnFrom can strip a funded account's holder entry",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L169-L171",
+      "quote": "bool stillHolding = (this.balanceOf(from) != 0);\n        if (!stillHolding) {",
+      "why": "_afterTokenTransfer only enters the removal loop when balanceOf(from) is zero, so a funded account keeps its registry entries even when burnFrom is called with amount 0."
+    },
+    {
+      "title": "A zero-amount transferFrom can register an unapproved recipient",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L135-L137",
+      "quote": "isApprovedHolder(to),\n                \"receiver not approved to hold the token\"\n            );",
+      "why": "_beforeTokenTransfer requires isApprovedHolder(to) for every nonzero recipient before the holders.push at L144; the zero-address exemption only applies to the burn destination."
+    },
+    {
+      "title": "The receiver callback can re-enter and add a managed NFT",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol#L19-L26",
+      "quote": "return this.onERC721Received.selector;",
+      "why": "The receiver only returns this.onERC721Received.selector and writes no ManagedNFTs; addManagedNFT is a separate onlyOwner function, so the callback grants no management rights."
+    },
+    {
+      "title": "burnFrom can spend more allowance than the caller approved",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol#L34-L41",
+      "quote": "uint256 currentAllowance = allowance(account, _msgSender());\n        require(currentAllowance >= amount, \"ERC20: burn amount exceeds allowance\");",
+      "why": "The require currentAllowance >= amount bounds the burn, and _approve then _burn execute only after that guard; any later balance failure reverts the allowance change too."
+    },
+    {
+      "title": "A zero-amount transferFrom bypasses the distribution lock",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L127-L132",
+      "quote": "require(!LockedForDistribution, \"distribution in progress\");",
+      "why": "_beforeTokenTransfer begins with require(!LockedForDistribution) for every amount including zero, so an active epoch blocks the transfer and its holder-registry hook."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "by": "amazon-ergo",
+  "lens": "boundary",
+  "round": 2,
+  "surfaces": [
+    {
+      "what": "Drive the distribution clock to its upper boundary with MinDistributionPeriod == type(uint256).max, then enumerate every path that could start an epoch, update LastDistribution, or move revenue already held by the ERC20. Compare with the zero-period case, which was already raised.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L249"
+    },
+    {
+      "what": "Use a revenue token whose transfer returns true but credits less than the requested amount, such as a fee-on-transfer token. Follow the recipient balance delta through receipts, cursor advancement and entitlement deletion, separating this from false, omitted and reverting return behavior.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224"
+    },
+    {
+      "what": "Apply a negative rebase after _beginDistribution and between holder batches. Compare the fixed per-unit entitlement with the contract's remaining token balance at each later payout, then exercise the cursor and owner disapproval recovery paths.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275"
+    },
+    {
+      "what": "Pass zero, one and type(uint256).max as the caller-selected batch sizes to distribute and withdrawFromManagedNFTs at cursor zero and mid-array, checking both additions for overflow and whether a caller's maximum value affects any other caller.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L208"
+    },
+    {
+      "what": "Follow a fee-taking token through managed collection: compare the NFT balance read and amounts[i] in _withdrawBalancesTo with the actual ERC20 balance delta and the snapshot later used for holder entitlements.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L177"
+    }
+  ],
+  "leads": {
+    "L-01": {
+      "title": "An unbounded MinDistributionPeriod can permanently disable every distribution and strand revenue already collected by the ERC20",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L249",
+      "path": [
+        "Deploy with _minDistributionPeriod = type(uint256).max. The constructor stores it at line 471, and no function ever changes MinDistributionPeriod.",
+        "LastDistribution is the deployment block, which is nonzero. For every reachable later block, block.number - LastDistribution is strictly less than type(uint256).max, so _isPastMinDistributionPeriod returns false forever.",
+        "Every call to distribute enters the !LockedForDistribution branch and reverts at the MinDistributionPeriod require on lines 201-204. _beginDistribution, the holder cursor and _endDistribution are never reached, and there is no alternate distribution entry point.",
+        "Permissionless managed withdrawals still move NFT revenue into the ERC20, but the ERC20 has no sweep or migration function. Revenue already collected, and all revenue collected later, is permanently unpayable to holders. Mint and burn remain enabled because the same false predicate makes _beforeMintOrBurn pass, so supply can change while revenue stays stranded."
+      ],
+      "why": "The constructor accepts an unbounded schedule with neither an upper-bound check nor a setter. At the maximum boundary the protocol's only distribution path is a permanent revert. The damage is not limited to an administrative misconfiguration: holders cannot exit through a revenue-settling path, and funds already in ERC20 custody cannot be recovered even by redeploying unless they are still in releasable NFTs."
+    },
+    "L-02": {
+      "title": "A true-returning revenue token that delivers less than the entitlement is booked as a full payout and the shortfall is erased at epoch end",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224",
+      "path": [
+        "A configured revenue token takes a fee on transfer, or otherwise credits the recipient with less than the requested amount while returning true. Holder H is due entitlement E at lines 222-223.",
+        "distribute calls transfer(H, E). The token debits E from the ERC20 and credits E minus its fee to H, but returns true, so line 225 records receipts[j] = E rather than the amount H actually received.",
+        "The cursor advances normally. When the last holder is processed, _endDistribution deletes erc20EntitlementPerUnit at line 291 and unlocks the share token, leaving no state from which H can claim the undelivered portion. The Distribution event also reports E.",
+        "If the token's fee consumes the entire transfer amount, H receives zero while the epoch still completes successfully and is recorded as paid in full."
+      ],
+      "why": "The payout condition checks only the boolean return value and never compares the recipient's balance delta or the contract's actual balance decrease with the entitlement. A false return, omitted return data and a reverting transfer were already raised; a successful true return with short delivery completes settlement and finalizes the epoch with a silent, permanent underpayment."
+    },
+    "L-03": {
+      "title": "A negative rebase after the entitlement snapshot makes the epoch insolvent and turns holder batch order into loss allocation",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275",
+      "path": [
+        "A rebasing revenue token is configured. At epoch start the ERC20 holds B tokens and total share supply is S, so _beginDistribution stores entitlement B / S per share. Holder A is early in the holder array and holder H is later; their fixed claims sum to B minus rounding dust.",
+        "A permissionless distribute batch pays A its full entitlement. Before H's batch, the revenue token undergoes a negative rebase, reducing the ERC20's token balance below the sum of the remaining fixed entitlements.",
+        "When distribute reaches H, the requested transfer exceeds the ERC20's current token balance. A standard ERC20 transfer reverts, rolling back the batch and leaving nextDistributionRecipient before H and LockedForDistribution true. Retries fail at the same holder.",
+        "The owner can restore liveness only by disapproving H and the other remaining holders so the loop skips them, then finalize the epoch. _endDistribution deletes their claims while A keeps the full pre-rebase entitlement; a token that instead permits partial delivery produces the same ordering-dependent underpayment without the revert."
+      ],
+      "why": "_beginDistribution fixes nominal per-unit entitlements but no later step reconciles them with the live token balance. A negative rebase therefore makes the epoch undercollateralized: early batches are paid in full and later holders bear the entire loss, or the shared epoch lock freezes. Catching a reverting recipient does not repair the accounting; the payout amounts must be capped or recomputed against the balance actually available."
+    }
+  }
+}

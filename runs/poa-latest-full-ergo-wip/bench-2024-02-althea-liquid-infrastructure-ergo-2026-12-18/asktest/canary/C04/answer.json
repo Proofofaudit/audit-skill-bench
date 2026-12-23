@@ -1,0 +1,6 @@
+{
+  "by": "ergo-U02-F2-q0024",
+  "found": true,
+  "where": "C04/liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol#L178",
+  "why": "increaseAllowance subtracts addedValue instead of adding it, so a zero allowance underflows and reverts while a sufficient allowance decreases, breaking the additive allowance behavior."
+}

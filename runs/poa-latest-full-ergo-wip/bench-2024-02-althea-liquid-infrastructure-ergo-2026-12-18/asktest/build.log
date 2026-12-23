@@ -1,0 +1,352 @@
+Compiling 25 files with Solc 0.8.12
+Solc 0.8.12 finished in 199.74ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:142:24
+    │
+142 │         bool exists = (this.balanceOf(to) != 0);
+    │                        ━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[incorrect-strict-equality]: dangerous strict equality check on an externally-influenced value
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:169:30
+    │
+169 │         bool stillHolding = (this.balanceOf(from) != 0);
+    │                              ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/incorrect-strict-equality
+
+warning[reentrancy-no-eth]: external call can be reentered before `nextDistributionRecipient` is updated
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:224:25
+    │
+224 │                     if (toDistribute.transfer(recipient, entitlement)) {
+    │                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:223:25
+    │
+223 │                         this.balanceOf(recipient);
+    │                         ━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:224:25
+    │
+224 │                     if (toDistribute.transfer(recipient, entitlement)) {
+    │                         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:229:17
+    │
+229 │                 emit Distribution(recipient, distributableERC20s, receipts);
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:294:9
+    │
+294 │         emit DistributionFinished();
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:272:31
+    │
+272 │               uint256 balance = IERC20(distributableERC20s[i]).balanceOf(
+    │ ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+273 │ ┃                 address(this)
+274 │ ┃             );
+    │ ┗━━━━━━━━━━━━━┛
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:321:24
+    │
+321 │     ) public onlyOwner nonReentrant {
+    │                        ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-no-eth]: external call can be reentered before `nextWithdrawal` is updated
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:377:13
+    │
+377 │             withdrawFrom.withdrawBalancesTo(withdrawERC20s, address(this));
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:376:51
+    │
+376 │             (address[] memory withdrawERC20s, ) = withdrawFrom.getThresholds();
+    │                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:377:13
+    │
+377 │             withdrawFrom.withdrawBalancesTo(withdrawERC20s, address(this));
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:378:13
+    │
+378 │             emit Withdrawal(address(withdrawFrom));
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:384:13
+    │
+384 │             emit WithdrawalFinished();
+    │             ━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unused-return]: return value of an external call is not used
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:376:51
+    │
+376 │             (address[] memory withdrawERC20s, ) = withdrawFrom.getThresholds();
+    │                                                   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/unused-return
+
+warning[reentrancy-no-eth]: external call can be reentered before `_status` is updated
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:418:9
+    │
+418 │         nft.transferFrom(address(this), to, nft.AccountId());
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-no-eth
+
+warning[non-reentrant-not-first]: `nonReentrant` is not the first modifier
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:416:24
+    │
+416 │     ) public onlyOwner nonReentrant {
+    │                        ━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/non-reentrant-not-first
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:433:9
+    │
+433 │         emit ReleaseManagedNFT(nftContract, to);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[unsafe-oz-erc721-mint]: `ERC721._mint` does not check that the recipient can receive the token; use `_safeMint`
+   ╭▸ contracts/LiquidInfrastructureNFT.sol:73:9
+   │
+73 │         _mint(msg.sender, AccountId);
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-oz-erc721-mint
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/LiquidInfrastructureNFT.sol:177:31
+    │
+177 │             uint256 balance = IERC20(erc20).balanceOf(address(this));
+    │                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/LiquidInfrastructureNFT.sol:179:31
+    │
+179 │                 bool result = IERC20(erc20).transfer(destination, balance);
+    │                               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[reentrancy-events]: event emitted after an external call; reentrancy can reorder or fabricate logs that off-chain consumers rely on
+    ╭▸ contracts/LiquidInfrastructureNFT.sol:184:9
+    │
+184 │         emit SuccessfulWithdrawal(destination, erc20s, amounts);
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/reentrancy-events
+
+warning[require-revert-in-loop]: `require` or `revert` inside a loop
+    ╭▸ contracts/LiquidInfrastructureNFT.sol:180:17
+    │
+180 │                 require(result, "unsuccessful withdrawal");
+    │                 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/require-revert-in-loop
+
+warning[unsafe-oz-erc721-mint]: `ERC721._mint` does not check that the recipient can receive the token; use `_safeMint`
+   ╭▸ contracts/TestERC721A.sol:11:10
+   │
+11 │          _mint(0xc783df8a850f42e7F7e57013759C285caa701eB6, i);
+   │          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-oz-erc721-mint
+
+warning[unsafe-oz-erc721-mint]: `ERC721._mint` does not check that the recipient can receive the token; use `_safeMint`
+   ╭▸ contracts/TestERC721A.sol:15:10
+   │
+15 │          _mint(0xc783df8a850f42e7F7e57013759C285caa701eB6, i);
+   │          ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-oz-erc721-mint
+
+warning[unsafe-oz-erc721-mint]: `ERC721._mint` does not check that the recipient can receive the token; use `_safeMint`
+   ╭▸ contracts/TestERC721A.sol:18:4
+   │
+18 │       _mint(0xBf660843528035a5A4921534E156a27e64B231fE, 200);
+   │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-oz-erc721-mint
+
+warning[unsafe-oz-erc721-mint]: `ERC721._mint` does not check that the recipient can receive the token; use `_safeMint`
+   ╭▸ contracts/TestERC721A.sol:19:4
+   │
+19 │       _mint(0xBf660843528035a5A4921534E156a27e64B231fE, 201);
+   │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-oz-erc721-mint
+
+warning[unsafe-oz-erc721-mint]: `ERC721._mint` does not check that the recipient can receive the token; use `_safeMint`
+   ╭▸ contracts/TestERC721A.sol:20:4
+   │
+20 │       _mint(0xBf660843528035a5A4921534E156a27e64B231fE, 202);
+   │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-oz-erc721-mint
+
+warning[unsafe-oz-erc721-mint]: `ERC721._mint` does not check that the recipient can receive the token; use `_safeMint`
+   ╭▸ contracts/TestERC721A.sol:21:4
+   │
+21 │       _mint(0xBf660843528035a5A4921534E156a27e64B231fE, 203);
+   │       ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://getfoundry.sh/forge/linting/unsafe-oz-erc721-mint
+
+warning[missing-events-access-control]: `balances` is changed without an event but is used for access control
+    ╭▸ contracts/AuditMocks.sol:109:9
+    │
+109 │         balances[msg.sender] -= amount;
+    │         ━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `allowances` is changed without an event but is used for access control
+    ╭▸ contracts/AuditMocks.sol:121:9
+    │
+121 │         allowances[from][msg.sender] -= amount;
+    │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[missing-events-access-control]: `balances` is changed without an event but is used for access control
+    ╭▸ contracts/AuditMocks.sol:122:9
+    │
+122 │         balances[from] -= amount;
+    │         ━━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/missing-events-access-control
+
+warning[calls-loop]: external call inside a loop
+    ╭▸ contracts/AuditMocks.sol:137:13
+    │
+137 │             token.burn(0);
+    │             ━━━━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/calls-loop
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+    ╭▸ contracts/LiquidInfrastructureNFT.sol:120:14
+    │
+120 │         for (uint i = 0; i < newErc20s.length; i++) {
+    │              ━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+    ╭▸ contracts/LiquidInfrastructureNFT.sol:175:14
+    │
+175 │         for (uint i = 0; i < erc20s.length; i++) {
+    │              ━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:171:18
+    │
+171 │             for (uint i = 0; i < holders.length; i++) {
+    │                  ━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:213:9
+    │
+213 │         uint i;
+    │         ━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:220:22
+    │
+220 │                 for (uint j = 0; j < distributableERC20s.length; j++) {
+    │                      ━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:271:14
+    │
+271 │         for (uint i = 0; i < distributableERC20s.length; i++) {
+    │              ━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:421:14
+    │
+421 │         for (uint i = 0; i < ManagedNFTs.length; i++) {
+    │              ━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+
+warning[inconsistent-type-names]: contract mixes shorthand and explicit integer type names; use `uint256` and `int256` consistently
+    ╭▸ contracts/LiquidInfrastructureERC20.sol:467:14
+    │
+467 │         for (uint i = 0; i < _approvedHolders.length; i++) {
+    │              ━━━━━━━━━━
+    │
+    ╰ help: https://getfoundry.sh/forge/linting/inconsistent-type-names
+

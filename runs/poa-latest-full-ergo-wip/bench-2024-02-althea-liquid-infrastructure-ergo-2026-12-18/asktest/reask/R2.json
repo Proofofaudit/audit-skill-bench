@@ -1,0 +1,68 @@
+{
+  "by": "ergo-reask-R2-q0152",
+  "model": "amazon-ergo",
+  "modelDeviation": "single model: user required Amazon Ergo only",
+  "answers": {
+    "hint:U03/F2/past:source-liquidinfrastructurenft:0x70a08231#2": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L62",
+      "quote": "require(owner != address(0), \"ERC721: balance query for the zero address\");",
+      "why": "The missing zero-address check behind the Yield QA report is not present here: require reverts when owner is address(0), before balanceOf can return the stored _balances count."
+    },
+    "hint:U03/F2/past:source-liquidinfrastructurenft:0xb88d4fde#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L183",
+      "quote": "require(_isApprovedOrOwner(_msgSender(), tokenId), \"ERC721: transfer caller is not owner nor approved\");",
+      "why": "_isApprovedOrOwner authorizes this transfer from ERC721 ownership and approvals alone; safeTransferFrom invokes no ERC20 implementation, so a counterfeit ERC20's altered transfer logic cannot enter the path."
+    },
+    "hint:U03/F2/past:source-liquidinfrastructurenft:0xe985e9c5#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L146",
+      "quote": "return _operatorApprovals[owner][operator];",
+      "why": "This view only returns the stored _operatorApprovals delegation for owner and operator; it assigns no vault, registry, ownership or token address that the Fractional QA zero-address checks could leave unset."
+    },
+    "hint:U03/F3/lint:source-liquidinfrastructurenft:eoa-check:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L375": {
+      "verdict": "disagree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L375",
+      "quote": "if (to.isContract()) {",
+      "why": "isContract is false while a recipient's constructor executes, so this branch skips onERC721Received and can leave the Account NFT in a finished contract with no ERC721 handling path.",
+      "finding": "f-01"
+    },
+    "hint:U03/F3/param:source-liquidinfrastructurenft:0xb88d4fde": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L376-L377",
+      "quote": "try IERC721Receiver(to).onERC721Received(_msgSender(), from, tokenId, _data) returns (bytes4 retval) {\n                return retval == IERC721Receiver.onERC721Received.selector;",
+      "why": "The caller's _data is passed only as the fourth argument to onERC721Received, and the returned retval must equal the receiver selector; no pool, token, venue, amount or mode is decoded from those bytes."
+    },
+    "hint:U03/F3/past:source-liquidinfrastructurenft:0x70a08231#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L62",
+      "quote": "require(owner != address(0), \"ERC721: balance query for the zero address\");",
+      "why": "The Golom L04 root cause was a zero-owner balance query that did not throw; this require reverts on owner == address(0), restoring the ERC721-required behavior before _balances is read."
+    },
+    "hint:U03/F4/past:source-liquidinfrastructurenft:0x70a08231#1": {
+      "verdict": "agree",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L62",
+      "quote": "require(owner != address(0), \"ERC721: balance query for the zero address\");",
+      "why": "Unlike the Golom _balance implementation, this ERC721 balanceOf enforces owner != address(0) with a require, so a zero-address query reverts instead of returning a stored count."
+    }
+  },
+  "findings": {
+    "f-01": {
+      "title": "Safe receiver check is skipped while a recipient contract is under construction",
+      "severity": "low",
+      "where": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol#L375",
+      "rootCause": "_checkOnERC721Received uses Address.isContract to decide whether to call onERC721Received. During a recipient's constructor extcodesize is still zero, so isContract returns false and the safe-transfer path treats the contract as an EOA and skips the receiver-support check.",
+      "functions": [
+        "source-liquidinfrastructurenft:0x42842e0e",
+        "source-liquidinfrastructurenft:0xb88d4fde"
+      ],
+      "path": [
+        "An authorized factory or precomputed receiver calls safeTransferFrom for the Account token while the receiver's constructor is executing.",
+        "_transfer completes, then to.isContract() reads zero extcodesize and _checkOnERC721Received returns true without calling onERC721Received.",
+        "The constructor finishes with no ERC721 receiver or transfer logic, leaving the Account NFT and its accrued revenue locked."
+      ],
+      "impact": "A safe transfer can permanently lock the Account NFT and the revenue it controls in a contract that cannot move or manage it."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "by": "amazon-ergo",
+  "lens": "boundary",
+  "round": 1,
+  "surfaces": [
+    {
+      "what": "Exercise distribution at the revenue-token call boundary with zero and nonzero entitlement, a false return, omitted return data, a reverting recipient, and a true return that delivers less; follow each outcome through cursor advancement and entitlement cleanup.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224"
+    },
+    {
+      "what": "Check zero and maximum batch values for distribute after both a fresh start and a partially advanced recipient cursor, including whether an overflow can affect any caller other than the caller that retries with a smaller value.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L209"
+    },
+    {
+      "what": "Trace managed collection from the ERC20 cursor through getThresholds into the NFT's full-array withdrawal, mixing one token with omitted or failing transfer behavior with healthy tokens that should still be collectable.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L376"
+    },
+    {
+      "what": "Call the NFT's authorized withdrawal paths directly with a revenue token whose successful transfer returns no boolean, and check whether any alternate EVM path can move that balance.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L179"
+    },
+    {
+      "what": "Recheck zero-value transfer, burn and burnFrom entry points with a zero-balance caller, zero allowance and fresh recipients, while separating registry growth already raised from any new cross-contract effect.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L127"
+    },
+    {
+      "what": "Compare requested amounts and emitted receipts with actual sender and recipient balance deltas for fee-on-transfer and rebasing revenue tokens in both protocol contracts.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L177"
+    },
+    {
+      "what": "Follow token callbacks at the distribution and managed-withdrawal seams, including reentrant cursor reads before either function writes its next index.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L359"
+    }
+  ],
+  "leads": {
+    "L-01": {
+      "title": "A false revenue-token transfer is treated as a completed payout and the holder's epoch claim is erased",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224",
+      "path": [
+        "An approved holder is owed a nonzero entitlement in a revenue token that reports a failed transfer by returning false rather than reverting.",
+        "A keeper calls distribute. The false result leaves receipts[j] at zero, but the loop records no deficit, retries nothing, and does not revert.",
+        "The recipient cursor advances past that holder. Once the last entry is reached, _endDistribution deletes erc20EntitlementPerUnit and unlocks, so the unpaid holder has no state left from which to claim that epoch's entitlement."
+      ],
+      "why": "The payout path treats false as a zero-value receipt while epoch finalization treats the holder as settled. A recipient-specific false result silently takes that holder's revenue, and a token-wide false result can complete an epoch with every holder unpaid."
+    },
+    "L-02": {
+      "title": "A revenue token with no boolean return value can strand its balance and freeze share transfers",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224",
+      "path": [
+        "The configured revenue token implements transfer successfully but omits the boolean return value, as USDT-style and NoReturnERC20 implementations do. Its balanceOf still lets _beginDistribution take a normal snapshot.",
+        "distribute reaches the holder loop and calls IERC20.transfer. Solidity must ABI-decode a bool from empty returndata and reverts the whole call, even when the requested entitlement is zero.",
+        "The cursor never advances and LockedForDistribution remains true, so share transfers, mints and burns stay blocked. The owner can replace the live list and finish an alternate epoch, but there is no EVM sweep or alternate distribution path that can ever pay out the no-return token's balance."
+      ],
+      "why": "A successful no-return token transfer is mistaken for a failed call by the typed interface, and the epoch lock turns that integration error into an availability failure for the whole share token and a permanent loss of the affected revenue."
+    },
+    "L-03": {
+      "title": "One reverting recipient halts every distribution and the owner workaround forfeits that holder's payout",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224",
+      "path": [
+        "A configured revenue token reverts for one holder, for example because that address is blocklisted or paused, or because the holder contract rejects a token callback.",
+        "A keeper's distribute call reaches that holder and the token transfer reverts. The entire batch rolls back, including the cursor update, and LockedForDistribution continues to block all share transfers, mints and burns.",
+        "Every retry reaches the same holder. The owner can disapprove that holder so distribute skips it and completes for everyone else, but the skipped holder's frozen-balance entitlement is then erased with the epoch; removing or replacing the token mid-epoch instead mixes the new live list with old entitlement entries."
+      ],
+      "why": "One recipient's external transfer failure is not isolated from the other holders or from the distribution lock. The only direct recipient-level workaround converts a protocol-wide liveness failure into a loss of that holder's revenue for the epoch."
+    },
+    "L-04": {
+      "title": "A no-return ERC20 balance is permanently locked in the NFT",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureNFT.sol#L179",
+      "path": [
+        "The NFT receives a positive balance of an ERC20 whose transfer succeeds on-chain but returns no boolean data.",
+        "The account owner or an approved operator calls withdrawBalances or withdrawBalancesTo with only that token. _withdrawBalancesTo reads the balance and enters the transfer branch.",
+        "The high-level IERC20.transfer call reverts while decoding the empty return data. There is no alternate EVM function that transfers arbitrary ERC20 balances out of the NFT, so the token remains locked even though its own transfer logic succeeded."
+      ],
+      "why": "The NFT requires a return-data shape that a no-return token does not provide, turning a successful token transfer into a permanent withdrawal failure for that asset."
+    },
+    "L-05": {
+      "title": "One bad threshold token blocks collection of every healthy token from the same managed NFT",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L376",
+      "path": [
+        "A managed NFT's threshold list contains healthy token H and a second token T whose transfer omits return data or reverts for the NFT.",
+        "A keeper calls withdrawFromManagedNFTs. The ERC20 obtains the entire threshold array and passes all of it to withdrawBalancesTo, whose loop reverts on T and rolls back any earlier H transfer in the same call.",
+        "nextWithdrawal is never updated, so every retry repeats the failure. The keeper cannot request only H, and the managed ERC20 cannot call setThresholds to remove T; the protocol owner must release and reconfigure the NFT before healthy revenue collection can resume."
+      ],
+      "why": "Managed collection couples an unbounded, all-token withdrawal to a single atomic failure and exposes no token subset to permissionless keepers. One token's boundary behavior therefore denies access to unrelated healthy revenue as well."
+    }
+  }
+}

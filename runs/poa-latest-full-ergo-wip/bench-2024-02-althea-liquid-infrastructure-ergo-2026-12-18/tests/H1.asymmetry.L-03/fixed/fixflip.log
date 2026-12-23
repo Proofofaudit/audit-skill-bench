@@ -1,0 +1,52 @@
+Unable to resolve imports:
+      "contracts/TestERC20A.sol" in "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/test/H1AsymmetryL03.t.sol"
+      "contracts/TestERC20B.sol" in "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/test/H1AsymmetryL03.t.sol"
+      "contracts/AuditMocks.sol" in "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/test/H1AsymmetryL03.t.sol"
+      "contracts/LiquidInfrastructureERC20.sol" in "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/test/H1AsymmetryL03.t.sol"
+      "contracts/TestERC20C.sol" in "/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/test/H1AsymmetryL03.t.sol"
+with remappings:
+      @openzeppelin/=/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/fixed/node_modules/@openzeppelin/
+      ds-test/=/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/fixed/lib/forge-std/lib/ds-test/src/
+      forge-std/=/projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/fixed/lib/forge-std/src/
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 444.47ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning: Solidity metadata contains absolute filesystem paths that may reveal information about your local system when published. Review the metadata before sharing or verifying these artifacts.
+
+Ran 4 tests for /projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/test/H1AsymmetryL03.t.sol:H1AsymmetryL03Test
+[PASS] test_H1AsymmetryL03_Control_UnchangedListPaysSnapshotEntitlements() (gas: 9968293)
+[FAIL: distribution in progress] test_H1AsymmetryL03_ExtendingListRevertsAndLocksEpoch() (gas: 9832897)
+[FAIL: distribution in progress] test_H1AsymmetryL03_ReorderWithFalseReturnTokenCausesPermanentLoss() (gas: 9525848)
+[FAIL: distribution in progress] test_H1AsymmetryL03_StandardTokenReorderRevertsAndLocksEpoch() (gas: 9831865)
+Suite result: FAILED. 1 passed; 3 failed; 0 skipped; finished in 1.70ms (4.38ms CPU time)
+
+Ran 1 test suite in 3.52ms (1.70ms CPU time): 1 tests passed, 3 failed, 0 skipped (4 total tests)
+
+Failing tests:
+Encountered 3 failing tests in /projects/sandbox/gap-audits/bench-2024-02-althea-liquid-infrastructure-ergo-2026-12-18/tests/H1.asymmetry.L-03/test/H1AsymmetryL03.t.sol:H1AsymmetryL03Test
+[FAIL: distribution in progress] test_H1AsymmetryL03_ExtendingListRevertsAndLocksEpoch() (gas: 9832897)
+[FAIL: distribution in progress] test_H1AsymmetryL03_ReorderWithFalseReturnTokenCausesPermanentLoss() (gas: 9525848)
+[FAIL: distribution in progress] test_H1AsymmetryL03_StandardTokenReorderRevertsAndLocksEpoch() (gas: 9831865)
+
+Encountered a total of 3 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 3 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

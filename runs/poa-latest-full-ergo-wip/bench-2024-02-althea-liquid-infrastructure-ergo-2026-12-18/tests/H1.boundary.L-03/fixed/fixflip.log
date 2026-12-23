@@ -1,0 +1,37 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 412.10ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:142:9:
+    |
+142 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:178:9:
+    |
+178 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:179:9:
+    |
+179 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 2 tests for test/H1BoundaryL03.t.sol:H1BoundaryL03Test
+[PASS] test_H1BoundaryL03_Control_NormalRecipientsAllPaid() (gas: 309836)
+[FAIL: next call did not revert as expected] test_H1BoundaryL03_RevertingRecipientFreezesEpochAndWorkaroundDropsPayout() (gas: 445559)
+Suite result: FAILED. 1 passed; 1 failed; 0 skipped; finished in 1.27ms (664.09µs CPU time)
+
+Ran 1 test suite in 3.35ms (1.27ms CPU time): 1 tests passed, 1 failed, 0 skipped (2 total tests)
+
+Failing tests:
+Encountered 1 failing test in test/H1BoundaryL03.t.sol:H1BoundaryL03Test
+[FAIL: next call did not revert as expected] test_H1BoundaryL03_RevertingRecipientFreezesEpochAndWorkaroundDropsPayout() (gas: 445559)
+
+Encountered a total of 1 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 1 failed test
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

@@ -1,0 +1,65 @@
+{
+  "by": "amazon-ergo",
+  "lens": "numerical",
+  "round": 1,
+  "surfaces": [
+    {
+      "what": "Attack the two-stage entitlement calculation: balance / totalSupply is floored at the snapshot, then multiplied by each holder balance. Check raw-unit scales, zero entitlement, the remainder after all payouts, and divergence from floor(balance * holderBalance / supply).",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275"
+    },
+    {
+      "what": "Test the holder-registration predicate at the zero boundary: a zero-value transfer leaves balanceOf(to) at zero, so repeated calls can append the same recipient before any nonzero funding.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L142"
+    },
+    {
+      "what": "Check duplicate distributable-token entries as separate indices over one underlying balance: each index snapshots the same balance and later pays the same entitlement, so aggregate payouts can exceed the balance.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275"
+    },
+    {
+      "what": "Exercise distribution cursor arithmetic at 0, 1, exact remaining length, and an overlarge numDistributions, including the addition before Math.min and the completion comparison.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L205"
+    },
+    {
+      "what": "Exercise managed-NFT withdrawal cursor arithmetic when numWithdrawals is zero, when it exactly reaches ManagedNFTs.length, and when the addition is at the uint256 boundary.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L367"
+    },
+    {
+      "what": "Check the minimum-period predicate at zero and one block, including the mint/burn gate immediately after a completed epoch.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L248"
+    }
+  ],
+  "leads": {
+    "L-01": {
+      "title": "Raw-unit floor can make an entire revenue balance permanently undistributable",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L275",
+      "path": [
+        "Deploy an 18-decimal share token with totalSupply 1,001e18 and configure a 6-decimal revenue token with 1,000e6 units (1,000 USDC) held by the ERC20 contract.",
+        "Start a distribution. _beginDistribution computes entitlement 1,000e6 / 1,001e18, which truncates to zero in raw units.",
+        "Every holder payout is 0 * holderBalance = 0. Finish the epoch; the same 1,000e6 remains in the contract.",
+        "Start later epochs with unchanged supply: each snapshots the same balance and again computes zero, so no holder can ever receive this revenue and there is no owner rescue path."
+      ],
+      "why": "The entitlement is a raw revenue-unit amount per raw share unit, with no decimal scaling or remainder handling. Whenever the token balance is smaller than totalSupply in raw units, the floor is zero and the loss is the entire balance, not bounded dust. Even when balance >= supply, floor-before-multiply discards a remainder strictly below supply on every epoch."
+    },
+    "L-02": {
+      "title": "Zero-value transfers create duplicate holder entries that multiply a funded account's payout",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L142",
+      "path": [
+        "Allowlist attacker accounts A and B. A holds 100 shares, B holds zero, and other holders hold the remaining 900 shares.",
+        "A calls transfer(B, 0) ten times. Each _beforeTokenTransfer sees balanceOf(B) == 0 and appends B; the balances never change, so _afterTokenTransfer does not remove any of the ten entries.",
+        "A transfers its 100 shares to B. The before-hook sees B still at zero and appends an eleventh entry, while the after-hook removes A.",
+        "Start a distribution with revenue balance 1,000 raw units and supply 1,000 shares, giving entitlement 1 per share. The eleven B entries each claim 100 units, so B is paid up to 1,100 units against a balance that can pay only 1,000. A false-returning revenue token lets the excess entries record zero and completes with other holders unpaid; a reverting token makes the epoch revert instead."
+      ],
+      "why": "Registry membership is inferred from a live zero-balance test even when the transfer amount is zero, and the after-hook only removes the sender. A holder can therefore manufacture multiple entries for a controlled recipient without changing supply, turning distribution's per-entry multiplication into claims exceeding totalSupply. The same primitive also lets a zero-cost caller grow the distribution work list."
+    },
+    "L-03": {
+      "title": "Duplicate revenue-token configuration indexes one balance twice and overcommits payouts",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L441",
+      "path": [
+        "The owner accepts the unvalidated list [T, T] through setDistributableERC20s. No other configuration is needed.",
+        "With two holders of 1 share each and 100 units of T in the ERC20 contract, _beginDistribution stores entitlement 50 for index 0 and 50 again for index 1, although both indexes reference the same 100-unit balance.",
+        "Process the first holder: the two transfers pay 50 + 50 and drain the contract. Process the second holder: its first 50-unit transfer reverts with a standard ERC20, preventing epoch completion and leaving LockedForDistribution set; a false-returning token instead completes with the second holder unpaid."
+      ],
+      "why": "The setter enforces neither distinct token addresses nor any aggregate entitlement cap. The per-index formula treats duplicate entries as independent pools, so summed per-holder entitlements are 2 * balance / supply and can pay early holders twice while later holders lose funds or the epoch cannot finish."
+    }
+  }
+}

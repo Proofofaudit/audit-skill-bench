@@ -1,0 +1,39 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 438.00ms
+Compiler run successful with warnings:
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:130:9:
+    |
+130 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 3 tests for test/H1NumericalL03.t.sol:H1NumericalL03Test
+[PASS] test_H1NumericalL03_Control_UniqueTokenEntryPaysEachHolderOnce() (gas: 6979916)
+[FAIL: duplicate distributable token] test_H1NumericalL03_FalseReturningTokenCompletesWithSecondHolderUnpaid() (gas: 6393285)
+[FAIL: duplicate distributable token] test_H1NumericalL03_RevertingTokenOverpaysFirstHolderAndStrandsSecond() (gas: 6678109)
+Suite result: FAILED. 1 passed; 2 failed; 0 skipped; finished in 1.46ms (2.22ms CPU time)
+
+Ran 1 test suite in 4.04ms (1.46ms CPU time): 1 tests passed, 2 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/H1NumericalL03.t.sol:H1NumericalL03Test
+[FAIL: duplicate distributable token] test_H1NumericalL03_FalseReturningTokenCompletesWithSecondHolderUnpaid() (gas: 6393285)
+[FAIL: duplicate distributable token] test_H1NumericalL03_RevertingTokenOverpaysFirstHolderAndStrandsSecond() (gas: 6678109)
+
+Encountered a total of 2 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger

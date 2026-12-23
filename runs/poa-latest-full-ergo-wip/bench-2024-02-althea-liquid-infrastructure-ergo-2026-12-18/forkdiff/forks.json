@@ -1,0 +1,557 @@
+{
+ "schemaVersion": "poa-gap-forkdiff-v1",
+ "forks": [
+  {
+   "contractId": "source-liquidinfrastructureerc20",
+   "contracts": [
+    "source-liquidinfrastructureerc20"
+   ],
+   "file": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol",
+   "base": "openzeppelin",
+   "ref": "9b80e848115df61bacf33b5d7c3117dddb25781f",
+   "commit": "9b80e848115df61bacf33b5d7c3117dddb25781f",
+   "upstreamPath": "contracts/token/ERC20/ERC20.sol",
+   "ratio": 0.4408,
+   "rewrite": true,
+   "changed": [
+    {
+     "fn": "constructor",
+     "change": "modified",
+     "line": 53,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,4 +1,4 @@\n constructor(string memory name_, string memory symbol_) {\n-        _setName(name_);\n-        _setSymbol(symbol_);\n+        _name = name_;\n+        _symbol = symbol_;\n     }"
+    },
+    {
+     "fn": "name",
+     "change": "modified",
+     "line": 61,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,3 +1,3 @@\n-function name() public view virtual returns (string memory) {\n+function name() public view virtual override returns (string memory) {\n         return _name;\n     }"
+    },
+    {
+     "fn": "symbol",
+     "change": "modified",
+     "line": 69,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,3 +1,3 @@\n-function symbol() public view virtual returns (string memory) {\n+function symbol() public view virtual override returns (string memory) {\n         return _symbol;\n     }"
+    },
+    {
+     "fn": "decimals",
+     "change": "modified",
+     "line": 86,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,3 +1,3 @@\n-function decimals() public view virtual returns (uint8) {\n+function decimals() public view virtual override returns (uint8) {\n         return 18;\n     }"
+    },
+    {
+     "fn": "totalSupply",
+     "change": "modified",
+     "line": 93,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,3 +1,3 @@\n-function totalSupply() public view virtual returns (uint256) {\n+function totalSupply() public view virtual override returns (uint256) {\n         return _totalSupply;\n     }"
+    },
+    {
+     "fn": "balanceOf",
+     "change": "modified",
+     "line": 100,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,3 +1,3 @@\n-function balanceOf(address account) public view virtual returns (uint256) {\n+function balanceOf(address account) public view virtual override returns (uint256) {\n         return _balances[account];\n     }"
+    },
+    {
+     "fn": "transfer",
+     "change": "modified",
+     "line": 112,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,5 +1,4 @@\n-function transfer(address to, uint256 value) public virtual returns (bool) {\n-        address owner = _msgSender();\n-        _transfer(owner, to, value);\n+function transfer(address recipient, uint256 amount) public virtual override returns (bool) {\n+        _transfer(_msgSender(), recipient, amount);\n         return true;\n     }"
+    },
+    {
+     "fn": "allowance",
+     "change": "modified",
+     "line": 120,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,3 +1,3 @@\n-function allowance(address owner, address spender) public view virtual returns (uint256) {\n+function allowance(address owner, address spender) public view virtual override returns (uint256) {\n         return _allowances[owner][spender];\n     }"
+    },
+    {
+     "fn": "approve",
+     "change": "modified",
+     "line": 131,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,5 +1,4 @@\n-function approve(address spender, uint256 value) public virtual returns (bool) {\n-        address owner = _msgSender();\n-        _approve(owner, spender, value);\n+function approve(address spender, uint256 amount) public virtual override returns (bool) {\n+        _approve(_msgSender(), spender, amount);\n         return true;\n     }"
+    },
+    {
+     "fn": "transferFrom",
+     "change": "modified",
+     "line": 149,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,6 +1,15 @@\n-function transferFrom(address from, address to, uint256 value) public virtual returns (bool) {\n-        address spender = _msgSender();\n-        _spendAllowance(from, spender, value);\n-        _transfer(from, to, value);\n+function transferFrom(\n+        address sender,\n+        address recipient,\n+        uint256 amount\n+    ) public virtual override returns (bool) {\n+        _transfer(sender, recipient, amount);\n+\n+        uint256 currentAllowance = _allowances[sender][_msgSender()];\n+        require(currentAllowance >= amount, \"ERC20: transfer amount exceeds allowance\");\n+        unchecked {\n+            _approve(sender, _msgSender(), currentAllowance - amount);\n+        }\n+\n         return true;\n     }"
+    },
+    {
+     "fn": "increaseAllowance",
+     "change": "added",
+     "line": 177,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -0,0 +1,4 @@\n+function increaseAllowance(address spender, uint256 addedValue) public virtual returns (bool) {\n+        _approve(_msgSender(), spender, _allowances[_msgSender()][spender] + addedValue);\n+        return true;\n+    }"
+    },
+    {
+     "fn": "decreaseAllowance",
+     "change": "added",
+     "line": 196,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -0,0 +1,9 @@\n+function decreaseAllowance(address spender, uint256 subtractedValue) public virtual returns (bool) {\n+        uint256 currentAllowance = _allowances[_msgSender()][spender];\n+        require(currentAllowance >= subtractedValue, \"ERC20: decreased allowance below zero\");\n+        unchecked {\n+            _approve(_msgSender(), spender, currentAllowance - subtractedValue);\n+        }\n+\n+        return true;\n+    }"
+    },
+    {
+     "fn": "_transfer",
+     "change": "modified",
+     "line": 220,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,9 +1,21 @@\n-function _transfer(address from, address to, uint256 value) internal {\n-        if (from == address(0)) {\n-            revert ERC20InvalidSender(address(0));\n+function _transfer(\n+        address sender,\n+        address recipient,\n+        uint256 amount\n+    ) internal virtual {\n+        require(sender != address(0), \"ERC20: transfer from the zero address\");\n+        require(recipient != address(0), \"ERC20: transfer to the zero address\");\n+\n+        _beforeTokenTransfer(sender, recipient, amount);\n+\n+        uint256 senderBalance = _balances[sender];\n+        require(senderBalance >= amount, \"ERC20: transfer amount exceeds balance\");\n+        unchecked {\n+            _balances[sender] = senderBalance - amount;\n         }\n-        if (to == address(0)) {\n-            revert ERC20InvalidReceiver(address(0));\n-        }\n-        _update(from, to, value);\n+        _balances[recipient] += amount;\n+\n+        emit Transfer(sender, recipient, amount);\n+\n+        _afterTokenTransfer(sender, recipient, amount);\n     }"
+    },
+    {
+     "fn": "_mint",
+     "change": "modified",
+     "line": 251,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,6 +1,11 @@\n-function _mint(address account, uint256 value) internal {\n-        if (account == address(0)) {\n-            revert ERC20InvalidReceiver(address(0));\n-        }\n-        _update(address(0), account, value);\n+function _mint(address account, uint256 amount) internal virtual {\n+        require(account != address(0), \"ERC20: mint to the zero address\");\n+\n+        _beforeTokenTransfer(address(0), account, amount);\n+\n+        _totalSupply += amount;\n+        _balances[account] += amount;\n+        emit Transfer(address(0), account, amount);\n+\n+        _afterTokenTransfer(address(0), account, amount);\n     }"
+    },
+    {
+     "fn": "_burn",
+     "change": "modified",
+     "line": 274,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,6 +1,16 @@\n-function _burn(address account, uint256 value) internal {\n-        if (account == address(0)) {\n-            revert ERC20InvalidSender(address(0));\n+function _burn(address account, uint256 amount) internal virtual {\n+        require(account != address(0), \"ERC20: burn from the zero address\");\n+\n+        _beforeTokenTransfer(account, address(0), amount);\n+\n+        uint256 accountBalance = _balances[account];\n+        require(accountBalance >= amount, \"ERC20: burn amount exceeds balance\");\n+        unchecked {\n+            _balances[account] = accountBalance - amount;\n         }\n-        _update(account, address(0), value);\n+        _totalSupply -= amount;\n+\n+        emit Transfer(account, address(0), amount);\n+\n+        _afterTokenTransfer(account, address(0), amount);\n     }"
+    },
+    {
+     "fn": "_approve",
+     "change": "added",
+     "line": 304,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -0,0 +1,11 @@\n+function _approve(\n+        address owner,\n+        address spender,\n+        uint256 amount\n+    ) internal virtual {\n+        require(owner != address(0), \"ERC20: approve from the zero address\");\n+        require(spender != address(0), \"ERC20: approve to the zero address\");\n+\n+        _allowances[owner][spender] = amount;\n+        emit Approval(owner, spender, amount);\n+    }"
+    },
+    {
+     "fn": "_beforeTokenTransfer",
+     "change": "added",
+     "line": 330,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -0,0 +1,5 @@\n+function _beforeTokenTransfer(\n+        address from,\n+        address to,\n+        uint256 amount\n+    ) internal virtual {}"
+    },
+    {
+     "fn": "_afterTokenTransfer",
+     "change": "added",
+     "line": 350,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -0,0 +1,5 @@\n+function _afterTokenTransfer(\n+        address from,\n+        address to,\n+        uint256 amount\n+    ) internal virtual {}"
+    },
+    {
+     "fn": "_setName",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,3 +0,0 @@\n-function _setName(string memory name_) internal virtual {\n-        _name = name_;\n-    }"
+    },
+    {
+     "fn": "_setSymbol",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,3 +0,0 @@\n-function _setSymbol(string memory symbol_) internal virtual {\n-        _symbol = symbol_;\n-    }"
+    },
+    {
+     "fn": "_update",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,29 +0,0 @@\n-function _update(address from, address to, uint256 value) internal virtual {\n-        if (from == address(0)) {\n-            // Overflow check required: The rest of the code assumes that totalSupply never overflows\n-            _totalSupply += value;\n-        } else {\n-            uint256 fromBalance = _balances[from];\n-            if (fromBalance < value) {\n-                revert ERC20InsufficientBalance(from, fromBalance, value);\n-            }\n-            unchecked {\n-                // Overflow not possible: value <= fromBalance <= totalSupply.\n-                _balances[from] = fromBalance - value;\n-            }\n-        }\n-\n-        if (to == address(0)) {\n-            unchecked {\n-                // Overflow not possible: value <= totalSupply or value <= fromBalance <= totalSupply.\n-                _totalSupply -= value;\n-            }\n-        } else {\n-            unchecked {\n-                // Overflow not possible: balance + value is at most totalSupply, which we know fits into a uint256.\n-                _balances[to] += value;\n-            }\n-        }\n-\n-        emit Transfer(from, to, value);\n-    }"
+    },
+    {
+     "fn": "_approve(address,address,uint256)",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,3 +0,0 @@\n-function _approve(address owner, address spender, uint256 value) internal {\n-        _approve(owner, spender, value, true);\n-    }"
+    },
+    {
+     "fn": "_approve(address,address,uint256,bool)",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,12 +0,0 @@\n-function _approve(address owner, address spender, uint256 value, bool emitEvent) internal virtual {\n-        if (owner == address(0)) {\n-            revert ERC20InvalidApprover(address(0));\n-        }\n-        if (spender == address(0)) {\n-            revert ERC20InvalidSpender(address(0));\n-        }\n-        _allowances[owner][spender] = value;\n-        if (emitEvent) {\n-            emit Approval(owner, spender, value);\n-        }\n-    }"
+    },
+    {
+     "fn": "_spendAllowance",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,11 +0,0 @@\n-function _spendAllowance(address owner, address spender, uint256 value) internal virtual {\n-        uint256 currentAllowance = allowance(owner, spender);\n-        if (currentAllowance < type(uint256).max) {\n-            if (currentAllowance < value) {\n-                revert ERC20InsufficientAllowance(spender, currentAllowance, value);\n-            }\n-            unchecked {\n-                _approve(owner, spender, currentAllowance - value, false);\n-            }\n-        }\n-    }"
+    },
+    {
+     "fn": "ERC20.declarations",
+     "change": "declarations",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC20/ERC20.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol\n@@ -1,9 +1,8 @@\n-pragma solidity ^0.8.20;\n-import {IERC20Errors} from \"../../interfaces/IERC6093.sol\";\n-import {Context} from \"../../utils/Context.sol\";\n-import {IERC20Metadata} from \"./extensions/IERC20Metadata.sol\";\n-import {IERC20} from \"./IERC20.sol\";\n-abstract contract ERC20 is Context, IERC20, IERC20Metadata, IERC20Errors {\n-mapping(address account => uint256) private _balances;\n-mapping(address account => mapping(address spender => uint256)) private _allowances;\n+pragma solidity ^0.8.0;\n+import \"./IERC20.sol\";\n+import \"./extensions/IERC20Metadata.sol\";\n+import \"../../utils/Context.sol\";\n+contract ERC20 is Context, IERC20, IERC20Metadata {\n+mapping(address => uint256) private _balances;\n+mapping(address => mapping(address => uint256)) private _allowances;\n uint256 private _totalSupply;\n"
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "contractId": "source-liquidinfrastructureerc20",
+   "contracts": [
+    "source-liquidinfrastructureerc20"
+   ],
+   "file": "liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol",
+   "base": "openzeppelin",
+   "ref": "9b80e848115df61bacf33b5d7c3117dddb25781f",
+   "commit": "9b80e848115df61bacf33b5d7c3117dddb25781f",
+   "upstreamPath": "contracts/access/Ownable.sol",
+   "ratio": 0.6316,
+   "rewrite": false,
+   "changed": [
+    {
+     "fn": "constructor",
+     "change": "modified",
+     "line": 27,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/access/Ownable.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol\n@@ -1,6 +1,3 @@\n-constructor(address initialOwner) {\n-        if (initialOwner == address(0)) {\n-            revert OwnableInvalidOwner(address(0));\n-        }\n-        _transferOwnership(initialOwner);\n+constructor() {\n+        _setOwner(_msgSender());\n     }"
+    },
+    {
+     "fn": "onlyOwner",
+     "change": "modified",
+     "line": 41,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/access/Ownable.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol\n@@ -1,4 +1,4 @@\n modifier onlyOwner() {\n-        _checkOwner();\n+        require(owner() == _msgSender(), \"Ownable: caller is not the owner\");\n         _;\n     }"
+    },
+    {
+     "fn": "renounceOwnership",
+     "change": "modified",
+     "line": 53,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/access/Ownable.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol\n@@ -1,3 +1,3 @@\n function renounceOwnership() public virtual onlyOwner {\n-        _transferOwnership(address(0));\n+        _setOwner(address(0));\n     }"
+    },
+    {
+     "fn": "transferOwnership",
+     "change": "modified",
+     "line": 61,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/access/Ownable.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol\n@@ -1,6 +1,4 @@\n function transferOwnership(address newOwner) public virtual onlyOwner {\n-        if (newOwner == address(0)) {\n-            revert OwnableInvalidOwner(address(0));\n-        }\n-        _transferOwnership(newOwner);\n+        require(newOwner != address(0), \"Ownable: new owner is the zero address\");\n+        _setOwner(newOwner);\n     }"
+    },
+    {
+     "fn": "_setOwner",
+     "change": "added",
+     "line": 66,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/access/Ownable.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol\n@@ -0,0 +1,5 @@\n+function _setOwner(address newOwner) private {\n+        address oldOwner = _owner;\n+        _owner = newOwner;\n+        emit OwnershipTransferred(oldOwner, newOwner);\n+    }"
+    },
+    {
+     "fn": "_checkOwner",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/access/Ownable.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol\n@@ -1,5 +0,0 @@\n-function _checkOwner() internal view virtual {\n-        if (owner() != _msgSender()) {\n-            revert OwnableUnauthorizedAccount(_msgSender());\n-        }\n-    }"
+    },
+    {
+     "fn": "_transferOwnership",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/access/Ownable.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol\n@@ -1,5 +0,0 @@\n-function _transferOwnership(address newOwner) internal virtual {\n-        address oldOwner = _owner;\n-        _owner = newOwner;\n-        emit OwnershipTransferred(oldOwner, newOwner);\n-    }"
+    },
+    {
+     "fn": "Ownable.declarations",
+     "change": "declarations",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/access/Ownable.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/access/Ownable.sol\n@@ -1,7 +1,5 @@\n-pragma solidity ^0.8.20;\n-import {Context} from \"../utils/Context.sol\";\n+pragma solidity ^0.8.0;\n+import \"../utils/Context.sol\";\n abstract contract Ownable is Context {\n address private _owner;\n-error OwnableUnauthorizedAccount(address account);\n-error OwnableInvalidOwner(address owner);\n event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);\n"
+    }
+   ],
+   "fixes": []
+  },
+  {
+   "contractId": "source-liquidinfrastructurenft",
+   "contracts": [
+    "source-liquidinfrastructurenft"
+   ],
+   "file": "liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "base": "openzeppelin",
+   "ref": "9b80e848115df61bacf33b5d7c3117dddb25781f",
+   "commit": "9b80e848115df61bacf33b5d7c3117dddb25781f",
+   "upstreamPath": "contracts/token/ERC721/ERC721.sol",
+   "ratio": 0.3543,
+   "rewrite": true,
+   "changed": [
+    {
+     "fn": "constructor",
+     "change": "modified",
+     "line": 43,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,4 +1,4 @@\n constructor(string memory name_, string memory symbol_) {\n-        _setName(name_);\n-        _setSymbol(symbol_);\n+        _name = name_;\n+        _symbol = symbol_;\n     }"
+    },
+    {
+     "fn": "balanceOf",
+     "change": "modified",
+     "line": 61,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,4 +1,4 @@\n-function balanceOf(address owner) public view virtual returns (uint256) {\n-        require(owner != address(0), ERC721InvalidOwner(address(0)));\n+function balanceOf(address owner) public view virtual override returns (uint256) {\n+        require(owner != address(0), \"ERC721: balance query for the zero address\");\n         return _balances[owner];\n     }"
+    },
+    {
+     "fn": "ownerOf",
+     "change": "modified",
+     "line": 69,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +1,5 @@\n-function ownerOf(uint256 tokenId) public view virtual returns (address) {\n-        return _requireOwned(tokenId);\n+function ownerOf(uint256 tokenId) public view virtual override returns (address) {\n+        address owner = _owners[tokenId];\n+        require(owner != address(0), \"ERC721: owner query for nonexistent token\");\n+        return owner;\n     }"
+    },
+    {
+     "fn": "name",
+     "change": "modified",
+     "line": 78,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +1,3 @@\n-function name() public view virtual returns (string memory) {\n+function name() public view virtual override returns (string memory) {\n         return _name;\n     }"
+    },
+    {
+     "fn": "symbol",
+     "change": "modified",
+     "line": 85,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +1,3 @@\n-function symbol() public view virtual returns (string memory) {\n+function symbol() public view virtual override returns (string memory) {\n         return _symbol;\n     }"
+    },
+    {
+     "fn": "tokenURI",
+     "change": "modified",
+     "line": 92,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,6 +1,6 @@\n-function tokenURI(uint256 tokenId) public view virtual returns (string memory) {\n-        _requireOwned(tokenId);\n+function tokenURI(uint256 tokenId) public view virtual override returns (string memory) {\n+        require(_exists(tokenId), \"ERC721Metadata: URI query for nonexistent token\");\n \n         string memory baseURI = _baseURI();\n-        return bytes(baseURI).length > 0 ? string.concat(baseURI, tokenId.toString()) : \"\";\n+        return bytes(baseURI).length > 0 ? string(abi.encodePacked(baseURI, tokenId.toString())) : \"\";\n     }"
+    },
+    {
+     "fn": "approve",
+     "change": "modified",
+     "line": 111,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +1,11 @@\n-function approve(address to, uint256 tokenId) public virtual {\n-        _approve(to, tokenId, _msgSender());\n+function approve(address to, uint256 tokenId) public virtual override {\n+        address owner = ERC721.ownerOf(tokenId);\n+        require(to != owner, \"ERC721: approval to current owner\");\n+\n+        require(\n+            _msgSender() == owner || isApprovedForAll(owner, _msgSender()),\n+            \"ERC721: approve caller is not owner nor approved for all\"\n+        );\n+\n+        _approve(to, tokenId);\n     }"
+    },
+    {
+     "fn": "getApproved",
+     "change": "modified",
+     "line": 126,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,5 +1,5 @@\n-function getApproved(uint256 tokenId) public view virtual returns (address) {\n-        _requireOwned(tokenId);\n+function getApproved(uint256 tokenId) public view virtual override returns (address) {\n+        require(_exists(tokenId), \"ERC721: approved query for nonexistent token\");\n \n-        return _getApproved(tokenId);\n+        return _tokenApprovals[tokenId];\n     }"
+    },
+    {
+     "fn": "setApprovalForAll",
+     "change": "modified",
+     "line": 135,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +1,6 @@\n-function setApprovalForAll(address operator, bool approved) public virtual {\n-        _setApprovalForAll(_msgSender(), operator, approved);\n+function setApprovalForAll(address operator, bool approved) public virtual override {\n+        require(operator != _msgSender(), \"ERC721: approve to caller\");\n+\n+        _operatorApprovals[_msgSender()][operator] = approved;\n+        emit ApprovalForAll(_msgSender(), operator, approved);\n     }"
+    },
+    {
+     "fn": "isApprovedForAll",
+     "change": "modified",
+     "line": 145,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +1,3 @@\n-function isApprovedForAll(address owner, address operator) public view virtual returns (bool) {\n+function isApprovedForAll(address owner, address operator) public view virtual override returns (bool) {\n         return _operatorApprovals[owner][operator];\n     }"
+    },
+    {
+     "fn": "transferFrom",
+     "change": "modified",
+     "line": 152,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,7 +1,10 @@\n-function transferFrom(address from, address to, uint256 tokenId) public virtual {\n-        require(to != address(0), ERC721InvalidReceiver(address(0)));\n-        // Setting an \"auth\" arguments enables the `_isAuthorized` check which verifies that the token exists\n-        // (from != 0). Therefore, it is not needed to verify that the return value is not 0 here.\n-        address previousOwner = _update(to, tokenId, _msgSender());\n-        require(previousOwner == from, ERC721IncorrectOwner(from, tokenId, previousOwner));\n+function transferFrom(\n+        address from,\n+        address to,\n+        uint256 tokenId\n+    ) public virtual override {\n+        //solhint-disable-next-line max-line-length\n+        require(_isApprovedOrOwner(_msgSender(), tokenId), \"ERC721: transfer caller is not owner nor approved\");\n+\n+        _transfer(from, to, tokenId);\n     }"
+    },
+    {
+     "fn": "safeTransferFrom(address,address,uint256)",
+     "change": "modified",
+     "line": 166,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +1,7 @@\n-function safeTransferFrom(address from, address to, uint256 tokenId) public {\n+function safeTransferFrom(\n+        address from,\n+        address to,\n+        uint256 tokenId\n+    ) public virtual override {\n         safeTransferFrom(from, to, tokenId, \"\");\n     }"
+    },
+    {
+     "fn": "safeTransferFrom(address,address,uint256,bytes)",
+     "change": "modified",
+     "line": 177,
+     "inGap": true,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,4 +1,9 @@\n-function safeTransferFrom(address from, address to, uint256 tokenId, bytes memory data) public virtual {\n-        transferFrom(from, to, tokenId);\n-        ERC721Utils.checkOnERC721Received(_msgSender(), from, to, tokenId, data);\n+function safeTransferFrom(\n+        address from,\n+        address to,\n+        uint256 tokenId,\n+        bytes memory _data\n+    ) public virtual override {\n+        require(_isApprovedOrOwner(_msgSender(), tokenId), \"ERC721: transfer caller is not owner nor approved\");\n+        _safeTransfer(from, to, tokenId, _data);\n     }"
+    },
+    {
+     "fn": "_safeTransfer",
+     "change": "added",
+     "line": 205,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -0,0 +1,9 @@\n+function _safeTransfer(\n+        address from,\n+        address to,\n+        uint256 tokenId,\n+        bytes memory _data\n+    ) internal virtual {\n+        _transfer(from, to, tokenId);\n+        require(_checkOnERC721Received(from, to, tokenId, _data), \"ERC721: transfer to non ERC721Receiver implementer\");\n+    }"
+    },
+    {
+     "fn": "_exists",
+     "change": "added",
+     "line": 223,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -0,0 +1,3 @@\n+function _exists(uint256 tokenId) internal view virtual returns (bool) {\n+        return _owners[tokenId] != address(0);\n+    }"
+    },
+    {
+     "fn": "_isApprovedOrOwner",
+     "change": "added",
+     "line": 234,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -0,0 +1,5 @@\n+function _isApprovedOrOwner(address spender, uint256 tokenId) internal view virtual returns (bool) {\n+        require(_exists(tokenId), \"ERC721: operator query for nonexistent token\");\n+        address owner = ERC721.ownerOf(tokenId);\n+        return (spender == owner || getApproved(tokenId) == spender || isApprovedForAll(owner, spender));\n+    }"
+    },
+    {
+     "fn": "_safeMint(address,uint256)",
+     "change": "modified",
+     "line": 250,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +1,3 @@\n-function _safeMint(address to, uint256 tokenId) internal {\n+function _safeMint(address to, uint256 tokenId) internal virtual {\n         _safeMint(to, tokenId, \"\");\n     }"
+    },
+    {
+     "fn": "_safeMint(address,uint256,bytes)",
+     "change": "modified",
+     "line": 258,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,4 +1,11 @@\n-function _safeMint(address to, uint256 tokenId, bytes memory data) internal virtual {\n+function _safeMint(\n+        address to,\n+        uint256 tokenId,\n+        bytes memory _data\n+    ) internal virtual {\n         _mint(to, tokenId);\n-        ERC721Utils.checkOnERC721Received(_msgSender(), address(0), to, tokenId, data);\n+        require(\n+            _checkOnERC721Received(address(0), to, tokenId, _data),\n+            \"ERC721: transfer to non ERC721Receiver implementer\"\n+        );\n     }"
+    },
+    {
+     "fn": "_mint",
+     "change": "modified",
+     "line": 282,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,5 +1,11 @@\n-function _mint(address to, uint256 tokenId) internal {\n-        require(to != address(0), ERC721InvalidReceiver(address(0)));\n-        address previousOwner = _update(to, tokenId, address(0));\n-        require(previousOwner == address(0), ERC721InvalidSender(address(0)));\n+function _mint(address to, uint256 tokenId) internal virtual {\n+        require(to != address(0), \"ERC721: mint to the zero address\");\n+        require(!_exists(tokenId), \"ERC721: token already minted\");\n+\n+        _beforeTokenTransfer(address(0), to, tokenId);\n+\n+        _balances[to] += 1;\n+        _owners[tokenId] = to;\n+\n+        emit Transfer(address(0), to, tokenId);\n     }"
+    },
+    {
+     "fn": "_burn",
+     "change": "modified",
+     "line": 304,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,4 +1,13 @@\n-function _burn(uint256 tokenId) internal {\n-        address previousOwner = _update(address(0), tokenId, address(0));\n-        require(previousOwner != address(0), ERC721NonexistentToken(tokenId));\n+function _burn(uint256 tokenId) internal virtual {\n+        address owner = ERC721.ownerOf(tokenId);\n+\n+        _beforeTokenTransfer(owner, address(0), tokenId);\n+\n+        // Clear approvals\n+        _approve(address(0), tokenId);\n+\n+        _balances[owner] -= 1;\n+        delete _owners[tokenId];\n+\n+        emit Transfer(owner, address(0), tokenId);\n     }"
+    },
+    {
+     "fn": "_transfer",
+     "change": "modified",
+     "line": 329,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,9 +1,19 @@\n-function _transfer(address from, address to, uint256 tokenId) internal {\n-        require(to != address(0), ERC721InvalidReceiver(address(0)));\n-        address previousOwner = _update(to, tokenId, address(0));\n-        if (previousOwner == address(0)) {\n-            revert ERC721NonexistentToken(tokenId);\n-        } else if (previousOwner != from) {\n-            revert ERC721IncorrectOwner(from, tokenId, previousOwner);\n-        }\n+function _transfer(\n+        address from,\n+        address to,\n+        uint256 tokenId\n+    ) internal virtual {\n+        require(ERC721.ownerOf(tokenId) == from, \"ERC721: transfer of token that is not own\");\n+        require(to != address(0), \"ERC721: transfer to the zero address\");\n+\n+        _beforeTokenTransfer(from, to, tokenId);\n+\n+        // Clear approvals from the previous owner\n+        _approve(address(0), tokenId);\n+\n+        _balances[from] -= 1;\n+        _balances[to] += 1;\n+        _owners[tokenId] = to;\n+\n+        emit Transfer(from, to, tokenId);\n     }"
+    },
+    {
+     "fn": "_approve",
+     "change": "added",
+     "line": 354,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -0,0 +1,4 @@\n+function _approve(address to, uint256 tokenId) internal virtual {\n+        _tokenApprovals[tokenId] = to;\n+        emit Approval(ERC721.ownerOf(tokenId), to, tokenId);\n+    }"
+    },
+    {
+     "fn": "_checkOnERC721Received",
+     "change": "added",
+     "line": 369,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -0,0 +1,22 @@\n+function _checkOnERC721Received(\n+        address from,\n+        address to,\n+        uint256 tokenId,\n+        bytes memory _data\n+    ) private returns (bool) {\n+        if (to.isContract()) {\n+            try IERC721Receiver(to).onERC721Received(_msgSender(), from, tokenId, _data) returns (bytes4 retval) {\n+                return retval == IERC721Receiver.onERC721Received.selector;\n+            } catch (bytes memory reason) {\n+                if (reason.length == 0) {\n+                    revert(\"ERC721: transfer to non ERC721Receiver implementer\");\n+                } else {\n+                    assembly {\n+                        revert(add(32, reason), mload(reason))\n+                    }\n+                }\n+            }\n+        } else {\n+            return true;\n+        }\n+    }"
+    },
+    {
+     "fn": "_beforeTokenTransfer",
+     "change": "added",
+     "line": 406,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -0,0 +1,5 @@\n+function _beforeTokenTransfer(\n+        address from,\n+        address to,\n+        uint256 tokenId\n+    ) internal virtual {}"
+    },
+    {
+     "fn": "_setName",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +0,0 @@\n-function _setName(string memory name_) internal virtual {\n-        _name = name_;\n-    }"
+    },
+    {
+     "fn": "_setSymbol",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +0,0 @@\n-function _setSymbol(string memory symbol_) internal virtual {\n-        _symbol = symbol_;\n-    }"
+    },
+    {
+     "fn": "_ownerOf",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +0,0 @@\n-function _ownerOf(uint256 tokenId) internal view virtual returns (address) {\n-        return _owners[tokenId];\n-    }"
+    },
+    {
+     "fn": "_getApproved",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +0,0 @@\n-function _getApproved(uint256 tokenId) internal view virtual returns (address) {\n-        return _tokenApprovals[tokenId];\n-    }"
+    },
+    {
+     "fn": "_isAuthorized",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,5 +0,0 @@\n-function _isAuthorized(address owner, address spender, uint256 tokenId) internal view virtual returns (bool) {\n-        return\n-            spender != address(0) &&\n-            (owner == spender || isApprovedForAll(owner, spender) || _getApproved(tokenId) == spender);\n-    }"
+    },
+    {
+     "fn": "_checkAuthorized",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,9 +0,0 @@\n-function _checkAuthorized(address owner, address spender, uint256 tokenId) internal view virtual {\n-        if (!_isAuthorized(owner, spender, tokenId)) {\n-            if (owner == address(0)) {\n-                revert ERC721NonexistentToken(tokenId);\n-            } else {\n-                revert ERC721InsufficientApproval(spender, tokenId);\n-            }\n-        }\n-    }"
+    },
+    {
+     "fn": "_increaseBalance",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,5 +0,0 @@\n-function _increaseBalance(address account, uint128 value) internal virtual {\n-        unchecked {\n-            _balances[account] += value;\n-        }\n-    }"
+    },
+    {
+     "fn": "_update",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,30 +0,0 @@\n-function _update(address to, uint256 tokenId, address auth) internal virtual returns (address) {\n-        address from = _ownerOf(tokenId);\n-\n-        // Perform (optional) operator check\n-        if (auth != address(0)) {\n-            _checkAuthorized(from, auth, tokenId);\n-        }\n-\n-        // Execute the update\n-        if (from != address(0)) {\n-            // Clear approval. No need to re-authorize or emit the Approval event\n-            _approve(address(0), tokenId, address(0), false);\n-\n-            unchecked {\n-                _balances[from] -= 1;\n-            }\n-        }\n-\n-        if (to != address(0)) {\n-            unchecked {\n-                _balances[to] += 1;\n-            }\n-        }\n-\n-        _owners[tokenId] = to;\n-\n-        emit Transfer(from, to, tokenId);\n-\n-        return from;\n-    }"
+    },
+    {
+     "fn": "_safeTransfer(address,address,uint256)",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +0,0 @@\n-function _safeTransfer(address from, address to, uint256 tokenId) internal {\n-        _safeTransfer(from, to, tokenId, \"\");\n-    }"
+    },
+    {
+     "fn": "_safeTransfer(address,address,uint256,bytes)",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,4 +0,0 @@\n-function _safeTransfer(address from, address to, uint256 tokenId, bytes memory data) internal virtual {\n-        _transfer(from, to, tokenId);\n-        ERC721Utils.checkOnERC721Received(_msgSender(), from, to, tokenId, data);\n-    }"
+    },
+    {
+     "fn": "_approve(address,uint256,address)",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,3 +0,0 @@\n-function _approve(address to, uint256 tokenId, address auth) internal {\n-        _approve(to, tokenId, auth, true);\n-    }"
+    },
+    {
+     "fn": "_approve(address,uint256,address,bool)",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,15 +0,0 @@\n-function _approve(address to, uint256 tokenId, address auth, bool emitEvent) internal virtual {\n-        // Avoid reading the owner unless necessary\n-        if (emitEvent || auth != address(0)) {\n-            address owner = _requireOwned(tokenId);\n-\n-            // We do not use _isAuthorized because single-token approvals should not be able to call approve\n-            require(auth == address(0) || owner == auth || isApprovedForAll(owner, auth), ERC721InvalidApprover(auth));\n-\n-            if (emitEvent) {\n-                emit Approval(owner, to, tokenId);\n-            }\n-        }\n-\n-        _tokenApprovals[tokenId] = to;\n-    }"
+    },
+    {
+     "fn": "_setApprovalForAll",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,6 +0,0 @@\n-function _setApprovalForAll(address owner, address operator, bool approved) internal virtual {\n-        require(owner != address(0), ERC721InvalidApprover(address(0)));\n-        require(operator != address(0), ERC721InvalidOperator(operator));\n-        _operatorApprovals[owner][operator] = approved;\n-        emit ApprovalForAll(owner, operator, approved);\n-    }"
+    },
+    {
+     "fn": "_requireOwned",
+     "change": "removed",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,5 +0,0 @@\n-function _requireOwned(uint256 tokenId) internal view returns (address) {\n-        address owner = _ownerOf(tokenId);\n-        require(owner != address(0), ERC721NonexistentToken(tokenId));\n-        return owner;\n-    }"
+    },
+    {
+     "fn": "ERC721.declarations",
+     "change": "declarations",
+     "line": null,
+     "inGap": false,
+     "diff": "--- openzeppelin@9b80e848115df61bacf33b5d7c3117dddb25781f:contracts/token/ERC721/ERC721.sol\n+++ fork:liquid-infrastructure/node_modules/@openzeppelin/contracts/token/ERC721/ERC721.sol\n@@ -1,10 +1,11 @@\n-pragma solidity ^0.8.31;\n-import {IERC721Errors} from \"../../interfaces/IERC6093.sol\";\n-import {Context} from \"../../utils/Context.sol\";\n-import {IERC165, ERC165} from \"../../utils/introspection/ERC165.sol\";\n-import {Strings} from \"../../utils/Strings.sol\";\n-import {IERC721Metadata} from \"./extensions/IERC721Metadata.sol\";\n-import {IERC721} from \"./IERC721.sol\";\n-import {ERC721Utils} from \"./utils/ERC721Utils.sol\";\n-abstract contract ERC721 is Context, ERC165, IERC721, IERC721Metadata, IERC721Errors {\n+pragma solidity ^0.8.0;\n+import \"./IERC721.sol\";\n+import \"./IERC721Receiver.sol\";\n+import \"./extensions/IERC721Metadata.sol\";\n+import \"../../utils/Address.sol\";\n+import \"../../utils/Context.sol\";\n+import \"../../utils/Strings.sol\";\n+import \"../../utils/introspection/ERC165.sol\";\n+contract ERC721 is Context, ERC165, IERC721, IERC721Metadata {\n+using Address for address;\n using Strings for uint256;\n@@ -12,6 +13,6 @@\n string private _symbol;\n-mapping(uint256 tokenId => address) private _owners;\n-mapping(address owner => uint256) private _balances;\n-mapping(uint256 tokenId => address) private _tokenApprovals;\n-mapping(address owner => mapping(address operator => bool)) private _operatorApprovals;\n+mapping(uint256 => address) private _owners;\n+mapping(address => uint256) private _balances;\n+mapping(uint256 => address) private _tokenApprovals;\n+mapping(address => mapping(address => bool)) private _operatorApprovals;\n }\n"
+    }
+   ],
+   "fixes": []
+  }
+ ]
+}

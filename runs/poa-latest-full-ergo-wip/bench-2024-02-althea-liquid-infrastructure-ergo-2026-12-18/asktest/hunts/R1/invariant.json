@@ -1,0 +1,81 @@
+{
+  "by": "amazon-ergo",
+  "lens": "invariant",
+  "round": 1,
+  "surfaces": [
+    {
+      "what": "Test the holder-registry invariant that each nonzero balance has exactly one entry: compare zero-value receipts, first nonzero receipts, full exits, and the swap-and-pop cleanup that mirrors them.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L142"
+    },
+    {
+      "what": "Compare the epoch's fixed entitlement array and supply denominator with every live value read while paying holders: the distributable-token list, recipient balances, and HolderAllowlist eligibility.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L220"
+    },
+    {
+      "what": "Try to violate distribution liveness across an external revenue-token transfer: follow a revert or false result through cursor advancement, entitlement cleanup, LockedForDistribution, and the holder exit paths.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224"
+    },
+    {
+      "what": "Carry nextWithdrawal through partial permissionless withdrawals and owner releases, checking that the cursor always names the next unprocessed managed NFT and can reach the equality-based reset.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L380"
+    },
+    {
+      "what": "Trace the mint/burn gate across distribution start and completion, including MinDistributionPeriod == 0 and the all-holder convenience wrappers, to determine whether supply can always change after an epoch.",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L151"
+    }
+  ],
+  "leads": {
+    "L-01": {
+      "title": "Zero-value transfers create duplicate holder entries that multiply payouts of the same balance",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L142",
+      "path": [
+        "Attacker controls two approved addresses, A with shares and B with a zero balance. A calls transfer(B, 0) repeatedly. Each call sees balanceOf(B) == 0 and appends B, while the zero-value transfer leaves B's balance at zero so every repetition appends again.",
+        "The same registration can be done without an allowance by anyone: transferFrom(X, B, 0) from a zero-balance X passes the zero-amount allowance check and performs the same zero-value transfer.",
+        "A transfers X shares to B. B receives one more entry because its pre-transfer balance is still zero, while A is removed only if A has fully exited.",
+        "At the next epoch, distribute pays B once per entry using the same entitlement times balanceOf(B). Attacker calls distribute in batches so the duplicate B entries collect repeatedly before the revenue balance is exhausted; later holders then receive false or reverting transfers."
+      ],
+      "why": "The holder-registry invariant 'one entry per nonzero holder' is false: an entry is appended before knowing that a nonzero balance resulted. Duplicate entries let one balance collect multiple pro-rata shares, directly transferring revenue owed to later holders or leaving the epoch insolvent and locked."
+    },
+    "L-02": {
+      "title": "Swap-and-pop holder removal can leave an exited holder's duplicate entry behind",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L171",
+      "path": [
+        "A holder A has duplicate registry entries, for example holders == [A, B, A], reachable through zero-value registration.",
+        "A transfers or burns its entire balance. _afterTokenTransfer sees balanceOf(A) == 0 and enters the removal loop.",
+        "At i == 0 it copies the tail A into index 0 and pops, then increments i to 1. The A moved into index 0 is never checked, so A remains with a zero balance and can be appended again on re-entry."
+      ],
+      "why": "The exit-side loop mutates the array and skips the element swapped into the current index. It therefore does not restore the one-entry-per-holder invariant after a full exit, preserving stale entries and recreating duplicate-payout state when the address receives shares again."
+    },
+    "L-03": {
+      "title": "One reverting recipient stops the epoch and freezes every holder's transfer and burn exit",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L224",
+      "path": [
+        "An approved holder H owns shares, and the configured revenue token's transfer reverts for H, for example because H is blocklisted by the token or rejects a token callback.",
+        "A keeper calls distribute. When the loop reaches H, the token transfer reverts. The entire batch rolls back, including nextDistributionRecipient's assignment, while LockedForDistribution remains true.",
+        "Every retry reaches H again and reverts. Until the owner disapproves H, all holder transfers, mints, and burns revert, so H and every other holder are unable to exit; disapproving H skips its already-snapshotted entitlement and erases that epoch's payout for H."
+      ],
+      "why": "A single recipient's external transfer failure is not isolated from the shared epoch cursor or lock. An unprivileged holder or external token condition can therefore halt settlement for all holders, and the direct recipient-level workaround converts the liveness failure into a loss for that holder."
+    },
+    "L-04": {
+      "title": "Changing the live token list mid-epoch mixes new tokens with old entitlement slots",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L220",
+      "path": [
+        "A keeper starts an epoch with distributableERC20s == [A, B] and processes one batch, leaving erc20EntitlementPerUnit == [a, b].",
+        "The owner calls setDistributableERC20s during the active epoch. The setter has no LockedForDistribution guard and accepts a reorder to [B, A] or an extension to [A, B, C].",
+        "A permissionless continuation reads the new live list but indexes the old entitlement array. A reorder pays B with a and A with b; an extension reads erc20EntitlementPerUnit[2] past its length and reverts, leaving the cursor and transfer lock stuck."
+      ],
+      "why": "The epoch snapshot writes one token/entitlement representation while payout reads another live representation. An allowed owner update retroactively changes credited values or breaks distribution liveness, and a caller can choose batch boundaries around the update to capture mismatched payouts."
+    },
+    "L-05": {
+      "title": "A withdrawal cursor above the shortened managed-NFT array is an absorbing collection stop",
+      "where": "liquid-infrastructure/contracts/LiquidInfrastructureERC20.sol#L380",
+      "path": [
+        "ManagedNFTs has five entries. A keeper calls withdrawFromManagedNFTs(4), leaving nextWithdrawal == 4.",
+        "The owner releases two managed NFTs. Each release transfers AccountId and swap-and-pop removes an entry, so ManagedNFTs.length becomes 3 while nextWithdrawal remains 4.",
+        "Every later withdrawal computes limit = min(numWithdrawals + 4, 3) == 3. The loop starts at i == 4, performs no iterations, and writes nextWithdrawal = 4 again.",
+        "The reset condition 4 == 3 never fires. Collection stays halted until enough NFTs are added to make the length at least 4, and revenue from the remaining managed NFTs cannot reach holder distributions."
+      ],
+      "why": "releaseManagedNFT mutates the array without maintaining nextWithdrawal, while withdrawFromManagedNFTs resets only on equality. A cursor strictly greater than the new length can neither advance through the loop nor satisfy the reset, permanently breaking the managed-collection invariant for that array size."
+    }
+  }
+}

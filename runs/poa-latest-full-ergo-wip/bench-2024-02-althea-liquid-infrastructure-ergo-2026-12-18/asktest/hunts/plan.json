@@ -1,0 +1,30 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "lenses": [
+    "asymmetry",
+    "boundary",
+    "economic",
+    "first-principles",
+    "flow",
+    "invariant",
+    "numerical",
+    "trust"
+   ]
+  },
+  {
+   "round": 2,
+   "lenses": [
+    "asymmetry",
+    "boundary",
+    "economic",
+    "first-principles",
+    "flow",
+    "invariant",
+    "numerical",
+    "trust"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+Compiling 43 files with Solc 0.8.12
+Solc 0.8.12 finished in 431.83ms
+Compiler run successful with warnings:
+Warning (2519): This declaration shadows an existing declaration.
+  --> test/H1NumericalL02.t.sol:36:57:
+   |
+36 |     function _deploy(address revenue) internal returns (LiquidInfrastructureERC20 erc) {
+   |                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Note: The shadowed declaration is here:
+  --> test/H1NumericalL02.t.sol:65:5:
+   |
+65 |     LiquidInfrastructureERC20 internal erc;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:166:9:
+    |
+166 |         address to,
+    |         ^^^^^^^^^^
+
+Warning (5667): Unused function parameter. Remove or comment out the variable name to silence this warning.
+   --> contracts/LiquidInfrastructureERC20.sol:167:9:
+    |
+167 |         uint256 amount
+    |         ^^^^^^^^^^^^^^
+
+
+Ran 3 tests for test/H1NumericalL02.t.sol:H1NumericalL02Test
+[PASS] test_H1NumericalL02_Control_SingleEntryPaidOnce() (gas: 6895361)
+[FAIL] test_H1NumericalL02_RevertingRevenueTokenStrandsLaterHolder() (gas: 7372779)
+Logs:
+  Error: ten duplicate entries drain the epoch
+  Error: a == b not satisfied [uint]
+        Left: 100
+       Right: 1000
+  Error: epoch remains locked
+  Error: Assertion Failed
+  Error: carol is never reached
+  Error: a == b not satisfied [uint]
+        Left: 900
+       Right: 0
+
+Traces:
+  [7442993] H1NumericalL02Test::test_H1NumericalL02_RevertingRevenueTokenStrandsLaterHolder()
+    ├─ [1564975] VM::deployCode("contracts/TestERC20A.sol:TestERC20A")
+    │   ├─ [1532975] → new TestERC20A@0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266, amount: 100000000000000000000000000 [1e26])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xc783df8a850f42e7F7e57013759C285caa701eB6, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xeAD9C93b79Ae7C1591b1FB5323BD777E86e150d4, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xE5904695748fe4A84b40b3fc79De2277660BD1D3, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x92561F28Ec438Ee9831D00D1D59fbDC981b762b2, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0x2fFd013AaA7B5a7DA93336C2251075202b33FB2B, amount: 10000 [1e4])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: H1NumericalL02Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 100000000000000000000000000 [1e26])
+    │   │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: 0xBf660843528035a5A4921534E156a27e64B231fE, amount: 100000000000000000000000000 [1e26])
+    │   │   └─ ← [Return] 5547 bytes of code
+    │   └─ ← [Return] TestERC20A: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f]
+    ├─ [4708221] VM::deployCode("contracts/LiquidInfrastructureERC20.sol:LiquidInfrastructureERC20", 0x00000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001400000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000001e000000000000000000000000000000000000000000000000000000000000000154c697175696420496e667261737472756374757265000000000000000000000000000000000000000000000000000000000000000000000000000000000000034c4951000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000328809bc894f92807417d2dad6b7c998c1afdac60000000000000000000000001d96f2f6bef1202e4ce1ff6dad0c2cb002861d3e000000000000000000000000a4d4c1f8a763ef6a0140d04291eceef913ffc27200000000000000000000000000000000000000000000000000000000000000010000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f)
+    │   ├─ [4676221] → new LiquidInfrastructureERC20@0x2e234DAe75C793f67A35089C9d99245E1C58470b
+    │   │   ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: H1NumericalL02Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496])
+    │   │   ├─ emit Deployed()
+    │   │   └─ ← [Return] 20153 bytes of code
+    │   └─ ← [Return] LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    ├─ [131918] LiquidInfrastructureERC20::mint(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], 100)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], amount: 100)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Stop]
+    ├─ [0] VM::startPrank(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6])
+    │   └─ ← [Return]
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [94762] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 100)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 100)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] true
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [104876] LiquidInfrastructureERC20::mint(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], 900)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], amount: 900)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Stop]
+    ├─ [52332] TestERC20A::transfer(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 1000)
+    │   ├─ emit Transfer(from: H1NumericalL02Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 1000)
+    │   └─ ← [Return] true
+    ├─ [2540] LiquidInfrastructureERC20::LastDistribution() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::roll(6)
+    │   └─ ← [Return]
+    ├─ [228310] LiquidInfrastructureERC20::distribute(10)
+    │   ├─ [483] LiquidInfrastructureERC20::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 1000
+    │   ├─ [2863] TestERC20A::balanceOf(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   │   └─ ← [Return] 1000
+    │   ├─ emit DistributionStarted()
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   ├─ [28748] TestERC20A::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 100)
+    │   │   ├─ emit Transfer(from: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 100)
+    │   │   └─ ← [Return] true
+    │   ├─ emit Distribution(recipient: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], tokens: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amounts: [100])
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272]) [staticcall]
+    │   │   └─ ← [Return] 900
+    │   ├─ [25948] TestERC20A::transfer(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], 900)
+    │   │   ├─ emit Transfer(from: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], amount: 900)
+    │   │   └─ ← [Return] true
+    │   ├─ emit Distribution(recipient: carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], tokens: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amounts: [900])
+    │   ├─ emit DistributionFinished()
+    │   └─ ← [Stop]
+    ├─ [2863] TestERC20A::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   └─ ← [Return] 100
+    ├─ emit log_named_string(key: "Error", val: "ten duplicate entries drain the epoch")
+    ├─ emit log(val: "Error: a == b not satisfied [uint]")
+    ├─ emit log_named_uint(key: "      Left", val: 100)
+    ├─ emit log_named_uint(key: "     Right", val: 1000)
+    ├─ [0] VM::store(VM: [0x7109709ECfa91a80626fF3989D68f67F5b1DD12D], 0x6661696c65640000000000000000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000000000000000000000000001)
+    │   └─ ← [Return]
+    ├─ [0] VM::expectRevert(custom error 0xf4844814)
+    │   └─ ← [Return]
+    ├─ [37969] LiquidInfrastructureERC20::distribute(1)
+    │   └─ ← [Revert] MinDistributionPeriod not met
+    ├─ [2539] LiquidInfrastructureERC20::LockedForDistribution() [staticcall]
+    │   └─ ← [Return] false
+    ├─ emit log_named_string(key: "Error", val: "epoch remains locked")
+    ├─ emit log(val: "Error: Assertion Failed")
+    ├─ [0] VM::store(VM: [0x7109709ECfa91a80626fF3989D68f67F5b1DD12D], 0x6661696c65640000000000000000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000000000000000000000000001)
+    │   └─ ← [Return]
+    ├─ [2863] TestERC20A::balanceOf(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272]) [staticcall]
+    │   └─ ← [Return] 900
+    ├─ emit log_named_string(key: "Error", val: "carol is never reached")
+    ├─ emit log(val: "Error: a == b not satisfied [uint]")
+    ├─ emit log_named_uint(key: "      Left", val: 900)
+    ├─ emit log_named_uint(key: "     Right", val: 0)
+    ├─ [0] VM::store(VM: [0x7109709ECfa91a80626fF3989D68f67F5b1DD12D], 0x6661696c65640000000000000000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000000000000000000000000001)
+    │   └─ ← [Return]
+    └─ ← [Stop]
+
+Backtrace:
+  at LiquidInfrastructureERC20.distribute
+  at H1NumericalL02Test.test_H1NumericalL02_RevertingRevenueTokenStrandsLaterHolder
+
+[FAIL] test_H1NumericalL02_ZeroValueTransfersDuplicateEntriesAndOverdrawEpoch() (gas: 7037460)
+Logs:
+  Error: duplicate entries overdraw the epoch
+  Error: a == b not satisfied [uint]
+        Left: 100
+       Right: 1000
+  Error: later holder loses her whole share
+  Error: a == b not satisfied [uint]
+        Left: 900
+       Right: 0
+
+Traces:
+  [7107763] H1NumericalL02Test::test_H1NumericalL02_ZeroValueTransfersDuplicateEntriesAndOverdrawEpoch()
+    ├─ [1247447] → new FalseReturnRevenue@0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: H1NumericalL02Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], amount: 1000000000000000000000000 [1e24])
+    │   └─ ← [Return] 5053 bytes of code
+    ├─ [4708221] VM::deployCode("contracts/LiquidInfrastructureERC20.sol:LiquidInfrastructureERC20", 0x00000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000001400000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000000500000000000000000000000000000000000000000000000000000000000001e000000000000000000000000000000000000000000000000000000000000000154c697175696420496e667261737472756374757265000000000000000000000000000000000000000000000000000000000000000000000000000000000000034c4951000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000000000000000000000328809bc894f92807417d2dad6b7c998c1afdac60000000000000000000000001d96f2f6bef1202e4ce1ff6dad0c2cb002861d3e000000000000000000000000a4d4c1f8a763ef6a0140d04291eceef913ffc27200000000000000000000000000000000000000000000000000000000000000010000000000000000000000005615deb798bb3e4dfa0139dfa1b3d433cc23b72f)
+    │   ├─ [4676221] → new LiquidInfrastructureERC20@0x2e234DAe75C793f67A35089C9d99245E1C58470b
+    │   │   ├─ emit OwnershipTransferred(previousOwner: 0x0000000000000000000000000000000000000000, newOwner: H1NumericalL02Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496])
+    │   │   ├─ emit Deployed()
+    │   │   └─ ← [Return] 20153 bytes of code
+    │   └─ ← [Return] LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]
+    ├─ [131918] LiquidInfrastructureERC20::mint(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], 100)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], amount: 100)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Stop]
+    ├─ [0] VM::startPrank(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6])
+    │   └─ ← [Return]
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [37589] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 0)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 0)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   └─ ← [Return] true
+    ├─ [94762] LiquidInfrastructureERC20::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 100)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 100)
+    │   ├─ [931] LiquidInfrastructureERC20::balanceOf(alice: [0x328809Bc894f92807417D2dAD6b7C998c1aFdac6]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Return] true
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [104876] LiquidInfrastructureERC20::mint(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], 900)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272]) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   ├─ emit Transfer(from: 0x0000000000000000000000000000000000000000, to: carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], amount: 900)
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(0x0000000000000000000000000000000000000000) [staticcall]
+    │   │   └─ ← [Return] 0
+    │   └─ ← [Stop]
+    ├─ [52556] FalseReturnRevenue::transfer(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], 1000)
+    │   ├─ emit Transfer(from: H1NumericalL02Test: [0x7FA9385bE102ac3EAc297483Dd6233D62b3e1496], to: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], amount: 1000)
+    │   └─ ← [Return] true
+    ├─ [2540] LiquidInfrastructureERC20::LastDistribution() [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [0] VM::roll(6)
+    │   └─ ← [Return]
+    ├─ [228758] LiquidInfrastructureERC20::distribute(12)
+    │   ├─ [483] LiquidInfrastructureERC20::totalSupply() [staticcall]
+    │   │   └─ ← [Return] 1000
+    │   ├─ [2863] FalseReturnRevenue::balanceOf(LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b]) [staticcall]
+    │   │   └─ ← [Return] 1000
+    │   ├─ emit DistributionStarted()
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   │   └─ ← [Return] 100
+    │   ├─ [28972] FalseReturnRevenue::transfer(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], 100)
+    │   │   ├─ emit Transfer(from: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], amount: 100)
+    │   │   └─ ← [Return] true
+    │   ├─ emit Distribution(recipient: bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e], tokens: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amounts: [100])
+    │   ├─ [2931] LiquidInfrastructureERC20::balanceOf(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272]) [staticcall]
+    │   │   └─ ← [Return] 900
+    │   ├─ [26172] FalseReturnRevenue::transfer(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], 900)
+    │   │   ├─ emit Transfer(from: LiquidInfrastructureERC20: [0x2e234DAe75C793f67A35089C9d99245E1C58470b], to: carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], amount: 900)
+    │   │   └─ ← [Return] true
+    │   ├─ emit Distribution(recipient: carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272], tokens: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], amounts: [900])
+    │   ├─ emit DistributionFinished()
+    │   └─ ← [Stop]
+    ├─ [2863] FalseReturnRevenue::balanceOf(bob: [0x1D96F2f6BeF1202E4Ce1Ff6Dad0c2CB002861d3e]) [staticcall]
+    │   └─ ← [Return] 100
+    ├─ emit log_named_string(key: "Error", val: "duplicate entries overdraw the epoch")
+    ├─ emit log(val: "Error: a == b not satisfied [uint]")
+    ├─ emit log_named_uint(key: "      Left", val: 100)
+    ├─ emit log_named_uint(key: "     Right", val: 1000)
+    ├─ [0] VM::store(VM: [0x7109709ECfa91a80626fF3989D68f67F5b1DD12D], 0x6661696c65640000000000000000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000000000000000000000000001)
+    │   └─ ← [Return]
+    ├─ [2863] FalseReturnRevenue::balanceOf(carol: [0xA4d4c1f8a763Ef6a0140D04291eCEef913Ffc272]) [staticcall]
+    │   └─ ← [Return] 900
+    ├─ emit log_named_string(key: "Error", val: "later holder loses her whole share")
+    ├─ emit log(val: "Error: a == b not satisfied [uint]")
+    ├─ emit log_named_uint(key: "      Left", val: 900)
+    ├─ emit log_named_uint(key: "     Right", val: 0)
+    ├─ [0] VM::store(VM: [0x7109709ECfa91a80626fF3989D68f67F5b1DD12D], 0x6661696c65640000000000000000000000000000000000000000000000000000, 0x0000000000000000000000000000000000000000000000000000000000000001)
+    │   └─ ← [Return]
+    ├─ [2539] LiquidInfrastructureERC20::LockedForDistribution() [staticcall]
+    │   └─ ← [Return] false
+    └─ ← [Stop]
+
+Suite result: FAILED. 1 passed; 2 failed; 0 skipped; finished in 1.75ms (3.17ms CPU time)
+
+Ran 1 test suite in 8.41ms (1.75ms CPU time): 1 tests passed, 2 failed, 0 skipped (3 total tests)
+
+Failing tests:
+Encountered 2 failing tests in test/H1NumericalL02.t.sol:H1NumericalL02Test
+[FAIL] test_H1NumericalL02_RevertingRevenueTokenStrandsLaterHolder() (gas: 7372779)
+[FAIL] test_H1NumericalL02_ZeroValueTransfersDuplicateEntriesAndOverdrawEpoch() (gas: 7037460)
+
+Encountered a total of 2 failing tests, 1 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 2 failed tests
+Tip: Run `forge test --debug --match-test <TEST_NAME>` to inspect one failing test in the debugger
