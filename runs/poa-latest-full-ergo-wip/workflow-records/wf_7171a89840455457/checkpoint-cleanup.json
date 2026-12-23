@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "workflowId": "wf_7171a89840455457",
+  "cleanup": {
+    "operationId": "5f945916-df73-4dac-b1c5-73919538f37f",
+    "owner": {
+      "pid": 211,
+      "instanceId": "e538cc58-7302-4bfd-a60c-1fb30670f550"
+    },
+    "phase": "pending"
+  }
+}

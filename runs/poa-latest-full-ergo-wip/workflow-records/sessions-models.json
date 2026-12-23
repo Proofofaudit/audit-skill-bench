@@ -1,0 +1,3989 @@
+[
+ {
+  "session": "64fc9e8d-2938-4fae-9481-b44d2b107c92",
+  "models": {
+   "claude-opus-5.5": 122,
+   "amazon-ergo": 316
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_05ac6ca07d2400d2",
+   "wf_06a79b91ed2da4c4",
+   "wf_08755db7eb1ccb74",
+   "wf_098b8c46285fcc04",
+   "wf_0b9867f03d04743d"
+  ]
+ },
+ {
+  "session": "sess_010a43a0-1207-4c33-9385-51548c3b5477",
+  "models": {
+   "amazon-ergo": 50
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_7171a89840455457",
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_0123e59c-fcc1-4649-b3ec-9bb9a19280ab",
+  "models": {
+   "amazon-ergo": 20
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_014ea88b-ea68-49b0-bf48-288dba44c2c4",
+  "models": {
+   "amazon-ergo": 130
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_0168dec4-5115-4d19-9ff4-46d6b383004e",
+  "models": {
+   "amazon-ergo": 48
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_0221d6a1-4a1d-4720-b3e3-b23ea4b496d6",
+  "models": {
+   "amazon-ergo": 32
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_02d3eb2d-7d0a-410e-a5be-879c7f63c2b7",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_02dac391-0d86-41e7-ac9f-c6b2f65590eb",
+  "models": {
+   "amazon-ergo": 90
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_0305e1ac-d944-4794-b568-a2aef4d30f2d",
+  "models": {
+   "amazon-ergo": 28
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_c221256400493020",
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_04a68b91-29bb-404e-9318-965c94d0e649",
+  "models": {
+   "amazon-ergo": 258
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_04f54ab3-3e72-4c5f-b447-2699d5039263",
+  "models": {
+   "amazon-ergo": 24
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_0590c1e6-b459-41f6-aa40-12fddb6c5ff6",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_05b8e118-a90c-4b7e-8808-f5679647e7ef",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_061de31f-cf66-4590-baaa-dd20b1464cc2",
+  "models": {
+   "amazon-ergo": 28
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_06e0df37-b069-4ed6-a3de-fb428598ef88",
+  "models": {
+   "amazon-ergo": 14
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_0a53ffdd-ffc0-464f-bb2c-e8ac07235f44",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_0a6b9e1c-a88e-4dad-9db9-5bb5827f1d24",
+  "models": {
+   "amazon-ergo": 58
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_0b6aad37-118f-41dd-a2a7-991b03436729",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_0c500131-07a5-46fe-afa6-8fdf6e74f242",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_0c86862b-e5b6-4c86-8d6f-075948be6788",
+  "models": {
+   "amazon-ergo": 292
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_0d4ed98d-b18c-4bc5-b8a4-7cd43fbd9764",
+  "models": {
+   "amazon-ergo": 68
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_0e0a04f5-18c5-484f-ab68-a964de4c399b",
+  "models": {
+   "amazon-ergo": 150
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_0e56a4fc-24a1-4855-8fd0-9452370342e3",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_1078e6c0-7c1e-4169-b02f-eb9525396f77",
+  "models": {
+   "amazon-ergo": 80
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_109aa212-3499-488c-9fef-d1e947ea1df4",
+  "models": {
+   "amazon-ergo": 20
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_bdabebab25bf4d3b",
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_118d7a83-ff3a-42ed-90a5-802ead24e931",
+  "models": {
+   "amazon-ergo": 142
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_12ebc264-e37f-426c-a874-b27c7a463f8e",
+  "models": {
+   "amazon-ergo": 56
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_132b6bfd-a470-47ad-b01e-40837d571038",
+  "models": {
+   "amazon-ergo": 56
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_14a76475-fdc6-49cc-8829-8034ead55285",
+  "models": {
+   "amazon-ergo": 48
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_1500da21-2dd1-4ae7-8fd0-fdfc75e36464",
+  "models": {
+   "amazon-ergo": 120
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_1568a328-ecb2-4b49-83cf-2fd1de4f0383",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_160c2f9f-d64c-4a69-99d4-973e39febda3",
+  "models": {
+   "amazon-ergo": 72
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_08755db7eb1ccb74",
+   "wf_098b8c46285fcc04",
+   "wf_0b9867f03d04743d",
+   "wf_1bde646e619276ed",
+   "wf_60d5175e468b2cf3"
+  ]
+ },
+ {
+  "session": "sess_172635d5-8a25-482a-8110-78a6bf7af923",
+  "models": {
+   "amazon-ergo": 76
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_17747a06-d7b2-4f4f-b52d-eae20fb0c1c6",
+  "models": {
+   "amazon-ergo": 118
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_195148a2-ad02-44bb-8164-fd189c707dc1",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_1a08f992-dc9e-4c85-8fbf-7bf878ecb235",
+  "models": {
+   "amazon-ergo": 40
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_1aea32d5-00ab-4566-ba1e-6affbaaa0a4f",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_1b0d6e0a-fffe-4a7d-9208-4bd97d2d3444",
+  "models": {
+   "amazon-ergo": 22
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_1b6c7485-ba97-4d74-854e-d51fd48b9e29",
+  "models": {
+   "amazon-ergo": 98
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_7171a89840455457",
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_1b9e7408-69a8-49fc-a6c5-19ac1bdb3298",
+  "models": {
+   "amazon-ergo": 90
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_1cbd44aa-bced-4142-8087-f4fae6471d60",
+  "models": {
+   "amazon-ergo": 88
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_1cd715f4-66ef-4c84-8faf-c5c663d62f11",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_1e2381bc-4b2d-45a6-bc9b-280559640f52",
+  "models": {
+   "claude-opus-5.5": 66
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_6d1d41e9ec1e0ec6"
+  ]
+ },
+ {
+  "session": "sess_1ee3205a-13c2-459f-a235-99b7313419be",
+  "models": {
+   "amazon-ergo": 48
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_1f0e723c-1a0e-47a1-a50f-26480c477b7f",
+  "models": {
+   "claude-opus-5.5": 17
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_cdf1e8a4886f961f"
+  ]
+ },
+ {
+  "session": "sess_1f1253cd-05f6-4b9a-b20b-8523edc44691",
+  "models": {
+   "amazon-ergo": 38
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_1fc40a8a-4767-4003-ac75-0950e08cc63d",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_1fe05d97-33a7-4cf7-a0e9-3c91695f8ef0",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_201b92a8-4d07-4945-b522-9f77e96dbaf6",
+  "models": {
+   "amazon-ergo": 70
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_20390ba3-0c0f-450a-8e77-00987721eb99",
+  "models": {
+   "amazon-ergo": 38
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_203c88d0-fa8f-4354-a1ce-b1a4d8341647",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_203dbd1e-23bd-49ec-baee-f24d011757ba",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_215e88f3-bb9c-474f-8006-e01e0bb54872",
+  "models": {
+   "amazon-ergo": 72
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_21aa2570-9e3d-4a85-b557-ee525c5e3e63",
+  "models": {
+   "amazon-ergo": 62
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_21c6b28e-00ea-49cc-881f-75f902ec2806",
+  "models": {
+   "amazon-ergo": 139
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_21e90735-913c-4710-a32a-773004a7c6e2",
+  "models": {
+   "amazon-ergo": 98
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_2232bf25-2adc-48df-b2a2-938d0865a159",
+  "models": {
+   "amazon-ergo": 104
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_247c09e6-cb16-4bf9-baad-606630f28670",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_25beb387-89d8-4fa6-858b-8e6e64ba9857",
+  "models": {
+   "amazon-ergo": 136
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_25c6f524-c3e1-49cf-96cf-787b6bb74203",
+  "models": {
+   "amazon-ergo": 102
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_28db0e8a-415b-4e56-83c7-8d7d75725ed1",
+  "models": {
+   "amazon-ergo": 14
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_28eb41a1-fd0e-455b-bdf2-22f65f7ba15f",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_29140d20-51f8-488b-a3a7-0399c64da3c2",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_292f614c-a2ae-429b-a445-eec2736404e7",
+  "models": {
+   "amazon-ergo": 186
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_295dfb74-3ea1-472b-b8e3-e0449d54e6bc",
+  "models": {
+   "amazon-ergo": 14
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_29ddedf5-928f-4e58-aae4-c20a2a198850",
+  "models": {
+   "amazon-ergo": 96
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_2b27a34b-d90c-4f23-a851-656174dda9c3",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_2b2d6cfd-a7f2-4e18-befb-b0b04963784a",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_2c124641-5f6b-4ac8-80df-f7371aaff7fd",
+  "models": {
+   "amazon-ergo": 126
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_2e150ad6-0a5c-468f-8c70-57f9d733521b",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_2e2e22f7-d5fb-4b2b-961c-f037c628bd6f",
+  "models": {
+   "amazon-ergo": 172
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_30307e4d-6bf6-4928-a7a5-873bfc1b4739",
+  "models": {
+   "amazon-ergo": 38
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_30dfaa98-0f7c-4fcc-9635-f637fa0a54c9",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_31083ee2-e1a8-4234-921c-9b10b43e5489",
+  "models": {
+   "amazon-ergo": 74
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_313c2162-929c-4e8a-b147-56a292118c25",
+  "models": {
+   "amazon-ergo": 34
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_31b08530-cac3-47fe-bd3a-8313fbfee862",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_32309091-c815-4837-bfd4-e4efe50ddebd",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_332a8192-b89b-4d0b-a989-65a567db82dd",
+  "models": {
+   "amazon-ergo": 68
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_3384f858-d5f7-4c82-b12f-1152096dfab2",
+  "models": {
+   "amazon-ergo": 24
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_3479fad5-ee20-4809-a88e-4fae94ecaaab",
+  "models": {
+   "amazon-ergo": 54
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_34b7c6a9-3d5f-47be-abe5-1577439e1474",
+  "models": {
+   "amazon-ergo": 86
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_3554052e-289f-48e7-aa66-8f792e3af4ec",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_360b7d28-19f5-4d1b-ac2d-53b16e2c0ec1",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_3639216d-e21c-4f87-a843-84e746d63148",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_36e2afbe-e125-4f9c-b7d6-5c97a594125f",
+  "models": {
+   "amazon-ergo": 136
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_36e80a7a-5f87-4d0a-8efe-0b2d743a2812",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_38594bc2-d543-4882-b45c-340610f7f5b4",
+  "models": {
+   "amazon-ergo": 25
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_3883ff70-23ae-485f-8ad5-a47b969862e3",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_38bc8a09-a870-4df0-bae4-1feb1f8f1876",
+  "models": {
+   "amazon-ergo": 70
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_3ccfb3e4-2ff1-4a9a-80b1-8ed7511813a7",
+  "models": {
+   "amazon-ergo": 32
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_3d7debed-ead7-419b-9a16-b57665c08797",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_3db8b963-bb25-43b6-bd56-ef1cf81b9890",
+  "models": {
+   "amazon-ergo": 74
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_3e577fc5-c122-4f32-bfc4-460bef2896cd",
+  "models": {
+   "amazon-ergo": 80
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_3e5e3d28-bca2-4f24-a8fe-92935bfa1c92",
+  "models": {
+   "amazon-ergo": 90
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_3ef81c81-f1ee-425c-a6c0-43306ba4d9bf",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_3fa01b67-a538-4fcd-a7d2-a3dcd2e47871",
+  "models": {
+   "amazon-ergo": 74
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_421ce692-514d-4db0-ba1f-c981b1f2acf5",
+  "models": {
+   "claude-opus-5.5": 27
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_a91da2b42065a7b0"
+  ]
+ },
+ {
+  "session": "sess_42687949-a688-4be6-8c49-a96c42c0c8a3",
+  "models": {
+   "amazon-ergo": 60
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_42c39b77-1409-4d8a-8f1b-a4dbd00d9e8b",
+  "models": {
+   "amazon-ergo": 120
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_42c57218-a539-4138-ab65-d5f619a62fc6",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020",
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_42f078d8-6221-4979-9d36-37a37c5ae828",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_4332c0da-3a83-4a98-b706-f5e892494a13",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_44819b9d-8a57-4458-8c5a-e05154bd558c",
+  "models": {
+   "amazon-ergo": 76
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_44f927dc-6423-456d-9bda-f87e11c4ece5",
+  "models": {
+   "amazon-ergo": 96
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_450b8d81-8ef6-45c3-ad13-8ff00e849eff",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_4523ba24-c22a-485e-b7d4-872a706a04b9",
+  "models": {
+   "amazon-ergo": 56
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_465a7d0e-0e21-4391-b064-adfeeac5886f",
+  "models": {
+   "claude-opus-5.5": 26
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_08755db7eb1ccb74",
+   "wf_098b8c46285fcc04",
+   "wf_0b9867f03d04743d",
+   "wf_0cf8c3b171472be9",
+   "wf_1bde646e619276ed"
+  ]
+ },
+ {
+  "session": "sess_465d36a4-dea3-41f7-b0a8-ae316fd6ff2f",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_4707b3b3-3d1f-4fe1-a184-04b06590389f",
+  "models": {
+   "amazon-ergo": 34
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_48b467b7-432c-4685-9c1d-6ad366300a42",
+  "models": {
+   "amazon-ergo": 54
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_48c61825-a9ac-4ebe-859a-a663b2422261",
+  "models": {
+   "amazon-ergo": 28
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_4953ca63-db00-4ba5-b8be-c4aab9dae0c4",
+  "models": {
+   "amazon-ergo": 130
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_4964b5dd-8226-49c5-bb26-2be680083883",
+  "models": {
+   "claude-opus-5.5": 38
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_d2a7bc651daa3ca3"
+  ]
+ },
+ {
+  "session": "sess_49c4ec04-2aa5-4ecf-b927-a6233f728f62",
+  "models": {
+   "amazon-ergo": 68
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_49f84329-c964-4ff5-a429-bbe114e7f0db",
+  "models": {
+   "amazon-ergo": 50
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_9b229209ac50b0c0",
+   "wf_9b25994f90de6e2c",
+   "wf_9cce04aee40d278a",
+   "wf_a91da2b42065a7b0",
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_4ae2e166-2fe0-4973-b175-ff5577acfb38",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_4afbe510-54fa-4488-b158-3467f54e0f62",
+  "models": {
+   "amazon-ergo": 295
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_6d1d41e9ec1e0ec6",
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_4b50fd1e-7fcf-4dcc-9d14-b4c9e23d718a",
+  "models": {
+   "amazon-ergo": 152
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_4b9f9441-a1b4-418e-bdbb-d8666ca42968",
+  "models": {
+   "amazon-ergo": 4
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_2b0f950db882f9c3"
+  ]
+ },
+ {
+  "session": "sess_4d7db283-14a5-4221-a7d2-2494eab24324",
+  "models": {
+   "claude-opus-5.5": 34
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_9b25994f90de6e2c"
+  ]
+ },
+ {
+  "session": "sess_4e776a3c-fd7e-4fa5-b128-493b22737ce0",
+  "models": {
+   "amazon-ergo": 84
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_7171a89840455457",
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_51178acd-4368-4c42-a865-bf10ff5638ab",
+  "models": {
+   "amazon-ergo": 66
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_51220d20-2f9a-4134-8668-424a2098a992",
+  "models": {
+   "amazon-ergo": 134
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_513f6c90-dbb5-4600-90e4-5bc38baf2460",
+  "models": {
+   "amazon-ergo": 82
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_5154b417-4257-4b69-87ed-ef50af9a3273",
+  "models": {
+   "amazon-ergo": 58
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_530006ad-5b44-4234-a46f-12f04900dd26",
+  "models": {
+   "amazon-ergo": 70
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_538efbf8-e3de-4cf4-8d0e-73f48c99ff06",
+  "models": {
+   "amazon-ergo": 50
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_548a8a3d-cb3b-4c88-9531-1a6e430c3a78",
+  "models": {
+   "amazon-ergo": 84
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_554d66b2-72a4-450a-ac24-960a6f772bce",
+  "models": {
+   "amazon-ergo": 62
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_5653b2e5-e76c-4c9a-974f-f191722b5a6f",
+  "models": {
+   "amazon-ergo": 86
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_56a86b0a-4e6f-4512-9f80-bf8e95b43db2",
+  "models": {
+   "amazon-ergo": 134
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_5958c902-b9b6-4fe5-b1b6-5a869bdd1fbd",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_59917761-e372-46a1-ae90-9758278b8cf5",
+  "models": {
+   "amazon-ergo": 118
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_5c46b94e-15eb-4a74-a647-f2331b7ee6e9",
+  "models": {
+   "amazon-ergo": 100
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_5d901fc9-ddc2-424b-8ec4-03018afcdfc3",
+  "models": {
+   "amazon-ergo": 76
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_5db301c4-26bd-4a0c-a29f-7c6d03233246",
+  "models": {
+   "amazon-ergo": 24
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_5e515b90-9596-4a0f-8801-a7df79308b29",
+  "models": {
+   "claude-opus-5.5": 62
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_3ef2485206dbb72c"
+  ]
+ },
+ {
+  "session": "sess_5f975d8f-0702-477f-aed6-87c935a236da",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_5fd2e05c-6554-4795-ab77-dfb0761d9760",
+  "models": {
+   "amazon-ergo": 84
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_622c9f40-535c-40f5-9fb4-174bc11619ab",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_62a97be9-6120-4cf0-ab19-15ce0ec9ce6d",
+  "models": {
+   "amazon-ergo": 20
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_62e35972-1b18-4875-86d4-5733e4d152e4",
+  "models": {
+   "claude-opus-5.5": 28
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_9cce04aee40d278a"
+  ]
+ },
+ {
+  "session": "sess_63d69e6d-be03-4e94-b651-3dd4d31a5025",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_64dd30a5-56a4-4806-b3f9-742a40f40135",
+  "models": {
+   "amazon-ergo": 38
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_64f2e8b4-b90e-4b9a-b76d-700958410fd6",
+  "models": {
+   "amazon-ergo": 72
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_64fa7c3a-efce-4344-9206-8016ee3484f7",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_661a1625-efb0-41b4-b42b-e592999be7ff",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_675f3411-990f-4df3-bd5b-e60c0b7fa43f",
+  "models": {
+   "amazon-ergo": 10,
+   "claude-opus-5.5": 3
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_6d1d41e9ec1e0ec6"
+  ]
+ },
+ {
+  "session": "sess_67f13f64-da58-489c-9c0f-3d1943b48021",
+  "models": {
+   "amazon-ergo": 60
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_691b4449-2d48-4211-83d0-2d76371a1d87",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_697af534-037d-4858-bcbe-1372f36b7b35",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_69fcc0a9-ec28-4111-912f-8abecef78a2a",
+  "models": {
+   "amazon-ergo": 50
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_6abd0288-a429-4c82-b1a4-f8c19041a543",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_6b4cc652-c1f2-43ce-88ee-77ca04134788",
+  "models": {
+   "amazon-ergo": 76
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_7171a89840455457",
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_6b4e0a0e-0b40-46e6-9215-bed89b42a467",
+  "models": {
+   "amazon-ergo": 96
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_6bc93a2b-5983-470e-8025-d26c448904a4",
+  "models": {
+   "amazon-ergo": 286
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_6c3066a9-4b21-4cac-af4c-956042f7cf90",
+  "models": {
+   "claude-opus-5.5": 31
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_68a3420fd961b8af"
+  ]
+ },
+ {
+  "session": "sess_6cc27967-402e-49f1-9f4a-10558ad47941",
+  "models": {
+   "amazon-ergo": 76
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_6d0828ec-6f37-4a13-92f5-3eeab4cf22f3",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_6d187174-3013-4eb5-acd8-0e70c9fca4ca",
+  "models": {
+   "amazon-ergo": 44
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_6dac543a-b99e-47b6-9e7d-891cb7303edc",
+  "models": {
+   "amazon-ergo": 46
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_6f297cb9-c5d4-4c4c-a1f4-761a7d2dfecc",
+  "models": {
+   "amazon-ergo": 44
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_6f88aa3a-7f04-4f5d-97be-ca13e786df84",
+  "models": {
+   "amazon-ergo": 214
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_6fceea4d-2eb3-41c2-9c5f-37937f2b6f7a",
+  "models": {
+   "amazon-ergo": 112
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_70f0f692-4baa-491f-be70-6d6282d6b175",
+  "models": {
+   "amazon-ergo": 66
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_71056717-7628-4b9c-95d4-14972c00760f",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_7140509a-87f0-4dcd-9c58-b85712df973e",
+  "models": {
+   "amazon-ergo": 42
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_716162b7-3f53-41b2-a5de-c50bdea8975a",
+  "models": {
+   "amazon-ergo": 14
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_71ca8151-036d-4093-8fee-2bb60646eb18",
+  "models": {
+   "amazon-ergo": 66
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_727f66d4-7b37-4af5-9d3f-f2bffe0336a4",
+  "models": {
+   "amazon-ergo": 20
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_72b3fbd7-d587-42b2-8f60-5369652d7151",
+  "models": {
+   "amazon-ergo": 52
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_72ca306f-5a70-4b34-89a9-bc4012bda767",
+  "models": {
+   "amazon-ergo": 60
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_733479eb-75d2-416c-965d-91bc2fe21607",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_74bc7d34-ac1c-4d98-ad24-3535223d381f",
+  "models": {
+   "amazon-ergo": 112
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_7568baf5-0907-433f-92a0-be0ed2e1c0ea",
+  "models": {
+   "amazon-ergo": 58
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_7613cb22-ff63-450b-8976-b3a946a4c721",
+  "models": {
+   "amazon-ergo": 220
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_765e5843-4f7d-481f-92c4-e06efa15c776",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_76f74ceb-7ab1-4070-8123-45c5895c5d8f",
+  "models": {
+   "amazon-ergo": 24
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_780b5ac1-04be-489d-a886-e24fa64332ff",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_7822ef02-9fb4-4e53-bc80-a876803fee0c",
+  "models": {
+   "amazon-ergo": 68
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_79b26d10-3b78-4c6b-b7ab-e459beed70d2",
+  "models": {
+   "amazon-ergo": 46
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_79fa442f-d049-4fb5-93bc-feef41b28d8f",
+  "models": {
+   "amazon-ergo": 56
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_7a568366-2036-49d0-a561-723f475cd2cd",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_7a8d34fb-a806-445d-85b7-48ecbca4ca5a",
+  "models": {
+   "amazon-ergo": 252
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_7bfc46ae-e6bb-411b-9fdf-18957b25e287",
+  "models": {
+   "amazon-ergo": 50
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_7c0e3fed-e869-4417-a7d0-ada0b7172795",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_7c116333-795a-4a8b-a163-4d28d057e3a2",
+  "models": {
+   "amazon-ergo": 32
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_7e78b372-5ec6-492f-8032-958bd1ab4940",
+  "models": {
+   "amazon-ergo": 40
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_7f0f27b0-66ad-46e6-8dbb-811310d62eea",
+  "models": {
+   "amazon-ergo": 54
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_7fbd9ed4-8aa2-4ce1-9e37-8d19862a37ea",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_7fe012a2-2cc4-44d4-b707-82c63ce56478",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_81050e10-5747-40d4-acd9-5d8a0fea3439",
+  "models": {
+   "amazon-ergo": 126
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_811788eb-cdb3-4e98-b278-6b078f0792c4",
+  "models": {
+   "amazon-ergo": 50
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_8190fde8-68be-4fd7-822c-5ef8319d0aae",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_81c41b65-d05a-478c-8871-cae2f5bcd8f4",
+  "models": {
+   "amazon-ergo": 82
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_81d83f41-cbec-4920-ab76-14db36fb2a28",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_1ba7196a0fbeec4a",
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_820a50ba-9bcf-4bd9-9e3d-df628af6454c",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_82122935-a908-406a-81d7-1e158d10ba64",
+  "models": {
+   "amazon-ergo": 24
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_82d5e9e1-8d5f-47f5-9ed9-025586af2eb1",
+  "models": {
+   "amazon-ergo": 66
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_83f27b82-f86e-4537-a97e-1b5ac89b5f49",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_844daccf-8e16-42c6-8f39-fdb32afbaa04",
+  "models": {
+   "amazon-ergo": 238
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_85a19b59-723c-49d0-b91b-f84093524809",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_8646c062-d632-43c5-93e2-e356414b98eb",
+  "models": {
+   "amazon-ergo": 60
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_8717f1e3-70ed-4384-9439-da018e48c566",
+  "models": {
+   "amazon-ergo": 32
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_87b3bac5-9dac-4661-b865-6eda99f6b3c9",
+  "models": {
+   "amazon-ergo": 50
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_87f05963-9e83-413e-bad2-1503a06307d1",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_89a11167-4438-4e41-9683-309f07e7c1c9",
+  "models": {
+   "amazon-ergo": 48
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_8a53506e-a022-4f00-b1d7-cf0233f2f3d6",
+  "models": {
+   "amazon-ergo": 108
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_8ab136dc-afdb-4969-b554-44512dea5369",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_8b23f884-3f75-4bf7-a294-82034eaaee21",
+  "models": {
+   "amazon-ergo": 86
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_8bf01b2a-91ae-4102-8e83-3b4d04efb16b",
+  "models": {
+   "amazon-ergo": 74
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_08755db7eb1ccb74",
+   "wf_098b8c46285fcc04",
+   "wf_0b9867f03d04743d",
+   "wf_0cf8c3b171472be9",
+   "wf_1bde646e619276ed"
+  ]
+ },
+ {
+  "session": "sess_8c0ccc4c-0865-4c23-ad44-aaa7d1afa06f",
+  "models": {
+   "amazon-ergo": 99
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_8c5c241c-0bdb-4c19-a588-02fdb2f86ff1",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_8cfdd713-4672-4c69-ad8c-3f12111204b5",
+  "models": {
+   "amazon-ergo": 14
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_8f1efb63-78ef-47d2-b636-eb623b7f541f",
+  "models": {
+   "amazon-ergo": 56
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_9012bdbf-0280-48c2-a075-21133ef386db",
+  "models": {
+   "amazon-ergo": 64
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_903078ff-8b5e-496d-9b65-045b8593b2ae",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_90d064a8-ce3b-4ab8-92a9-7bdaed5a29ef",
+  "models": {
+   "amazon-ergo": 60
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_911234af-a336-4fb0-80f6-6d3d8988a254",
+  "models": {
+   "amazon-ergo": 54
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_91398382-8210-4df4-a4cc-31b9d331336c",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_91627c66-c45b-42f4-b41a-375a1a9a1a6e",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_92821a28-29ca-4a44-a872-82ceccd52d73",
+  "models": {
+   "amazon-ergo": 92
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_92d5e9ed-49ac-4b6d-ba0a-46cbb5626068",
+  "models": {
+   "amazon-ergo": 60
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_932de190-8b2c-4eff-9138-a07c626d6ad3",
+  "models": {
+   "amazon-ergo": 58
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_938e5f2b-7a1f-455e-8dae-8f87bf7c2f0a",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_94b41d72-d082-463d-8002-5883fe332dd2",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_950d617f-63ad-43a3-9ffe-5453ac73c965",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_984804ee-bb5b-454d-aa0a-09c641c0f4e9",
+  "models": {
+   "amazon-ergo": 60
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_98db30d3-f63a-4a96-99b3-66ab0ceaee59",
+  "models": {
+   "amazon-ergo": 120
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_98ecec90-9e22-4897-950e-0ae802617a8b",
+  "models": {
+   "amazon-ergo": 130
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_996bd2b3-53a9-42dd-8bcc-677de2b6f89f",
+  "models": {
+   "amazon-ergo": 84
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_99d1318a-685b-43da-8fb7-7961be23e8dd",
+  "models": {
+   "amazon-ergo": 54
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_99d5e738-31db-4a17-85b8-eff99b3def3c",
+  "models": {
+   "amazon-ergo": 88
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_99dcb8c1-8495-4812-a4f7-aacb3eb8f72c",
+  "models": {
+   "amazon-ergo": 172
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_9a81ede4-a327-4a94-88f5-897527696d81",
+  "models": {
+   "amazon-ergo": 96
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_9b0be22b-a990-40a5-9dc0-f1a00d97dcc5",
+  "models": {
+   "amazon-ergo": 40
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_9b3149a2-a316-48af-b26c-b2930483c280",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_9b735277-056c-4c26-a9a4-012747cf9b61",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_9ba24b4d-e2c4-4a23-957f-6c97bc9ddf29",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_9bf6f4a0-93bb-4b05-badf-731c39c440b5",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_9c03c15e-2ab8-4948-b087-6c5b1c995fdc",
+  "models": {
+   "amazon-ergo": 98
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_9c23db94-8c83-4b30-8737-06243b7049ae",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_9d64e2fc-7e41-436a-aa63-06c2f9c9ef13",
+  "models": {
+   "amazon-ergo": 4
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_1ba7196a0fbeec4a"
+  ]
+ },
+ {
+  "session": "sess_9de600d6-7178-4752-9112-e81a043d77ec",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_9deeb886-a704-4dc1-85fb-6fb3985cd21b",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_9ebf0dce-23bc-4100-82ab-29899afa9152",
+  "models": {
+   "amazon-ergo": 98
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_9f0cc140-9fdc-4846-8520-62c9b724c75b",
+  "models": {
+   "amazon-ergo": 62
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_9f5ca7a5-34a6-474c-aa22-050c572fb645",
+  "models": {
+   "amazon-ergo": 94
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_a0917e6b-a022-40bf-9697-2e816e26002a",
+  "models": {
+   "amazon-ergo": 76
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_2b0f950db882f9c3",
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_a0daa41b-117c-4274-859c-7e9f0f09bbe1",
+  "models": {
+   "amazon-ergo": 44
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_a15be89a-963a-41ad-af3f-2dc4279fa451",
+  "models": {
+   "amazon-ergo": 72
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_a185d529-7c14-4719-b728-3a545b1703ab",
+  "models": {
+   "amazon-ergo": 47
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_1ba7196a0fbeec4a",
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_a23848ac-93de-44cd-ba69-79705e943376",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_a4947f75-966d-4061-8bc2-faa65527185e",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_a510611e-1fc2-48e6-80e3-21d21d41621e",
+  "models": {
+   "amazon-ergo": 54
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_a526700a-ca55-4f6f-a760-6b482b2e6f26",
+  "models": {
+   "amazon-ergo": 62
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_2b0f950db882f9c3",
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_a60e2fcf-a7e7-4353-b99d-d790a50184cc",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_a6809599-3235-44da-8bcf-8d8c91b73410",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_a792429f-c058-4e35-bb1e-7cf35ec20d4d",
+  "models": {
+   "amazon-ergo": 58
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_a83c9e49-f227-4142-845e-44a435631fcf",
+  "models": {
+   "amazon-ergo": 44
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_a9267af9-ea8c-420c-9144-2519859384c8",
+  "models": {
+   "amazon-ergo": 72
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_a9c6221c-e2fd-4caa-807e-2a80cb8fc4d5",
+  "models": {
+   "amazon-ergo": 44
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_a9fa4342-91ad-4927-92a5-5cc55257b009",
+  "models": {
+   "amazon-ergo": 160
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_aa7edb32-5bff-4331-bdea-882fe1b55808",
+  "models": {
+   "amazon-ergo": 108
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_abfc42bc-1d59-4829-9786-3efcb93e310f",
+  "models": {
+   "amazon-ergo": 24
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_ac95f775-02d1-42c0-95b7-14703df51fc7",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_ac9d9304-5868-482d-b63d-49451d9f1d38",
+  "models": {
+   "claude-opus-5.5": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_08755db7eb1ccb74",
+   "wf_098b8c46285fcc04",
+   "wf_0cf8c3b171472be9",
+   "wf_3ef2485206dbb72c",
+   "wf_68a3420fd961b8af"
+  ]
+ },
+ {
+  "session": "sess_acb7fde5-35ff-4912-be36-35a74b3d455a",
+  "models": {
+   "amazon-ergo": 80
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_ad1a1cc3-69b3-4722-afb2-c507f7698933",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_b28560aa-1b3e-46aa-80d3-542ac41cc105",
+  "models": {
+   "amazon-ergo": 44
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_b291a2e6-527e-4248-a84a-db7003e67a00",
+  "models": {
+   "amazon-ergo": 86
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_b3ae8cc0-bc68-4fbc-b4c6-80cb36002e4b",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_b4860f9d-f121-43eb-9cf6-538505490d26",
+  "models": {
+   "amazon-ergo": 76
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_b55e8c06-d8c5-4103-80d2-875f737a9096",
+  "models": {
+   "amazon-ergo": 52
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_b562444d-6a7a-4dab-9722-b293ce2b8c62",
+  "models": {
+   "claude-opus-5.5": 29
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_08755db7eb1ccb74"
+  ]
+ },
+ {
+  "session": "sess_b6575cc4-7076-4cd3-b76e-b01572d1e8ac",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_7171a89840455457"
+  ]
+ },
+ {
+  "session": "sess_b76c2d53-a60f-4f0d-bf93-f65f1dbb37da",
+  "models": {
+   "amazon-ergo": 60
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_b78c17a6-fc3a-4d23-bebf-4ed948910e91",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_b84bfede-9c86-44a2-8b72-5f590e986757",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_b8bf8c74-7446-486b-8311-e4515bf193e7",
+  "models": {
+   "amazon-ergo": 64
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_b8c43701-fbfb-495c-8565-8b5fb7e958f0",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_b8f2e649-6405-4101-8159-8aa98c2a76cc",
+  "models": {
+   "amazon-ergo": 100
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_ba7cc33c-ec76-468d-9a1b-21527ec290bf",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_bae4f57a-9670-4b8f-94d4-52b12402a365",
+  "models": {
+   "amazon-ergo": 44
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_bb5ca870-a9d9-414b-ba8c-8239aba631ce",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_bd258988-2d5e-44d7-931f-c2a1b7c3dfdc",
+  "models": {
+   "amazon-ergo": 70
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_bd2ad475-69fe-41e7-9aef-055d2710face",
+  "models": {
+   "amazon-ergo": 48
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_bd5ed816-7592-44bc-9408-09cd6215bd96",
+  "models": {
+   "amazon-ergo": 28
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_be086f7e-7486-4907-b9f2-a6d6415b0c56",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_bf21c0b7-825c-484f-af19-08bd85a8b722",
+  "models": {
+   "amazon-ergo": 98
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c0d3f965-8681-43b6-aeae-261199ed761a",
+  "models": {
+   "amazon-ergo": 48
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c16cde02-aac1-492e-a6fd-828ff87f05ec",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c1a5d07e-e72e-45fd-80c2-cfed2642951b",
+  "models": {
+   "amazon-ergo": 40
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c1bc8892-0d68-4517-95a7-7100740c22c5",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_c385885c-d6c3-4a59-aa98-d7d7d9c78640",
+  "models": {
+   "claude-opus-5.5": 42
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_0cf8c3b171472be9"
+  ]
+ },
+ {
+  "session": "sess_c3ef9975-5c81-4799-a474-c4159c559db8",
+  "models": {
+   "amazon-ergo": 24
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c3ffb3a3-6a1c-41d1-876e-a3ca2ce8f087",
+  "models": {
+   "amazon-ergo": 72
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c4232e8c-9c95-4710-95cf-c2cff1b4d1c2",
+  "models": {
+   "amazon-ergo": 8
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_c57fdd8a-b9a2-4901-8757-1d1fd6b3571f",
+  "models": {
+   "amazon-ergo": 88
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c5d2ac0e-0d38-428f-b5e7-01a0abd0aebc",
+  "models": {
+   "amazon-ergo": 28
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c62995ee-c46e-458e-9967-b51af92c334e",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_c63f786f-a65b-44b8-a262-fe0daedb2486",
+  "models": {
+   "amazon-ergo": 50
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c6414e78-e2c8-4c5a-a0d5-4f39bfd68976",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_c6c7b364-0c38-4ba5-8167-9765497e876b",
+  "models": {
+   "amazon-ergo": 66
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c6d2d36a-8bb2-4f1a-994c-120ae3dcdbac",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_c745d1d9-2d38-4917-8c36-61a5fc297596",
+  "models": {
+   "amazon-ergo": 32
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_c75686ac-b750-4e9b-a936-1b3e9c0b2225",
+  "models": {
+   "claude-opus-5.5": 26
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_08755db7eb1ccb74",
+   "wf_098b8c46285fcc04",
+   "wf_0cf8c3b171472be9",
+   "wf_1bde646e619276ed",
+   "wf_3ef2485206dbb72c"
+  ]
+ },
+ {
+  "session": "sess_c8115807-3045-4815-ae37-e24883571652",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_c8e97926-4a48-4e41-adbd-8b906a8cdbec",
+  "models": {
+   "claude-opus-5.5": 37
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_06a79b91ed2da4c4",
+   "wf_08755db7eb1ccb74",
+   "wf_098b8c46285fcc04",
+   "wf_0b9867f03d04743d",
+   "wf_0cf8c3b171472be9"
+  ]
+ },
+ {
+  "session": "sess_c90987ee-184f-408c-8d3a-471d1ddd38f2",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_c9a512ea-8418-46c6-b279-849b4827a11e",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_cb417ec3-9bfd-4549-8af4-d0429523fc7c",
+  "models": {
+   "amazon-ergo": 72
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_cb59d99c-fd25-4a13-a1c4-3fe28e0cfdc1",
+  "models": {
+   "amazon-ergo": 16
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_cc022151-92fe-4fa1-8bea-ec2d30fc45dd",
+  "models": {
+   "amazon-ergo": 56
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_cc3f4f22-8e1a-4ede-a133-ba4fd5b0d9f2",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_ccdc0bfe-6909-4213-9b82-69d25e6039c2",
+  "models": {
+   "amazon-ergo": 62
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_cf20a0c5-a434-4f9c-bd85-9a064fdfd96d",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_cf2ec7b4-a566-4bbd-842d-95c9601b389c",
+  "models": {
+   "amazon-ergo": 126
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_cf88e41c-f786-495d-83b7-3d8a702db059",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_cfa9ad19-3d18-44ee-9227-833ebdf899df",
+  "models": {
+   "amazon-ergo": 118
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_7171a89840455457",
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_cfb0a0c4-950b-4a72-9632-75c513ff25ff",
+  "models": {
+   "amazon-ergo": 88
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_cfe5dc5d-8eb2-4462-bda7-36d65e522189",
+  "models": {
+   "amazon-ergo": 48
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_d2db1dfd-e37f-4e96-a8a1-c4da76141e06",
+  "models": {
+   "claude-opus-5.5": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_9b229209ac50b0c0"
+  ]
+ },
+ {
+  "session": "sess_d4edd4d7-b976-43e4-8e7c-59b849737cf0",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_d51bcc4a-6379-446b-879c-812225da38f9",
+  "models": {
+   "amazon-ergo": 86
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_d5af27c7-7403-410e-a79d-800e68c60021",
+  "models": {
+   "amazon-ergo": 162
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_d6152456-d4f1-4c5f-858c-5da19971a656",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_d6183584-53bc-4f00-b9f1-e7376819fd7a",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_d692089a-05e5-4afe-ade7-e9b96441ea73",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_d6bae179-de57-40b9-a593-6cbf572c5b90",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_08755db7eb1ccb74",
+   "wf_6d1d41e9ec1e0ec6",
+   "wf_93ac68608841a89d",
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_d6c5cfb7-8c4e-410f-b5d4-b927e1909973",
+  "models": {
+   "amazon-ergo": 66
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_d74a07a3-44f1-45a1-9f81-8784955926a1",
+  "models": {
+   "amazon-ergo": 98
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_d7fa6973-8e54-4a7e-a983-e9bc167329bd",
+  "models": {
+   "amazon-ergo": 46
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_d9e0100c-913b-4e48-bb23-928e5eed4e0d",
+  "models": {
+   "amazon-ergo": 60
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_dacd5e9e-2e70-4199-a19e-527f023b09d7",
+  "models": {
+   "amazon-ergo": 86
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_db7c4a18-14e3-4f15-b4d5-8fc221adc660",
+  "models": {
+   "amazon-ergo": 100
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_dc1bfd0f-3c12-43fd-958c-935ac073cd05",
+  "models": {
+   "amazon-ergo": 78
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_dcaac183-b0b1-4377-a245-5c08007871f2",
+  "models": {
+   "claude-opus-5.5": 15
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_08755db7eb1ccb74",
+   "wf_098b8c46285fcc04",
+   "wf_0cf8c3b171472be9",
+   "wf_3ef2485206dbb72c",
+   "wf_60d5175e468b2cf3"
+  ]
+ },
+ {
+  "session": "sess_de1757ea-99a2-4d1d-b609-825b98ef3b27",
+  "models": {
+   "amazon-ergo": 120
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_decaed74-190f-4d45-8d59-eab24fde8310",
+  "models": {
+   "amazon-ergo": 184
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_df62aebf-d43e-4221-be4d-d64df87d7595",
+  "models": {
+   "amazon-ergo": 38
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_dfe9eec2-b806-4642-b9ad-ccc7c462af20",
+  "models": {
+   "claude-opus-5.5": 3
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_1bde646e619276ed"
+  ]
+ },
+ {
+  "session": "sess_e0a6cf4e-c9c3-4538-9887-319121502295",
+  "models": {
+   "amazon-ergo": 152
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_e0d6d07b-bb2a-4f28-94ab-1158418115cf",
+  "models": {
+   "amazon-ergo": 32
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_e15ac94e-d2b2-4e24-8e8a-37ab75bccdb2",
+  "models": {
+   "amazon-ergo": 28
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_7171a89840455457"
+  ]
+ },
+ {
+  "session": "sess_e21e768b-03f4-4f50-b398-8f7553883555",
+  "models": {
+   "amazon-ergo": 40
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_e221b8c2-4c65-4ce5-a789-9f5258da4acd",
+  "models": {
+   "amazon-ergo": 54
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_e49e45aa-da0e-4ba6-b479-5fa00ccfb4f0",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_e554455a-a576-4449-a143-8bfc2628a11d",
+  "models": {
+   "amazon-ergo": 106
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_e57441d3-9fe1-4a13-b2c7-e4e427bc062f",
+  "models": {
+   "amazon-ergo": 42
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_e6075370-f46d-4290-a091-45e117914cb2",
+  "models": {
+   "claude-opus-5.5": 7
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_254cde90b11c15a9"
+  ]
+ },
+ {
+  "session": "sess_e6acc05a-89d5-42a3-9dba-b635ad5247af",
+  "models": {
+   "amazon-ergo": 42
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_e6b70f23-37bd-462a-bd9e-8b7f593d8af0",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_e76bbfa6-1114-4205-bf98-ce8d1d459fcd",
+  "models": {
+   "amazon-ergo": 78
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_e77bcc9e-e485-4121-9e4a-b711dd66428f",
+  "models": {
+   "amazon-ergo": 48
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_e7c4df29-7810-4867-943c-71cc46e5934b",
+  "models": {
+   "amazon-ergo": 144
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_e87dccd5-9b8a-4731-bc0c-a74b4e70a803",
+  "models": {
+   "claude-opus-5.5": 5,
+   "amazon-ergo": 1
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_7171a89840455457"
+  ]
+ },
+ {
+  "session": "sess_e97dfb41-c904-423d-bc69-575df0e68a84",
+  "models": {
+   "amazon-ergo": 20
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_eb3cde8a-bfdc-44a8-8326-847fb82ff102",
+  "models": {
+   "amazon-ergo": 58
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_eba14afb-43b9-4bbe-a559-6c50d6737a5a",
+  "models": {
+   "amazon-ergo": 42
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_ec9d929b-d869-4ae3-90b8-f55cd869ec38",
+  "models": {
+   "amazon-ergo": 80
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_ed2ac6c5-5c6a-4e07-873f-599ec6e50628",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_ed824c26-a7ea-48dc-997f-fb0cb8b95e72",
+  "models": {
+   "amazon-ergo": 36
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_ef1edf30-93c5-4020-a107-c7fcd3f9f7ed",
+  "models": {
+   "amazon-ergo": 92
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_f0490955-1012-4940-a7cd-12a984912b28",
+  "models": {
+   "amazon-ergo": 56
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_f1797d04-32cb-409f-985b-b1afe6415210",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f1e7605f-2d56-430a-9cbd-5ed3159bcc40",
+  "models": {
+   "claude-opus-5.5": 24
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_098b8c46285fcc04"
+  ]
+ },
+ {
+  "session": "sess_f27ab874-a952-4d1c-9c92-088855009ada",
+  "models": {
+   "amazon-ergo": 38
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_f2bd46f1-3638-4feb-8c3a-8f6c978131ae",
+  "models": {
+   "claude-opus-5.5": 29
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_fee412eb8a8d8718"
+  ]
+ },
+ {
+  "session": "sess_f3d212a6-a72f-45c4-bcf6-644c6aeb827e",
+  "models": {
+   "amazon-ergo": 82
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f4637e86-2d63-4287-ae83-7a12bf13bc9e",
+  "models": {
+   "claude-opus-5.5": 3
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_0b9867f03d04743d"
+  ]
+ },
+ {
+  "session": "sess_f4a5e18f-b871-4ff9-9efd-d6bf7b7289c7",
+  "models": {
+   "amazon-ergo": 340
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f4ed6a54-d709-4d6f-b346-3343cf81cfb9",
+  "models": {
+   "amazon-ergo": 14
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f533d04a-c97f-4427-ba62-8d926b38c5bd",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f5665c92-812c-4f62-8ddb-84087fd30468",
+  "models": {
+   "amazon-ergo": 18
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f5f46356-769a-421e-9b8e-fd9c660b852d",
+  "models": {
+   "amazon-ergo": 100
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f664e9ec-7b8d-40e6-9d37-0851d026e088",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f7cf01dd-f51a-4594-bba7-0ff43b0a6660",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f8ddb646-c339-4410-b877-a13bdbda3133",
+  "models": {
+   "amazon-ergo": 10
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f9499fde-6f4c-4927-84c8-1583c2767057",
+  "models": {
+   "amazon-ergo": 12
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_f94c80b1-1686-406c-aca4-716f5d112352",
+  "models": {
+   "claude-opus-5.5": 9,
+   "claude-opus-4.8": 14
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_93ac68608841a89d"
+  ]
+ },
+ {
+  "session": "sess_f9897dc0-32bf-4780-90e7-24a27aafbc78",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_fa106146-1118-48c0-ab38-4055b521b90a",
+  "models": {
+   "amazon-ergo": 104
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_fa9d4321-e4c9-412f-a00c-5712b8e97e23",
+  "models": {
+   "amazon-ergo": 112
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_fab84dff-17e4-418c-8e6b-e117d467b091",
+  "models": {
+   "amazon-ergo": 24
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_fb6e2a70-0f23-483f-8759-f7fb07861c19",
+  "models": {
+   "amazon-ergo": 26
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_fbb05300-21f2-496c-b8bd-120be91b4c20",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_fd08b970-38a7-4af7-98cf-173137c9bb02",
+  "models": {
+   "claude-opus-5.5": 5
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_27e0da3f52630122"
+  ]
+ },
+ {
+  "session": "sess_fd48d07c-6a83-43fa-b926-9b0eab3fa49e",
+  "models": {
+   "amazon-ergo": 62
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_fe592b0f-8c28-4a50-a183-c2266e0b1a17",
+  "models": {
+   "amazon-ergo": 152
+  },
+  "poaRun": false,
+  "workflows": [
+   "wf_c221256400493020"
+  ]
+ },
+ {
+  "session": "sess_fef9773d-d903-484b-bab9-0c71f2304077",
+  "models": {
+   "amazon-ergo": 30
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_feff71e3-703f-411c-b5b2-e6dedf2f5f14",
+  "models": {
+   "claude-opus-5.5": 3,
+   "amazon-ergo": 1
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ },
+ {
+  "session": "sess_ffa11435-66fb-4e8d-8d2b-7d98a111e269",
+  "models": {
+   "amazon-ergo": 38
+  },
+  "poaRun": true,
+  "workflows": [
+   "wf_e3f03d7517462d9c"
+  ]
+ }
+]

@@ -1,0 +1,32 @@
+{
+  "workflowId": "wf_7171a89840455457",
+  "sessions": [
+    {
+      "nodeId": "create-workflow",
+      "nodePath": [
+        "wf_7171a89840455457",
+        "create-workflow"
+      ],
+      "sessionId": "sess_e87dccd5-9b8a-4731-bc0c-a74b4e70a803"
+    },
+    {
+      "nodeId": "setup",
+      "nodePath": [
+        "wf_7171a89840455457",
+        "setup"
+      ],
+      "sessionId": "sess_e15ac94e-d2b2-4e24-8e8a-37ab75bccdb2"
+    },
+    {
+      "nodeId": "althea-prep",
+      "nodePath": [
+        "wf_7171a89840455457",
+        "althea-case",
+        "iter-0",
+        "althea-prep"
+      ],
+      "sessionId": "sess_b6575cc4-7076-4cd3-b76e-b01572d1e8ac",
+      "iteration": 0
+    }
+  ]
+}

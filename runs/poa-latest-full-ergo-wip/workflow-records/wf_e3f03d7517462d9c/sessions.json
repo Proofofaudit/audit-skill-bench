@@ -1,0 +1,2603 @@
+{
+  "workflowId": "wf_e3f03d7517462d9c",
+  "sessions": [
+    {
+      "nodeId": "create-workflow",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "create-workflow"
+      ],
+      "sessionId": "sess_feff71e3-703f-411c-b5b2-e6dedf2f5f14"
+    },
+    {
+      "nodeId": "prep",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "prep"
+      ],
+      "sessionId": "sess_70f0f692-4baa-491f-be70-6d6282d6b175",
+      "iteration": 0
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-0",
+        "orchestrate"
+      ],
+      "sessionId": "sess_6d187174-3013-4eb5-acd8-0e70c9fca4ca",
+      "iteration": 0
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-0",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_061de31f-cf66-4590-baaa-dd20b1464cc2",
+      "iteration": 0
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-0",
+        "checkpoint"
+      ],
+      "sessionId": "sess_e49e45aa-da0e-4ba6-b479-5fa00ccfb4f0",
+      "iteration": 0
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-1",
+        "orchestrate"
+      ],
+      "sessionId": "sess_cf20a0c5-a434-4f9c-bd85-9a064fdfd96d",
+      "iteration": 1
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-1",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_a83c9e49-f227-4142-845e-44a435631fcf",
+      "iteration": 0
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-1",
+        "checkpoint"
+      ],
+      "sessionId": "sess_727f66d4-7b37-4af5-9d3f-f2bffe0336a4",
+      "iteration": 1
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-2",
+        "orchestrate"
+      ],
+      "sessionId": "sess_0123e59c-fcc1-4649-b3ec-9bb9a19280ab",
+      "iteration": 2
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-2",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_12ebc264-e37f-426c-a874-b27c7a463f8e",
+      "iteration": 0
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-2",
+        "checkpoint"
+      ],
+      "sessionId": "sess_9ba24b4d-e2c4-4a23-957f-6c97bc9ddf29",
+      "iteration": 2
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-3",
+        "orchestrate"
+      ],
+      "sessionId": "sess_622c9f40-535c-40f5-9fb4-174bc11619ab",
+      "iteration": 3
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-3",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_7e78b372-5ec6-492f-8032-958bd1ab4940",
+      "iteration": 0
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-3",
+        "checkpoint"
+      ],
+      "sessionId": "sess_71056717-7628-4b9c-95d4-14972c00760f",
+      "iteration": 3
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "orchestrate"
+      ],
+      "sessionId": "sess_62a97be9-6120-4cf0-ab19-15ce0ec9ce6d",
+      "iteration": 4
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_ffa11435-66fb-4e8d-8d2b-7d98a111e269",
+      "iteration": 0
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "worker-loop",
+        "iter-1",
+        "worker"
+      ],
+      "sessionId": "sess_332a8192-b89b-4d0b-a989-65a567db82dd",
+      "iteration": 1
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "worker-loop",
+        "iter-2",
+        "worker"
+      ],
+      "sessionId": "sess_0221d6a1-4a1d-4720-b3e3-b23ea4b496d6",
+      "iteration": 2
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "worker-loop",
+        "iter-3",
+        "worker"
+      ],
+      "sessionId": "sess_0b6aad37-118f-41dd-a2a7-991b03436729",
+      "iteration": 3
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "worker-loop",
+        "iter-4",
+        "worker"
+      ],
+      "sessionId": "sess_7568baf5-0907-433f-92a0-be0ed2e1c0ea",
+      "iteration": 4
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "worker-loop",
+        "iter-5",
+        "worker"
+      ],
+      "sessionId": "sess_30307e4d-6bf6-4928-a7a5-873bfc1b4739",
+      "iteration": 5
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "worker-loop",
+        "iter-6",
+        "worker"
+      ],
+      "sessionId": "sess_28eb41a1-fd0e-455b-bdf2-22f65f7ba15f",
+      "iteration": 6
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "worker-loop",
+        "iter-7",
+        "worker"
+      ],
+      "sessionId": "sess_87b3bac5-9dac-4661-b865-6eda99f6b3c9",
+      "iteration": 7
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-4",
+        "checkpoint"
+      ],
+      "sessionId": "sess_42c57218-a539-4138-ab65-d5f619a62fc6",
+      "iteration": 4
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "orchestrate"
+      ],
+      "sessionId": "sess_fb6e2a70-0f23-483f-8759-f7fb07861c19",
+      "iteration": 5
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_201b92a8-4d07-4945-b522-9f77e96dbaf6",
+      "iteration": 0
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "worker-loop",
+        "iter-1",
+        "worker"
+      ],
+      "sessionId": "sess_67f13f64-da58-489c-9c0f-3d1943b48021",
+      "iteration": 1
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "worker-loop",
+        "iter-2",
+        "worker"
+      ],
+      "sessionId": "sess_733479eb-75d2-416c-965d-91bc2fe21607",
+      "iteration": 2
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "worker-loop",
+        "iter-3",
+        "worker"
+      ],
+      "sessionId": "sess_4707b3b3-3d1f-4fe1-a184-04b06590389f",
+      "iteration": 3
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "worker-loop",
+        "iter-4",
+        "worker"
+      ],
+      "sessionId": "sess_c9a512ea-8418-46c6-b279-849b4827a11e",
+      "iteration": 4
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "worker-loop",
+        "iter-5",
+        "worker"
+      ],
+      "sessionId": "sess_538efbf8-e3de-4cf4-8d0e-73f48c99ff06",
+      "iteration": 5
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "worker-loop",
+        "iter-6",
+        "worker"
+      ],
+      "sessionId": "sess_911234af-a336-4fb0-80f6-6d3d8988a254",
+      "iteration": 6
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "worker-loop",
+        "iter-7",
+        "worker"
+      ],
+      "sessionId": "sess_ed824c26-a7ea-48dc-997f-fb0cb8b95e72",
+      "iteration": 7
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-5",
+        "checkpoint"
+      ],
+      "sessionId": "sess_d6183584-53bc-4f00-b9f1-e7376819fd7a",
+      "iteration": 5
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-6",
+        "orchestrate"
+      ],
+      "sessionId": "sess_7c0e3fed-e869-4417-a7d0-ada0b7172795",
+      "iteration": 6
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-6",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_21e90735-913c-4710-a32a-773004a7c6e2",
+      "iteration": 0
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-6",
+        "worker-loop",
+        "iter-1",
+        "worker"
+      ],
+      "sessionId": "sess_98db30d3-f63a-4a96-99b3-66ab0ceaee59",
+      "iteration": 1
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-6",
+        "worker-loop",
+        "iter-2",
+        "worker"
+      ],
+      "sessionId": "sess_25c6f524-c3e1-49cf-96cf-787b6bb74203",
+      "iteration": 2
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-6",
+        "worker-loop",
+        "iter-3",
+        "worker"
+      ],
+      "sessionId": "sess_1500da21-2dd1-4ae7-8fd0-fdfc75e36464",
+      "iteration": 3
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-6",
+        "worker-loop",
+        "iter-4",
+        "worker"
+      ],
+      "sessionId": "sess_db7c4a18-14e3-4f15-b4d5-8fc221adc660",
+      "iteration": 4
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-6",
+        "worker-loop",
+        "iter-5",
+        "worker"
+      ],
+      "sessionId": "sess_21c6b28e-00ea-49cc-881f-75f902ec2806",
+      "iteration": 5
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-6",
+        "checkpoint"
+      ],
+      "sessionId": "sess_3d7debed-ead7-419b-9a16-b57665c08797",
+      "iteration": 6
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-7",
+        "orchestrate"
+      ],
+      "sessionId": "sess_d4edd4d7-b976-43e4-8e7c-59b849737cf0",
+      "iteration": 7
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-7",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_cfa9ad19-3d18-44ee-9227-833ebdf899df",
+      "iteration": 0
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-7",
+        "worker-loop",
+        "iter-1",
+        "worker"
+      ],
+      "sessionId": "sess_e0a6cf4e-c9c3-4538-9887-319121502295",
+      "iteration": 1
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-7",
+        "worker-loop",
+        "iter-2",
+        "worker"
+      ],
+      "sessionId": "sess_fd48d07c-6a83-43fa-b926-9b0eab3fa49e",
+      "iteration": 2
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-7",
+        "worker-loop",
+        "iter-3",
+        "worker"
+      ],
+      "sessionId": "sess_e7c4df29-7810-4867-943c-71cc46e5934b",
+      "iteration": 3
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-7",
+        "worker-loop",
+        "iter-4",
+        "worker"
+      ],
+      "sessionId": "sess_2e2e22f7-d5fb-4b2b-961c-f037c628bd6f",
+      "iteration": 4
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-7",
+        "worker-loop",
+        "iter-5",
+        "worker"
+      ],
+      "sessionId": "sess_25beb387-89d8-4fa6-858b-8e6e64ba9857",
+      "iteration": 5
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-7",
+        "checkpoint"
+      ],
+      "sessionId": "sess_0305e1ac-d944-4794-b568-a2aef4d30f2d",
+      "iteration": 7
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-8",
+        "orchestrate"
+      ],
+      "sessionId": "sess_3ccfb3e4-2ff1-4a9a-80b1-8ed7511813a7",
+      "iteration": 8
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-8",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_99d1318a-685b-43da-8fb7-7961be23e8dd",
+      "iteration": 0
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-8",
+        "checkpoint"
+      ],
+      "sessionId": "sess_04f54ab3-3e72-4c5f-b447-2699d5039263",
+      "iteration": 8
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "orchestrate"
+      ],
+      "sessionId": "sess_697af534-037d-4858-bcbe-1372f36b7b35",
+      "iteration": 9
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_dc1bfd0f-3c12-43fd-958c-935ac073cd05",
+      "iteration": 0
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-1",
+        "worker"
+      ],
+      "sessionId": "sess_81c41b65-d05a-478c-8871-cae2f5bcd8f4",
+      "iteration": 1
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-2",
+        "worker"
+      ],
+      "sessionId": "sess_8646c062-d632-43c5-93e2-e356414b98eb",
+      "iteration": 2
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-3",
+        "worker"
+      ],
+      "sessionId": "sess_34b7c6a9-3d5f-47be-abe5-1577439e1474",
+      "iteration": 3
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-4",
+        "worker"
+      ],
+      "sessionId": "sess_bf21c0b7-825c-484f-af19-08bd85a8b722",
+      "iteration": 4
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-5",
+        "worker"
+      ],
+      "sessionId": "sess_9f5ca7a5-34a6-474c-aa22-050c572fb645",
+      "iteration": 5
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-6",
+        "worker"
+      ],
+      "sessionId": "sess_b291a2e6-527e-4248-a84a-db7003e67a00",
+      "iteration": 6
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-7",
+        "worker"
+      ],
+      "sessionId": "sess_3fa01b67-a538-4fcd-a7d2-a3dcd2e47871",
+      "iteration": 7
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-8",
+        "worker"
+      ],
+      "sessionId": "sess_3db8b963-bb25-43b6-bd56-ef1cf81b9890",
+      "iteration": 8
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-9",
+        "worker"
+      ],
+      "sessionId": "sess_4e776a3c-fd7e-4fa5-b128-493b22737ce0",
+      "iteration": 9
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-10",
+        "worker"
+      ],
+      "sessionId": "sess_984804ee-bb5b-454d-aa0a-09c641c0f4e9",
+      "iteration": 10
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-11",
+        "worker"
+      ],
+      "sessionId": "sess_02dac391-0d86-41e7-ac9f-c6b2f65590eb",
+      "iteration": 11
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-12",
+        "worker"
+      ],
+      "sessionId": "sess_29ddedf5-928f-4e58-aae4-c20a2a198850",
+      "iteration": 12
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-13",
+        "worker"
+      ],
+      "sessionId": "sess_1b6c7485-ba97-4d74-854e-d51fd48b9e29",
+      "iteration": 13
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-14",
+        "worker"
+      ],
+      "sessionId": "sess_48b467b7-432c-4685-9c1d-6ad366300a42",
+      "iteration": 14
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-15",
+        "worker"
+      ],
+      "sessionId": "sess_c3ffb3a3-6a1c-41d1-876e-a3ca2ce8f087",
+      "iteration": 15
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-16",
+        "worker"
+      ],
+      "sessionId": "sess_6b4cc652-c1f2-43ce-88ee-77ca04134788",
+      "iteration": 16
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-17",
+        "worker"
+      ],
+      "sessionId": "sess_6dac543a-b99e-47b6-9e7d-891cb7303edc",
+      "iteration": 17
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-18",
+        "worker"
+      ],
+      "sessionId": "sess_513f6c90-dbb5-4600-90e4-5bc38baf2460",
+      "iteration": 18
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-19",
+        "worker"
+      ],
+      "sessionId": "sess_0a6b9e1c-a88e-4dad-9db9-5bb5827f1d24",
+      "iteration": 19
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-20",
+        "worker"
+      ],
+      "sessionId": "sess_71ca8151-036d-4093-8fee-2bb60646eb18",
+      "iteration": 20
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-21",
+        "worker"
+      ],
+      "sessionId": "sess_9f0cc140-9fdc-4846-8520-62c9b724c75b",
+      "iteration": 21
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-22",
+        "worker"
+      ],
+      "sessionId": "sess_9a81ede4-a327-4a94-88f5-897527696d81",
+      "iteration": 22
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-23",
+        "worker"
+      ],
+      "sessionId": "sess_c6c7b364-0c38-4ba5-8167-9765497e876b",
+      "iteration": 23
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-24",
+        "worker"
+      ],
+      "sessionId": "sess_f9897dc0-32bf-4780-90e7-24a27aafbc78",
+      "iteration": 24
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-25",
+        "worker"
+      ],
+      "sessionId": "sess_bd2ad475-69fe-41e7-9aef-055d2710face",
+      "iteration": 25
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-26",
+        "worker"
+      ],
+      "sessionId": "sess_195148a2-ad02-44bb-8164-fd189c707dc1",
+      "iteration": 26
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-27",
+        "worker"
+      ],
+      "sessionId": "sess_be086f7e-7486-4907-b9f2-a6d6415b0c56",
+      "iteration": 27
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-28",
+        "worker"
+      ],
+      "sessionId": "sess_48c61825-a9ac-4ebe-859a-a663b2422261",
+      "iteration": 28
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-29",
+        "worker"
+      ],
+      "sessionId": "sess_7822ef02-9fb4-4e53-bc80-a876803fee0c",
+      "iteration": 29
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-30",
+        "worker"
+      ],
+      "sessionId": "sess_b4860f9d-f121-43eb-9cf6-538505490d26",
+      "iteration": 30
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-31",
+        "worker"
+      ],
+      "sessionId": "sess_e554455a-a576-4449-a143-8bfc2628a11d",
+      "iteration": 31
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-32",
+        "worker"
+      ],
+      "sessionId": "sess_6f297cb9-c5d4-4c4c-a1f4-761a7d2dfecc",
+      "iteration": 32
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-33",
+        "worker"
+      ],
+      "sessionId": "sess_5154b417-4257-4b69-87ed-ef50af9a3273",
+      "iteration": 33
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-34",
+        "worker"
+      ],
+      "sessionId": "sess_0d4ed98d-b18c-4bc5-b8a4-7cd43fbd9764",
+      "iteration": 34
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-35",
+        "worker"
+      ],
+      "sessionId": "sess_ef1edf30-93c5-4020-a107-c7fcd3f9f7ed",
+      "iteration": 35
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-36",
+        "worker"
+      ],
+      "sessionId": "sess_44f927dc-6423-456d-9bda-f87e11c4ece5",
+      "iteration": 36
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-37",
+        "worker"
+      ],
+      "sessionId": "sess_dacd5e9e-2e70-4199-a19e-527f023b09d7",
+      "iteration": 37
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-38",
+        "worker"
+      ],
+      "sessionId": "sess_3e577fc5-c122-4f32-bfc4-460bef2896cd",
+      "iteration": 38
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-39",
+        "worker"
+      ],
+      "sessionId": "sess_cc022151-92fe-4fa1-8bea-ec2d30fc45dd",
+      "iteration": 39
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-40",
+        "worker"
+      ],
+      "sessionId": "sess_e21e768b-03f4-4f50-b398-8f7553883555",
+      "iteration": 40
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-41",
+        "worker"
+      ],
+      "sessionId": "sess_9b0be22b-a990-40a5-9dc0-f1a00d97dcc5",
+      "iteration": 41
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-42",
+        "worker"
+      ],
+      "sessionId": "sess_df62aebf-d43e-4221-be4d-d64df87d7595",
+      "iteration": 42
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-43",
+        "worker"
+      ],
+      "sessionId": "sess_51178acd-4368-4c42-a865-bf10ff5638ab",
+      "iteration": 43
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-44",
+        "worker"
+      ],
+      "sessionId": "sess_554d66b2-72a4-450a-ac24-960a6f772bce",
+      "iteration": 44
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-45",
+        "worker"
+      ],
+      "sessionId": "sess_c0d3f965-8681-43b6-aeae-261199ed761a",
+      "iteration": 45
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-46",
+        "worker"
+      ],
+      "sessionId": "sess_ccdc0bfe-6909-4213-9b82-69d25e6039c2",
+      "iteration": 46
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-47",
+        "worker"
+      ],
+      "sessionId": "sess_7bfc46ae-e6bb-411b-9fdf-18957b25e287",
+      "iteration": 47
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-48",
+        "worker"
+      ],
+      "sessionId": "sess_b55e8c06-d8c5-4103-80d2-875f737a9096",
+      "iteration": 48
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-49",
+        "worker"
+      ],
+      "sessionId": "sess_5db301c4-26bd-4a0c-a29f-7c6d03233246",
+      "iteration": 49
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-50",
+        "worker"
+      ],
+      "sessionId": "sess_5653b2e5-e76c-4c9a-974f-f191722b5a6f",
+      "iteration": 50
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-51",
+        "worker"
+      ],
+      "sessionId": "sess_3384f858-d5f7-4c82-b12f-1152096dfab2",
+      "iteration": 51
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-52",
+        "worker"
+      ],
+      "sessionId": "sess_215e88f3-bb9c-474f-8006-e01e0bb54872",
+      "iteration": 52
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-53",
+        "worker"
+      ],
+      "sessionId": "sess_1a08f992-dc9e-4c85-8fbf-7bf878ecb235",
+      "iteration": 53
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-54",
+        "worker"
+      ],
+      "sessionId": "sess_02d3eb2d-7d0a-410e-a5be-879c7f63c2b7",
+      "iteration": 54
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-55",
+        "worker"
+      ],
+      "sessionId": "sess_203dbd1e-23bd-49ec-baee-f24d011757ba",
+      "iteration": 55
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-56",
+        "worker"
+      ],
+      "sessionId": "sess_e6acc05a-89d5-42a3-9dba-b635ad5247af",
+      "iteration": 56
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-57",
+        "worker"
+      ],
+      "sessionId": "sess_1aea32d5-00ab-4566-ba1e-6affbaaa0a4f",
+      "iteration": 57
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-58",
+        "worker"
+      ],
+      "sessionId": "sess_f27ab874-a952-4d1c-9c92-088855009ada",
+      "iteration": 58
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-59",
+        "worker"
+      ],
+      "sessionId": "sess_b28560aa-1b3e-46aa-80d3-542ac41cc105",
+      "iteration": 59
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-60",
+        "worker"
+      ],
+      "sessionId": "sess_42f078d8-6221-4979-9d36-37a37c5ae828",
+      "iteration": 60
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-61",
+        "worker"
+      ],
+      "sessionId": "sess_7f0f27b0-66ad-46e6-8dbb-811310d62eea",
+      "iteration": 61
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-62",
+        "worker"
+      ],
+      "sessionId": "sess_313c2162-929c-4e8a-b147-56a292118c25",
+      "iteration": 62
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-63",
+        "worker"
+      ],
+      "sessionId": "sess_010a43a0-1207-4c33-9385-51548c3b5477",
+      "iteration": 63
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-64",
+        "worker"
+      ],
+      "sessionId": "sess_31083ee2-e1a8-4234-921c-9b10b43e5489",
+      "iteration": 64
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-65",
+        "worker"
+      ],
+      "sessionId": "sess_811788eb-cdb3-4e98-b278-6b078f0792c4",
+      "iteration": 65
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-66",
+        "worker"
+      ],
+      "sessionId": "sess_eba14afb-43b9-4bbe-a559-6c50d6737a5a",
+      "iteration": 66
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-67",
+        "worker"
+      ],
+      "sessionId": "sess_a0daa41b-117c-4274-859c-7e9f0f09bbe1",
+      "iteration": 67
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-68",
+        "worker"
+      ],
+      "sessionId": "sess_a4947f75-966d-4061-8bc2-faa65527185e",
+      "iteration": 68
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-69",
+        "worker"
+      ],
+      "sessionId": "sess_38594bc2-d543-4882-b45c-340610f7f5b4",
+      "iteration": 69
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-70",
+        "worker"
+      ],
+      "sessionId": "sess_1f1253cd-05f6-4b9a-b20b-8523edc44691",
+      "iteration": 70
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-71",
+        "worker"
+      ],
+      "sessionId": "sess_e57441d3-9fe1-4a13-b2c7-e4e427bc062f",
+      "iteration": 71
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-72",
+        "worker"
+      ],
+      "sessionId": "sess_72b3fbd7-d587-42b2-8f60-5369652d7151",
+      "iteration": 72
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-73",
+        "worker"
+      ],
+      "sessionId": "sess_14a76475-fdc6-49cc-8829-8034ead55285",
+      "iteration": 73
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-74",
+        "worker"
+      ],
+      "sessionId": "sess_172635d5-8a25-482a-8110-78a6bf7af923",
+      "iteration": 74
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-75",
+        "worker"
+      ],
+      "sessionId": "sess_7c116333-795a-4a8b-a163-4d28d057e3a2",
+      "iteration": 75
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-76",
+        "worker"
+      ],
+      "sessionId": "sess_c57fdd8a-b9a2-4901-8757-1d1fd6b3571f",
+      "iteration": 76
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-77",
+        "worker"
+      ],
+      "sessionId": "sess_b76c2d53-a60f-4f0d-bf93-f65f1dbb37da",
+      "iteration": 77
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-78",
+        "worker"
+      ],
+      "sessionId": "sess_c5d2ac0e-0d38-428f-b5e7-01a0abd0aebc",
+      "iteration": 78
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-79",
+        "worker"
+      ],
+      "sessionId": "sess_bd5ed816-7592-44bc-9408-09cd6215bd96",
+      "iteration": 79
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-80",
+        "worker"
+      ],
+      "sessionId": "sess_1fe05d97-33a7-4cf7-a0e9-3c91695f8ef0",
+      "iteration": 80
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-81",
+        "worker"
+      ],
+      "sessionId": "sess_76f74ceb-7ab1-4070-8123-45c5895c5d8f",
+      "iteration": 81
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-82",
+        "worker"
+      ],
+      "sessionId": "sess_fef9773d-d903-484b-bab9-0c71f2304077",
+      "iteration": 82
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-83",
+        "worker"
+      ],
+      "sessionId": "sess_64dd30a5-56a4-4806-b3f9-742a40f40135",
+      "iteration": 83
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-84",
+        "worker"
+      ],
+      "sessionId": "sess_bae4f57a-9670-4b8f-94d4-52b12402a365",
+      "iteration": 84
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-85",
+        "worker"
+      ],
+      "sessionId": "sess_eb3cde8a-bfdc-44a8-8326-847fb82ff102",
+      "iteration": 85
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-86",
+        "worker"
+      ],
+      "sessionId": "sess_e0d6d07b-bb2a-4f28-94ab-1158418115cf",
+      "iteration": 86
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-87",
+        "worker"
+      ],
+      "sessionId": "sess_1ee3205a-13c2-459f-a235-99b7313419be",
+      "iteration": 87
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-88",
+        "worker"
+      ],
+      "sessionId": "sess_38bc8a09-a870-4df0-bae4-1feb1f8f1876",
+      "iteration": 88
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-89",
+        "worker"
+      ],
+      "sessionId": "sess_c1a5d07e-e72e-45fd-80c2-cfed2642951b",
+      "iteration": 89
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-90",
+        "worker"
+      ],
+      "sessionId": "sess_7fbd9ed4-8aa2-4ce1-9e37-8d19862a37ea",
+      "iteration": 90
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-91",
+        "worker"
+      ],
+      "sessionId": "sess_82d5e9e1-8d5f-47f5-9ed9-025586af2eb1",
+      "iteration": 91
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-92",
+        "worker"
+      ],
+      "sessionId": "sess_64fa7c3a-efce-4344-9206-8016ee3484f7",
+      "iteration": 92
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-93",
+        "worker"
+      ],
+      "sessionId": "sess_c3ef9975-5c81-4799-a474-c4159c559db8",
+      "iteration": 93
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-94",
+        "worker"
+      ],
+      "sessionId": "sess_7140509a-87f0-4dcd-9c58-b85712df973e",
+      "iteration": 94
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-95",
+        "worker"
+      ],
+      "sessionId": "sess_a792429f-c058-4e35-bb1e-7cf35ec20d4d",
+      "iteration": 95
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-96",
+        "worker"
+      ],
+      "sessionId": "sess_c16cde02-aac1-492e-a6fd-828ff87f05ec",
+      "iteration": 96
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-97",
+        "worker"
+      ],
+      "sessionId": "sess_8b23f884-3f75-4bf7-a294-82034eaaee21",
+      "iteration": 97
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-98",
+        "worker"
+      ],
+      "sessionId": "sess_8717f1e3-70ed-4384-9439-da018e48c566",
+      "iteration": 98
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-99",
+        "worker"
+      ],
+      "sessionId": "sess_92d5e9ed-49ac-4b6d-ba0a-46cbb5626068",
+      "iteration": 99
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-100",
+        "worker"
+      ],
+      "sessionId": "sess_938e5f2b-7a1f-455e-8dae-8f87bf7c2f0a",
+      "iteration": 100
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-101",
+        "worker"
+      ],
+      "sessionId": "sess_0168dec4-5115-4d19-9ff4-46d6b383004e",
+      "iteration": 101
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-102",
+        "worker"
+      ],
+      "sessionId": "sess_4523ba24-c22a-485e-b7d4-872a706a04b9",
+      "iteration": 102
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-103",
+        "worker"
+      ],
+      "sessionId": "sess_c63f786f-a65b-44b8-a262-fe0daedb2486",
+      "iteration": 103
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-104",
+        "worker"
+      ],
+      "sessionId": "sess_20390ba3-0c0f-450a-8e77-00987721eb99",
+      "iteration": 104
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-105",
+        "worker"
+      ],
+      "sessionId": "sess_79b26d10-3b78-4c6b-b7ab-e459beed70d2",
+      "iteration": 105
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-106",
+        "worker"
+      ],
+      "sessionId": "sess_a9c6221c-e2fd-4caa-807e-2a80cb8fc4d5",
+      "iteration": 106
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-107",
+        "worker"
+      ],
+      "sessionId": "sess_f0490955-1012-4940-a7cd-12a984912b28",
+      "iteration": 107
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-108",
+        "worker"
+      ],
+      "sessionId": "sess_e77bcc9e-e485-4121-9e4a-b711dd66428f",
+      "iteration": 108
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-109",
+        "worker"
+      ],
+      "sessionId": "sess_b8bf8c74-7446-486b-8311-e4515bf193e7",
+      "iteration": 109
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-110",
+        "worker"
+      ],
+      "sessionId": "sess_548a8a3d-cb3b-4c88-9531-1a6e430c3a78",
+      "iteration": 110
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-111",
+        "worker"
+      ],
+      "sessionId": "sess_c745d1d9-2d38-4917-8c36-61a5fc297596",
+      "iteration": 111
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-112",
+        "worker"
+      ],
+      "sessionId": "sess_42c39b77-1409-4d8a-8f1b-a4dbd00d9e8b",
+      "iteration": 112
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-113",
+        "worker"
+      ],
+      "sessionId": "sess_69fcc0a9-ec28-4111-912f-8abecef78a2a",
+      "iteration": 113
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-114",
+        "worker"
+      ],
+      "sessionId": "sess_72ca306f-5a70-4b34-89a9-bc4012bda767",
+      "iteration": 114
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "worker-loop",
+        "iter-115",
+        "worker"
+      ],
+      "sessionId": "sess_21aa2570-9e3d-4a85-b557-ee525c5e3e63",
+      "iteration": 115
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-9",
+        "checkpoint"
+      ],
+      "sessionId": "sess_e97dfb41-c904-423d-bc69-575df0e68a84",
+      "iteration": 9
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-10",
+        "orchestrate"
+      ],
+      "sessionId": "sess_fab84dff-17e4-418c-8e6b-e117d467b091",
+      "iteration": 10
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-10",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_8f1efb63-78ef-47d2-b636-eb623b7f541f",
+      "iteration": 0
+    },
+    {
+      "nodeId": "checkpoint",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-10",
+        "checkpoint"
+      ],
+      "sessionId": "sess_31b08530-cac3-47fe-bd3a-8313fbfee862",
+      "iteration": 10
+    },
+    {
+      "nodeId": "orchestrate",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-11",
+        "orchestrate"
+      ],
+      "sessionId": "sess_1b0d6e0a-fffe-4a7d-9208-4bd97d2d3444",
+      "iteration": 11
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-11",
+        "worker-loop",
+        "iter-0",
+        "worker"
+      ],
+      "sessionId": "sess_64f2e8b4-b90e-4b9a-b76d-700958410fd6",
+      "iteration": 0
+    },
+    {
+      "nodeId": "worker",
+      "nodePath": [
+        "wf_e3f03d7517462d9c",
+        "gate-loop",
+        "iter-0",
+        "route-loop",
+        "iter-11",
+        "worker-loop",
+        "iter-1",
+        "worker"
+      ],
+      "sessionId": "sess_a9267af9-ea8c-420c-9144-2519859384c8",
+      "iteration": 1
+    }
+  ]
+}
